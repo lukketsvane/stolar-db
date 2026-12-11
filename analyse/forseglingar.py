@@ -12,7 +12,8 @@ Desse står ikkje i nokon commit og har difor ikkje tidsstempel. Etter 7.174 st�
 |---|---|---|
 | F5: stål som negativ attraktor for trestolar etter 1925 | Studie D i manuskriptet «Kva held stolen på plass?» (5.12.2026), ikkje forsegla | SLO FEIL: tre går mot stålet, ikkje bort frå det |
 | P5 til P9 | Tabell 6 i same manuskript | Ikkje forsegla, ikkje opna |
-| Designarforsøket med to spegla kroppar, A og B | Forsegla med SHA-256 i ein chat 5.12.2026 | Forseglinga er ikkje pusha og har ikkje tidsstempel |
+
+Designarforsøket (designarforsok) vart låst 5.12.2026 med SHA-256 for kvar fil i GODKJENNING.json, men låg berre lokalt til 11.12.2026. Det offentlege tidsstempelet er commiten som la mappa til.
 """
 
 
