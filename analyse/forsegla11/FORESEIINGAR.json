@@ -1,0 +1,82 @@
+{
+ "prove": "Den ellevte forsegla prøva: P5 til P9 frå «Kva held stolen på plass?», prøvde i ei samling modellane ikkje er tilpassa",
+ "skrive": "2026-12-11",
+ "steg": "Steg 1 av 2. Denne fila låser føreseiingane, tersklane, estimandane, populasjonen og domsreglane før nokon samling er vald eller henta. Steg 2 låser samlinga, innhaustingsreglane, omsetjingslistene for type, stil og materiale og analysekoden, og blir committa og pusha før nokon mål frå samlinga blir henta. Prøva blir ikkje opna før steg 2 er pusha.",
+ "kjelde": {
+  "manuskript": "Kva held stolen på plass? (5.12.2026), del 4 (metode) og tabell 6",
+  "stolar": "lukketsvane/stolar-db, commit a353186, analysesettet på 1 560 stolar"
+ },
+ "tersklar_gjennomgaatt_av_forfattaren": true,
+ "tersklar_godkjende": "Iver Raknes Finne godkjende tersklane i tabell 6 slik dei står, 11.12.2026.",
+ "koeyrereglar": "Populasjons-, utvals- og domsreglane under er fastsette av Claude 11.12.2026 etter metodedelen i manuskriptet. Forfattaren har ikkje gått gjennom dei.",
+ "krav_til_samlinga": [
+  "Ikkje Nasjonalmuseet, Victoria and Albert Museum eller Rijksmuseum, og ikkje ei samling som held kopiar av postane deira.",
+  "Katalogfører totalhøgd, breidd og djupn, årstal for dateringa, stilmerke, materiale og objekttype. P8 og P9 krev i tillegg katalogført setehøgd.",
+  "Blir vald i steg 2 etter ei sonde som berre tel kor mange postar som har kvart felt. Ingen mål blir lesne ut før opning."
+ ],
+ "populasjon": {
+  "stolar": "Objekt katalogførte som stol eller armstol (sidestol, armstol, fauteuil og tilsvarande). Ikkje krakk, barnestol, benkestol, stol utan rygg, gyngestol, modell, miniatyr eller fotografi (R5 i analyse/04_reinsa_tabell.py).",
+  "maal": "Totalhøgd H 50 til 200 cm, breidd B og djupn D 25 til 150 cm (R6).",
+  "sete": "Setehøgd S er truverdig når ho finst, er lågare enn H og ligg mellom 30 og 65 cm (R7). Ryggen er H minus S.",
+  "tid": "Midtåret er snittet av start- og sluttåret i dateringa."
+ },
+ "foreseiingar": [
+  {
+   "id": "P5",
+   "paastand": "F1",
+   "tekst": "Den unike delen til stilmerket for log totalhøgd, med 25-årsbolkar i modellen, er under 0,02.",
+   "estimand": "Justert R² for full modell minus justert R² utan stilmerket. Full modell: type (stol eller armstol), 25-årsbolkar etter midtåret der bolkar med færre enn 5 stolar er slegne saman med nabobolken, materiale som dei 15 vanlegaste orda i materialfeltet (til stades eller ikkje), teknikk som dei 10 vanlegaste orda pluss eit flagg for manglande teknikk og region med minst 5 stolar der samlinga har desse felta, og stilmerket harmonisert etter lista i steg 2. Utval: stolane med stilmerke og datering.",
+   "terskel": "unik del < 0,02",
+   "tal_i_stolar": "0,005"
+  },
+  {
+   "id": "P6",
+   "paastand": "F1",
+   "tekst": "Ein pseudostil bygd på same måten forklarer åleine minst 90 % av det stilmerket forklarer åleine, for log totalhøgd.",
+   "estimand": "Pseudostilen har like mange klassar som det harmoniserte stilmerket i samlinga. Grensene ligg midt mellom medianane av midtåret for klassane, og kvar stol får klassen med medianen nærast i tid. Åleine er auken i justert R² når blokka blir lagd til type. Estimand: pseudostil åleine delt på stilmerke åleine. Utval som i P5.",
+   "terskel": "forhold >= 0,90",
+   "tal_i_stolar": "100 %"
+  },
+  {
+   "id": "P7",
+   "paastand": "F2",
+   "tekst": "Ein modell tilpassa på STOLAR med type og pseudostil føreseier log totalhøgd i den nye samlinga med vinst over type på minst 0,15; med type og materiale er vinsten under 0,05.",
+   "estimand": "Tre lineære modellar for log totalhøgd tilpassa på heile analysesettet i STOLAR utan museumsledd: (a) type, (b) type og pseudostilen i STOLAR (12 klassar, grensene frå stilmedianane der), (c) type og dei 15 materialorda i STOLAR. Føresagd R² i den nye samlinga er 1 minus summen av kvadrerte feil delt på summen av kvadrerte avvik frå snittet i den nye samlinga. Vinst = føresagd R² for (b) eller (c) minus føresagd R² for (a). Materialorda i den nye samlinga blir omsette til dei 15 STOLAR-orda med lista i steg 2.",
+   "terskel": "vinst for (b) >= 0,15 og vinst for (c) < 0,05; begge må halde",
+   "tal_i_stolar": "0,32 og 0,34 mot 0,02 og -0,12 (mellom musea)"
+  },
+  {
+   "id": "P8",
+   "paastand": "F4",
+   "tekst": "Farten i tilfeldig vandring er minst dobbelt så høg for ryggen som for setet.",
+   "estimand": "Stolane med truverdig setehøgd blir delte i 25-årsbolkar etter midtåret; bolkar med minst 5 stolar mellom 1500 og 2025 er med. Serien er snittet av log-målet i kvar bolk, med utvalsvarians frå pooled varians innanfor bolkane (Hunt 2006). Tilfeldig vandring blir tilpassa med samla sannsyn og målefeil. Farten er standardavviket i endringa over 100 år, kvadratrota av fire gonger stegvariansen. Estimand: fart for log rygg delt på fart for log setehøgd. Intervall frå bootstrap over stolar innanfor bolkar (500 trekk) blir rapportert utan dom.",
+   "terskel": "forhold >= 2",
+   "tal_i_stolar": "3,4 til 9,5 gonger"
+  },
+  {
+   "id": "P9",
+   "paastand": "F4",
+   "tekst": "Bolksnitta spenner over mindre enn 30 % for setehøgda og meir enn 50 % for ryggen.",
+   "estimand": "Same bolkar og snitt som i P8. Spennet er 100 gonger (exp(største snitt minus minste snitt) minus 1), altså forholdet mellom det største og det minste geometriske bolksnittet minus 1.",
+   "terskel": "spenn for setet < 30 % og spenn for ryggen > 50 %; begge må halde",
+   "tal_i_stolar": "16 til 21 % mot 81 til 114 %"
+  }
+ ],
+ "domsreglar": {
+  "HELDT": "Punktestimatet oppfyller terskelen.",
+  "SLO FEIL": "Punktestimatet oppfyller ikkje terskelen.",
+  "UGYLDIG": [
+   "P5 og P6: færre enn 300 stolar med stilmerke og datering, eller færre enn 4 harmoniserte stilklassar med minst 10 stolar.",
+   "P6: stilmerket åleine er under 0,02, slik at forholdet ikkje er stabilt.",
+   "P7: færre enn 200 stolar med datering, type og totalhøgd, eller omsetjingslista dekkjer materialet til færre enn halvparten av stolane.",
+   "P8 og P9: færre enn 100 stolar med truverdig setehøgd, eller færre enn 8 bolkar med minst 5 stolar."
+  ]
+ },
+ "sjekk_paa_stolar": "Analysekoden i steg 2 skal gje tala i tal_i_stolar på STOLAR ved a353186 (innanfor 0,005 for R² og 10 % for fart og spenn) før han blir forsegla. Avvik blir førte i AVVIK.md før opning.",
+ "skjevheit_kjend_foer_opning": [
+  "Tersklane er sette med margin til tala i STOLAR, og føreseiingane kjem frå dei same dataa. Prøva er difor ei prøve av om mønsteret reiser, ikkje av om det finst.",
+  "Ei samling som katalogfører setehøgd, kan vere ei samling med eigen tradisjon for møbelhistorie. Stilmerka er sette av andre kuratorar enn i STOLAR.",
+  "Omsetjinga av materialord avgjer vinsten for (c) i P7. Lista blir difor forsegla før innhausting."
+ ],
+ "kjende_avvik_foer_opning": []
+}
