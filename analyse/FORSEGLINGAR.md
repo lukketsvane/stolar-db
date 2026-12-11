@@ -95,6 +95,7 @@ Utfall over alle føreseiingar med eigen dom, kontrollkrav ikkje medrekna: SLO F
 | Mappe | Prøve | Forsegla |
 |---|---|---|
 | designarforsok | designarforsok | 2026-12-11 e8f464d |
+| forsegla11 | Den ellevte forsegla prøva: P5 til P9 frå «Kva held stolen på plass?», prøvde i  | 2026-12-11 f6c4c0c |
 
 Utkast som aldri vart forsegla, står i parallell/STATUS.md og protokoll/PROTOKOLL.json.
 
@@ -105,6 +106,7 @@ Desse står ikkje i nokon commit og har difor ikkje tidsstempel. Etter 7.174 st�
 | Kva | Kvar | Utfall |
 |---|---|---|
 | F5: stål som negativ attraktor for trestolar etter 1925 | Studie D i manuskriptet «Kva held stolen på plass?» (5.12.2026), ikkje forsegla | SLO FEIL: tre går mot stålet, ikkje bort frå det |
-| P5 til P9 | Tabell 6 i same manuskript | Ikkje forsegla, ikkje opna |
+
+P5 til P9 frå tabell 6 i same manuskript er forsegla i forsegla11 (steg 1). Samlinga, innhaustingsreglane og analysekoden blir forsegla i steg 2 før nokon mål blir henta.
 
 Designarforsøket (designarforsok) vart låst 5.12.2026 med SHA-256 for kvar fil i GODKJENNING.json, men låg berre lokalt til 11.12.2026. Det offentlege tidsstempelet er commiten som la mappa til.
