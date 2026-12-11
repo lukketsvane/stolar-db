@@ -2,7 +2,7 @@
 
 Alle føreseiingar i analyse/ som vart forsegla (FORESEIINGAR.json committa før opning), med utfallet frå RESULTAT-fila. Laga av analyse/forseglingar.py frå filene og git-loggen. Køyr skriptet på nytt etter kvar opning.
 
-Utfall over alle føreseiingar med eigen dom, kontrollkrav ikkje medrekna: SLO FEIL 43, HELDT 24, UGYLDIG 14, UTSETT 1.
+Utfall over alle føreseiingar med eigen dom, kontrollkrav ikkje medrekna: SLO FEIL 42, HELDT 24, UGYLDIG 14, UTSETT 1.
 
 | Mappe | Prøve | Føreseiing | Forsegla | Opna | Utfall |
 |---|---|---|---|---|---|
@@ -31,7 +31,6 @@ Utfall over alle føreseiingar med eigen dom, kontrollkrav ikkje medrekna: SLO F
 | forsegla2 | Tersklane er sette av analysen frå opplæringshalvparten (250 stolar) 13.11.2026, | t2_materiale E2 | 2026-11-13 eae3eaf | 2026-11-13 a640335 | SLO FEIL |
 | forsegla2 | Tersklane er sette av analysen frå opplæringshalvparten (250 stolar) 13.11.2026, | t1_sete E1 | 2026-11-13 eae3eaf | 2026-11-13 a640335 | SLO FEIL |
 | forsegla2 | Tersklane er sette av analysen frå opplæringshalvparten (250 stolar) 13.11.2026, | t1_sete E3 | 2026-11-13 eae3eaf | 2026-11-13 a640335 | SLO FEIL |
-| forsegla2 | Tersklane er sette av analysen frå opplæringshalvparten (250 stolar) 13.11.2026, | t1_sete instrumentflagg | 2026-11-13 eae3eaf | 2026-11-13 a640335 | SLO FEIL |
 | forsegla3 | Tredje forsegla prøve: tre funn frå den andre prøva (V&A og Nasjonalmuseet) ette | M1_krakk | 2026-11-13 59c9a27 | 2026-11-13 eda16c0 | SLO FEIL |
 | forsegla3 | Tredje forsegla prøve: tre funn frå den andre prøva (V&A og Nasjonalmuseet) ette | M2_armlene | 2026-11-13 59c9a27 | 2026-11-13 eda16c0 | UGYLDIG |
 | forsegla3 | Tredje forsegla prøve: tre funn frå den andre prøva (V&A og Nasjonalmuseet) ette | M3_kant_1712 | 2026-11-13 59c9a27 | 2026-11-13 a7b3d32 | UTSETT |

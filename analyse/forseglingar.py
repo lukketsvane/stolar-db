@@ -22,10 +22,17 @@ def git(*a):
     return subprocess.run(["git", "-C", ROT] + list(a), capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
+GRUNN = os.path.join(ROT, git("rev-parse", "--git-path", "shallow"))
+GRUNN = set(open(GRUNN).read().split()) if os.path.exists(GRUNN) else set()
+
+
 def lagt_til(sti):
     rel = os.path.relpath(sti, ROT).replace("\\", "/")
-    s = git("log", "--diff-filter=A", "--format=%ad %h", "--date=short", "--", rel).splitlines()
-    return s[-1] if s else "ikkje committa"
+    s = git("log", "--diff-filter=A", "--format=%ad %h %H", "--date=short", "--", rel).splitlines()
+    if not s:
+        return "ikkje committa"
+    dato, kort, heil = s[-1].split()
+    return "ukjend (grunn klone)" if heil in GRUNN else dato + " " + kort
 
 
 def postar(fo):
@@ -43,8 +50,10 @@ def utfall(namn, d):
         for ledd, u in re.findall(r"(\S+) (HELDT|SLO FEIL|UGYLDIG|UTSETT)", d):
             yield (namn + " " + ledd).strip(), u
     elif isinstance(d, dict):
+        alle_bool = all(isinstance(v, bool) for v in d.values())
         for k, v in d.items():
-            yield from utfall((namn + " " + k).strip(), v)
+            if alle_bool or not isinstance(v, bool):
+                yield from utfall((namn + " " + k).strip(), v)
 
 
 def domar(o, namn=""):
