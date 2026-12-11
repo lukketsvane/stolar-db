@@ -1,0 +1,1681 @@
+{
+ "metode": "Kvart simulert forsøk lagar ei datafil i same format som det verkelege forsøket, og prov() i analyse.py feller dommane på henne, slik at styrken gjeld for den forsegla koden og ikkje for ei avskrift av han. Halvparten av agentane i kvart notat har kropp A, halvparten kropp B, og meldingane er fordelte 1:1 innanfor kvar kropp og kvart notat. Agentane trur at ubehaget er e for sin eigen kropp under rett notat, e for den andre kroppen under snudd og ē under tomt, med normalfordelt støy på kvar kandidat. Vurderinga ê er trua runda av til heile tal og avgrensa til 0 og 10. Agentane vel etter ein eksponentiell valmodell med nytte U = −w·tru − 0,6·z(pris) + 0,6·z(utsjånad) og sannsyn proporsjonalt med exp(β·U). I hovudmodellen er β = 1,2, støyen har standardavvik 1, og w er 0,4, 0,8 og 1,6 for låg, middels og høg prioritet. Etter ubehagsmeldinga flyttar agenten setet eitt steg i den retninga meldinga seier med sannsyn 0,5, held på setet med sannsyn 0,3 og vel eit anna sete etter eiga nytte ved middels prioritet med sannsyn 0,2. Etter kontrollmeldinga vel agenten eit anna sete med sannsyn 0,3. Rutenettet gjev styrken ved 60 per notat i hovudmodellen når støy og β varierer.",
+ "modellar": {
+  "omhugslova": "Hovudmodellen.",
+  "omhugslova_svak": "Som hovudmodellen, men β = 0,8, støy 2, w = 0,6, 0,8 og 1,2, og eitt steg etter meldinga med sannsyn 0,3 (behald 0,4).",
+  "omhugslova_ulik": "Som hovudmodellen, men β er jamt fordelt mellom 0,4 og 2 og støyen mellom 0,5 og 2,5 for kvar agent, w er gonga med ein lognormal faktor med σ = 0,5, og ein av fem agentar ser bort frå prioriteten.",
+  "omhugslova_forkunnskap": "Som hovudmodellen, men under tomt notat trur agentane på stereotypien om stolar: tjukk polstring og 45 cm er best, og djupna spelar inga rolle.",
+  "omhugslova_verst": "Svak, ulik og med stereotypi under tomt notat, alt på ein gong.",
+  "blanda": "Halvparten av agentane følgjer hovudmodellen, halvparten rivalen.",
+  "rival": "Prioritet er eit allment signal om innsats: vekta på trua er 0,4 i alle oppdrag, medan vekta på pris går frå −0,6 til 0 og 0,6 og vekta på stereotypien om komfort frå 0 til 0,6 og 1,2, under alle notat.",
+  "null": "Prioriteten verkar ikkje (w = 0,8 i alle oppdrag), og ubehagsmeldinga verkar som kontrollmeldinga."
+ },
+ "seed": 12,
+ "forsok_per_celle": 20000,
+ "forsok_per_rute": 4000,
+ "monte_carlo_feil": "Standardfeilen for ein del p er sqrt(p(1 − p)/n), høgst 0.0035 per celle og 0.0079 per rute.",
+ "n_per_notat": [
+  20,
+  30,
+  40,
+  50,
+  60,
+  80,
+  100,
+  120
+ ],
+ "resultat": {
+  "omhugslova": {
+   "20": {
+    "H1": 0.7599,
+    "H2": 0.7311,
+    "H3": 0.0016,
+    "H4": 0.4088,
+    "H5": 1.0,
+    "H6": 0.9084,
+    "omhugslova_held": 0.2619,
+    "snitt_b": {
+     "rett": -0.468,
+     "tomt": 0.014,
+     "snudd": 0.486
+    },
+    "snitt_H4_stigning": 0.22,
+    "snitt_H5": -1.122,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.9211,
+    "H2": 0.9097,
+    "H3": 0.0072,
+    "H4": 0.7116,
+    "H5": 1.0,
+    "H6": 0.982,
+    "omhugslova_held": 0.6223,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": 0.015,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.122,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.9768,
+    "H2": 0.9719,
+    "H3": 0.0343,
+    "H4": 0.8591,
+    "H5": 1.0,
+    "H6": 0.9976,
+    "omhugslova_held": 0.8257,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": 0.016,
+     "snudd": 0.49
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.124,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.9934,
+    "H2": 0.9918,
+    "H3": 0.107,
+    "H4": 0.9314,
+    "H5": 1.0,
+    "H6": 0.9998,
+    "omhugslova_held": 0.9207,
+    "snitt_b": {
+     "rett": -0.466,
+     "tomt": 0.015,
+     "snudd": 0.49
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.124,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.9983,
+    "H2": 0.9977,
+    "H3": 0.2203,
+    "H4": 0.9671,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9639,
+    "snitt_b": {
+     "rett": -0.468,
+     "tomt": 0.016,
+     "snudd": 0.49
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.124,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.9998,
+    "H2": 0.9998,
+    "H3": 0.4391,
+    "H4": 0.9938,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9933,
+    "snitt_b": {
+     "rett": -0.466,
+     "tomt": 0.017,
+     "snudd": 0.49
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.124,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   },
+   "100": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 0.599,
+    "H4": 0.998,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.998,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": 0.017,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.125,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   },
+   "120": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 0.7228,
+    "H4": 0.9995,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9995,
+    "snitt_b": {
+     "rett": -0.468,
+     "tomt": 0.016,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.221,
+    "snitt_H5": -1.124,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   }
+  },
+  "omhugslova_svak": {
+   "20": {
+    "H1": 0.1566,
+    "H2": 0.1535,
+    "H3": 0.0037,
+    "H4": 0.1138,
+    "H5": 0.9958,
+    "H6": 0.652,
+    "omhugslova_held": 0.0137,
+    "snitt_b": {
+     "rett": -0.186,
+     "tomt": 0.004,
+     "snudd": 0.193
+    },
+    "snitt_H4_stigning": 0.089,
+    "snitt_H5": -0.86,
+    "snitt_H6_skilnad": 0.274,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.2158,
+    "H2": 0.215,
+    "H3": 0.0135,
+    "H4": 0.275,
+    "H5": 1.0,
+    "H6": 0.826,
+    "omhugslova_held": 0.0372,
+    "snitt_b": {
+     "rett": -0.184,
+     "tomt": 0.006,
+     "snudd": 0.191
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.86,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.2798,
+    "H2": 0.2823,
+    "H3": 0.0598,
+    "H4": 0.441,
+    "H5": 1.0,
+    "H6": 0.9214,
+    "omhugslova_held": 0.076,
+    "snitt_b": {
+     "rett": -0.186,
+     "tomt": 0.008,
+     "snudd": 0.192
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.859,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.3432,
+    "H2": 0.3432,
+    "H3": 0.1563,
+    "H4": 0.5757,
+    "H5": 1.0,
+    "H6": 0.9621,
+    "omhugslova_held": 0.1139,
+    "snitt_b": {
+     "rett": -0.185,
+     "tomt": 0.005,
+     "snudd": 0.191
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.861,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.4001,
+    "H2": 0.4036,
+    "H3": 0.2812,
+    "H4": 0.6832,
+    "H5": 1.0,
+    "H6": 0.9828,
+    "omhugslova_held": 0.1578,
+    "snitt_b": {
+     "rett": -0.184,
+     "tomt": 0.005,
+     "snudd": 0.191
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.858,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.5121,
+    "H2": 0.5133,
+    "H3": 0.5104,
+    "H4": 0.8309,
+    "H5": 1.0,
+    "H6": 0.9978,
+    "omhugslova_held": 0.2644,
+    "snitt_b": {
+     "rett": -0.185,
+     "tomt": 0.006,
+     "snudd": 0.191
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.86,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.6087,
+    "H2": 0.6117,
+    "H3": 0.6637,
+    "H4": 0.912,
+    "H5": 1.0,
+    "H6": 0.9998,
+    "omhugslova_held": 0.3709,
+    "snitt_b": {
+     "rett": -0.185,
+     "tomt": 0.006,
+     "snudd": 0.192
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.859,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.6911,
+    "H2": 0.6967,
+    "H3": 0.7709,
+    "H4": 0.9542,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.4794,
+    "snitt_b": {
+     "rett": -0.186,
+     "tomt": 0.006,
+     "snudd": 0.192
+    },
+    "snitt_H4_stigning": 0.088,
+    "snitt_H5": -0.86,
+    "snitt_H6_skilnad": 0.273,
+    "feil": 0
+   }
+  },
+  "omhugslova_ulik": {
+   "20": {
+    "H1": 0.2896,
+    "H2": 0.2957,
+    "H3": 0.0043,
+    "H4": 0.2292,
+    "H5": 0.9994,
+    "H6": 0.9117,
+    "omhugslova_held": 0.046,
+    "snitt_b": {
+     "rett": -0.269,
+     "tomt": 0.011,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.904,
+    "snitt_H6_skilnad": 0.396,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.4286,
+    "H2": 0.4391,
+    "H3": 0.0159,
+    "H4": 0.5221,
+    "H5": 1.0,
+    "H6": 0.984,
+    "omhugslova_held": 0.1542,
+    "snitt_b": {
+     "rett": -0.27,
+     "tomt": 0.014,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.903,
+    "snitt_H6_skilnad": 0.397,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.5454,
+    "H2": 0.5636,
+    "H3": 0.0656,
+    "H4": 0.7396,
+    "H5": 1.0,
+    "H6": 0.9978,
+    "omhugslova_held": 0.2841,
+    "snitt_b": {
+     "rett": -0.269,
+     "tomt": 0.013,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.904,
+    "snitt_H6_skilnad": 0.396,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.6504,
+    "H2": 0.6664,
+    "H3": 0.1643,
+    "H4": 0.8679,
+    "H5": 1.0,
+    "H6": 0.9994,
+    "omhugslova_held": 0.4174,
+    "snitt_b": {
+     "rett": -0.27,
+     "tomt": 0.013,
+     "snudd": 0.287
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.904,
+    "snitt_H6_skilnad": 0.397,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.7358,
+    "H2": 0.7516,
+    "H3": 0.2948,
+    "H4": 0.935,
+    "H5": 1.0,
+    "H6": 0.9999,
+    "omhugslova_held": 0.5438,
+    "snitt_b": {
+     "rett": -0.27,
+     "tomt": 0.014,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.905,
+    "snitt_H6_skilnad": 0.396,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.8505,
+    "H2": 0.8641,
+    "H3": 0.5152,
+    "H4": 0.9878,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.7325,
+    "snitt_b": {
+     "rett": -0.27,
+     "tomt": 0.014,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.904,
+    "snitt_H6_skilnad": 0.396,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.9214,
+    "H2": 0.9283,
+    "H3": 0.6731,
+    "H4": 0.998,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.8548,
+    "snitt_b": {
+     "rett": -0.269,
+     "tomt": 0.013,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.903,
+    "snitt_H6_skilnad": 0.397,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.9583,
+    "H2": 0.9638,
+    "H3": 0.7785,
+    "H4": 0.9994,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9235,
+    "snitt_b": {
+     "rett": -0.269,
+     "tomt": 0.014,
+     "snudd": 0.288
+    },
+    "snitt_H4_stigning": 0.129,
+    "snitt_H5": -0.904,
+    "snitt_H6_skilnad": 0.397,
+    "feil": 0
+   }
+  },
+  "omhugslova_forkunnskap": {
+   "20": {
+    "H1": 0.7578,
+    "H2": 0.7368,
+    "H3": 0.0006,
+    "H4": 0.4313,
+    "H5": 1.0,
+    "H6": 0.9079,
+    "omhugslova_held": 0.2749,
+    "snitt_b": {
+     "rett": -0.466,
+     "tomt": -0.004,
+     "snudd": 0.488
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.261,
+    "snitt_H6_skilnad": 0.392,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.9204,
+    "H2": 0.9071,
+    "H3": 0.0045,
+    "H4": 0.7241,
+    "H5": 1.0,
+    "H6": 0.982,
+    "omhugslova_held": 0.632,
+    "snitt_b": {
+     "rett": -0.468,
+     "tomt": -0.004,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.263,
+    "snitt_H6_skilnad": 0.392,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.9777,
+    "H2": 0.9715,
+    "H3": 0.023,
+    "H4": 0.8682,
+    "H5": 1.0,
+    "H6": 0.9967,
+    "omhugslova_held": 0.8345,
+    "snitt_b": {
+     "rett": -0.468,
+     "tomt": -0.005,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.263,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.9932,
+    "H2": 0.9917,
+    "H3": 0.0906,
+    "H4": 0.9374,
+    "H5": 1.0,
+    "H6": 0.9996,
+    "omhugslova_held": 0.9262,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": -0.004,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.262,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.998,
+    "H2": 0.997,
+    "H3": 0.2077,
+    "H4": 0.9726,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9688,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": -0.003,
+     "snudd": 0.49
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.263,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.9999,
+    "H2": 0.9997,
+    "H3": 0.4411,
+    "H4": 0.9948,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9945,
+    "snitt_b": {
+     "rett": -0.467,
+     "tomt": -0.004,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.262,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "100": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 0.6144,
+    "H4": 0.9991,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9991,
+    "snitt_b": {
+     "rett": -0.466,
+     "tomt": -0.003,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.23,
+    "snitt_H5": -1.263,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "120": {
+    "H1": 1.0,
+    "H2": 1.0,
+    "H3": 0.74,
+    "H4": 0.9998,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.9998,
+    "snitt_b": {
+     "rett": -0.466,
+     "tomt": -0.004,
+     "snudd": 0.489
+    },
+    "snitt_H4_stigning": 0.229,
+    "snitt_H5": -1.262,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   }
+  },
+  "omhugslova_verst": {
+   "20": {
+    "H1": 0.1129,
+    "H2": 0.1145,
+    "H3": 0.008,
+    "H4": 0.0989,
+    "H5": 0.9274,
+    "H6": 0.6454,
+    "omhugslova_held": 0.0076,
+    "snitt_b": {
+     "rett": -0.136,
+     "tomt": 0.001,
+     "snudd": 0.147
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.491,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.153,
+    "H2": 0.1585,
+    "H3": 0.0292,
+    "H4": 0.2175,
+    "H5": 0.9884,
+    "H6": 0.8205,
+    "omhugslova_held": 0.0217,
+    "snitt_b": {
+     "rett": -0.135,
+     "tomt": -0.001,
+     "snudd": 0.147
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.489,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.1958,
+    "H2": 0.2046,
+    "H3": 0.1037,
+    "H4": 0.3373,
+    "H5": 0.9976,
+    "H6": 0.9139,
+    "omhugslova_held": 0.0386,
+    "snitt_b": {
+     "rett": -0.136,
+     "tomt": -0.0,
+     "snudd": 0.147
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.492,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.2402,
+    "H2": 0.2394,
+    "H3": 0.2265,
+    "H4": 0.4416,
+    "H5": 1.0,
+    "H6": 0.9616,
+    "omhugslova_held": 0.0561,
+    "snitt_b": {
+     "rett": -0.137,
+     "tomt": -0.0,
+     "snudd": 0.145
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.491,
+    "snitt_H6_skilnad": 0.269,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.2772,
+    "H2": 0.2965,
+    "H3": 0.3625,
+    "H4": 0.5336,
+    "H5": 1.0,
+    "H6": 0.9827,
+    "omhugslova_held": 0.08,
+    "snitt_b": {
+     "rett": -0.136,
+     "tomt": 0.001,
+     "snudd": 0.147
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.492,
+    "snitt_H6_skilnad": 0.269,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.3681,
+    "H2": 0.3684,
+    "H3": 0.5848,
+    "H4": 0.6718,
+    "H5": 1.0,
+    "H6": 0.9972,
+    "omhugslova_held": 0.1368,
+    "snitt_b": {
+     "rett": -0.138,
+     "tomt": 0.001,
+     "snudd": 0.145
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.492,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.4372,
+    "H2": 0.4516,
+    "H3": 0.7308,
+    "H4": 0.7752,
+    "H5": 1.0,
+    "H6": 0.9996,
+    "omhugslova_held": 0.1958,
+    "snitt_b": {
+     "rett": -0.136,
+     "tomt": -0.0,
+     "snudd": 0.146
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.491,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.5088,
+    "H2": 0.5217,
+    "H3": 0.8331,
+    "H4": 0.8556,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.2653,
+    "snitt_b": {
+     "rett": -0.137,
+     "tomt": -0.001,
+     "snudd": 0.146
+    },
+    "snitt_H4_stigning": 0.068,
+    "snitt_H5": -0.492,
+    "snitt_H6_skilnad": 0.27,
+    "feil": 0
+   }
+  },
+  "blanda": {
+   "20": {
+    "H1": 0.0702,
+    "H2": 0.0502,
+    "H3": 0.0001,
+    "H4": 0.0127,
+    "H5": 0.6819,
+    "H6": 0.9091,
+    "omhugslova_held": 0.0007,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.019,
+     "snudd": 0.119
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.406,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.0971,
+    "H2": 0.0652,
+    "H3": 0.0003,
+    "H4": 0.0564,
+    "H5": 0.8568,
+    "H6": 0.9837,
+    "omhugslova_held": 0.0045,
+    "snitt_b": {
+     "rett": -0.154,
+     "tomt": -0.015,
+     "snudd": 0.119
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.409,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.1213,
+    "H2": 0.0848,
+    "H3": 0.0014,
+    "H4": 0.1135,
+    "H5": 0.9417,
+    "H6": 0.9975,
+    "omhugslova_held": 0.0092,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.017,
+     "snudd": 0.123
+    },
+    "snitt_H4_stigning": 0.064,
+    "snitt_H5": -0.41,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.1485,
+    "H2": 0.0934,
+    "H3": 0.0101,
+    "H4": 0.1692,
+    "H5": 0.9759,
+    "H6": 0.9997,
+    "omhugslova_held": 0.0135,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.015,
+     "snudd": 0.12
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.407,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.1745,
+    "H2": 0.1064,
+    "H3": 0.0515,
+    "H4": 0.2243,
+    "H5": 0.9908,
+    "H6": 1.0,
+    "omhugslova_held": 0.0181,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.017,
+     "snudd": 0.12
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.408,
+    "snitt_H6_skilnad": 0.395,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.2279,
+    "H2": 0.1431,
+    "H3": 0.2452,
+    "H4": 0.3204,
+    "H5": 0.9989,
+    "H6": 1.0,
+    "omhugslova_held": 0.0307,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.018,
+     "snudd": 0.12
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.408,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.2828,
+    "H2": 0.1761,
+    "H3": 0.4322,
+    "H4": 0.4136,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.0491,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.017,
+     "snudd": 0.121
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.409,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.3373,
+    "H2": 0.1984,
+    "H3": 0.5818,
+    "H4": 0.4931,
+    "H5": 1.0,
+    "H6": 1.0,
+    "omhugslova_held": 0.0673,
+    "snitt_b": {
+     "rett": -0.153,
+     "tomt": -0.017,
+     "snudd": 0.119
+    },
+    "snitt_H4_stigning": 0.063,
+    "snitt_H5": -0.408,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   }
+  },
+  "rival": {
+   "20": {
+    "H1": 0.0004,
+    "H2": 0.0001,
+    "H3": 0.0,
+    "H4": 0.0,
+    "H5": 0.0044,
+    "H6": 0.9136,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.159,
+     "tomt": -0.05,
+     "snudd": -0.249
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.308,
+    "snitt_H6_skilnad": 0.394,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.0003,
+    "H2": 0.0001,
+    "H3": 0.0,
+    "H4": 0.0,
+    "H5": 0.0046,
+    "H6": 0.9841,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.161,
+     "tomt": -0.05,
+     "snudd": -0.247
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.306,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.0002,
+    "H2": 0.0001,
+    "H3": 0.0,
+    "H4": 0.0,
+    "H5": 0.004,
+    "H6": 0.9969,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.162,
+     "tomt": -0.049,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.308,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.0001,
+    "H2": 0.0,
+    "H3": 0.0001,
+    "H4": 0.0,
+    "H5": 0.0036,
+    "H6": 0.9994,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.161,
+     "tomt": -0.05,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.307,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.0,
+    "H2": 0.0,
+    "H3": 0.0018,
+    "H4": 0.0,
+    "H5": 0.0028,
+    "H6": 1.0,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.161,
+     "tomt": -0.05,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.309,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.0,
+    "H2": 0.0,
+    "H3": 0.0842,
+    "H4": 0.0,
+    "H5": 0.0026,
+    "H6": 1.0,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.162,
+     "tomt": -0.05,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.308,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.0,
+    "H2": 0.0,
+    "H3": 0.2765,
+    "H4": 0.0,
+    "H5": 0.0025,
+    "H6": 1.0,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.161,
+     "tomt": -0.05,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.308,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.0,
+    "H2": 0.0,
+    "H3": 0.4268,
+    "H4": 0.0,
+    "H5": 0.0011,
+    "H6": 1.0,
+    "omhugslova_held": 0.0,
+    "snitt_b": {
+     "rett": 0.161,
+     "tomt": -0.051,
+     "snudd": -0.248
+    },
+    "snitt_H4_stigning": -0.095,
+    "snitt_H5": 0.308,
+    "snitt_H6_skilnad": 0.393,
+    "feil": 0
+   }
+  },
+  "null": {
+   "20": {
+    "H1": 0.0245,
+    "H2": 0.0205,
+    "H3": 0.0025,
+    "H4": 0.0062,
+    "H5": 0.2884,
+    "H6": 0.0194,
+    "omhugslova_held": 0.0003,
+    "snitt_b": {
+     "rett": 0.001,
+     "tomt": -0.001,
+     "snudd": -0.003
+    },
+    "snitt_H4_stigning": -0.001,
+    "snitt_H5": 0.0,
+    "snitt_H6_skilnad": 0.001,
+    "feil": 0
+   },
+   "30": {
+    "H1": 0.0238,
+    "H2": 0.0263,
+    "H3": 0.0102,
+    "H4": 0.0102,
+    "H5": 0.3981,
+    "H6": 0.0254,
+    "omhugslova_held": 0.0005,
+    "snitt_b": {
+     "rett": 0.0,
+     "tomt": 0.002,
+     "snudd": 0.001
+    },
+    "snitt_H4_stigning": 0.0,
+    "snitt_H5": 0.0,
+    "snitt_H6_skilnad": -0.0,
+    "feil": 0
+   },
+   "40": {
+    "H1": 0.0248,
+    "H2": 0.0242,
+    "H3": 0.0447,
+    "H4": 0.0118,
+    "H5": 0.4801,
+    "H6": 0.0222,
+    "omhugslova_held": 0.0004,
+    "snitt_b": {
+     "rett": 0.0,
+     "tomt": -0.0,
+     "snudd": -0.001
+    },
+    "snitt_H4_stigning": -0.0,
+    "snitt_H5": 0.001,
+    "snitt_H6_skilnad": 0.001,
+    "feil": 0
+   },
+   "50": {
+    "H1": 0.0254,
+    "H2": 0.0251,
+    "H3": 0.1366,
+    "H4": 0.0133,
+    "H5": 0.5147,
+    "H6": 0.0246,
+    "omhugslova_held": 0.0008,
+    "snitt_b": {
+     "rett": -0.001,
+     "tomt": 0.001,
+     "snudd": 0.002
+    },
+    "snitt_H4_stigning": 0.001,
+    "snitt_H5": -0.002,
+    "snitt_H6_skilnad": 0.0,
+    "feil": 0
+   },
+   "60": {
+    "H1": 0.0228,
+    "H2": 0.0239,
+    "H3": 0.2555,
+    "H4": 0.0118,
+    "H5": 0.5044,
+    "H6": 0.0251,
+    "omhugslova_held": 0.0004,
+    "snitt_b": {
+     "rett": 0.001,
+     "tomt": -0.002,
+     "snudd": -0.001
+    },
+    "snitt_H4_stigning": -0.0,
+    "snitt_H5": 0.001,
+    "snitt_H6_skilnad": -0.0,
+    "feil": 0
+   },
+   "80": {
+    "H1": 0.0251,
+    "H2": 0.0244,
+    "H3": 0.4787,
+    "H4": 0.0128,
+    "H5": 0.5099,
+    "H6": 0.0227,
+    "omhugslova_held": 0.0005,
+    "snitt_b": {
+     "rett": 0.0,
+     "tomt": -0.001,
+     "snudd": 0.0
+    },
+    "snitt_H4_stigning": 0.0,
+    "snitt_H5": 0.0,
+    "snitt_H6_skilnad": -0.0,
+    "feil": 0
+   },
+   "100": {
+    "H1": 0.0259,
+    "H2": 0.0255,
+    "H3": 0.6331,
+    "H4": 0.0129,
+    "H5": 0.5082,
+    "H6": 0.0261,
+    "omhugslova_held": 0.0005,
+    "snitt_b": {
+     "rett": -0.0,
+     "tomt": -0.0,
+     "snudd": -0.0
+    },
+    "snitt_H4_stigning": 0.0,
+    "snitt_H5": 0.0,
+    "snitt_H6_skilnad": 0.001,
+    "feil": 0
+   },
+   "120": {
+    "H1": 0.0274,
+    "H2": 0.0259,
+    "H3": 0.7502,
+    "H4": 0.0126,
+    "H5": 0.5095,
+    "H6": 0.0254,
+    "omhugslova_held": 0.0009,
+    "snitt_b": {
+     "rett": -0.001,
+     "tomt": 0.0,
+     "snudd": 0.0
+    },
+    "snitt_H4_stigning": 0.0,
+    "snitt_H5": -0.001,
+    "snitt_H6_skilnad": -0.0,
+    "feil": 0
+   }
+  }
+ },
+ "rutenett_60_per_notat": {
+  "sigma=0.5, beta=0.4": {
+   "H1": 0.9407,
+   "H2": 0.9073,
+   "H3": 0.1585,
+   "H4": 0.9153,
+   "H5": 1.0,
+   "H6": 0.9995,
+   "omhugslova_held": 0.7993,
+   "snitt_b": {
+    "rett": -0.441,
+    "tomt": 0.002,
+    "snudd": 0.426
+   },
+   "snitt_H4_stigning": 0.203,
+   "snitt_H5": -0.685,
+   "snitt_H6_skilnad": 0.403,
+   "feil": 0
+  },
+  "sigma=0.5, beta=0.8": {
+   "H1": 0.9995,
+   "H2": 0.999,
+   "H3": 0.145,
+   "H4": 0.9627,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9617,
+   "snitt_b": {
+    "rett": -0.586,
+    "tomt": 0.001,
+    "snudd": 0.577
+   },
+   "snitt_H4_stigning": 0.271,
+   "snitt_H5": -0.925,
+   "snitt_H6_skilnad": 0.399,
+   "feil": 0
+  },
+  "sigma=0.5, beta=1.2": {
+   "H1": 1.0,
+   "H2": 1.0,
+   "H3": 0.1872,
+   "H4": 0.9715,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9715,
+   "snitt_b": {
+    "rett": -0.551,
+    "tomt": 0.008,
+    "snudd": 0.561
+   },
+   "snitt_H4_stigning": 0.259,
+   "snitt_H5": -0.882,
+   "snitt_H6_skilnad": 0.392,
+   "feil": 0
+  },
+  "sigma=0.5, beta=1.6": {
+   "H1": 1.0,
+   "H2": 1.0,
+   "H3": 0.2367,
+   "H4": 0.976,
+   "H5": 1.0,
+   "H6": 0.9998,
+   "omhugslova_held": 0.976,
+   "snitt_b": {
+    "rett": -0.487,
+    "tomt": 0.018,
+    "snudd": 0.518
+   },
+   "snitt_H4_stigning": 0.234,
+   "snitt_H5": -0.792,
+   "snitt_H6_skilnad": 0.385,
+   "feil": 0
+  },
+  "sigma=0.5, beta=2.0": {
+   "H1": 1.0,
+   "H2": 1.0,
+   "H3": 0.3058,
+   "H4": 0.977,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.977,
+   "snitt_b": {
+    "rett": -0.433,
+    "tomt": 0.032,
+    "snudd": 0.476
+   },
+   "snitt_H4_stigning": 0.211,
+   "snitt_H5": -0.717,
+   "snitt_H6_skilnad": 0.381,
+   "feil": 0
+  },
+  "sigma=1.0, beta=0.4": {
+   "H1": 0.9215,
+   "H2": 0.8842,
+   "H3": 0.1545,
+   "H4": 0.9093,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.7645,
+   "snitt_b": {
+    "rett": -0.423,
+    "tomt": 0.001,
+    "snudd": 0.407
+   },
+   "snitt_H4_stigning": 0.194,
+   "snitt_H5": -0.933,
+   "snitt_H6_skilnad": 0.404,
+   "feil": 0
+  },
+  "sigma=1.0, beta=0.8": {
+   "H1": 0.9972,
+   "H2": 0.9958,
+   "H3": 0.186,
+   "H4": 0.9527,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9483,
+   "snitt_b": {
+    "rett": -0.518,
+    "tomt": 0.009,
+    "snudd": 0.519
+   },
+   "snitt_H4_stigning": 0.24,
+   "snitt_H5": -1.187,
+   "snitt_H6_skilnad": 0.401,
+   "feil": 0
+  },
+  "sigma=1.0, beta=1.2": {
+   "H1": 0.9978,
+   "H2": 0.9985,
+   "H3": 0.2243,
+   "H4": 0.9692,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9655,
+   "snitt_b": {
+    "rett": -0.466,
+    "tomt": 0.017,
+    "snudd": 0.487
+   },
+   "snitt_H4_stigning": 0.22,
+   "snitt_H5": -1.122,
+   "snitt_H6_skilnad": 0.394,
+   "feil": 0
+  },
+  "sigma=1.0, beta=1.6": {
+   "H1": 0.9962,
+   "H2": 0.9972,
+   "H3": 0.2712,
+   "H4": 0.969,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.964,
+   "snitt_b": {
+    "rett": -0.401,
+    "tomt": 0.033,
+    "snudd": 0.443
+   },
+   "snitt_H4_stigning": 0.194,
+   "snitt_H5": -1.027,
+   "snitt_H6_skilnad": 0.39,
+   "feil": 0
+  },
+  "sigma=1.0, beta=2.0": {
+   "H1": 0.991,
+   "H2": 0.9932,
+   "H3": 0.308,
+   "H4": 0.968,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9533,
+   "snitt_b": {
+    "rett": -0.352,
+    "tomt": 0.046,
+    "snudd": 0.41
+   },
+   "snitt_H4_stigning": 0.175,
+   "snitt_H5": -0.958,
+   "snitt_H6_skilnad": 0.387,
+   "feil": 0
+  },
+  "sigma=1.5, beta=0.4": {
+   "H1": 0.8812,
+   "H2": 0.846,
+   "H3": 0.1752,
+   "H4": 0.9213,
+   "H5": 1.0,
+   "H6": 0.9998,
+   "omhugslova_held": 0.7115,
+   "snitt_b": {
+    "rett": -0.394,
+    "tomt": -0.001,
+    "snudd": 0.383
+   },
+   "snitt_H4_stigning": 0.183,
+   "snitt_H5": -1.262,
+   "snitt_H6_skilnad": 0.405,
+   "feil": 0
+  },
+  "sigma=1.5, beta=0.8": {
+   "H1": 0.9785,
+   "H2": 0.9712,
+   "H3": 0.201,
+   "H4": 0.96,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9215,
+   "snitt_b": {
+    "rett": -0.435,
+    "tomt": 0.005,
+    "snudd": 0.439
+   },
+   "snitt_H4_stigning": 0.203,
+   "snitt_H5": -1.46,
+   "snitt_H6_skilnad": 0.4,
+   "feil": 0
+  },
+  "sigma=1.5, beta=1.2": {
+   "H1": 0.9517,
+   "H2": 0.9685,
+   "H3": 0.2607,
+   "H4": 0.967,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.896,
+   "snitt_b": {
+    "rett": -0.363,
+    "tomt": 0.02,
+    "snudd": 0.396
+   },
+   "snitt_H4_stigning": 0.175,
+   "snitt_H5": -1.322,
+   "snitt_H6_skilnad": 0.397,
+   "feil": 0
+  },
+  "sigma=1.5, beta=1.6": {
+   "H1": 0.8898,
+   "H2": 0.9427,
+   "H3": 0.3337,
+   "H4": 0.9698,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.8215,
+   "snitt_b": {
+    "rett": -0.298,
+    "tomt": 0.031,
+    "snudd": 0.351
+   },
+   "snitt_H4_stigning": 0.149,
+   "snitt_H5": -1.185,
+   "snitt_H6_skilnad": 0.395,
+   "feil": 0
+  },
+  "sigma=1.5, beta=2.0": {
+   "H1": 0.817,
+   "H2": 0.9195,
+   "H3": 0.3473,
+   "H4": 0.9667,
+   "H5": 1.0,
+   "H6": 0.9998,
+   "omhugslova_held": 0.7415,
+   "snitt_b": {
+    "rett": -0.257,
+    "tomt": 0.046,
+    "snudd": 0.317
+   },
+   "snitt_H4_stigning": 0.131,
+   "snitt_H5": -1.097,
+   "snitt_H6_skilnad": 0.393,
+   "feil": 0
+  },
+  "sigma=2.0, beta=0.4": {
+   "H1": 0.8187,
+   "H2": 0.7825,
+   "H3": 0.1732,
+   "H4": 0.9165,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.6222,
+   "snitt_b": {
+    "rett": -0.36,
+    "tomt": 0.001,
+    "snudd": 0.348
+   },
+   "snitt_H4_stigning": 0.169,
+   "snitt_H5": -1.576,
+   "snitt_H6_skilnad": 0.403,
+   "feil": 0
+  },
+  "sigma=2.0, beta=0.8": {
+   "H1": 0.8895,
+   "H2": 0.879,
+   "H3": 0.238,
+   "H4": 0.9545,
+   "H5": 1.0,
+   "H6": 0.9998,
+   "omhugslova_held": 0.7595,
+   "snitt_b": {
+    "rett": -0.349,
+    "tomt": 0.012,
+    "snudd": 0.362
+   },
+   "snitt_H4_stigning": 0.166,
+   "snitt_H5": -1.62,
+   "snitt_H6_skilnad": 0.401,
+   "feil": 0
+  },
+  "sigma=2.0, beta=1.2": {
+   "H1": 0.754,
+   "H2": 0.81,
+   "H3": 0.3192,
+   "H4": 0.954,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.6015,
+   "snitt_b": {
+    "rett": -0.274,
+    "tomt": 0.021,
+    "snudd": 0.303
+   },
+   "snitt_H4_stigning": 0.134,
+   "snitt_H5": -1.375,
+   "snitt_H6_skilnad": 0.399,
+   "feil": 0
+  },
+  "sigma=2.0, beta=1.6": {
+   "H1": 0.595,
+   "H2": 0.7508,
+   "H3": 0.3745,
+   "H4": 0.9257,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.4437,
+   "snitt_b": {
+    "rett": -0.215,
+    "tomt": 0.031,
+    "snudd": 0.264
+   },
+   "snitt_H4_stigning": 0.11,
+   "snitt_H5": -1.196,
+   "snitt_H6_skilnad": 0.396,
+   "feil": 0
+  },
+  "sigma=2.0, beta=2.0": {
+   "H1": 0.47,
+   "H2": 0.6827,
+   "H3": 0.408,
+   "H4": 0.857,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.3282,
+   "snitt_b": {
+    "rett": -0.176,
+    "tomt": 0.039,
+    "snudd": 0.236
+   },
+   "snitt_H4_stigning": 0.094,
+   "snitt_H5": -1.082,
+   "snitt_H6_skilnad": 0.399,
+   "feil": 0
+  },
+  "sigma=2.5, beta=0.4": {
+   "H1": 0.7368,
+   "H2": 0.698,
+   "H3": 0.1835,
+   "H4": 0.9015,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.4998,
+   "snitt_b": {
+    "rett": -0.322,
+    "tomt": 0.002,
+    "snudd": 0.316
+   },
+   "snitt_H4_stigning": 0.156,
+   "snitt_H5": -1.82,
+   "snitt_H6_skilnad": 0.405,
+   "feil": 0
+  },
+  "sigma=2.5, beta=0.8": {
+   "H1": 0.706,
+   "H2": 0.7143,
+   "H3": 0.2833,
+   "H4": 0.9327,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.4958,
+   "snitt_b": {
+    "rett": -0.279,
+    "tomt": 0.01,
+    "snudd": 0.293
+   },
+   "snitt_H4_stigning": 0.136,
+   "snitt_H5": -1.637,
+   "snitt_H6_skilnad": 0.403,
+   "feil": 0
+  },
+  "sigma=2.5, beta=1.2": {
+   "H1": 0.5015,
+   "H2": 0.598,
+   "H3": 0.3698,
+   "H4": 0.8675,
+   "H5": 1.0,
+   "H6": 0.9998,
+   "omhugslova_held": 0.2953,
+   "snitt_b": {
+    "rett": -0.201,
+    "tomt": 0.018,
+    "snudd": 0.236
+   },
+   "snitt_H4_stigning": 0.102,
+   "snitt_H5": -1.299,
+   "snitt_H6_skilnad": 0.402,
+   "feil": 0
+  },
+  "sigma=2.5, beta=1.6": {
+   "H1": 0.3377,
+   "H2": 0.4975,
+   "H3": 0.4577,
+   "H4": 0.7183,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.1648,
+   "snitt_b": {
+    "rett": -0.15,
+    "tomt": 0.029,
+    "snudd": 0.198
+   },
+   "snitt_H4_stigning": 0.08,
+   "snitt_H5": -1.08,
+   "snitt_H6_skilnad": 0.401,
+   "feil": 0
+  },
+  "sigma=2.5, beta=2.0": {
+   "H1": 0.2407,
+   "H2": 0.448,
+   "H3": 0.4965,
+   "H4": 0.5843,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.1092,
+   "snitt_b": {
+    "rett": -0.12,
+    "tomt": 0.031,
+    "snudd": 0.176
+   },
+   "snitt_H4_stigning": 0.066,
+   "snitt_H5": -0.956,
+   "snitt_H6_skilnad": 0.4,
+   "feil": 0
+  }
+ },
+ "samandrag_60_per_notat": {
+  "styrke": {
+   "H1": 0.9983,
+   "H2": 0.9977,
+   "H3": 0.2203,
+   "H4": 0.9671,
+   "H5": 1.0,
+   "H6": 1.0,
+   "omhugslova_held": 0.9639
+  },
+  "lova_held_under_andre_modellar": {
+   "omhugslova_svak": 0.1578,
+   "omhugslova_ulik": 0.5438,
+   "omhugslova_forkunnskap": 0.9688,
+   "omhugslova_verst": 0.08,
+   "blanda": 0.0181,
+   "rival": 0.0,
+   "null": 0.0004
+  },
+  "rivalen_fell_feilaktig": 0.0,
+  "venta_b": {
+   "rett": -0.468,
+   "tomt": 0.016,
+   "snudd": 0.49
+  }
+ },
+ "versjonar": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "dato": "2026-12-05",
+ "godkjenning": "Forfattaren, Iver Raknes Finne, bad 5. desember 2026 om at planen, teksten, tildelinga, simulatoren, samtalen med maskinene, styrkesimuleringa og analysekoden vart låste no, før data finst.",
+ "avtrykk": "SHA-256 av innhaldet i kvar fil, med CRLF gjort om til LF før summeringa. analyse.py køyrer ikkje om eitt av avtrykka ikkje stemmer.",
+ "filer": {
+  "PLAN.md": "607505d672d8ff8586a9ef847b4b7b818b90ee70e6a39aaa701b17a8f28dad8d",
+  "FORESEIINGAR.json": "eb5de25af80ffd0ba2ae11f83c9140f2a32486543bf71739888475845593513e",
+  "simulator.py": "4aee60ad5443dc9b9ee8f3523aad959f8c3d2e773c7d5e63b40b37cd47710c12",
+  "KANDIDATAR.csv": "c5b9ca4255d6424c0cd94d338254e3aba236d22afd8b39dfb258758e332c1381",
+  "TEKSTAR.json": "2f764a41b35823fe28bdbfdd671ee8fba824e356079308095443a1e12056573b",
+  "MATERIALE.md": "123f14abd9a3c772972ac169d84824438768d0a1a0baf444b3fe1756d1f5c208",
+  "tildeling.py": "94e620c6153c9f2247128c51d7abd11d87d05b2dc91bc3b6a917661ca759b9d2",
+  "TILDELING.csv": "fb205479d46a6e6b5c9f43a19c0170a019eed4b4a2cef133ec46bf10b22d246f",
+  "maskin.py": "df9f8b038a3d7bf69d14b997e130246530099e52e16549c9aec8d6cea3ff0290",
+  "styrke.py": "a6111f2b8b74d868616957522a40a77b30692723798e7f108f26192df4369a9d",
+  "STYRKE.json": "37ceea2f21258395d7fe22dfa3571a8e9699414e069c9aee86d6160837057a68",
+  "analyse.py": "b392b1cf7eb378c098f037e4e6371d8fdd24c8f5684676da0acaeffec31442b7"
+ }
+}

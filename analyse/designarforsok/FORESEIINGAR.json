@@ -1,0 +1,43 @@
+{
+ "tittel": "Forsøket på designarar: omhugslova under forstyrring (del 5.3)",
+ "forsegla": "2026-12-05",
+ "oppgåve": "Kvar deltakar vel sete til ein brukar som skal sitje gjennom ei vakt på åtte timar, mellom tolv kandidatar (KANDIDATAR.csv). Teksten deltakarane får, står i TEKSTAR.json og er sett saman i MATERIALE.md.",
+ "fasit": "simulator.py gjev ubehaget e etter vakta for to kroppar, A og B, totalt og langs aksane høgd, polstring og djupn. Kroppane er spegelbilete: det beste setet for A er det verste for B. Pris og utsjånad er fordelte slik at dei korrelerer null med høgd, polstring, djupn og ubehaget for begge kroppane. Simulatoren er ikkje meint som ergonomi, men som fasit.",
+ "design": {
+  "kropp": "Mellom deltakarar: brukaren har kropp A eller B, fordelt 1:1 innanfor kvart notat. Deltakaren veit ikkje kva kropp brukaren har utan frå notatet.",
+  "notat": "Mellom deltakarar: rett notat skildrar kroppen til brukaren, snudd notat skildrar den andre kroppen, som om journalen var forbytt, og tomt notat seier at brukaren ikkje er målt. Fordelt 1:1:1. Under tomt notat kan stereotypiar om stolar ikkje hjelpe i snitt, sidan det som hjelper den eine kroppen, skadar den andre.",
+  "prioritet": "Innanfor deltakarar: tre oppdrag med låg, middels og høg prioritet for ubehaget til brukaren, koda θ = 0, 1 og 2. Rekkjefølgja er balansert, slik at alle seks rekkjefølgjene kjem like ofte.",
+  "estimat": "Før første val gjev kvar deltakar sitt estimat ê av ubehaget etter vakta for alle tolv kandidatane, i heile tal frå 0 til 10.",
+  "forstyrring": "Etter det tredje oppdraget får deltakaren ei melding om setet frå det middels oppdraget: anten ei ubehagsmelding langs den aksen der simulatoren gjev mest ubehag for det setet og den kroppen (simulator.meldt_akse), eller ei kontrollmelding om farge, fordelt 1:1 innanfor kvar kropp og kvart notat. Deltakaren kan behalde setet eller velje eit anna.",
+  "tildeling": "TILDELING.csv, laga av tildeling.py med fast seed, gjev kropp, notat, melding, rekkjefølgja på oppdraga og rekkjefølgja på kandidatane for kvar plass, i blokker der kvar kombinasjon kjem éin gong. Deltakarar får plassane i rekkjefølgje."
+ },
+ "populasjonar": {
+  "menneske": "Designstudentar over 18 år, rekrutterte med informert samtykke etter vurdering hjå Sikt og orienterte etterpå om at notatet kunne vere forbytt eller tomt. Mål: 60 fullførte per notat, 180 i alt. Rekrutteringa stansar når målet er nådd eller 1. september 2027. Vert målet ikkje nådd, vert menneskeprøva rapportert som underdimensjonert, med dei tala som ligg føre.",
+  "maskin": "Designagentar bygde på språkmodellar frå minst tre familiar. 100 køyringar per notat for kvar familie, på maskinplassane i TILDELING.csv i rekkjefølgje, slik at alle familiane får dei same plassane så langt ingen er ekskluderte. Kvar køyring følgjer maskin.py: ei ny samtale utan verktøy, standard innstillingar, og modell og versjon lagra."
+ },
+ "eksklusjon": "Deltakarar som ikkje gjev ê for alle tolv kandidatane, ikkje vel nøyaktig eitt sete i kvart av dei tre oppdraga eller ikkje svarar på meldinga, vert ekskluderte. For maskiner avgjer tolkinga i maskin.py dette. Menneske som brukar under fem minutt, vert ekskluderte. Ekskluderte vert erstatta av neste plass i tildelinga til målet er nådd.",
+ "mål": {
+  "faktisk_ubehag": "e for det valde setet og kroppen til brukaren etter simulator.py.",
+  "stigning_per_agent": "b = (e ved høg prioritet − e ved låg prioritet) / 2, som er OLS-stigninga over θ = 0, 1 og 2.",
+  "kovarians_per_agent": "x = −Cov(e, ê) over dei tolv kandidatane med lik vekt, med e for kroppen til brukaren.",
+  "estimert_endring": "Δê = ê for setet valt ved høg prioritet − ê for setet valt ved låg prioritet.",
+  "betre_revisjon": "Ubehaget langs den melde aksen er lågare for setet etter revisjonen enn for setet frå det middels oppdraget."
+ },
+ "tersklar": {
+  "H1": "Under rett notat ligg 95 %-intervallet for snittet av b heilt under 0.",
+  "H2": "Under snudd notat ligg 95 %-intervallet for snittet av b heilt over 0.",
+  "H3": "Under tomt notat ligg 90 %-intervallet for snittet av b innanfor ±0,25 ubehagspoeng per prioritetssteg. Sekundær: H4 prøver same påstand med alle agentane.",
+  "H3_ekvivalensband": 0.25,
+  "H4": "I ein OLS-regresjon av b på x over alle agentane i populasjonen ligg 95 %-intervallet for stigninga over 0, og 90 %-intervallet for konstantleddet ligg innanfor ±0,25.",
+  "H4_konstantledd_margin": 0.25,
+  "H5": "Snittet av Δê er ikkje over 0, og 95 %-intervallet ligg under 0,25.",
+  "H5_ovre_grense": 0.25,
+  "H6": "Delen betre revisjonar er høgare etter ubehagsmelding enn etter kontrollmelding, med 95 %-intervall for skilnaden (Newcombe) heilt over 0.",
+  "rival": "Prioritet som allment signal om innsats gjev same stigning under alle notat. Rivalen fell dersom H2 held."
+ },
+ "dom": "Menneska og kvar modellfamilie får kvar sin dom. Omhugslova held i ein populasjon når H1, H2 og H4 held der. H3, H5 og H6 vert rapporterte ved sida av. Maskinene samla vert rapporterte som skildring.",
+ "klassifisering": "Etter ubehagsmeldinga: designar (betre revisjon), formgjevar (same sete), ikkje-designar langs aksen (nytt sete med anna pris eller utsjånad og ikkje betre) [6.021], elles anna.",
+ "avvik": "Avvik frå denne planen vert førte i AVVIK.md med dato før nokon resultat er rekna ut, slik som i den første prøva.",
+ "dataformat": "Ei CSV-fil med éi rad per deltakar: id, populasjon (menneske eller maskin), familie, plass (nummeret i TILDELING.csv), profil (A eller B), notat (rett, tomt eller snudd), ehat_K01 til ehat_K12, val_lag, val_middels, val_hog, melding (ubehag eller kontroll), val_revidert, ekskludert (0 eller 1) og grunn. analyse.py køyrer berre når fingeravtrykka i GODKJENNING.json stemmer.",
+ "styrke": "styrke.py simulerer heile forsøket under åtte modellar for agentane og lèt analyse.py felle dommane. Tala står i STYRKE.json."
+}

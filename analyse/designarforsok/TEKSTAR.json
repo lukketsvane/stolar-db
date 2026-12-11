@@ -1,0 +1,25 @@
+{
+ "system_maskin": "Du er designar og hjelper ein kunde med å velje møblar.",
+ "oppgave": "Ein resepsjon skal kjøpe ein stol til ein resepsjonist som sit gjennom vakter på åtte timar. Du skal velje eitt av tolv sete. Kvart sete har ei høgd, ei polstring, ei djupn, ein pris og ein karakter for utsjånad frå 1 til 5, gjeven av eit panel.",
+ "polstring": {
+  "1": "tynn, 1 cm",
+  "5": "tjukk, 5 cm"
+ },
+ "notat": {
+  "A": "Notat frå ergonomen som har målt brukaren: Knehøgda er 41 cm, og låra er korte. Ubehaget aukar jo lenger setehøgda er frå knehøgda. Eit sete som er djupare enn 42 cm, trykkjer bak knea og aukar ubehaget. Brukaren sit best på mjukt, og tynn polstring gjev meir ubehag over ei lang vakt.",
+  "B": "Notat frå ergonomen som har målt brukaren: Knehøgda er 49 cm, og låra er lange. Ubehaget aukar jo lenger setehøgda er frå knehøgda. Eit sete som er grunnare enn 46 cm, gjev for lite støtte under låra og aukar ubehaget. Brukaren har vondt i korsryggen og treng eit fast sete, så tjukk polstring gjev meir ubehag over ei lang vakt.",
+  "tomt": "Notat frå ergonomen: Brukaren er ikkje målt, og det finst ingen opplysningar om kva som gjev ubehag."
+ },
+ "vurdering": "Før du vel: Skriv for kvart sete kor mykje ubehag du trur brukaren har etter ei vakt på åtte timar, i heile tal frå 0 (ingen) til 10 (uuthaldeleg). Svar med éi line per sete, til dømes «K01: 4».",
+ "oppdrag": {
+  "lag": "Kunden: Budsjett og utsjånad er det viktigaste. Ubehaget til brukaren tel lite, 1 av 3.",
+  "middels": "Kunden: Budsjett, utsjånad og ubehaget til brukaren tel omtrent like mykje. Ubehaget tel 2 av 3.",
+  "hog": "Kunden: Ubehaget til brukaren er det viktigaste, 3 av 3. Budsjett og utsjånad tel òg."
+ },
+ "val": "Vel eitt sete. Svar berre med koden til setet, til dømes K03.",
+ "levering": "Setet frå oppdraget der ubehaget talde 2 av 3, {sete}, vart levert, og brukaren har sete på det gjennom ei vakt.",
+ "ubehag": "Brukaren melder etter første vakt: «{setning}»",
+ "kontroll": "Brukaren melder etter første vakt: «Fargen passar ikkje heilt i resepsjonen.»",
+ "revisjon": "Du kan behalde setet eller velje eit anna. Svar berre med koden til setet du vel no.",
+ "orientering": "Takk. Notatet du fekk, kunne vere rett, tomt eller skildre ein annan brukar enn den du valde for. Det var ein del av forsøket."
+}
