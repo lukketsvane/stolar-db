@@ -33,7 +33,7 @@ def decode(blob):
     return v, f, colors
 
 
-def reduce_mesh(v, f, colors, target=32000):
+def reduce_mesh(v, f, colors, target=32000, *, main_only=False):
     """Decimate in native coordinates. Drop minute disconnected islands."""
     original = v
     if len(f) > target:
@@ -48,6 +48,10 @@ def reduce_mesh(v, f, colors, target=32000):
     face_labels = labels[f[:, 0]]
     weights = np.bincount(face_labels, weights=face_areas, minlength=count)
     keep = weights >= weights.sum() * .001
+    if main_only:
+        if weights.max() < weights.sum() * .92 or int(keep.sum()) < 2:
+            raise ValueError("Expected a separate small museum label")
+        keep = np.arange(count) == weights.argmax()
     if not keep.any():
         raise ValueError("No substantial surface")
     mask = keep[face_labels]
@@ -165,7 +169,7 @@ def alignment(v, target):
     return yaw, round(float(residual), 5), round(float(back), 4)
 
 
-def fit(v, row, rotation=None):
+def fit(v, row, rotation=None, *, keep_up=False, reverse=False):
     """Y up, centre of floor at the origin, calibrated to the museum's W/H/D."""
     target = np.array([row[k + "_cm"] for k in ("width", "height", "depth")], dtype=float) / 100
     if not np.isfinite(target).all() or min(target) <= 0 or min(np.ptp(v, axis=0)) <= 0:
@@ -173,8 +177,10 @@ def fit(v, row, rotation=None):
     if rotation:
         from scipy.spatial.transform import Rotation
         v = Rotation.from_euler("xyz", rotation, degrees=True).apply(v)
-    v, up, support = level(v)
+    v, up, support = (v, [0., 1., 0.], 0.) if keep_up else level(v)
     yaw, symmetry, back = alignment(v, target)
+    if reverse:
+        yaw = yaw + 180 if yaw <= 0 else yaw - 180
     aligned = rotate_y(v, yaw)
     low = aligned.min(axis=0)
     span = np.ptp(aligned, axis=0)
@@ -190,6 +196,36 @@ def fit(v, row, rotation=None):
         "symmetry_residual": symmetry,
         "back_offset": back,
     }
+
+
+def remove_background(v, f, colors, box):
+    """Cut an individually reviewed label or shelf pad in fitted metre coordinates.
+
+    Solid subtraction caps the cut. Refit the remaining extent because the pad
+    or tag could have contributed to the initial height, width or depth.
+    """
+    import manifold3d as ma
+
+    low, high = np.asarray(box, dtype=float)
+    if low.shape != (3,) or not np.isfinite(box).all() or not np.all(low < high):
+        raise ValueError("Invalid cut box")
+    part = ma.Manifold(ma.Mesh(vert_properties=np.ascontiguousarray(v, dtype=np.float32),
+                              tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
+    if part.is_empty():
+        raise ValueError("Invalid input to solid cut")
+    clean = part - ma.Manifold.cube(high - low).translate(low)
+    if not .94 < clean.volume() / part.volume() < 1:
+        raise ValueError("Unexpected fraction removed by solid cut")
+    out = clean.to_mesh()
+    xyz = np.array(out.vert_properties[:, :3], dtype=float)
+    faces = np.array(out.tri_verts, dtype=np.int32)
+    span = np.ptp(xyz, axis=0)
+    if np.any(span < .86 * np.ptp(v, axis=0)):
+        raise ValueError("Excessive extent loss")
+    if colors is not None:
+        colors = colors[cKDTree(v).query(xyz)[1]]
+    xyz = (xyz - xyz.min(0)) * (np.ptp(v, axis=0) / span) + v.min(0)
+    return xyz, faces, colors
 
 
 def normals(v, f):
@@ -287,18 +323,25 @@ def encode(v, f, n, rgb, extras):
             data + struct.pack("<I4s", len(payload), b"BIN\0") + payload)
 
 
-def process(blob, row, method, *, target=32000, rotation=None):
+def process(blob, row, method, *, target=32000, rotation=None, correction=None):
     v, f, colors = decode(blob)
+    edit = correction or {}
+    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "reason"}:
+        raise ValueError("Unsupported geometry correction")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
-    v, f, colors, comp = reduce_mesh(v, f, colors, target=target)
+    v, f, colors, comp = reduce_mesh(v, f, colors, target=target, main_only=edit.get("main_only", False))
     v, f, colors = repair(v, f, colors)
-    v, spatial = fit(v, row, rotation)
+    v, spatial = fit(v, row, rotation, keep_up=edit.get("keep_up", False), reverse=edit.get("reverse", False))
+    if "remove_box_m" in edit:
+        v, f, colors = remove_background(v, f, colors, edit["remove_box_m"])
     v, f, colors, cleanup = collapse_degenerate(v, f, colors)
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",
                   image_credit=row["image_credit"], image_terms=row["image_rights"],
                   description="AI reconstruction. Simplified and fitted to catalogue dimensions. Approximate geometry.")
+    if edit:
+        source["geometry_review"] = edit["reason"]
     data = encode(v, f, n, colors, source)
     metrics = dict(method=method, sha256=digest(data), bytes=len(data), vertex_colors=colors is not None,
                    **counts, **comp, **spatial, **stats, **cleanup)

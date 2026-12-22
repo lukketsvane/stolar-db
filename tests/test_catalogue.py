@@ -137,6 +137,25 @@ class Dimensions(unittest.TestCase):
         self.assertEqual(rm_dimensions(data, str)["height_cm"], 97)
         self.assertIsNone(rm_dimensions(data, str)["seat_height_cm"])
 
+    def test_finna_separate_axes(self):
+        d = finna_dimensions(["leveys 51,0 cm, korkeus 89.0 cm, syvyys 45.0 cm (Koko esine)"])
+        self.assertEqual((d["height_cm"], d["width_cm"], d["depth_cm"]), (89, 51, 45))
+        d = finna_dimensions(["takakorkeus 81,00 cm", "etukorkeus 44,00 cm", "leveys 51 cm",
+                              "pituus 72 cm", "paino 5,5 kg"])
+        self.assertEqual((d["height_cm"], d["depth_cm"], d["weight_kg"]), (81, 72, 5.5))
+        self.assertIn("takakorkeus", d["measurement_source"])
+        self.assertIn("pituus", d["measurement_source"])
+        self.assertIsNone(d["seat_height_cm"])
+        d = finna_dimensions(["korkeus 90 cm", "syvyys,suurin 52 cm", "etukorkeus (istuin) 35,00 cm"])
+        self.assertEqual((d["depth_cm"], d["seat_height_cm"]), (52, 35))
+        d = finna_dimensions(["korkeus, selkänoja: 45 cm", "leveys (istuinosa) 43 cm", "pituus 68 cm"])
+        self.assertIsNone(d["height_cm"])
+        self.assertIsNone(d["width_cm"])
+        self.assertIsNone(d["depth_cm"])
+        self.assertIsNone(finna_dimensions(["95.5 x 48 x 45 cm"])["height_cm"])
+        d = finna_dimensions(["korkeus 90 cm", "korkeus, istuin: 42 cm", "istuinkorkeus 43 cm"])
+        self.assertIsNone(d["seat_height_cm"])
+
     def test_met_seat_and_metric_triple(self):
         text = "Overall (92.9 × 44.8 × 47.6 cm) Other: H. of seat: 18 in. (45.7 cm)"
         d = met_dimensions({"dimensions": text})
@@ -160,6 +179,9 @@ class Dimensions(unittest.TestCase):
         r.update(museum="FI", measurement_text="leveys, istuin takaa: 38 cm | syvyys, istuin: 38 cm")
         self.assertEqual(seat_plan(r)["seat_back_width_cm"], 38)
         self.assertEqual(seat_plan(r)["seat_depth_cm"], 38)
+        r.update(measurement_text="leveys, suurin, istuin, edessä: 47.5 cm | syvyys (istuinosa) 41,5 cm")
+        self.assertEqual(seat_plan(r)["seat_front_width_cm"], 47.5)
+        self.assertEqual(seat_plan(r)["seat_depth_cm"], 41.5)
 
 
 if __name__ == "__main__":

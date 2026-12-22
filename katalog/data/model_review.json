@@ -115,7 +115,6 @@
   "O371828": "multiple_objects",
   "O371987": "multiple_objects",
   "O372047": "extraneous_geometry",
-  "O372069": "extraneous_geometry",
   "O372078": "multiple_objects",
   "O372097": "multiple_objects",
   "O372106": "multiple_objects",
@@ -161,5 +160,7 @@
   "RM-20022205": "incomplete_model",
   "RM-20044024": "incomplete_model",
   "RM-20044025": "incomplete_model",
-  "RM-20054796": "ambiguous_axis_labels"
+  "RM-20054796": "ambiguous_axis_labels",
+  "RM-20054805": "incomplete_model",
+  "RM-20054806": "incomplete_model"
 }

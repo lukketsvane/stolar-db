@@ -1,0 +1,10 @@
+{
+  "O112076": {"keep_up": true, "reason": "Preserve the horizontal base of the upholstered stool"},
+  "O137946": {"reverse": true, "reason": "Show the folded seat from the side facing the source camera"},
+  "O372040": {"main_only": true, "reason": "Remove the detached museum label below the seat"},
+  "O372042": {"main_only": true, "reason": "Remove the detached museum label on the floor"},
+  "O372048": {"remove_box_m": [[-0.05, 0.44, -0.202], [0.06, 0.57, -0.14]], "reason": "Remove the tag suspended below the back rail"},
+  "O372060": {"remove_box_m": [[-0.3, -0.05, -0.3], [0.3, 0.011, 0.3]], "reason": "Remove four shelf pads under the feet"},
+  "O372069": {"remove_box_m": [[0.17, 0.49, -0.2], [0.3, 0.684, -0.12]], "reason": "Remove the tag hanging from the edge of the back"},
+  "O372098": {"remove_box_m": [[-0.3, -0.05, -0.3], [0.3, 0.016, 0.3]], "reason": "Remove four shelf pads under the feet"}
+}

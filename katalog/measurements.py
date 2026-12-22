@@ -232,23 +232,44 @@ def finna_dimensions(lines):
     A second, smaller unlabelled height can be a seat or a different part.
     Only an explicit seat label counts as a seat observation.
     """
-    values = {}
-    seat = ""
-    axes = {"korkeus": "height", "leveys": "width", "syvyys": "depth"}
-    for item in lines:
+    values, seats = {}, {}
+    axes = {"korkeus": "height", "leveys": "width", "syvyys": "depth", "pituus": "length",
+            "takakorkeus": "rear_height", "etukorkeus": "front_height"}
+    # Some institutions put several named dimensions on one line. Only
+    # split at an axis name. Decimal commas must remain part of the number.
+    parts = [part for line in lines for part in re.split(
+        r"[,;]\s*(?=(?:korkeus|leveys|syvyys|pituus|istuin\w+|paino)\b)", clean(line), flags=re.I)]
+    for item in parts:
         text = clean(item).lower()
         match = re.fullmatch(
-            rf"(korkeus|leveys|syvyys)(?:,\s*(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä))?"
+            rf"(korkeus|leveys|syvyys|pituus|takakorkeus|etukorkeus)"
+            rf"(?:(?:,\s*|\s+)(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä|tuoli|etu|taka))?"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?", text)
         seat_match = re.fullmatch(
-            rf"(?:istuinkorkeus|istuimen korkeus|korkeus,?\s*\(?istu(?:in|inosa|imen etureuna)\)?)"
+            rf"(?:istuinkorkeus|istuimen korkeus|(?:etu)?korkeus,?\s*\(?istu(?:in|inosa|imen etureuna)\)?)"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)", text)
+        weight = re.fullmatch(rf"paino\s*:?\s*({NUM})\s*(kg|g)", text)
         if match:
             axis = axes[match[1]]
             n = converted(match[2], match[3])
             if n is not None:
                 values[axis] = max(values.get(axis, 0), n)
         elif seat_match:
-            values["seat_height"] = converted(*seat_match.groups())
-            seat = clean(item)
-    return finish(values, "Finna · measurements (max per whole axis)", join(lines, " | "), seat)
+            seats[converted(*seat_match.groups())] = clean(item)
+        elif weight:
+            values["weight"] = converted(*weight.groups(), weight=True)
+    basis = "Finna · measurements (max per whole axis)"
+    # A named rear height is a vertical extent. It is distinct from a
+    # measurement of the backrest alone. Front height is not seat height.
+    if "height" not in values and values.get("rear_height", 0) > values.get("front_height", 0):
+        values["height"] = values["rear_height"]
+        basis += " · takakorkeus (rear height)"
+    # A few museums name the whole third axis length, particularly on
+    # rockers. Require both of the other axes to be stated separately.
+    if "depth" not in values and {"width", "height", "length"} <= values.keys():
+        values["depth"] = values["length"]
+        basis += " · pituus (length as depth)"
+    seat = ""
+    if len(seats) == 1:
+        values["seat_height"], seat = next(iter(seats.items()))
+    return finish(values, basis, join(lines, " | "), seat)

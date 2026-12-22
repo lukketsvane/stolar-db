@@ -69,6 +69,29 @@ class Assets(unittest.TestCase):
         changed[10] += .1
         self.assertNotEqual(shape_hash(orig), shape_hash(changed))
 
+    def test_reviewed_trimming_and_removal(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import remove_background, reduce_mesh, normals
+        from katalog.common import fingerprint
+        main = trimesh.creation.box([.4, .6, .38])
+        main.apply_translation([0, .3, 0])
+        pad = trimesh.creation.box([.11, .01, .16])
+        pad.apply_translation([.03, -.04, 0])
+        model = trimesh.util.concatenate([main, pad])
+        xyz, faces, _, metrics = reduce_mesh(np.asarray(model.vertices), np.asarray(model.faces),
+                                             None, main_only=True)
+        self.assertEqual(metrics["components"], 1)
+        self.assertTrue(0 < metrics["discarded_area_fraction"] < .08)
+        self.assertTrue(np.allclose(np.ptp(xyz, axis=0), [.4, .6, .38]))
+        cut = [[-.3, -.1, -.3], [.3, .012, .3]]
+        v, f, _ = remove_background(xyz, faces, None, cut)
+        self.assertTrue(np.allclose(np.ptp(v, axis=0), [.4, .6, .38]))
+        self.assertEqual(normals(v, f)[2]["open_edges"], 0)
+        with self.assertRaises(ValueError):
+            remove_background(xyz, faces, None, [[-.3, -.1, -.3], [.3, .2, .3]])
+        self.assertNotEqual(fingerprint(self.row, None), fingerprint(self.row, None, {"remove_box_m": cut}))
+
     def test_web_derivative(self):
         from katalog.inspect_glb import unpack
         from katalog.lod import prepare

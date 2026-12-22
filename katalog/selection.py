@@ -137,7 +137,8 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
     components = read_json(directory / "component_review.json")
-    reviewed = set(model_reviews) | set(components) | {k for group in image_reviews for k in group}
+    corrections = read_json(directory / "geometry_review.json")
+    reviewed = set(model_reviews) | set(components) | set(corrections) | {k for group in image_reviews for k in group}
     if reviewed - rows.keys():
         raise ValueError(f"Unexpected review keys: {sorted(reviewed - rows.keys())[:10]}")
     rotations = read_json(directory / "rotations.json") if (directory / "rotations.json").exists() else {}
@@ -163,7 +164,8 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             pending[key] = "unchecked"
             continue
         checks = read_json(checked)
-        if (metric["signature"] != fingerprint(row, rotations.get(key)) or checks["sha256"] != metric["sha256"]):
+        signature = fingerprint(row, rotations.get(key), corrections.get(key))
+        if metric["signature"] != signature or checks["sha256"] != metric["sha256"]:
             pending[key] = "stale"
             continue
         if row["museum_model_url"]:

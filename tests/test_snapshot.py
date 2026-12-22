@@ -48,7 +48,7 @@ class Snapshot(unittest.TestCase):
             self.assertRegex(ref["sha256"], "^[0-9a-f]{64}$")
             self.assertIn("/STOLAR/glb/" + k + ".glb", ref["url"])
             self.assertGreater(ref["bytes"], 1024)
-        for file in ("foreground_review", "component_review", "model_review"):
+        for file in ("foreground_review", "component_review", "model_review", "geometry_review"):
             self.assertFalse(read_json(FACTS / (file + ".json")).keys() - self.chairs.keys())
         groups = read_json(FACTS / "image_review.json")
         ids = [k for group in groups for k in group]

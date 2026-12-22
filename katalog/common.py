@@ -68,11 +68,14 @@ def dumps(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
-def fingerprint(row, rotation):
+def fingerprint(row, rotation, correction=None):
     """Identify the catalogue fields embedded in or used to scale the mesh."""
     keys = ["id", "accession", "title", "image_credit", "image_rights", "museum_url",
             "height_cm", "width_cm", "depth_cm"]
-    return digest(dumps([PIPELINE, [row[k] for k in keys], rotation]).encode())
+    inputs = [PIPELINE, [row[k] for k in keys], rotation]
+    if correction:
+        inputs.append(sorted(correction.items()))
+    return digest(dumps(inputs).encode())
 
 
 def write_rows(path, rows):

@@ -128,15 +128,19 @@ def upload(folder, hashes, count, name="stolar-db", *, public=False):
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
     from huggingface_hub.utils import RepositoryNotFoundError
 
-    check(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name), "Expected a dataset name without a namespace")
+    check(count >= MINIMUM, "A pilot build cannot be uploaded")
+    check(digest(check_path(folder, MANIFEST)) == hashes[MANIFEST], "Manifest changed before upload")
+    check(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) and ".." not in name,
+          "Expected a dataset name without a namespace")
     api = HfApi(endpoint="https://huggingface.co")
     account = api.whoami()["name"]
     repo = account + "/" + name
     target = {"repo_id": repo, "repo_type": "dataset"}
     marker = {"format": "STOLAR 2", "entries": count, "manifest_sha256": hashes[MANIFEST]}
 
-    def read_remote():
-        return {f.path: f for f in api.list_repo_tree(**target, recursive=True) if hasattr(f, "blob_id")}
+    def read_remote(revision):
+        return {f.path: f for f in api.list_repo_tree(**target, recursive=True, revision=revision)
+                if hasattr(f, "blob_id")}
 
     def commit(paths, title, parent):
         operations = [CommitOperationAdd(path_in_repo=key, path_or_fileobj=data) for key, data in paths]
@@ -148,7 +152,7 @@ def upload(folder, hashes, count, name="stolar-db", *, public=False):
     except RepositoryNotFoundError:
         api.create_repo(**target, private=True, exist_ok=False)
         info = api.repo_info(**target)
-        items = read_remote()
+        items = read_remote(info.sha)
         check(info.private and set(items) <= {".gitattributes"}, "Unexpected repository state after creation")
         attrs = b""
         if ".gitattributes" in items:
@@ -158,7 +162,7 @@ def upload(folder, hashes, count, name="stolar-db", *, public=False):
                 (".gitattributes", attrs + LFS_RULES)], "Stage the STOLAR release manifest", info.sha)
         info = api.repo_info(**target)
 
-    items = read_remote()
+    items = read_remote(info.sha)
     check(MARKER in items, "Existing dataset has no STOLAR marker. Choose a different --name.")
     existing = json.loads(Path(hf_hub_download(**target, filename=MARKER, revision=info.sha,
                                                endpoint=api.endpoint)).read_bytes())
@@ -182,7 +186,7 @@ def upload(folder, hashes, count, name="stolar-db", *, public=False):
         head = commit(additions, f"Upload STOLAR files {i + 1}–{i + len(batch)} of {len(pending)}", head)
         print(f"Uploaded {i + len(batch)}/{len(pending)} files", flush=True)
 
-    items = read_remote()
+    items = read_remote(head)
     check(set(items) == {*hashes, ".gitattributes", MARKER}, "Remote tree differs from release")
     for path, sha in hashes.items():
         check(matches(items[path], folder / path, sha), "Remote verification failed: " + path)
@@ -191,7 +195,7 @@ def upload(folder, hashes, count, name="stolar-db", *, public=False):
     if public and info.private:
         api.update_repo_settings(**target, private=False)
         info = api.repo_info(**target)
-        check(not info.private, "Could not verify public visibility")
+        check(not info.private and info.sha == head, "Could not verify the public release revision")
     print(f"https://huggingface.co/datasets/{repo} ({'private' if info.private else 'public'}, {info.sha})")
 
 

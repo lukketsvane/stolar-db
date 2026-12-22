@@ -49,11 +49,12 @@ def observation(line, museum):
             key = "seat_width" if match[1].lower() == "leveys" else "seat_depth"
             return key, converted(match[2], match[3]), line
         match = re.fullmatch(
-            rf"(leveys|syvyys), istuin( edestä| takaa)?:\s*({NUM})\s*(cm|mm|m)", line, re.I)
+            rf"(leveys|syvyys),?\s+(?:suurin,? )?\(?istu(?:in|inosa|imen)\)?"
+            rf"(?:,? (edestä|edessä|takaa|takana))?:?\s*({NUM})\s*(cm|mm|m)", line, re.I)
         if match:
             key = "seat_width" if match[1].lower() == "leveys" else "seat_depth"
             if match[2] and key == "seat_width":
-                key = "seat_front_width" if match[2].lower() == " edestä" else "seat_back_width"
+                key = "seat_front_width" if match[2].lower().startswith("ed") else "seat_back_width"
             return key, converted(match[3], match[4]), line
     if museum == "MET":
         match = re.search(rf"Width of seat:\s*[\d /]+ in\. \(({NUM}) cm\)", line, re.I)
