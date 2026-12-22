@@ -1,0 +1,133 @@
+"""Check the committed museum snapshot without any token or network access."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from katalog.catalogue import normalize, reasons
+from katalog.common import FACTS, ROOT, by_id, clean, read_rows
+from katalog.inputs import legacy_sources, read_json, restore, select_snapshot
+from katalog.selection import history_fields, model_issues, photo_groups, remove_repeats
+from katalog.schema import SEATS, json_schema
+
+
+class Snapshot(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.all = by_id(read_rows(FACTS / "observations.jsonl.gz"))
+        cls.chairs, cls.held = select_snapshot()
+        cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
+
+    def test_all_inputs_accounted_for(self):
+        self.assertFalse(self.held.keys() & self.chairs.keys())
+        self.assertEqual(self.all.keys(), self.chairs.keys() | self.held.keys())
+        self.assertGreater(len(self.chairs), 3000)
+        self.assertTrue({"VA", "NM", "RM", "MET", "FI", "CMA", "CH", "NMAH", "NMAAHC"}
+                        <= {row["museum"] for row in self.chairs.values()})
+        for k, row in self.chairs.items():
+            self.assertEqual(list(reasons(row)), [], k)
+            self.assertTrue(all(m["name"] in row["materials"] for m in row["material_authorities"]))
+            self.assertTrue(all(p["name"] in row["places"] for p in row["place_relations"]))
+            self.assertEqual(row["maker_status"] == "named", bool(row["makers"]))
+
+    def test_stable_identity_and_uniqueness(self):
+        self.assertEqual(len({r["image_sha256"] for r in self.chairs.values()}), len(self.chairs))
+        self.assertEqual(len({(r["institution"], r["accession"].casefold()) for r in self.chairs.values()}),
+                         len(self.chairs))
+        self.assertEqual(len({(r["museum"], r["source_id"]) for r in self.chairs.values()}), len(self.chairs))
+        for key in ["NMK.2005.0638", "NMK.2005.0646", "OK-09251"]:
+            row = self.chairs.get(key) or normalize(self.all[key])
+            self.assertIsNone(row["seat_height_cm"])
+        self.assertEqual(self.chairs["O118736"]["seat_height_cm"], 39)
+
+    def test_model_inputs(self):
+        original = legacy_sources()
+        self.assertEqual(original.keys(), {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")})
+        for k, ref in original.items():
+            self.assertRegex(ref["sha256"], "^[0-9a-f]{64}$")
+            self.assertIn("/STOLAR/glb/" + k + ".glb", ref["url"])
+            self.assertGreater(ref["bytes"], 1024)
+        for file in ("foreground_review", "component_review", "model_review"):
+            self.assertFalse(read_json(FACTS / (file + ".json")).keys() - self.chairs.keys())
+        groups = read_json(FACTS / "image_review.json")
+        ids = [k for group in groups for k in group]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue(set(ids) <= self.chairs.keys())
+
+    def test_offline_rebuild(self):
+        with TemporaryDirectory() as folder:
+            restore(Path(folder))
+            self.assertEqual(by_id(read_rows(Path(folder) / "working.jsonl")), self.chairs)
+            self.assertEqual(read_json(Path(folder) / "legacy-manifest.json"), legacy_sources())
+
+    def test_ambiguous_dates_and_origin(self):
+        fi = self.chairs["FI-heinolanmuseo.hkm-102427"]
+        self.assertEqual((fi["dating"], fi["source_dating"], fi["date_note"]),
+                         ("1899", "1898", "era_differs_from_creation_range"))
+        self.assertTrue("Tampere" in fi["geographic_terms"] and "Tampere" not in fi["places"])
+        r = self.chairs["FI-kerava_mui.mui-103590"]
+        self.assertEqual((r["dating"], r["source_dating"]), ("1952", "1920-l."))
+        r = self.chairs["MET-460620"]
+        self.assertEqual((r["source_year_from"], r["year_from"], r["year_to"]), (15, 1551, 1600))
+        self.assertNotIn("|", self.chairs["MET-548636"]["places"])
+        self.assertNotIn("place used", self.chairs["NMAH-303888"]["place_roles"])
+        self.assertTrue({"Paris", "New York"} <= set(self.chairs["MET-265"]["places"]))
+        self.assertEqual(self.chairs["MET-543868"]["year_to"], -1473)
+
+    def test_historical_agreement(self):
+        common = self.history.keys() & self.chairs.keys()
+        self.assertGreaterEqual(len(common), 700)
+        for key in common:
+            comparison = history_fields(self.chairs[key], self.history)
+            self.assertEqual(comparison["met_history_dating"], self.history[key]["dating"])
+        with self.assertRaises(ValueError):
+            history_fields(dict(self.chairs[min(common)], accession="mismatch"), self.history)
+
+    def test_schema_consistency(self):
+        schema = json_schema()
+        self.assertEqual(schema["required"], list(schema["properties"]))
+        self.assertFalse(schema["additionalProperties"])
+        for name in SEATS:
+            self.assertIn(name + "_label", schema["properties"])
+            self.assertIn(name + "_cm", schema["properties"])
+
+
+class Review(unittest.TestCase):
+    def test_shape_and_fragment_limits(self):
+        m = dict(scale_ratio=1.01, largest_component_fraction=.88, solid_fraction=.12, triangles=18000,
+                 open_edges=0, nonmanifold_edges=0)
+        self.assertFalse(list(model_issues(m, False)))
+        self.assertIn("fragmented_model", list(model_issues(dict(m, largest_component_fraction=.72), False)))
+        self.assertFalse(list(model_issues(dict(m, largest_component_fraction=.72), True)))
+        self.assertIn("excessive_axis_scaling", list(model_issues(dict(m, scale_ratio=2), True)))
+        self.assertIn("invalid_topology", list(model_issues(dict(m, open_edges=1), False)))
+        self.assertIn("insufficient_detail", list(model_issues(dict(m, triangles=1), False)))
+
+    def test_transitive_photo_groups(self):
+        keys = ["B", "C", "A", "D"]
+        pairs = [dict(left=a, right=b, distance=x, mean_abs_error=y)
+                 for a, b, x, y in [("A", "B", 3, 11), ("C", "B", 5, 12), ("C", "D", 1, 13),
+                                     ("D", "A", 6, 10), ("A", "Z", 0, 1)]]
+        self.assertEqual(photo_groups(keys, pairs), {"A": ("A", 3), "B": ("A", 3), "C": ("A", 3), "D": ("D", 1)})
+        self.assertEqual(photo_groups(keys, reversed(pairs)), photo_groups(keys, pairs))
+
+    def test_repeated_mesh_and_photo_variants(self):
+        def row(k):
+            return dict(institution="A", accession=k, pixel_sha256=k, image_sha256=k, shape_sha256=k,
+                        source_mesh_sha256=k, preview_sha256=k, model_sha256=k)
+        rows = {k: row(k) for k in "ABCDE"}
+        rows["E"]["shape_sha256"] = "A"
+        rows["D"]["pixel_sha256"] = "A"
+        rejected = {}
+        remove_repeats(rows, [["X", "C", "B"]], rejected)
+        self.assertEqual(sorted(rows), ["A", "C"])
+        self.assertEqual(rejected["B"], ["same_photo_variant:C"])
+        self.assertEqual(rejected["E"], ["shared_shape_sha256:A"])
+        self.assertEqual(rejected["D"], ["shared_pixel_sha256:A"])
+        with self.assertRaises(ValueError):
+            remove_repeats(rows, [["X", "C"], ["C", "Z"]], rejected)
+
+
+if __name__ == "__main__":
+    unittest.main()

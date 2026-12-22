@@ -10,19 +10,23 @@ TYPES = {
     "rocking chair": "Gyngestol", "folding chair": "Klappstol", "desk chair": "Kontorstol",
     "stacking chair": "Stablestol", "dining chair": "Spisestol", "lounge chair": "Lenestol",
     "side chair": "Sidestol", "swivel chair": "Svingstol", "chair": "Stol",
+    "kneeling chair": "Knelestol", "corner chair": "Hjørnestol", "wing chair": "Øyrelappstol",
 }
 TYPE_PATTERNS = [
     ("child's chair", r"child|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
-    ("stool", r"stool|tabouret|taboeret|krakk|kruk|jakkara|palli"),
+    ("stool", r"stool|tabouret|taboeret|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
     ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli"),
     ("stacking chair", r"stacking|stablestol|pinottava"),
     ("swivel chair", r"swivel|svingstol|kääntötuoli"),
-    ("desk chair", r"office chair|desk chair|bureaustoel|kontorstol|työtuoli"),
+    ("desk chair", r"office chair|desk chair|writing (?:arm)?chair|bureaustoel|kontorstol|työtuoli"),
+    ("kneeling chair", r"kneeling chair|knestol|knelestol|polvituoli"),
+    ("corner chair", r"corner chair|hjørnestol|hoekstoel|kulmatuoli"),
+    ("wing chair", r"wing(?:back)? chair|chair, wing|ørelappstol|korvatuoli"),
     ("dining chair", r"dining chair|eetkamerstoel|spisest|ruokasalin tuoli|ruokapöydän tuoli"),
-    ("armchair", r"arm ?chair|armst[oø]|fauteuil|berg[eè]re|karmstol|nojatuoli|käsinojallinen|elbow chair"),
-    ("lounge chair", r"lounge chair|easy chair|wing chair|lenestol|leunstoel"),
-    ("side chair", r"side ?chair|sidestol"),
+    ("armchair", r"arm ?chair|chair, arm|armst[oø]|fauteuil|berg[eè]re|karmstol|nojatuoli|käsinojallinen|elbow chair"),
+    ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel"),
+    ("side chair", r"side ?chair|chair, side|sidestol"),
 ]
 
 # Conservative, multilingual search facets. Exact museum vocabulary stays separate.
@@ -94,27 +98,65 @@ def nm_dates(label):
 
 def date_kind(r):
     label = r["dating"].lower()
-    if not r["year_from"]:
+    if r["year_from"] is None:
         return "upper_bound"
-    if not r["year_to"]:
-        if re.search(r"(^|\s)(after|etter|post)\b", label):
-            return "lower_bound"
-    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx)\b|\?", label):
+    if r["year_to"] is None:
+        return "lower_bound"
+    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin)\b|\bn\.|\?", label):
         return "approximate"
-    if re.search(r"century|tallet|luku|luvun|\b\d{3}0['’]?s\b", label):
+    if re.search(r"century|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
         return "period"
     if r["year_to"] and r["year_from"] != r["year_to"]:
         return "range"
     return "year"
 
 
-def normalize(fact):
-    row = dict(fact)
-    safe_id(row["id"])
+def reconcile_date(row):
+    """Keep source and search values side by side when the label conflicts."""
+    row["source_dating"] = row["dating"]
+    row["source_year_from"], row["source_year_to"] = row["year_from"], row["year_to"]
+    row["date_note"] = None
     if row["museum"] == "NM":
         row["year_from"], row["year_to"] = nm_dates(row["dating"])
         row["date_source"] = "Nasjonalmuseet · Datering"
+    if row["museum"] == "FI":
+        # An era subject can refer to the design. creation_daterange is
+        # more specific to this physical object. Retain both observations.
+        match = re.fullmatch(r"(\d{4})(-l\.)?", row["dating"])
+        if match and row["year_from"] and row["year_to"]:
+            start = int(match[1])
+            end = start + (9 if match[2] else 0)
+            if start > row["year_to"] or end < row["year_from"]:
+                row["date_note"] = "era_differs_from_creation_range"
+                row["dating"] = "–".join(unique([row["year_from"], row["year_to"]]))
+    if (row["id"] == "MET-460620" and row["year_from"] == row["year_to"] == 15 and
+            row["dating"] == "15th or 16th century (textiles) and 16th century, second half (woodwork)"):
+        # The numeric museum field contains a century number. Follow the
+        # published dating of the wooden chair, excluding earlier textiles.
+        row.update(year_from=1551, year_to=1600, date_source="objectDate · woodwork",
+                   date_note="woodwork_from_century_label")
     row["date_kind"] = date_kind(row)
+
+
+def medium_terms(medium):
+    """Split a museum's own medium field, keeping parenthetical qualifications."""
+    terms, start, level = [], 0, 0
+    for i, char in enumerate(medium):
+        if char in "([":
+            level += 1
+        elif char in ")]":
+            level = max(0, level - 1)
+        elif char in ",;" and level == 0:
+            terms.append(medium[start:i])
+            start = i + 1
+    terms.append(medium[start:])
+    return unique(re.sub(r"^and\s+", "", x.strip(), flags=re.I) for x in terms)
+
+
+def normalize(fact):
+    row = dict(fact)
+    safe_id(row["id"])
+    reconcile_date(row)
     row["institution"] = row.get("institution") or MUSEUMS.get(row["museum"], "")
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)
@@ -125,8 +167,9 @@ def normalize(fact):
     medium = row.get("medium")
     if UNKNOWN.fullmatch(medium or ""):
         medium = None
-    row["materials"] = materials
     row["medium"] = medium or join(materials) or None
+    row["materials_source"] = "indexed" if materials else "medium"
+    row["materials"] = materials or medium_terms(medium or "")
     terms = join(materials + [medium])
     row["material_groups"] = [group for group, pattern in TAGS if pattern.search(terms)]
     people = []
@@ -134,10 +177,16 @@ def normalize(fact):
         name = maker["name"]
         if name and not UNKNOWN.fullmatch(name) and maker not in people:
             people.append(maker)
-    row["maker_status"] = ("identified" if people else
-                           "anonymous" if any(m["name"] for m in row["makers"]) else "unrecorded")
+    names = [m["name"].casefold() for m in row["makers"] if m["name"]]
+    row["maker_status"] = ("named" if people else
+                           "anonymous" if any(s in {"anonymous", "anonym", "anoniem"} for s in names)
+                           else "unidentified" if names else "unrecorded")
     row["makers"] = people
-    row["places"] = unique(p for p in row["places"] if not UNKNOWN.fullmatch(p))
+    row["places"] = unique(p for p in row["places"] if p.strip("| ") and not UNKNOWN.fullmatch(p))
+    row["place_relations"] = [p for p in row["place_relations"] if p["name"] in row["places"]]
+    if not row["places"]:
+        row["place_roles"] = []
+    row["material_authorities"] = [x for x in row["material_authorities"] if x["name"] in row["materials"]]
     row["location_status"] = ("recorded" if row["places"] else
                               "culture_only" if row["culture"] else "unrecorded")
     row["image_sha256"] = row.get("image_sha256")

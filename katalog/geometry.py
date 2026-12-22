@@ -215,6 +215,39 @@ def normals(v, f):
     }
 
 
+def collapse_degenerate(v, f, colors):
+    """Collapse zero-length edges after rounding to the GLB's float32 grid.
+
+    A face can be valid in double precision and become a line in the output.
+    A topology-aware collapse keeps both adjacent triangles consistent.
+    """
+    import manifold3d as ma
+
+    def degenerate(coords, faces):
+        a, b, c = coords.astype(np.float32).astype(np.float64)[faces].transpose(1, 0, 2)
+        return int(np.count_nonzero(~np.cross(b - a, c - a).any(axis=1)))
+
+    before = degenerate(v, f)
+    if not before:
+        return v, f, colors, {}
+    mesh = ma.Mesh(vert_properties=np.asarray(v, dtype=np.float32, order="C"),
+                   tri_verts=np.asarray(f, dtype=np.uint32, order="C"))
+    solid = ma.Manifold(mesh)
+    target = np.ptp(v, axis=0)
+    for tolerance in (0., 1e-6, 1e-5, 1e-4):
+        simplified = solid.simplify(tolerance).to_mesh()
+        points = np.array(simplified.vert_properties[:, :3], dtype=np.float64)
+        faces = np.array(simplified.tri_verts, dtype=np.int32)
+        if not len(faces) or np.max(np.abs(np.ptp(points, axis=0) - target)) > .001:
+            continue
+        points = (points - points.min(axis=0)) * (target / np.ptp(points, axis=0)) + v.min(axis=0)
+        if degenerate(points, faces):
+            continue
+        rgb = colors[cKDTree(v).query(points)[1]] if colors is not None else None
+        return points, faces, rgb, dict(collapsed_degenerate_faces=before, repair_tolerance_m=tolerance)
+    raise ValueError("Cannot clean collapsed triangles within tolerance")
+
+
 def encode(v, f, n, rgb, extras):
     """Standalone GLB with 16-bit indices, smooth normals and embedded attribution."""
     if len(v) > 65535 or f.min() < 0 or f.max() >= len(v):
@@ -260,6 +293,7 @@ def process(blob, row, method, *, target=32000, rotation=None):
     v, f, colors, comp = reduce_mesh(v, f, colors, target=target)
     v, f, colors = repair(v, f, colors)
     v, spatial = fit(v, row, rotation)
+    v, f, colors, cleanup = collapse_degenerate(v, f, colors)
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",
@@ -267,5 +301,5 @@ def process(blob, row, method, *, target=32000, rotation=None):
                   description="AI reconstruction. Simplified and fitted to catalogue dimensions. Approximate geometry.")
     data = encode(v, f, n, colors, source)
     metrics = dict(method=method, sha256=digest(data), bytes=len(data), vertex_colors=colors is not None,
-                   **counts, **comp, **spatial, **stats)
+                   **counts, **comp, **spatial, **stats, **cleanup)
     return data, metrics, (v, f, n, colors)

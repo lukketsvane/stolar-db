@@ -1,0 +1,154 @@
+"""Small, synthetic test shapes exercise format checks without shipping any fixture mesh."""
+
+import importlib.util
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import unittest
+
+from katalog.common import ROOT
+from katalog.catalogue import normalize
+from test_catalogue import fact
+
+
+def found(*names):
+    return all(importlib.util.find_spec(name) is not None for name in names)
+
+
+MESH = found("numpy", "scipy", "trimesh", "manifold3d", "fast_simplification", "PIL", "zstandard")
+
+
+@unittest.skipUnless(MESH, "Install katalog/requirements.txt to test GLB processing")
+class Assets(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+
+        cls.row = normalize(fact())
+        mesh = trimesh.creation.icosphere(subdivisions=4)
+        mesh.apply_scale([.45, .9, .5])
+        mesh.visual.vertex_colors = np.array([160, 80, 30, 255], dtype=np.uint8)
+        cls.blob, cls.metrics, cls.arrays = process(mesh.export(file_type="glb"), cls.row, "TripoSR", target=4000)
+        cls.inspected = inspect(cls.blob, cls.row)
+
+    def test_embedded_metadata_and_scale(self):
+        from katalog.inspect_glb import inspect, unpack
+        import numpy as np
+        doc, v, n, f, colors = unpack(self.blob)
+        self.assertEqual(doc["asset"]["extras"]["accession"], self.row["accession"])
+        self.assertTrue(self.inspected["vertex_colors"])
+        self.assertEqual(self.inspected["sha256"], self.metrics["sha256"])
+        self.assertEqual(self.inspected["open_edges"], 0)
+        self.assertEqual(self.inspected["nonmanifold_edges"], 0)
+        self.assertEqual(self.inspected["zero_area_triangles"], 0)
+        self.assertLessEqual(len(f), 4000)
+        self.assertTrue(np.allclose(np.ptp(v, axis=0), [.413, .81, .48]))
+        for key, value in [("id", "CH-8"), ("title", "A different object"), ("image_credit", "Other"),
+                           ("width_cm", 44), ("height_cm", 30)]:
+            with self.assertRaises(ValueError):
+                inspect(self.blob, dict(self.row, **{key: value}))
+        for partial in [b"", self.blob[:-12], b"x" * 8 + self.blob[8:]]:
+            with self.assertRaises(ValueError):
+                unpack(partial)
+
+    def test_open_edges_and_duplicate_geometry(self):
+        from katalog.geometry import encode
+        from katalog.inspect_glb import inspect, shape_hash, unpack
+        import numpy as np
+        doc, v, n, f, _ = unpack(self.blob)
+        with self.assertRaises(ValueError):
+            inspect(encode(v, f[1:], n, None, doc["asset"]["extras"]), self.row)
+        orig = v.astype(float)
+        # Reordering, translating and scaling cannot manufacture new objects.
+        self.assertEqual(shape_hash(orig), shape_hash(orig[::-1] * [2, 3, 4] + [4, 4, 4]))
+        changed = orig.copy()
+        changed[10] += .1
+        self.assertNotEqual(shape_hash(orig), shape_hash(changed))
+
+    def test_web_derivative(self):
+        from katalog.inspect_glb import unpack
+        from katalog.lod import prepare
+        reduced, check, level = prepare(self.blob, self.row, self.inspected, target=1700)
+        doc, *_ = unpack(reduced)
+        self.assertEqual(doc["asset"]["extras"]["archival_sha256"], self.inspected["sha256"])
+        self.assertLessEqual(check["triangles"], self.inspected["triangles"])
+        self.assertEqual(check["zero_area_triangles"], 0)
+        self.assertNotEqual(check["sha256"], self.inspected["sha256"])
+
+    def test_draco_round_trip_and_reuse(self):
+        if not shutil.which("node") or not (ROOT / "katalog/node_modules/draco3dgltf").is_dir():
+            self.skipTest("Install katalog/package-lock.json for Draco tests")
+        from katalog.common import hashfile
+        from katalog.lod import prepare
+        import json
+        with TemporaryDirectory() as folder:
+            src, dst = Path(folder) / "source", Path(folder) / "web"
+            src.mkdir()
+            name = self.row["id"] + ".glb"
+            reduced, _, _ = prepare(self.blob, self.row, self.inspected, target=1700)
+            (src / name).write_bytes(reduced)
+            command = ["node", ROOT / "katalog/web-model.cjs", src, dst]
+            first = json.loads(subprocess.run(command, capture_output=True, check=True).stdout)
+            second = json.loads(subprocess.run(command, capture_output=True, check=True).stdout)
+            self.assertEqual(first, second)
+            self.assertEqual(first["sha256"], hashfile(dst / name))
+            self.assertEqual(first["parent_sha256"], hashfile(src / name))
+            (dst / name).write_bytes((dst / name).read_bytes()[:-1])
+            self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+
+    def test_preview(self):
+        if not shutil.which("g++"):
+            self.skipTest("C++17 compiler unavailable")
+        from katalog.preview import renderer, webp
+        from katalog.check_assets import verify
+        from katalog.common import digest
+        with TemporaryDirectory() as folder:
+            lib = Path(folder) / "raster.so"
+            subprocess.run(["g++", "-fPIC", "-std=c++17", "-shared", "-O2", str(ROOT / "katalog/raster.cpp"),
+                            "-o", str(lib)], check=True)
+            image = webp(renderer(lib)(self.arrays))
+            metrics = dict(self.metrics, id=self.row["id"], preview_sha256=digest(image), signature="test")
+            report = verify(self.row, metrics, self.blob, image)
+            self.assertGreater(report["preview_coverage"], .01)
+            with self.assertRaises(ValueError):
+                verify(self.row, metrics, self.blob, image[:-2])
+
+    def test_image_fingerprint(self):
+        import io
+        from PIL import Image
+        from katalog.photo_audit import signature
+        a, b = io.BytesIO(), io.BytesIO()
+        img = Image.new("RGB", (100, 50), "#c9853c")
+        img.save(a, format="PNG", compress_level=1)
+        img.save(b, format="PNG", compress_level=9)
+        self.assertNotEqual(a.getvalue(), b.getvalue())
+        self.assertEqual(signature(a.getvalue())[:3], signature(b.getvalue())[:3])
+
+
+@unittest.skipUnless(found("cv2", "numpy", "onnxruntime"), "Install reconstruction dependencies")
+class Segmentation(unittest.TestCase):
+    def test_protected_fill(self):
+        import numpy as np
+        from katalog.foreground import prepare
+        image = np.zeros((100, 100, 3), dtype=np.uint8)
+        mask = np.zeros((100, 100), dtype=np.uint8)
+        mask[10:90, 10:90] = 255
+        mask[30:45, 30:60] = 0
+        prepared, alpha = prepare(image, mask, fill=[(.4, .4)])
+        self.assertEqual(prepared.shape, (512, 512, 3))
+        self.assertEqual(alpha[40, 40], 255)
+        self.assertEqual(alpha[4, 4], 0)
+        with self.assertRaises(ValueError):
+            prepare(image, mask, fill=[(.02, .02)])
+        with self.assertRaises(ValueError):
+            prepare(image, mask, fill=[(.6, .6)])
+        with self.assertRaises(ValueError):
+            prepare(image, mask, ratio=1.2)
+
+
+if __name__ == "__main__":
+    unittest.main()

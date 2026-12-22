@@ -1,0 +1,226 @@
+"""A single, documented type contract for JSONL, Parquet, CSV and SQLite."""
+
+from .catalogue import MATERIALS, TYPES
+
+VERSION = "2.0.0"
+REPOSITORY = "https://github.com/lukketsvane/stolar-db"
+TAG = "stolar-v" + VERSION
+DATASET = "STOLAR"
+RELEASE = REPOSITORY + "/releases/tag/" + TAG
+SHA256 = r"^[0-9a-f]{64}$"
+IDENTIFIER = r"^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
+
+
+def string(description, *, optional=False, pattern=None):
+    column = dict(type=["string", "null"] if optional else "string",
+                  minLength=1, description=description)
+    if pattern:
+        column["pattern"] = pattern
+    return column
+
+
+def choice(description, values):
+    return dict(type="string", enum=list(values), description=description)
+
+
+def numeric(description, *, integer=False, optional=False, minimum=0, maximum=None):
+    t = "integer" if integer else "number"
+    col = dict(type=[t, "null"] if optional else t, description=description)
+    if minimum is not None:
+        col["minimum"] = minimum
+    if maximum is not None:
+        col["maximum"] = maximum
+    return col
+
+
+def year(description):
+    return numeric(description, integer=True, optional=True, minimum=-5000, maximum=2026)
+
+
+def flag(description):
+    return dict(type="boolean", description=description)
+
+
+def link(description, *, optional=False):
+    return string(description, pattern=r"^https://[^/\s]+(?:/[^ \t\r\n]*)?$", optional=optional)
+
+
+def checksum(description, *, optional=False):
+    return string(description, pattern=SHA256, optional=optional)
+
+
+def array(description, item=None, *, required=False):
+    return dict(type="array", items=item or {"type": "string", "minLength": 1}, description=description,
+                minItems=1 if required else 0)
+
+
+def record(fields):
+    return dict(type="object", properties=fields, required=list(fields), additionalProperties=False)
+
+
+def named(kind):
+    return record(dict(
+        name=string(kind + " as catalogued."),
+        role=string("Relationship stated by the source.", optional=True),
+        authority=string("Source-local authority ID or external identifier.", optional=True),
+        qualifier=string("Short attribution qualifier when supplied.", optional=True),
+    ))
+
+
+COLUMNS = {
+    "id": string("Stable STOLAR identifier. Historical NM and VA identifiers are unchanged.", pattern=IDENTIFIER),
+    "museum": string("Source collection code. FI denotes the Finna aggregator, CH denotes Cooper Hewitt.",
+                     pattern=r"^[A-Z]{2,8}$"),
+    "institution": string("Holding institution or the named source museum."),
+    "source_id": string("Identifier used in the source catalogue."),
+    "accession": string("Original inventory number as text, including leading zeroes and punctuation."),
+    "title": string("Museum title or, for untitled objects, the museum object term."),
+    "alternative_titles": array("Other catalogue titles in the source language."),
+    "object_type": string("Source object term or object designation."),
+    "type": choice("Normalized seating type in Nynorsk.", TYPES.values()),
+    "type_en": choice("English equivalent of the normalized type.", TYPES),
+    "collections": array("Named departmental or collection affiliations."),
+    "keywords": array("Topics, classifications and terms from the source."),
+    "museum_url": link("Object page at the holding institution or collection portal."),
+    "record_url": link("Source record, collection API or persistent identifier."),
+    "object_authorities": array("Other identifiers for the same museum object."),
+    "record_modified": string("Last update date supplied by the source, ISO 8601.", optional=True,
+                              pattern=r"^\d{4}-\d{2}-\d{2}$"),
+    "accession_year": year("Year of accession when explicitly provided."),
+    "credit_line": string("Acquisition or collection credit from the source.", optional=True),
+    "dating": string("Display dating. See source_dating and date_note for conflicts."),
+    "year_from": year("Lower search bound, negative for BCE. May be null for an upper-bound-only date."),
+    "year_to": year("Upper search bound, negative for BCE. May be null for a lower-bound-only date."),
+    "date_kind": choice("How to read the dating, including uncertainty and open intervals.",
+                        ["year", "range", "period", "approximate", "lower_bound", "upper_bound"]),
+    "date_source": string("Source field or event used for the displayed chronology."),
+    "source_dating": string("Original museum dating label or era term, preserved even if contradicted."),
+    "source_year_from": year("Lower year in the source extract before reconciliation, including v1 for NM."),
+    "source_year_to": year("Upper year in the source extract before reconciliation, including v1 for NM."),
+    "date_note": string("Explicit rule used to resolve conflicting dates, if any.", optional=True),
+    "date_events": array("Additional indexed V&A production dates and roles, ordered by preference.",
+                         record(dict(label=string("Source date text."),
+                                     role=string("Event such as made or designed.", optional=True),
+                                     year_from=year("Earliest event year."), year_to=year("Latest event year."),
+                                     qualifier=string("Source uncertainty.", optional=True)))),
+    "makers": array("Named contributors only. Names can identify people or organizations.", named("Maker name")),
+    "maker_status": choice("Availability of named contributors.",
+                           ["named", "anonymous", "unidentified", "unrecorded"]),
+    "attribution": string("Source wording for attribution, including possible or former attributions.",
+                          optional=True),
+    "culture": string("Cultural attribution, separate from an explicit place.", optional=True),
+    "places": array("Origin, design, manufacture or source geography, including alternatives. Consult the roles."),
+    "location_status": choice("Availability of geographical or cultural attribution.",
+                              ["recorded", "culture_only", "unrecorded"]),
+    "place_roles": array("Distinct place relationships in the catalogue."),
+    "place_relations": array("Place terms with source associations and identifiers where known.", named("Place")),
+    "geographic_terms": array("Other source index terms, which may include use, acquisition or discovery."),
+    "medium": string("Materials and techniques statement, or the museum's indexed materials joined as text."),
+    "materials": array("Source terms or clauses from the medium statement.", required=True),
+    "materials_source": choice("Origin of the materials list.", ["indexed", "medium"]),
+    "material_authorities": array("Source-local material identifiers and their original labels.",
+                                  record(dict(name=string("Material label."), authority=string("Identifier.")))),
+    "material_groups": array("Search facets derived from source terms. One chair can have several groups.",
+                             choice("Material group.", MATERIALS), required=True),
+    "techniques": array("Techniques explicitly indexed by the source."),
+    "styles": array("Style, period or dynasty terms supplied by the source."),
+    "legacy_style": string("STOLAR v1 classification for continuity. This is a project label.", optional=True),
+    "legacy_type": string("STOLAR v1 type retained for cross-reference.", optional=True),
+    "height_cm": numeric("Catalogued overall height in centimetres.", minimum=20, maximum=210),
+    "width_cm": numeric("Catalogued overall width in centimetres.", minimum=20, maximum=210),
+    "depth_cm": numeric("Catalogued overall depth in centimetres.", minimum=20, maximum=210),
+    "measurement_source": string("Source measurement field and any axis selection rule."),
+    "measurement_text": string("Source measurements or their labelled transcription, including part qualifiers."),
+    "weight_kg": numeric("Recorded weight converted to kilograms.", optional=True),
+}
+SEATS = {
+    "seat_height": "Seat height",
+    "seat_rail_height": "Height of seat rail",
+    "seat_width": "Seat width",
+    "seat_depth": "Seat depth",
+    "seat_front_width": "Width at the front of the seat",
+    "seat_back_width": "Width at the back of the seat",
+}
+for key, label in SEATS.items():
+    COLUMNS[key + "_cm"] = numeric(label + " in centimetres, only when explicitly identified.", optional=True)
+    COLUMNS[key + "_label"] = string("Evidence for " + label.lower() + " or the checked source field.", optional=True)
+
+COLUMNS.update({
+    "image_url": link("Source image reference from the collection. External links can change."),
+    "archived_image_url": link("Pinned STOLAR v1 reference photograph, when available.", optional=True),
+    "image_credit": string("Image credit or attribution to retain with the source link."),
+    "image_rights": link("Source image licence, rights mark or institution terms. Consult TERMS.md."),
+    "image_sha256": checksum("SHA-256 of the reference photograph, using the archived file when present."),
+    "pixel_sha256": checksum("SHA-256 of little-endian width and height followed by EXIF-oriented RGB pixels."),
+    "phash": string("64-bit perceptual image hash in hexadecimal.", pattern="^[a-f0-9]{16}$"),
+    "image_width_px": numeric("Reference photograph width after EXIF orientation.", integer=True, minimum=1),
+    "image_height_px": numeric("Reference photograph height after EXIF orientation.", integer=True, minimum=1),
+    "photo_group_id": string("Lowest ID in the visual similarity component. This is a heuristic grouping.",
+                             pattern=IDENTIFIER),
+    "photo_group_size": numeric("Number of released objects in the similarity group.", integer=True, minimum=1),
+    "museum_model_url": link("Official museum model if the collection provides one.", optional=True),
+    "museum_model_sha256": checksum("Verified digest of the separate museum model.", optional=True),
+    "model_path": string("Relative path of the uncompressed, standalone GLB within the distribution.",
+                         pattern=r"^models/[A-Z]+/[A-Za-z0-9_.-]+\.glb$"),
+    "model_method": choice("Single-view AI model used for the initial reconstruction.", ["Hunyuan3D-2", "TripoSR"]),
+    "model_units": choice("Unit of mesh coordinates.", ["metres"]),
+    "model_up": choice("Up axis of the fitted GLB.", ["+Y"]),
+    "model_sha256": checksum("SHA-256 of the distributed full-resolution model."),
+    "model_bytes": numeric("Size of the full GLB in bytes.", integer=True, minimum=1),
+    "source_mesh_sha256": checksum("Digest of the raw AI reconstruction before cleanup."),
+    "source_mesh_url": link("Pinned STOLAR v1 model before processing, when available.", optional=True),
+    "shape_sha256": checksum("Fingerprint of sorted, rounded vertices in normalized bounds."),
+    "vertices": numeric("Full mesh vertex count.", integer=True, minimum=1),
+    "triangles": numeric("Full mesh triangle count.", integer=True, minimum=1000),
+    "vertex_colors": flag("Whether RGB values are present. Other models use a neutral display material."),
+    "components": numeric("Substantial connected components retained during mesh simplification.",
+                          integer=True, minimum=1),
+    "largest_component_fraction": numeric("Proportion of retained surface in the largest component before repair.",
+                                          maximum=1),
+    "separate_parts_reviewed": flag("Distinct components were individually accepted during review."),
+    "scale_ratio": numeric("Largest divided by smallest per-axis fit factor, before export.",
+                           minimum=1, maximum=1.75),
+    "surface_area_m2": numeric("Surface area of the reconstruction in square metres. Model-derived."),
+    "solid_fraction": numeric("Model volume divided by bounding box volume. Model-derived.", maximum=1),
+    "preview_path": string("Relative path of the 384 px transparent WebP render.",
+                           pattern=r"^preview/[A-Z]+/[A-Za-z0-9_.-]+\.webp$"),
+    "preview_sha256": checksum("SHA-256 of the preview."),
+    "preview_bytes": numeric("Size of the preview in bytes.", integer=True, minimum=1),
+    "met_history_dating": string("Earlier Met dating for an object matched by ID and accession.", optional=True),
+    "met_history_changes": array("Fields differing from the historical Met record, when compared."),
+})
+
+
+def json_schema():
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"https://raw.githubusercontent.com/lukketsvane/stolar-db/{TAG}/STOLAR/v2/schema.json",
+        "title": "STOLAR " + VERSION,
+        "description": "One accessioned seating object with its source, measurements, AI reconstruction and preview.",
+        **record(COLUMNS),
+        "anyOf": [{"properties": {key: {"type": "integer"}}} for key in ("year_from", "year_to")],
+    }
+
+
+def types(column):
+    kind = column["type"]
+    return [kind] if isinstance(kind, str) else kind
+
+
+def arrow_schema():
+    import pyarrow as pa
+
+    def convert(c):
+        kind = types(c)[0]
+        if kind == "array":
+            return pa.list_(pa.field("item", convert(c["items"]), nullable=False))
+        if kind == "object":
+            return pa.struct([field(k, v) for k, v in c["properties"].items()])
+        return {"integer": pa.int32(), "number": pa.float64(), "string": pa.string(), "boolean": pa.bool_()}[kind]
+
+    def field(key, column):
+        return pa.field(key, convert(column), nullable="null" in types(column),
+                        metadata={"description": column["description"]})
+
+    return pa.schema([field(key, c) for key, c in COLUMNS.items()],
+                     metadata={"dataset": DATASET, "version": VERSION})

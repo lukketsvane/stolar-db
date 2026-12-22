@@ -1,0 +1,17 @@
+{
+  "name": "stolar-catalogue",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "viewer": "node bundle-viewer.cjs"
+  },
+  "dependencies": {
+    "draco3dgltf": "1.5.7",
+    "gltf-validator": "2.0.0-dev.3.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "three": "0.180.0"
+  }
+}

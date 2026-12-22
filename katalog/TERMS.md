@@ -1,0 +1,35 @@
+# Rights, credits and appropriate use
+
+STOLAR combines research code, collection facts, object links and digital reconstructions. Permissions depend on the material being used. The project [MIT licence](https://github.com/lukketsvane/stolar-db/blob/main/LICENSE) covers project software. It does not give permission to use third-party photographs, protected designs or other institutions’ material.
+
+## Source material
+
+Every entry identifies the holding institution, object page, inventory number, image credit and source rights reference. The records retain factual observations and short catalogue terms. The original photographs and the external Cleveland model files are not packaged here. A link to a museum service does not transfer rights or guarantee continuing access.
+
+| Code | Collection | Source information |
+|---|---|---|
+| NM | Nasjonalmuseet | [Collection and item credits](https://www.nasjonalmuseet.no/samlingen/). Check terms and the credited photographer on the object page. |
+| VA | Victoria and Albert Museum | [Museum website and collection terms](https://www.vam.ac.uk/info/va-websites-terms-conditions). Some uses, including commercial image use, may require separate permission. |
+| RM | Rijksmuseum | See the [collection data service](https://data.rijksmuseum.nl/) and the individual CC0 or Public Domain Mark link. |
+| MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
+| CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
+| CH, NMAH, NMAAHC | Smithsonian Institution | [Smithsonian Open Access](https://www.si.edu/openaccess). Selected reference images are marked CC0. |
+| FI | Collections published through Finna | Rights and credit are specific to the record. Retain the named rights holder, the institution, the source link, a description of the changes and the applicable licence. |
+
+For [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) records, keep the supplied credits and licence link with the material. This distribution changed the presentation of the metadata, isolated the photographed furniture, reconstructed its approximate shape, simplified and fitted the mesh, and rendered a preview. A suggested individual credit follows.
+
+> {title}, {institution}, {accession}. Source image credited to {image_credit}, {museum_url}, {image_url}. Source terms at {image_rights}. Approximate AI reconstruction, mesh processing and render by STOLAR.
+
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/) is a public domain dedication. The [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) describes a work believed to be free of known copyright restrictions. Neither addresses every possible third-party right. Check applicable rights in the underlying design, trademarks, culturally sensitive heritage and local restrictions. The museums have not certified or endorsed the reconstructions.
+
+## Models and attribution
+
+* Historical geometry comes from [STOLAR v1](https://github.com/lukketsvane/stolar-db/tree/a21e4b2f4844f026f80ba475bd8d24c788970d27/STOLAR), which identifies [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2) as its reconstruction method. This release processes the existing geometry. The upstream [model terms](https://github.com/Tencent/Hunyuan3D-2/blob/main/LICENSE) distinguish generated outputs from model derivatives.
+* Additional geometry uses [TripoSR](https://github.com/VAST-AI-Research/TripoSR) with the [published weights](https://huggingface.co/stabilityai/TripoSR), after foreground extraction with [IS-Net](https://github.com/xuebinqin/DIS). The processing code and links to the pinned inputs are in the STOLAR repository.
+* No model weights, executable models, original museum photos or high-resolution textures are included in this release. GLB asset metadata retains the object link, credit, rights reference and reconstruction method.
+
+## Limitations
+
+The reconstructions are approximations for discovery, comparison, visualisation and research. Hidden surfaces are inferred. Thin spindles, upholstery, missing parts, colour, joints and decorative carving can differ from the original object. Mesh bounds are fitted to the published height, width and depth. This fit is not independent evidence that a museum measurement is correct. Mesh area and volume are reconstruction diagnostics. Do not use these models as manufacturing drawings, load-bearing specifications or as a source of missing measurements.
+
+If you identify an incorrect attribution, a faulty model or a rights concern, please [open an issue](https://github.com/lukketsvane/stolar-db/issues) with the STOLAR ID, accession number and source link.

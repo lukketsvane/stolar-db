@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "STOLAR" / "v2"
 FACTS = Path(__file__).parent / "data"
 V1 = "a21e4b2f4844f026f80ba475bd8d24c788970d27"
+PIPELINE = "stolar-mesh-2.0"
 MUSEUMS = {
     "NM": "Nasjonalmuseet",
     "VA": "Victoria and Albert Museum",
@@ -65,6 +66,13 @@ def hashfile(path):
 
 def dumps(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def fingerprint(row, rotation):
+    """Identify the catalogue fields embedded in or used to scale the mesh."""
+    keys = ["id", "accession", "title", "image_credit", "image_rights", "museum_url",
+            "height_cm", "width_cm", "depth_cm"]
+    return digest(dumps([PIPELINE, [row[k] for k in keys], rotation]).encode())
 
 
 def write_rows(path, rows):

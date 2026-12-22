@@ -15,8 +15,26 @@ CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
 PDM = "https://creativecommons.org/publicdomain/mark/1.0/"
 
 
-def person(name, role="", authority=""):
-    return dict(name=clean(name), role=clean(role) or None, authority=clean(authority) or None)
+def person(name, role="", authority="", qualifier=""):
+    return dict(name=clean(name), role=clean(role) or None, authority=clean(authority) or None,
+                qualifier=clean(qualifier) or None)
+
+
+def qualifier(value):
+    """Extract uncertainty without reproducing free-form catalogue essays."""
+    match = re.match(r"(probably|possibly|attributed to|perhaps|formerly attributed to|"
+                     r"after|presumably|uncertain|unconfirmed|likely|circa)\b|\?", clean(value), re.I)
+    return match[0] if match else None
+
+
+def place_relation(name, role="", authority="", note=""):
+    return dict(name=clean(name), role=clean(role) or None, authority=clean(authority) or None,
+                qualifier=qualifier(note))
+
+
+def modified(text):
+    match = re.match(r"\d{4}-\d\d-\d\d", clean(text))
+    return match[0] if match else None
 
 
 def year(text):
@@ -30,7 +48,11 @@ def base(key, museum, source_id, number, title, obj, url, record, image, rights,
     return dict(id=key, museum=museum, source_id=clean(source_id), accession=clean(number),
                 title=clean(title) or clean(obj), object_type=clean(obj),
                 museum_url=clean(url), record_url=clean(record), image_url=clean(image),
-                image_rights=clean(rights), image_credit=clean(credit))
+                image_rights=clean(rights), image_credit=clean(credit), collections=[],
+                alternative_titles=[], geographic_terms=[], place_roles=[],
+                accession_year=None, object_authorities=[], record_modified=None,
+                museum_model_url=None, museum_model_sha256=None, place_relations=[],
+                date_events=[], material_authorities=[])
 
 
 def origin(row, label, start, end, basis, makers, places, materials, medium, *,
@@ -71,6 +93,13 @@ def nm(obj, raw, approved):
            credit=attr("Ervervelse"))
     seat = raw["Setehøgde (cm)"] if approved["sete_ok"] == "1" else None
     rec.update(nm_dimensions(attrs, seat))
+    alt = attrs.get("Alternativ betegnelse", {}).get("html", "")
+    rec["alternative_titles"] = unique([re.sub(r"<[^>]*>", " ", alt)])
+    rec["collections"] = unique([attr("Eier og samling")])
+    rec["keywords"] = unique(rec["keywords"] + links("Klassifikasjon"))
+    if rec["places"]:
+        rec["place_roles"] = ["Produksjonssted"]
+        rec["place_relations"] = [place_relation(name, "Produksjonssted") for name in rec["places"]]
     return rec
 
 
@@ -88,7 +117,8 @@ def va(obj):
     for field in ("artistMakerPerson", "artistMakerOrganisations", "artistMakerPeople"):
         for p in r.get(field, []):
             name = p.get("name") or {}
-            people.append(person(name.get("text"), p["association"]["text"], name.get("id")))
+            people.append(person(name.get("text"), p["association"]["text"], name.get("id"),
+                                 qualifier(p.get("note"))))
     priority = ["made", "designed and made", "manufactured", "constructed", "assembled",
                 "designed", "released", "patented", ""]
     dates = [x for x in r.get("productionDates", []) if x.get("date", {}).get("text") and
@@ -100,13 +130,27 @@ def va(obj):
     def terms(field):
         return [x["text"] for x in r.get(field, [])]
 
-    places = [p["place"]["text"] for p in r["placesOfOrigin"] if p["association"]["text"].lower()
-              not in ("restored", "acquired", "sold", "collected")]
+    origins = [p for p in r["placesOfOrigin"] if p["association"]["text"].lower()
+               not in ("restored", "acquired", "sold", "collected", "used", "place used")]
+    places = [p["place"]["text"] for p in origins]
     origin(rec, d.get("text"), d.get("earliest"), d.get("latest"), "productionDates " + role,
            people, places, terms("materials"), r.get("materialsAndTechniques"),
            techniques=terms("techniques"), styles=terms("styles"),
            keywords=terms("categories") + titles[1:], credit=r.get("creditLine"))
     rec.update(va_dimensions(r))
+    rec["alternative_titles"] = titles[1:]
+    rec["place_roles"] = unique(p["association"]["text"] for p in origins)
+    rec["place_relations"] = [
+        place_relation(p["place"]["text"], p["association"]["text"], p["place"].get("id"), p.get("note"))
+        for p in origins]
+    rec["geographic_terms"] = unique(p["place"]["text"] for p in r["placesOfOrigin"])
+    rec["record_modified"] = modified(r.get("recordModificationDate"))
+    rec["date_events"] = [
+        dict(label=clean(x["date"]["text"]), role=clean(x["association"]["text"]) or None,
+             year_from=year(x["date"].get("earliest")), year_to=year(x["date"].get("latest")),
+             qualifier=qualifier(x.get("note"))) for x in dates]
+    rec["material_authorities"] = [dict(name=clean(x["text"]), authority=clean(x["id"]))
+                                   for x in r.get("materials", []) if x.get("text") and x.get("id")]
     return rec
 
 
@@ -159,13 +203,26 @@ def rijks(r):
         for maker in part.get("carried_out_by", []):
             makers.append(person(notation(maker), "", maker.get("id")))
         places.extend(map(notation, part.get("took_place_at", [])))
+        for place in part.get("took_place_at", []):
+            link = place_relation(notation(place), "produced_by", place.get("id"))
+            if link["name"] and link not in rec["place_relations"]:
+                rec["place_relations"].append(link)
         techniques.extend(map(notation, part.get("technique", [])))
     materials = [notation(m) for m in r.get("made_of", [])]
+    rec["material_authorities"] = [dict(name=clean(notation(x)), authority=clean(x["id"]))
+                                   for x in r.get("made_of", []) if notation(x) and x.get("id")]
     origin(rec, join([rm_text(d.get("identified_by", [])) for d in dates], " / "),
            start, end, "produced_by · timespan", makers, places, materials, join(materials),
            techniques=techniques, keywords=types, credit=rm_text(r.get("referred_to_by", []), "026687"),
            attribution=join(attribution, " | "))
     rec.update(rm_dimensions(r, notation))
+    rec["object_authorities"] = unique(x["id"].replace("http://hdl.handle.net/", "https://hdl.handle.net/")
+                                       for x in r.get("equivalent", []) if x.get("id", "").startswith(
+                                           ("http://hdl.handle.net/", "https://")))
+    rec["alternative_titles"] = unique(x["content"] for x in ids if x["type"] == "Name"
+                                        and x.get("content") and x["content"] != title)
+    if rec["places"]:
+        rec["place_roles"] = ["produced_by"]
     return rec
 
 
@@ -181,13 +238,40 @@ def met(r, bulk):
                      or p.get("constituentULAN_URL") or p.get("constituentID")) for p in r.get("constituents") or []]
     if bulk["Object Number"] != r["accessionNumber"] or bulk["Is Public Domain"] != "True":
         raise ValueError("Met accession/rights mismatch: " + code)
-    place = [r.get(k) or bulk.get(k.title()) for k in ("city", "state", "region", "country")]
+    # The bulk export can include several alternatives while the API exposes
+    # a single place. Retain both and never combine alternatives into one address.
+    place = []
+    geo = ("city", "state", "county", "country", "region", "subregion", "locale", "locus", "excavation")
+    role = clean(r.get("geographyType"))
+    roles = clean(bulk.get("Geography Type")).split("|")
+    for k in geo:
+        for i, name in enumerate(clean(bulk.get(k.title())).split("|")):
+            if not name.strip():
+                continue
+            association = roles[i] if i < len(roles) else ""
+            link = place_relation(name, association)
+            if link not in rec["place_relations"]:
+                rec["place_relations"].append(link)
+        if r.get(k):
+            link = place_relation(r[k], role)
+            if link not in rec["place_relations"]:
+                rec["place_relations"].append(link)
+    place = unique(x["name"] for x in rec["place_relations"])
     origin(rec, r.get("objectDate"), r.get("objectBeginDate"), r.get("objectEndDate"),
            "objectDate", makers, place, [], r.get("medium"), culture=r.get("culture") or bulk.get("Culture"),
            styles=[r.get("period"), r.get("dynasty")], keywords=[r.get("department"), r.get("classification")],
            credit=r.get("creditLine"), attribution=join([r.get("artistPrefix"), r.get("artistDisplayName"),
                                                        r.get("artistSuffix")], " "))
     rec.update(met_dimensions(r))
+    rec["collections"] = unique([r.get("department")])
+    rec["object_authorities"] = unique([(r.get("objectWikidata_URL") or "").replace(
+        "http://www.wikidata.org/", "https://www.wikidata.org/")])
+    rec["place_roles"] = unique([role] + roles)
+    rec["accession_year"] = year(r.get("accessionYear"))
+    rec["geographic_terms"] = list(place)
+    rec["record_modified"] = modified(r.get("metadataDate"))
+    rec["keywords"] = unique(rec["keywords"] + [x.get("term") for x in r.get("tags") or []]
+                             + clean(bulk.get("Tags")).split("|"))
     return rec
 
 
@@ -204,6 +288,15 @@ def cleveland(r):
            "creation_date", makers, [], [], r.get("technique"), culture=join(many(r.get("culture"))),
            keywords=[r["type"]], credit=r.get("creditline"))
     rec.update(cma_dimensions(r))
+    rec["collections"] = unique([r.get("department"), r.get("collection")])
+    rec["accession_year"] = year(r.get("accession_date"))
+    rec["record_modified"] = modified(r.get("updated_at"))
+    mobile = (r.get("models") or {}).get("mobile")
+    if mobile:
+        rec["museum_model_url"] = mobile["url"]
+        rec["museum_model_sha256"] = mobile["sha256"]
+    rec["alternative_titles"] = unique(
+        x if isinstance(x, str) else x.get("title") for x in many(r.get("alternate_titles")))
     return rec
 
 
@@ -268,7 +361,9 @@ def smithsonian(obj):
     dates = labels("date", "date", "date made", "date created", "date designed")
     date = clean((dates or [""])[0])
     materials = labels("physicalDescription", "medium", "physical description", "materials", "material")
-    place = labels("place", "made in", "place made", "place of manufacture", "designed in", "place of origin")
+    origins = [x for x in ft.get("place", []) if x["label"].lower() in {
+        "made in", "place made", "place of manufacture", "designed in", "place of origin"}]
+    place = [x["content"] for x in origins]
     origin(rec, date, *date_label(date), "Smithsonian · freetext.date", people, place,
            materials if code != "CH" else [], join(materials), keywords=labels("topic"),
            credit=join(labels("creditLine")))
@@ -276,6 +371,10 @@ def smithsonian(obj):
     converted = re.sub(r"(?<=\d)\s*cm\s*(?=[×x])", " ", text, flags=re.I)
     rec.update(text_dimensions(converted, "Smithsonian · physicalDescription"))
     rec["measurement_text"] = text or None
+    rec["collections"] = unique(labels("setName"))
+    rec["geographic_terms"] = unique(labels("place"))
+    rec["place_roles"] = unique(v["label"] for v in origins)
+    rec["place_relations"] = [place_relation(v["content"], v["label"]) for v in origins]
     return rec
 
 
@@ -309,7 +408,8 @@ def finna(r):
     people = []
     for a in raw.get("author", []):
         name, _, role = clean(a).rpartition(", ")
-        if name and role.casefold() in {"valmistaja", "suunnittelija", "tekijä", "muotoilija"}:
+        if name and role.casefold() in {"valmistaja", "suunnittelija", "tekijä", "muotoilija",
+                                       "valmistuttaja", "valmistaja varma", "valmistaja aikaisemmin attribuoitu"}:
             people.append(person(name, role))
         elif not re.search(r"kuvaaja|omistaja|lahjoittaja|käyttäjä", a, re.I):
             people.append(person(a))
@@ -325,4 +425,9 @@ def finna(r):
            join(mats), keywords=[kw for row in r.get("subjects", []) for kw in many(row)],
            credit=join(r.get("collections", [])))
     rec.update(finna_dimensions(r.get("measurements", [])))
+    rec["collections"] = unique(r.get("collections", []))
+    rec["geographic_terms"] = unique(raw.get("geographic", []))
+    if rec["places"]:
+        rec["place_roles"] = ["valmistuspaikka"]
+        rec["place_relations"] = [place_relation(name, "valmistuspaikka") for name in rec["places"]]
     return rec

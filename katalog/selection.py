@@ -1,0 +1,215 @@
+"""Apply the model and source-photo review to the reproducible candidate set."""
+
+import argparse
+from collections import Counter
+from pathlib import Path
+
+from .catalogue import reasons
+from .common import FACTS, ROOT, by_id, clean, csv_rows, fingerprint, hashfile, read_rows, write_rows
+from .contact import seat_plan
+from .inputs import read_json, select_snapshot, write_json
+from .schema import COLUMNS
+
+
+def photo_groups(keys, pairs):
+    """Group similar reference photos to aid splitting without inferring design identity."""
+    parent = {key: key for key in keys}
+
+    def root(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for pair in pairs:
+        a, b = pair["left"], pair["right"]
+        if a not in parent or b not in parent:
+            continue
+        if pair["distance"] <= 5 and pair["mean_abs_error"] <= 12:
+            x, y = root(a), root(b)
+            parent[max(x, y)] = min(x, y)
+    group = {key: root(key) for key in parent}
+    sizes = Counter(group.values())
+    return {key: (value, sizes[value]) for key, value in group.items()}
+
+
+def history_fields(row, historical):
+    """Link the independent Met snapshot by both source ID and inventory number."""
+    old = historical.get(row["id"])
+    changes = []
+    if old:
+        if row["museum"] != "MET" or old["accession"] != row["accession"]:
+            raise ValueError("Cannot match historical accession: " + row["id"])
+        for field, source in [("title", "title"), ("object_type", "object_type"), ("medium", "medium"),
+                              ("dating", "source_dating"), ("year_from", "source_year_from"),
+                              ("year_to", "source_year_to"), ("culture", "culture")]:
+            if clean(old[field]) != clean(row[source]):
+                changes.append(field)
+    return {"met_history_dating": old["dating"] if old else None, "met_history_changes": changes}
+
+
+def model_issues(metric, parts):
+    if metric["scale_ratio"] > 1.75:
+        yield "excessive_axis_scaling"
+    if metric["largest_component_fraction"] < (.50 if parts else .85):
+        yield "fragmented_model"
+    if not .003 <= metric["solid_fraction"] <= .9:
+        yield "implausible_solid_fraction"
+    if metric["triangles"] < 1000:
+        yield "insufficient_detail"
+    if metric["open_edges"] or metric["nonmanifold_edges"]:
+        yield "invalid_topology"
+
+
+def assets(row, metric, checked, parts):
+    key, museum = row["id"], row["museum"]
+    if key != metric["id"] or key != checked["id"]:
+        raise ValueError("Wrong asset identifiers for " + key)
+    for field in ("sha256", "preview_sha256", "signature", "vertices", "triangles", "method", "bytes"):
+        if metric[field] != checked[field]:
+            raise ValueError(f"Stale {field} for {key}")
+    if checked["zero_area_triangles"] or checked["open_edges"] or checked["nonmanifold_edges"]:
+        raise ValueError("Invalid mesh for " + key)
+    if checked["method"] != ("Hunyuan3D-2" if museum in ("NM", "VA") else "TripoSR"):
+        raise ValueError("Unknown reconstruction for " + key)
+    return {
+        "model_method": checked["method"], "model_units": "metres", "model_up": "+Y",
+        "model_path": f"models/{museum}/{key}.glb", "model_sha256": checked["sha256"],
+        "model_bytes": checked["bytes"], "source_mesh_sha256": metric["source_mesh_sha256"],
+        "source_mesh_url": metric["source_mesh_url"], "separate_parts_reviewed": bool(parts),
+        "preview_path": f"preview/{museum}/{key}.webp",
+        **{k: checked[k] for k in ("shape_sha256", "vertices", "triangles", "vertex_colors",
+                                   "surface_area_m2", "solid_fraction", "preview_sha256", "preview_bytes")},
+        **{k: metric[k] for k in ("components", "largest_component_fraction", "scale_ratio")},
+    }
+
+
+def merge(row, photo, model, history, v1):
+    if photo["id"] != row["id"] or photo["image_sha256"] != row["image_sha256"]:
+        raise ValueError("Source photograph mismatch: " + row["id"])
+    old = v1.get(row["id"], {})
+    result = {
+        **row, **seat_plan(row), **photo, **model, **history_fields(row, history),
+        "legacy_type": clean(old.get("type")) or None,
+        "legacy_style": clean(old.get("style")) or None,
+    }
+    result["seat_rail_height_label"] = result.pop("seat_rail_label")
+    return result
+
+
+def remove_repeats(records, reviewed, rejected):
+    """Keep a reviewed representative if several accessions share a photograph."""
+    used = set()
+    for group in reviewed:
+        if len(set(group)) != len(group) or used.intersection(group):
+            raise ValueError("Conflicting photo review groups")
+        used.update(group)
+        available = [key for key in group if key in records]
+        for key in available[1:]:
+            rejected[key] = ["same_photo_variant:" + available[0]]
+            del records[key]
+    seen = {}
+    for key in sorted(records):
+        row = records[key]
+        handles = [(f, row[f]) for f in ("image_sha256", "pixel_sha256", "shape_sha256", "source_mesh_sha256",
+                                         "preview_sha256", "model_sha256")]
+        handles.append(("accession", (row["institution"], row["accession"].casefold())))
+        for handle in handles:
+            if handle in seen:
+                rejected[key] = ["shared_" + handle[0] + ":" + seen[handle]]
+                del records[key]
+                break
+        else:
+            for handle in handles:
+                seen[handle] = key
+
+
+def select_release(cache, *, allow_pending=False, directory=FACTS):
+    expected, exclusions = select_snapshot(directory)
+    rows = by_id(read_rows(cache / "working.jsonl"))
+    if rows != expected:
+        raise ValueError("The working catalogue differs from the input snapshot. Run katalog.inputs first.")
+    photos = by_id(read_rows(cache / "photos.jsonl"))
+    if rows.keys() != photos.keys():
+        raise ValueError("The photo audit and catalogue cover different source IDs")
+    history = by_id(read_rows(directory / "met-history.jsonl"))
+    v1 = by_id(read_json(ROOT / "STOLAR" / "api.json")["chairs"])
+    model_reviews = read_json(directory / "model_review.json")
+    image_reviews = read_json(directory / "image_review.json")
+    components = read_json(directory / "component_review.json")
+    reviewed = set(model_reviews) | set(components) | {k for group in image_reviews for k in group}
+    if reviewed - rows.keys():
+        raise ValueError(f"Unexpected review keys: {sorted(reviewed - rows.keys())[:10]}")
+    rotations = read_json(directory / "rotations.json") if (directory / "rotations.json").exists() else {}
+    rejected, chosen, pending = {}, {}, {}
+    for key, row in rows.items():
+        if key in model_reviews:
+            rejected[key] = [model_reviews[key]]
+            continue
+        if list(reasons(row)):
+            raise ValueError("Ineligible candidate: " + key)
+        path = cache / "quality" / (key + ".json")
+        checked = cache / "checks" / (key + ".json")
+        if not path.exists():
+            pending[key] = "missing_model"
+            continue
+        metric = read_json(path)
+        parts = components.get(key) == "separate_parts"
+        issues = list(model_issues(metric, parts))
+        if issues:
+            rejected[key] = issues
+            continue
+        if not checked.exists():
+            pending[key] = "unchecked"
+            continue
+        checks = read_json(checked)
+        if (metric["signature"] != fingerprint(row, rotations.get(key)) or checks["sha256"] != metric["sha256"]):
+            pending[key] = "stale"
+            continue
+        if row["museum_model_url"]:
+            museum_path = cache / "museum-glb" / (key + ".glb")
+            if hashfile(museum_path) != row["museum_model_sha256"]:
+                raise ValueError("Official museum model digest mismatch: " + key)
+        model = assets(row, metric, checks, parts)
+        chosen[key] = merge(row, photos[key], model, history, v1)
+
+    if pending and not allow_pending:
+        problem = sorted(pending.items())[:5]
+        raise ValueError(f"Pending checks on {len(pending)} objects: {problem}")
+    remove_repeats(chosen, image_reviews, rejected)
+    groups = photo_groups(chosen, read_rows(cache / "photo_pairs.jsonl"))
+    ordered = []
+    for key, row in sorted(chosen.items()):
+        row["photo_group_id"], row["photo_group_size"] = groups[key]
+        if row.keys() != COLUMNS.keys():
+            raise ValueError(f"Schema mismatch for {key}: {row.keys() ^ COLUMNS.keys()}")
+        ordered.append({field: row[field] for field in COLUMNS})
+
+    missing = {r["Objekt-ID"] for r in csv_rows(ROOT / "STOLAR" / "STOLAR.csv")} - rows.keys() - exclusions.keys()
+    for key in missing:
+        exclusions[key] = ["unavailable_source_record"]
+    report = {
+        "released": len(ordered), "candidates": len(rows), "observations": len(rows) + len(exclusions) - len(missing),
+        "archive_only": len(missing), "source_exclusions": exclusions, "model_and_photo_exclusions": rejected,
+        "pending": pending,
+    }
+    return ordered, report
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("cache", type=Path)
+    p.add_argument("--allow-pending", action="store_true", help="Write pilot files separately while building")
+    args = p.parse_args()
+    rows, report = select_release(args.cache, allow_pending=args.allow_pending)
+    prefix = "pilot-" if args.allow_pending else ""
+    write_rows(args.cache / (prefix + "selected.jsonl"), rows)
+    write_json(args.cache / (prefix + "selection.json"), report)
+    print("Selected", len(rows), "Pending", dict(Counter(report["pending"].values())))
+    print(dict(Counter(r["museum"] for r in rows)))
+    print("Withheld", dict(Counter(reason.split(":")[0] for rs in report["model_and_photo_exclusions"].values()
+                                  for reason in rs)))
+
+
+if __name__ == "__main__":
+    main()

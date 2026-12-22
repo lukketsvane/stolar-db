@@ -1,0 +1,121 @@
+"""Validate documented metadata and cross-field invariants on an assembled catalogue."""
+
+from collections import Counter, defaultdict
+from functools import lru_cache
+
+from .catalogue import TYPES, reasons
+from .common import safe_id
+from .schema import COLUMNS, SEATS, VERSION, json_schema
+
+
+@lru_cache(maxsize=1)
+def validator():
+    from jsonschema import Draft202012Validator
+    schema = json_schema()
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
+def check_row(row):
+    key = safe_id(row["id"])
+
+    def expect(ok, why):
+        if not ok:
+            raise ValueError(f"{key}: {why}")
+
+    error = next(validator().iter_errors(row), None)
+    if error:
+        raise ValueError(f"{key}: {list(error.absolute_path)} {error.message[:200]}")
+    for issue in reasons(row):
+        raise ValueError(f"{key}: {issue}")
+    expect(row["type"] == TYPES[row["type_en"]], "Inconsistent type labels")
+    expect((row["maker_status"] == "named") == bool(row["makers"]), "Conflicting maker status")
+    status = "recorded" if row["places"] else "culture_only" if row["culture"] else "unrecorded"
+    expect(row["location_status"] == status, "Conflicting location status")
+    expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
+    expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
+    for name, value in row.items():
+        if isinstance(value, str):
+            expect(value == value.strip() and "\x00" not in value, "Unclean text in " + name)
+        elif isinstance(value, list) and value and isinstance(value[0], str):
+            expect(len(value) == len(set(value)), "Duplicate terms in " + name)
+    for part in SEATS:
+        value = row[part + "_cm"]
+        label = row[part + "_label"]
+        expect((value is None) == (label is None), "Missing measurement evidence for " + part)
+        if value is None:
+            continue
+        if part.endswith("height"):
+            expect(15 <= value <= 90 and value < row["height_cm"], "Invalid " + part)
+        else:
+            axis = "width_cm" if part.endswith("width") else "depth_cm"
+            expect(10 <= value <= row[axis], "Invalid " + part)
+    expect(row["weight_kg"] is None or row["weight_kg"] > 0, "Invalid weight")
+    expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
+    legacy = row["museum"] in ("NM", "VA")
+    expect((row["model_method"] == "Hunyuan3D-2") == legacy, "Unexpected reconstruction source")
+    expect(bool(row["source_mesh_url"]) == legacy, "Missing original mesh link")
+    expect(bool(row["archived_image_url"]) == legacy, "Missing archived image link")
+    expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
+    limit = .5 if row["separate_parts_reviewed"] else .85
+    expect(row["largest_component_fraction"] >= limit, "Unreviewed fragments")
+    expect(row["model_path"] == f"models/{row['museum']}/{key}.glb", "Wrong GLB path")
+    expect(row["preview_path"] == f"preview/{row['museum']}/{key}.webp", "Wrong preview path")
+
+
+def validate(rows):
+    """Validate all records together, including hashes and photo grouping."""
+    if not rows:
+        raise ValueError("The catalogue is empty")
+    seen, groups = {}, defaultdict(list)
+    for row in rows:
+        check_row(row)
+        key = row["id"]
+        names = ["id", "image_sha256", "pixel_sha256", "image_url", "shape_sha256", "model_sha256",
+                 "source_mesh_sha256", "preview_sha256", "model_path", "preview_path"]
+        handles = [(field, row[field]) for field in names]
+        handles.extend([("inventory", (row["institution"], row["accession"].casefold())),
+                        ("source_id", (row["museum"], row["source_id"]))])
+        for handle in handles:
+            if handle in seen:
+                raise ValueError(f"Duplicate {handle[0]}: {seen[handle]} and {key}")
+            seen[handle] = key
+        groups[row["photo_group_id"]].append(row)
+    for key, group in groups.items():
+        if key != min(row["id"] for row in group) or any(row["photo_group_size"] != len(group) for row in group):
+            raise ValueError("Inconsistent photo grouping: " + key)
+
+
+def summary(rows):
+    def count(field):
+        return sum(1 for r in rows if r[field] is not None and r[field] != [])
+
+    def histogram(values):
+        return dict(sorted(Counter(values).items()))
+
+    def distribution(field):
+        return histogram(row[field] for row in rows)
+
+    def bounds(field):
+        values = [r[field] for r in rows if r[field] is not None]
+        return dict(min=min(values), max=max(values)) if values else None
+
+    return {
+        "version": VERSION, "entries": len(rows), "fields": len(COLUMNS),
+        "institutions": distribution("institution"), "sources": distribution("museum"),
+        "seating_types": distribution("type_en"), "method": distribution("model_method"),
+        "material_groups": histogram(m for r in rows for m in r["material_groups"]),
+        "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
+        "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),
+        "date_notes": histogram(r["date_note"] for r in rows if r["date_note"]),
+        "measured_ranges": {k: bounds(k) for k in ["height_cm", "width_cm", "depth_cm", "year_from", "year_to",
+                                                   "weight_kg", *(s + "_cm" for s in SEATS)]},
+        "populated": {key: count(key) for key in COLUMNS},
+        "model_bytes": sum(row["model_bytes"] for row in rows),
+        "preview_bytes": sum(row["preview_bytes"] for row in rows),
+        "triangles": sum(row["triangles"] for row in rows),
+        "model_vertex_colors": sum(row["vertex_colors"] for row in rows),
+        "historical_comparisons": count("met_history_dating"),
+        "photo_groups": len({row["photo_group_id"] for row in rows}),
+        "multi_object_photo_groups": len({row["photo_group_id"] for row in rows if row["photo_group_size"] > 1}),
+    }

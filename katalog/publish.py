@@ -20,7 +20,7 @@ ROOT_FILES = {
 }
 LFS_RULES = b"".join(
     ("*." + ext + " filter=lfs diff=lfs merge=lfs -text\n").encode()
-    for ext in ["glb", "webp", "parquet", "sqlite"]
+    for ext in ["glb", "webp", "parquet", "sqlite", "csv", "jsonl"]
 )
 
 
@@ -59,6 +59,7 @@ def verify(folder, *, minimum=MINIMUM):
     for path, sha in hashes.items():
         check(digest(check_path(folder, path)) == sha, "Invalid checksum: " + path)
     ids, shapes, photos, inventory, models = set(), set(), set(), set(), set()
+    pixels, original_meshes, previews = set(), set(), set()
     paths = set(ROOT_FILES)
     validated = {}
     with (folder / "validator.jsonl").open(encoding="utf8") as records:
@@ -67,7 +68,7 @@ def verify(folder, *, minimum=MINIMUM):
             key = result["id"]
             check(key not in validated and result["errors"] == result["warnings"] == 0
                   and not result.get("truncated"), f"Unvalidated GLB: {key}")
-            validated[key] = result["sha256"]
+            validated[key] = (result["sha256"], result["bytes"])
     with (folder / "catalogue.jsonl").open(encoding="utf8") as records:
         for line in records:
             row = json.loads(line)
@@ -76,20 +77,28 @@ def verify(folder, *, minimum=MINIMUM):
                   "Unsafe identifier")
             for seen, value in ((ids, key), (shapes, row["shape_sha256"]), (photos, row["image_sha256"]),
                                 (inventory, (row["institution"], row["accession"].casefold())),
+                                (pixels, row["pixel_sha256"]), (original_meshes, row["source_mesh_sha256"]),
+                                (previews, row["preview_sha256"]),
                                 (models, row["model_sha256"])):
                 check(value and value not in seen, f"Missing or duplicate object data: {key}")
                 seen.add(value)
             for label, prefix, suffix in (("model", "models", "glb"), ("preview", "preview", "webp")):
                 path = row[label + "_path"]
-                check(path.startswith(prefix + "/") and Path(path).name == f"{key}.{suffix}"
+                check(path == f"{prefix}/{row['museum']}/{key}.{suffix}"
                       and path not in paths and hashes.get(path) == row[label + "_sha256"],
                       f"Asset mismatch: {key} {label}")
+                check((folder / path).stat().st_size == row[label + "_bytes"], f"Size mismatch: {key} {label}")
                 paths.add(path)
-            check(row["model_sha256"] == validated.get(key), f"GLB changed after validation: {key}")
+            check((row["model_sha256"], row["model_bytes"]) == validated.get(key),
+                  f"GLB changed after validation: {key}")
             for label in ("title", "institution", "museum_url", "dating", "medium", "image_rights",
                           "image_credit", "height_cm", "width_cm", "depth_cm", "measurement_source"):
                 check(row.get(label), f"Missing {label}: {key}")
     check(len(ids) >= minimum, f"Expected at least {minimum} complete records")
+    check(json.loads((folder / "stats.json").read_bytes())["entries"] == len(ids), "Incorrect entry count")
+    if minimum >= MINIMUM:
+        check("local test subset" not in (folder / "README.md").read_text(encoding="utf8"),
+              "A pilot build cannot be published")
     check(ids == set(validated) and paths == set(hashes), "Release has orphan assets or checks")
     hashes[MANIFEST] = digest(manifest)
     return hashes, len(ids)

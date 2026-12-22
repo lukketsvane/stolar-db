@@ -2,30 +2,21 @@
 
 import argparse
 import json
-import os
 import time
 from collections import Counter
 from pathlib import Path
 
 import zstandard
 
-from .common import by_id, digest, dumps, hashfile, read_rows, safe_id
+from .common import by_id, digest, dumps, fingerprint, hashfile, read_rows, safe_id
 from .geometry import process
 from .preview import renderer, webp
-
-PIPELINE = "stolar-mesh-2.0"
 
 
 def atomic(path, data):
     tmp = path.with_suffix(".partial")
     tmp.write_bytes(data)
     tmp.replace(path)
-
-
-def fingerprint(row, rotation):
-    keys = ["id", "accession", "title", "image_credit", "image_rights", "museum_url",
-            "height_cm", "width_cm", "depth_cm"]
-    return digest(dumps([PIPELINE, [row[k] for k in keys], rotation]).encode())
 
 
 def build(item, cache, source, render, rotations, force=False):
