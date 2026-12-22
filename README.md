@@ -45,7 +45,7 @@ Rotstrukturen har metadata (`generated`, `total`, `with_3d`, `with_bguw`, `base_
 | `height_cm` | 88 % | Hogde i cm |
 | `width_cm` | 86 % | Breidde i cm |
 | `depth_cm` | 82 % | Djupn i cm |
-| `seat_height_cm` | 15 % | Setehogde i cm |
+| `seat_height_cm` | 11,4 % | Setehøgd i cm, godkjend i den reinsa tabellen |
 | `weight_kg` | 7 % | Estimert vekt i kg |
 | `technique` | 38 % | Teknikk |
 | `keywords` | 21 % | Emneord |
@@ -54,6 +54,20 @@ Rotstrukturen har metadata (`generated`, `total`, `with_3d`, `with_bguw`, `base_
 | `source_image_url` | 99 % | Original museumsfoto |
 | `glb_url` | 100 % | 3D-modell (GLB) |
 | `bguw_url` | 100 % | Bakgrunnsfjerna bilete |
+
+### Setehøgd i API-et
+
+Av 300 setehøgder i `STOLAR/STOLAR.csv` har 234 same verdi og `sete_ok=1` i
+[`analyse/data/stolar_reinsa.csv`](analyse/data/stolar_reinsa.csv). API-et viser desse
+234 måla. Dei 66 avviste måla er utelatne frå API-et. Totalhøgdene og rådataa er uendra.
+
+Den reinsa tabellen har òg 314 godkjende mål frå V&A som manglar i råkatalogen.
+Desse er haldne utanfor API-et. Nokre gjeld til dømes overkanten av setesargen.
+Sjå `kjelde_sete` og `sete_merke` i tabellen for kjelde og målepunkt.
+
+Etter ny eksport kan du køyre `python STOLAR/setehogd.py` frå rota av repoet.
+Med `--skriv` tek skriptet avviste setehøgder ut av `api.json` etter kontroll av
+inventarnummer og mål.
 
 ### Stilperiodar
 
