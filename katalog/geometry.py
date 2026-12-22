@@ -1,0 +1,271 @@
+"""Prepare compact, metre-scale meshes for display. No synthetic fallback shapes."""
+
+import io
+import json
+import math
+import struct
+
+import fast_simplification
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy.spatial import cKDTree
+import trimesh
+
+from .common import digest, dumps
+
+
+def decode(blob):
+    if blob[:8] != b"glTF\x02\0\0\0" or len(blob) != struct.unpack_from("<I", blob, 8)[0]:
+        raise ValueError("Not a complete binary glTF 2.0 model")
+    size, chunk = struct.unpack_from("<I4s", blob, 12)
+    if chunk != b"JSON":
+        raise ValueError("Missing JSON chunk")
+    doc = json.loads(blob[20:20 + size])
+    if any("uri" in ref for key in ("buffers", "images") for ref in doc.get(key, [])):
+        raise ValueError("External file references are not accepted")
+    mesh = trimesh.load(io.BytesIO(blob), file_type="glb", process=False, force="mesh")
+    v = np.asarray(mesh.vertices, dtype=float)
+    f = np.asarray(mesh.faces, dtype=np.int32)
+    if not len(f) or not len(v) or not np.isfinite(v).all() or f.min() < 0 or f.max() >= len(v):
+        raise ValueError("Mesh has invalid coordinates or indices")
+    colors = np.asarray(mesh.visual.vertex_colors)[:, :3] if mesh.visual.kind == "vertex" else None
+    return v, f, colors
+
+
+def reduce_mesh(v, f, colors, target=32000):
+    """Decimate in native coordinates. Drop minute disconnected islands."""
+    original = v
+    if len(f) > target:
+        v, f = fast_simplification.simplify(v, f, target_count=target, agg=7)
+    sides = v[f[:, 1:]] - v[f[:, :1]]
+    face_areas = np.linalg.norm(np.cross(sides[:, 0], sides[:, 1]), axis=1)
+    # Keep even the tiny closing triangles until the manifold pass. Dropping
+    # one beforehand could make the edge graph of a closed surface open.
+    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
+                       (np.tile(f[:, 0], 2), np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2)
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    face_labels = labels[f[:, 0]]
+    weights = np.bincount(face_labels, weights=face_areas, minlength=count)
+    keep = weights >= weights.sum() * .001
+    if not keep.any():
+        raise ValueError("No substantial surface")
+    mask = keep[face_labels]
+    ids, indices = np.unique(f[mask].ravel(), return_inverse=True)
+    v, f = v[ids], indices.reshape(-1, 3)
+    if colors is not None:
+        if len(original) == len(v) and np.array_equal(original, v):
+            colors = colors.copy()
+        else:
+            distance, ix = cKDTree(original).query(v, k=3)
+            w = 1 / (distance + 1e-7)
+            colors = np.average(colors[ix], weights=np.repeat(w[:, :, None], 3, axis=2), axis=1)
+    return v, f, colors, {
+        "components": int(keep.sum()),
+        "largest_component_fraction": round(float(weights.max() / weights[keep].sum()), 5),
+        "discarded_area_fraction": round(float(weights[~keep].sum() / weights.sum()), 6),
+    }
+
+
+def repair(v, f, colors):
+    """Split coincident edges introduced by decimation, keeping the same surface."""
+    import manifold3d as ma
+
+    mesh = ma.Mesh(vert_properties=np.array(v, dtype=np.float32),
+                   tri_verts=np.array(f, dtype=np.uint32))
+    try:
+        compact = ma.Manifold(mesh)
+    except ma.ManifoldError:
+        compact = ma.Manifold(mesh.merge())
+    if compact.num_vert() == 0:
+        raise ValueError("Unable to reconstruct a closed surface")
+    fixed = compact.to_mesh()
+    coords = np.array(fixed.vert_properties[:, :3], dtype=float)
+    if colors is not None:
+        colors = colors[cKDTree(v).query(coords)[1]]
+    return coords, np.array(fixed.tri_verts, dtype=np.int32), colors
+
+
+def level(v):
+    """Infer a support plane from the downward-facing hull of the lower third.
+
+    Use wide facets spanning multiple feet. Ignore local triangles on a single
+    leg and decline to correct an implausible tilt. Do not synthesise missing feet.
+    """
+    from scipy.spatial import ConvexHull, QhullError
+    from scipy.spatial.transform import Rotation
+
+    span = np.ptp(v, axis=0)
+    lower = v[v[:, 1] < v[:, 1].min() + .36 * span[1]]
+    if len(lower) < 4:
+        return v, [0., 1., 0.], 0.
+    try:
+        hull = ConvexHull(lower)
+    except QhullError:
+        return v, [0., 1., 0.], 0.
+    triangles = lower[hull.simplices]
+    normals = -hull.equations[:, :3]
+    cross = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    areas = np.abs(cross[:, 1]) / (2 * span[0] * span[2])
+    areas[normals[:, 1] < .855] = 0
+    eligible = areas > max(.012, .15 * areas.max())
+    if areas[eligible].sum() < .12:
+        return v, [0., 1., 0.], 0.
+    # Pool adjacent contact triangles but exclude a steep step between feet.
+    good = eligible & ((normals @ normals[areas.argmax()]) > .98)
+    up = np.average(normals[good], axis=0, weights=areas[good])
+    up /= np.linalg.norm(up)
+    transform, _ = Rotation.align_vectors([0, 1, 0], up)
+    adjusted = transform.apply(v)
+    return adjusted, up.round(7).tolist(), round(float(areas[good].sum()), 4)
+
+
+def rotate_y(v, degrees):
+    a = math.radians(degrees)
+    c, s = math.cos(a), math.sin(a)
+    return v @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
+
+def alignment(v, target):
+    """Estimate yaw from bilateral symmetry, the high back and overall proportions."""
+    # Compute reflection error in original space to reuse one tree across angles.
+    span = np.ptp(v, axis=0)
+    pts = (v - v.min(axis=0) - span / 2) / span.max()
+    tree = cKDTree(pts)
+    idx = np.linspace(0, len(v) - 1, min(640, len(v)), dtype=int)
+    probe = pts[idx]
+    upper = pts[pts[:, 1] > .22 * np.ptp(pts[:, 1])]
+    if len(upper) < 10:
+        upper = pts
+
+    def evaluate(yaw):
+        theta = math.radians(yaw)
+        x_axis = np.array([math.cos(theta), 0, -math.sin(theta)])
+        z_axis = np.array([math.sin(theta), 0, math.cos(theta)])
+        x, z = pts @ x_axis, pts @ z_axis
+        center = .5 * (x.max() + x.min())
+        reflected = probe - 2 * ((probe @ x_axis - center)[:, None] * x_axis)
+        error = tree.query(reflected, distance_upper_bound=.08)[0]
+        sym = np.minimum(error, .08).mean()
+        ext = np.array([np.ptp(x), np.ptp(pts[:, 1]), np.ptp(z)])
+        log_scale = np.log(ext / target)
+        scale_error = np.std(log_scale)
+        offset = np.mean(upper @ z_axis) - .5 * (z.min() + z.max())
+        back = abs(offset) / ext[2]
+        score = sym + .045 * scale_error - .021 * back
+        return score, yaw, sym, offset, back
+
+    best = min(evaluate(a) for a in range(-90, 90, 6))
+    best = min(best, *(evaluate(a) for a in range(best[1] - 4, best[1] + 5)))
+    _, yaw, residual, offset, back = best
+    if offset > 0:
+        yaw += 180
+    if yaw > 180:
+        yaw -= 360
+    return yaw, round(float(residual), 5), round(float(back), 4)
+
+
+def fit(v, row, rotation=None):
+    """Y up, centre of floor at the origin, calibrated to the museum's W/H/D."""
+    target = np.array([row[k + "_cm"] for k in ("width", "height", "depth")], dtype=float) / 100
+    if not np.isfinite(target).all() or min(target) <= 0 or min(np.ptp(v, axis=0)) <= 0:
+        raise ValueError("Missing physical or mesh dimensions")
+    if rotation:
+        from scipy.spatial.transform import Rotation
+        v = Rotation.from_euler("xyz", rotation, degrees=True).apply(v)
+    v, up, support = level(v)
+    yaw, symmetry, back = alignment(v, target)
+    aligned = rotate_y(v, yaw)
+    low = aligned.min(axis=0)
+    span = np.ptp(aligned, axis=0)
+    scales = target / span
+    fitted = (aligned - low) * scales - target * [0.5, 0, 0.5]
+    return fitted, {
+        "yaw_deg": yaw,
+        "up_vector": up,
+        "support": support,
+        "pre_rotation_deg": rotation or [0, 0, 0],
+        "scale_xyz": scales.round(8).tolist(),
+        "scale_ratio": round(float(scales.max() / scales.min()), 5),
+        "symmetry_residual": symmetry,
+        "back_offset": back,
+    }
+
+
+def normals(v, f):
+    a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    face = np.cross(b - a, c - a)
+    area = np.linalg.norm(face, axis=1).sum() * .5
+    volume = np.einsum("ij,ij->", face, a) / 6
+    if volume < 0:
+        face = -face
+        f = f[:, ::-1]
+    normal = np.zeros(v.shape)
+    for i in range(3):
+        np.add.at(normal, f[:, i], face)
+    norm = np.linalg.norm(normal, axis=1)
+    normal[norm < 1e-15] = [0, 1, 0]
+    normal /= np.linalg.norm(normal, axis=1)[:, None]
+    edges = np.sort(np.concatenate([f[:, (0, 1)], f[:, (1, 2)], f[:, (2, 0)]]), axis=1)
+    _, counts = np.unique(edges[:, 0].astype(np.int64) * len(v) + edges[:, 1], return_counts=True)
+    return normal, f, {
+        "vertices": len(v), "triangles": len(f), "surface_area_m2": round(float(area), 6),
+        "open_edges": int((counts == 1).sum()), "nonmanifold_edges": int((counts > 2).sum()),
+        "solid_fraction": round(float(abs(volume) / np.prod(np.ptp(v, axis=0))), 6),
+    }
+
+
+def encode(v, f, n, rgb, extras):
+    """Standalone GLB with 16-bit indices, smooth normals and embedded attribution."""
+    if len(v) > 65535 or f.min() < 0 or f.max() >= len(v):
+        raise ValueError("Index out of bounds")
+    views, accessors, parts = [], [], []
+
+    def add(a, gltf_type, component, **attrs):
+        blob = np.ascontiguousarray(a).tobytes()
+        views.append(dict(buffer=0, byteOffset=sum(map(len, parts)), byteLength=len(blob),
+                          target=34963 if gltf_type == "SCALAR" else 34962))
+        parts.append(blob + b"\0" * (-len(blob) % 4))
+        accessors.append(dict(bufferView=len(views) - 1, componentType=component,
+                              count=len(a), type=gltf_type, **attrs))
+        return len(accessors) - 1
+
+    pos = v.astype("<f4")
+    attrs = dict(POSITION=add(pos, "VEC3", 5126, min=pos.min(axis=0).tolist(), max=pos.max(axis=0).tolist()),
+                 NORMAL=add(n.astype("<f4"), "VEC3", 5126))
+    if rgb is not None:
+        # TripoSR predicts sRGB. glTF vertex colours are linear, including on dark wood.
+        srgb = rgb.astype(float) / 255
+        linear = np.where(srgb <= .04045, srgb / 12.92, ((srgb + .055) / 1.055) ** 2.4)
+        rgba = np.column_stack([linear, np.ones(len(rgb))])
+        attrs["COLOR_0"] = add(np.rint(rgba * 65535).astype("<u2"), "VEC4", 5123, normalized=True)
+    index = add(f.ravel().astype("<u2"), "SCALAR", 5123)
+    payload = b"".join(parts)
+    prim = dict(attributes=attrs, indices=index, material=0, mode=4)
+    color = [1, 1, 1, 1] if rgb is not None else [.62, .53, .425, 1]
+    pbr = dict(baseColorFactor=color, metallicFactor=0, roughnessFactor=.79)
+    doc = dict(asset=dict(version="2.0", generator="STOLAR 2", extras=extras), scene=0,
+               scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, name=extras["id"])],
+               meshes=[dict(primitives=[prim])], materials=[dict(pbrMetallicRoughness=pbr, doubleSided=True)],
+               buffers=[dict(byteLength=len(payload))], bufferViews=views, accessors=accessors)
+    data = dumps(doc).encode("utf8")
+    data += b" " * (-len(data) % 4)
+    return (struct.pack("<4sIII4s", b"glTF", 2, 28 + len(data) + len(payload), len(data), b"JSON") +
+            data + struct.pack("<I4s", len(payload), b"BIN\0") + payload)
+
+
+def process(blob, row, method, *, target=32000, rotation=None):
+    v, f, colors = decode(blob)
+    counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
+    v, f, colors, comp = reduce_mesh(v, f, colors, target=target)
+    v, f, colors = repair(v, f, colors)
+    v, spatial = fit(v, row, rotation)
+    n, f, stats = normals(v, f)
+    source = dict(id=row["id"], title=row["title"], accession=row["accession"],
+                  museum=row["museum_url"], method=method, units="metres", up="+Y",
+                  image_credit=row["image_credit"], image_terms=row["image_rights"],
+                  description="AI reconstruction. Simplified and fitted to catalogue dimensions. Approximate geometry.")
+    data = encode(v, f, n, colors, source)
+    metrics = dict(method=method, sha256=digest(data), bytes=len(data), vertex_colors=colors is not None,
+                   **counts, **comp, **spatial, **stats)
+    return data, metrics, (v, f, n, colors)

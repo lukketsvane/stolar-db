@@ -1,0 +1,328 @@
+"""Map heterogeneous museum records to attributed factual observations.
+
+Adapters deliberately skip long curatorial texts, biographies and source images.
+Dating labels, material descriptions and qualifications stay in the source language.
+"""
+
+import re
+from urllib.parse import quote
+
+from .common import clean, join, many, unique
+from .measurements import (cma_dimensions, met_dimensions, nm_dimensions,
+                           rm_dimensions, text_dimensions, va_dimensions)
+
+CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
+PDM = "https://creativecommons.org/publicdomain/mark/1.0/"
+
+
+def person(name, role="", authority=""):
+    return dict(name=clean(name), role=clean(role) or None, authority=clean(authority) or None)
+
+
+def year(text):
+    # Astronomical signed years as supplied by museums. Do not manufacture
+    # a date for an undated object from its acquisition year.
+    match = re.match(r"^(-?\d{1,4})(?:$|[.-])", clean(text))
+    return (int(match[1]) or None) if match else None
+
+
+def base(key, museum, source_id, number, title, obj, url, record, image, rights, credit):
+    return dict(id=key, museum=museum, source_id=clean(source_id), accession=clean(number),
+                title=clean(title) or clean(obj), object_type=clean(obj),
+                museum_url=clean(url), record_url=clean(record), image_url=clean(image),
+                image_rights=clean(rights), image_credit=clean(credit))
+
+
+def origin(row, label, start, end, basis, makers, places, materials, medium, *,
+           techniques=(), styles=(), keywords=(), culture="", credit="", attribution=""):
+    row.update(dating=clean(label), year_from=year(start), year_to=year(end), date_source=clean(basis),
+               makers=makers, attribution=clean(attribution) or None, places=unique(places),
+               culture=clean(culture) or None, materials=unique(materials), medium=clean(medium) or None,
+               techniques=unique(techniques), styles=unique(styles), keywords=unique(keywords),
+               credit_line=clean(credit) or None)
+
+
+def nm(obj, raw, approved):
+    info, attrs = obj["info"], obj["attrs"]
+    key = raw["Objekt-ID"]
+
+    def links(label):
+        return [x["text"] for x in attrs.get(label, {}).get("links", [])]
+
+    def attr(label):
+        return attrs.get(label, {}).get("value", "")
+
+    if attr("Inventarnr.").casefold() != key.casefold():
+        raise ValueError(key)
+    images = obj.get("images") or []
+    credit = join(images[0].get("photocredit", [])) if images else attr("Foto")
+    rec = base(key, "NM", key, attr("Inventarnr."), info.get("name"), join(links("Betegnelse")),
+               info["@id"], info["@id"], info.get("image"),
+               "https://www.nasjonalmuseet.no/samlingen/", credit or "Nasjonalmuseet")
+    people = [person(x["name"], "", x.get("sameAs")) for x in many(info.get("creator"))]
+    date = attr("Datering") or info.get("dateCreated")
+    start, end = raw["Frå år"], raw["Til år"]
+    if key == "OK-1995-0136C":
+        # The second date belongs to the fabric design.
+        start, end = 1905, None
+    origin(rec, date, start, end, "Datering · STOLAR.csv", people, links("Produksjonssted"),
+           links("Materiale"), attr("Teknikk og materiale") or info.get("material"),
+           techniques=links("Teknikk") + links("Dekorteknikk"), keywords=links("Emneord"),
+           credit=attr("Ervervelse"))
+    seat = raw["Setehøgde (cm)"] if approved["sete_ok"] == "1" else None
+    rec.update(nm_dimensions(attrs, seat))
+    return rec
+
+
+def va(obj):
+    r = obj["record"]
+    key, im = r["systemNumber"], obj.get("images", {})
+    refs = [x for x in im.get("_images_meta", []) if not x.get("sensitiveImage")]
+    image = "https://framemark.vam.ac.uk/collections/" + refs[0]["assetRef"] + "/full/!800,800/0/default.jpg" if refs else ""
+    titles = unique(v["title"] for v in r.get("titles", []))
+    rec = base(key, "VA", key, r["accessionNumber"], titles[0] if titles else "", r["objectType"],
+               f"https://collections.vam.ac.uk/item/{key}/", f"https://api.vam.ac.uk/v2/object/{key}",
+               image, "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+               (refs[0].get("copyright") if refs else "") or "Victoria and Albert Museum, London")
+    people = []
+    for field in ("artistMakerPerson", "artistMakerOrganisations", "artistMakerPeople"):
+        for p in r.get(field, []):
+            name = p.get("name") or {}
+            people.append(person(name.get("text"), p["association"]["text"], name.get("id")))
+    priority = ["made", "designed and made", "manufactured", "constructed", "assembled",
+                "designed", "released", "patented", ""]
+    dates = [x for x in r.get("productionDates", []) if x.get("date", {}).get("text") and
+             x["association"]["text"].lower() in priority]
+    dates.sort(key=lambda x: priority.index(x["association"]["text"].lower()))
+    d = dates[0]["date"] if dates else {}
+    role = dates[0]["association"]["text"] if dates else ""
+
+    def terms(field):
+        return [x["text"] for x in r.get(field, [])]
+
+    places = [p["place"]["text"] for p in r["placesOfOrigin"] if p["association"]["text"].lower()
+              not in ("restored", "acquired", "sold", "collected")]
+    origin(rec, d.get("text"), d.get("earliest"), d.get("latest"), "productionDates " + role,
+           people, places, terms("materials"), r.get("materialsAndTechniques"),
+           techniques=terms("techniques"), styles=terms("styles"),
+           keywords=terms("categories") + titles[1:], credit=r.get("creditLine"))
+    rec.update(va_dimensions(r))
+    return rec
+
+
+def notation(x):
+    terms = many(x.get("notation"))
+    for language in ("en", "nl"):
+        for item in terms:
+            if isinstance(item, dict) and item.get("@language") == language:
+                return item.get("@value", "")
+    return next((item for item in terms if isinstance(item, str)), "")
+
+
+def rm_text(rows, code=""):
+    options = [x for x in rows if not code or any(y.get("id", "").endswith(code)
+                                               for y in x.get("classified_as", []))]
+    english = [x for x in options if any(v["id"].endswith("388277") for v in x.get("language", []))]
+    return (english or options or [{}])[0].get("content", "")
+
+
+def rijks(r):
+    source_id = r["id"].rsplit("/", 1)[-1]
+    key = "RM-" + source_id
+    ids = r["identified_by"]
+    number = rm_text(ids, "312355")
+    title = rm_text([x for x in ids if x["type"] == "Name"])
+    types = unique(map(notation, r["classified_as"]))
+    subtypes = [t for t in types if t not in ("furniture", "seating furniture", "suite", "chair")]
+    obj = (subtypes or (["chair"] if "chair" in types else types) or [""])[0]
+    links, images = [], []
+    for item in r["subject_of"]:
+        for d in item.get("digitally_carried_by", []):
+            rights = [x.get("content") for x in d.get("referred_to_by", []) if x.get("content") in (PDM, CC0)]
+            for access in d.get("access_point", []):
+                url = access.get("id", "")
+                if url.startswith("https://iiif.micr.io/") and rights:
+                    images.append((url.replace("/full/max/", "/full/800,/"), rights[0]))
+                if url.startswith("https://www.rijksmuseum.nl/"):
+                    links.append(url)
+    image, rights = (images or [("", "")])[0]
+    rec = base(key, "RM", source_id, number, title, obj, (links or [r["id"]])[0],
+               r["id"], image, rights, "Rijksmuseum, Amsterdam")
+    production = r.get("produced_by") or {}
+    dates = many(production.get("timespan"))
+    start = min((t["begin_of_the_begin"] for t in dates if t.get("begin_of_the_begin")), default=None)
+    end = max((t["end_of_the_end"] for t in dates if t.get("end_of_the_end")), default=None)
+    makers, places, techniques, attribution = [], [], [], []
+    for part in production.get("part", []):
+        note = rm_text(part.get("referred_to_by", []), "435416")
+        attribution.append(note)
+        for maker in part.get("carried_out_by", []):
+            makers.append(person(notation(maker), "", maker.get("id")))
+        places.extend(map(notation, part.get("took_place_at", [])))
+        techniques.extend(map(notation, part.get("technique", [])))
+    materials = [notation(m) for m in r.get("made_of", [])]
+    origin(rec, join([rm_text(d.get("identified_by", [])) for d in dates], " / "),
+           start, end, "produced_by · timespan", makers, places, materials, join(materials),
+           techniques=techniques, keywords=types, credit=rm_text(r.get("referred_to_by", []), "026687"),
+           attribution=join(attribution, " | "))
+    rec.update(rm_dimensions(r, notation))
+    return rec
+
+
+def met(r, bulk):
+    code = str(r["objectID"])
+    key = "MET-" + code
+    if not r.get("isPublicDomain"):
+        raise ValueError(key)
+    rec = base(key, "MET", code, r["accessionNumber"], r["title"], r["objectName"], r["objectURL"],
+               "https://collectionapi.metmuseum.org/public/collection/v1/objects/" + code,
+               r.get("primaryImageSmall"), CC0, "The Metropolitan Museum of Art, New York")
+    makers = [person(p.get("name"), p.get("role"), p.get("constituentWikidata_URL")
+                     or p.get("constituentULAN_URL") or p.get("constituentID")) for p in r.get("constituents") or []]
+    if bulk["Object Number"] != r["accessionNumber"] or bulk["Is Public Domain"] != "True":
+        raise ValueError("Met accession/rights mismatch: " + code)
+    place = [r.get(k) or bulk.get(k.title()) for k in ("city", "state", "region", "country")]
+    origin(rec, r.get("objectDate"), r.get("objectBeginDate"), r.get("objectEndDate"),
+           "objectDate", makers, place, [], r.get("medium"), culture=r.get("culture") or bulk.get("Culture"),
+           styles=[r.get("period"), r.get("dynasty")], keywords=[r.get("department"), r.get("classification")],
+           credit=r.get("creditLine"), attribution=join([r.get("artistPrefix"), r.get("artistDisplayName"),
+                                                       r.get("artistSuffix")], " "))
+    rec.update(met_dimensions(r))
+    return rec
+
+
+def cleveland(r):
+    code = str(r["id"])
+    key = "CMA-" + code
+    if r.get("share_license_status") != "CC0":
+        raise ValueError(key)
+    rec = base(key, "CMA", code, r["accession_number"], r["title"], r["title"], r["url"],
+               "https://openaccess-api.clevelandart.org/api/artworks/" + code,
+               r["images"]["web"]["url"], CC0, "Cleveland Museum of Art")
+    makers = [person(p["name"], join([p["qualifier"], p["role"]], " "), p.get("id")) for p in r["creators"]]
+    origin(rec, r.get("creation_date"), r.get("creation_date_earliest"), r.get("creation_date_latest"),
+           "creation_date", makers, [], [], r.get("technique"), culture=join(many(r.get("culture"))),
+           keywords=[r["type"]], credit=r.get("creditline"))
+    rec.update(cma_dimensions(r))
+    return rec
+
+
+def date_label(text):
+    """Use the years in the published label. Preserve circa/early/late in that label."""
+    bound = re.search(r"\b(before|pre|by|after|post)[-\s]+([12]\d{3})\b", text, re.I)
+    if bound:
+        value = int(bound[2])
+        direction = bound[1].lower()
+        if direction == "by":
+            return None, value
+        if direction in {"pre", "before"}:
+            return None, value - 1
+        return value + 1, None
+    decade = re.search(r"\b([12]\d{2}0)['’]?s\b", text, re.I)
+    if decade:
+        return int(decade[1]), int(decade[1]) + 9
+    match = re.search(r"\b([12]\d{3})(?:\s*[-–—]\s*(\d{4}|\d{2}))?\b", text)
+    if match:
+        start = int(match[1])
+        end = match[2]
+        if end and len(end) == 2:
+            end = int(match[1][:2] + end)
+            if end < start:
+                end += 100
+        return start, int(end) if end else start
+    centuries = [int(x) for x in re.findall(r"\b(\d\d)(?:th|st|nd|rd)\b", text, re.I)]
+    if centuries:
+        return (min(centuries) - 1) * 100 + 1, max(centuries) * 100
+    return None, None
+
+
+def smithsonian(obj):
+    ft = obj["content"]["freetext"]
+    ds = obj["content"]["descriptiveNonRepeating"]
+    unit = ds["unit_code"].upper()
+    code = "CH" if unit == "CHNDM" else unit
+    source_id = ds["record_ID"]
+    key = code + "-" + source_id.split("_", 1)[-1]
+    media = [v for v in ds.get("online_media", {}).get("media", []) if v["type"] == "Images"
+             and v.get("usage", {}).get("access") == "CC0"
+             and v["content"].startswith("https://ids.si.edu/ids/deliveryService?id=")]
+    if not media:
+        return None
+
+    def labels(field, *names):
+        return [v["content"] for v in ft.get(field, []) if not names or v["label"].lower() in names]
+
+    if code == "CH" and "Product Design and Decorative Arts Department" not in labels("setName"):
+        return None
+    obj_type = join(labels("objectType", "object name")) or join(labels("objectType", "type"))
+    if not re.search("chair|stool|tabouret|sgabello|fauteuil|berg.re|throne", obj_type, re.I):
+        return None
+    number = (labels("identifier", "id number", "accession number", "object number") or [""])[0]
+    image = media[0]["content"] + "&max=950"
+    guid = ds["guid"].replace("http://n2t.net", "https://n2t.net")
+    link = ds.get("record_link") or "https://www.si.edu/object/" + quote(source_id)
+    rec = base(key, code, source_id, number, obj["title"], obj_type, link.replace("http://", "https://"),
+               guid, image, CC0, ds["data_source"])
+    people = [person(a["content"], a["label"]) for a in ft.get("name", []) if
+              re.search("manufacturer|designed|designer|artist|attributed|maker|made|after|producer", a["label"], re.I)]
+    dates = labels("date", "date", "date made", "date created", "date designed")
+    date = clean((dates or [""])[0])
+    materials = labels("physicalDescription", "medium", "physical description", "materials", "material")
+    place = labels("place", "made in", "place made", "place of manufacture", "designed in", "place of origin")
+    origin(rec, date, *date_label(date), "Smithsonian · freetext.date", people, place,
+           materials if code != "CH" else [], join(materials), keywords=labels("topic"),
+           credit=join(labels("creditLine")))
+    text = join(labels("physicalDescription", "measurements", "dimensions"), " | ")
+    converted = re.sub(r"(?<=\d)\s*cm\s*(?=[×x])", " ", text, flags=re.I)
+    rec.update(text_dimensions(converted, "Smithsonian · physicalDescription"))
+    rec["measurement_text"] = text or None
+    return rec
+
+
+def finna(r):
+    """Finna records after selection of a reusable image and original credit."""
+    from .measurements import finna_dimensions
+
+    raw = r["rawData"]
+    source_id = r["id"]
+    key = "FI-" + re.sub(r"[^A-Za-z0-9_.-]", "-", source_id)
+    img = r["imagesExtended"][0]
+    rights = img["rights"]
+    licence = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+               "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}.get(rights.get("copyright"))
+    if not licence:
+        return None
+    institution = join(i["value"] for i in r.get("institutions", []))
+    credit = unique(x.get("name") for x in rights.get("rightsHolders", []))
+    credit = join(credit + [institution] + r.get("collections", []), " · ")
+    title = join(r.get("title", "").split(";"), " · ")
+    rec = base(key, "FI", source_id, raw["identifier"][0], title, title.split(" · ")[0],
+               "https://www.finna.fi/Record/" + quote(source_id, safe=":"),
+               "https://api.finna.fi/v1/record?id=" + quote(source_id, safe=":"),
+               img["url"], licence, credit)
+    rec["institution"] = institution
+    dates = re.findall(r"(\d{4})-\d\d-\d\d", raw.get("creation_daterange", ""))
+    if len(dates) != 2:
+        return None
+    eras = unique(raw.get("era", []))
+    date = next((x for x in eras if x.startswith("valmistusaika")), (eras or [""])[0])
+    people = []
+    for a in raw.get("author", []):
+        name, _, role = clean(a).rpartition(", ")
+        if name and role.casefold() in {"valmistaja", "suunnittelija", "tekijä", "muotoilija"}:
+            people.append(person(name, role))
+        elif not re.search(r"kuvaaja|omistaja|lahjoittaja|käyttäjä", a, re.I):
+            people.append(person(a))
+    for name in raw.get("manufacturer_str_mv", []):
+        if not any(name == p["name"] for p in people):
+            people.append(person(name, "valmistaja"))
+    mats = unique(re.sub(r"^(?:materiaali,|(?:base )?material:)\s*", "", m, flags=re.I)
+                  for m in raw.get("material", []))
+    # Finna's geographic index also includes places of use and acquisition.
+    places = [re.sub(r"^v?almistuspaikka\s+", "", s, flags=re.I)
+              for s in raw.get("geographic", []) if re.match(r"^v?almistuspaikka\s+", s, re.I)]
+    origin(rec, date, dates[0], dates[1], "Finna · creation_daterange", people, places, mats,
+           join(mats), keywords=[kw for row in r.get("subjects", []) for kw in many(row)],
+           credit=join(r.get("collections", [])))
+    rec.update(finna_dimensions(r.get("measurements", [])))
+    return rec

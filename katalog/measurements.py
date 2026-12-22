@@ -1,0 +1,254 @@
+"""Keep object, seat, rail and weight measurements separate.
+
+Only museum measurements or explicitly accepted STOLAR catalogue measurements
+are eligible. Neither model dimensions nor model estimates can fill gaps.
+"""
+
+import math
+import re
+
+from .common import clean, join
+
+AXES = ("height", "width", "depth")
+TO_CM = {"mm": .1, "cm": 1, "m": 100, "in": 2.54, "ft": 30.48}
+NUM = r"\d+(?:[.,]\d+)?"
+TRIPLE = re.compile(
+    rf"(?<![\d.,])({NUM})\s*[x×]\s*({NUM})\s*[x×]\s*({NUM})\s*cm\b", re.I
+)
+
+
+def number(value):
+    try:
+        value = float(clean(value).replace(",", "."))
+    except ValueError:
+        return None
+    return value if 0 < value < math.inf else None
+
+
+def converted(value, unit, weight=False):
+    scale = ({"kg": 1, "g": .001, "lb": .45359237} if weight else TO_CM).get(clean(unit).lower())
+    n = number(value)
+    return round(n * scale, 3) if n and scale else None
+
+
+def finish(numbers, basis, description, seat_label="", rail_label=""):
+    """A single, explicit contract for every dimension adapter."""
+    h = numbers.get("height")
+    for key in ("seat_height", "seat_rail_height"):
+        s = numbers.get(key)
+        if s and (not h or not 15 <= s <= 90 or s >= h):
+            numbers.pop(key)
+    data = {axis + "_cm": numbers.get(axis) for axis in (*AXES, "seat_height", "seat_rail_height")}
+    data.update(
+        weight_kg=numbers.get("weight"),
+        measurement_source=basis,
+        measurement_text=clean(description) or None,
+        seat_height_label=(clean(seat_label) or None) if data["seat_height_cm"] else None,
+        seat_rail_label=(clean(rail_label) or None) if data["seat_rail_height_cm"] else None,
+    )
+    return data
+
+
+def _labelled(text):
+    # Only explicit heights, widths and depths. A diameter is not copied into two axes.
+    match = re.search(
+        rf"\bH(?:eight)?\.?\s*:?\s*({NUM})\s*cm\b[\s.,;]+"
+        rf"W(?:idth)?\.?\s*:?\s*({NUM})\s*cm\b[\s.,;]+"
+        rf"D(?:epth)?\.?\s*:?\s*({NUM})\s*cm\b", text, re.I
+    )
+    return match or TRIPLE.search(text)
+
+
+def text_dimensions(text, basis):
+    match = _labelled(clean(text))
+    dims = dict(zip(AXES, map(number, match.groups()))) if match else {}
+    return finish(dims, basis, text)
+
+
+def met_dimensions(r):
+    text = clean(r.get("dimensions"))
+    # The API's elementMeasurements sometimes stores freshly converted inches
+    # to six decimals. Use the displayed metric precision for an overall triple.
+    text_dims = text_dimensions(text, "Met · dimensions")
+    structured = []
+    for m in r.get("measurements") or []:
+        if m.get("elementName") != "Overall":
+            continue
+        values = {k: number((m.get("elementMeasurements") or {}).get(k.title())) for k in AXES}
+        if all(values.values()):
+            structured.append({k: round(v, 1) for k, v in values.items()})
+    if structured and not any(
+        all(abs(row[k] - (text_dims[k + "_cm"] or 0)) <= .12 for k in AXES)
+        for row in structured
+    ):
+        result = finish(structured[0], "Met · measurements / Overall", text)
+    else:
+        result = text_dims
+
+    # Read metric values only. Never assign unlabelled dimensions of a seat
+    # panel or an "Other" height to the seated person.
+    match = re.search(
+        rf"\b(?:H(?:eight|\.) of (?:upholstered )?seat|Height \(seat(?: height)?\)|"
+        rf"seat height(?:, confirmed)?|seat: H\.)\s*:?\s*(?:[\d /]+ in\. \()?({NUM}) cm\b\)?", text, re.I)
+    if match:
+        seat = number(match[1])
+        if seat and 15 <= seat <= 90 and seat < (result["height_cm"] or 0):
+            result.update(seat_height_cm=seat, seat_height_label=match[0])
+    return result
+
+
+def va_dimensions(r):
+    candidates = {}
+    lines = []
+    for d in r.get("dimensions") or []:
+        typ = clean(d.get("dimension")).lower()
+        if typ not in (*AXES, "weight"):
+            continue
+        part, qualifier, note = (clean(d.get(k)) for k in ("part", "qualifier", "note"))
+        label = join([part, qualifier, note], " · ")
+        desc = label.lower()
+        raw = clean(d.get("value"))
+        unit = clean(d.get("unit"))
+        value = converted(raw, unit, typ == "weight")
+        if value is None:
+            continue
+        lines.append(join([typ.title(), raw, unit, label], " "))
+        rank = 0
+        # Some "maximum across seat" widths and "top rail to front
+        # feet" depths explicitly describe the object's full envelope.
+        maximum = bool(re.search(r"\b(?:max(?:imum)?|greatest|full height|total|overall)\b", desc))
+        rail_depth = typ == "depth" and "rail" in desc and "front" in desc and "seat" not in desc
+        if typ in ("width", "depth") and (maximum or rail_depth):
+            rank = -1
+        elif "seat" in desc or "rail" in desc:
+            if typ != "height":
+                continue
+            if re.search("from seat to (?:the )?(?:back|top)|thickness|underside|including seat|of back", desc):
+                continue
+            if "rail" in desc and "topmost point of seat" not in desc:
+                typ = "seat_rail_height"
+            elif re.search(r"\b(frame|part|block|slip|cushion only|board)\b", desc):
+                continue
+            elif "seat" in desc:
+                typ = "seat_height"
+            else:
+                continue
+        elif re.search("stacked|collapsed|folded|without legs|floor to arm|without back|detached|underneath", desc):
+            continue
+        elif part and not re.match(
+            r"^(?:whole\b|overall\b|total\b|max(?:imum)?\b|chair$|each\b|approx|including upholstery|"
+            r"(?:from )?floor to top of (?:the )?back|at (?:feet|widest|knees|back feet|front|top)|"
+            r"unfolded\b|including finials|from outside of front feet|across (?:chair|arms|front|top of back)|"
+            r"front legs|width of front knees|depth at legs|from top of back to front|full height|"
+            r"fully open|greatest|over (?:arm|knees|front of upholstery)|height including nail|"
+            r"circa|with rod on second rung|front, maximum|base of feet to top)", part.lower()
+        ):
+            continue
+        elif part.lower().startswith(("max", "overall", "whole", "total")):
+            rank = -1
+        candidates.setdefault(typ, []).append((rank, value, label))
+    selected = {typ: min(entries, key=lambda x: x[0]) for typ, entries in candidates.items()}
+    values = {k: v[1] for k, v in selected.items()}
+    # For these records the overall height field has a *different* number
+    # for the seat inside a sentence in its note. Read both attributed numbers.
+    if r.get("systemNumber") in {"O118736", "O371936"}:
+        for d in r["dimensions"]:
+            match = re.search(r"Seat height: (\d+)cm", d.get("note") or "")
+            if d["dimension"] == "Height" and not d.get("part") and match:
+                values["height"] = converted(d["value"], d["unit"])
+                values["seat_height"] = number(match[1])
+                selected["seat_height"] = (0, number(match[1]), match[0])
+                rail = re.search(r"(\d+)cm to top of seat rails", d["note"])
+                if rail:
+                    values["seat_rail_height"] = number(rail[1])
+                    selected["seat_rail_height"] = (0, number(rail[1]), rail[0])
+    return finish(values, "V&A · dimensions", join(lines, " | "),
+                  selected.get("seat_height", (0, 0, ""))[2],
+                  selected.get("seat_rail_height", (0, 0, ""))[2])
+
+
+def nm_dimensions(attrs, approved_seat):
+    data = attrs.get("Mål", {})
+    text = join(data.get("items", []), " | ")
+    children = data.get("children") or {}
+    values = {}
+    for axis, key in zip(AXES, "HBD"):
+        # 'children' often describes the seat or another component. The
+        # labelled main statement describes the whole object.
+        match = re.search(rf"\b{key}\s*(?:x\s*)?({NUM})", text)
+        if match and ("cm" in text or "mm" not in text and " m" not in text):
+            values[axis] = number(match[1])
+        elif not values and (triple := TRIPLE.fullmatch(text)):
+            values = dict(zip(AXES, map(number, triple.groups())))
+            break
+    weight = (children.get("Vekt") or [""])[0]
+    match = re.fullmatch(rf"({NUM})\s*(kg|g)", clean(weight))
+    if match:
+        values["weight"] = converted(*match.groups(), weight=True)
+    if approved_seat:
+        values["seat_height"] = number(approved_seat)
+    return finish(values, "Nasjonalmuseet · Mål", join([text, weight], " | "), "STOLAR.csv · sete_ok=1")
+
+
+def rm_dimensions(r, notation):
+    values = {}
+    lines = []
+    for d in r.get("dimension", []):
+        part = join(x["content"] for x in d.get("identified_by", []))
+        kind = next((notation(x) for x in d.get("classified_as", []) if notation(x) in (*AXES, "weight")), "")
+        code = d.get("unit", {}).get("id", "").rsplit("/", 1)[-1]
+        if kind in AXES and code == "300379098":
+            unit = "cm"
+        elif kind == "weight" and code == "300379226":
+            unit = "kg"
+        else:
+            continue
+        value = converted(d.get("value"), unit, kind == "weight")
+        if value is None:
+            continue
+        lines.append(join([kind.title(), d["value"], unit, part], " "))
+        if part.lower() == "zitting" and kind == "height":
+            kind = "seat_height"
+        elif part.lower() not in ("", "geheel", "totaal", "stoel", "taboeret"):
+            continue
+        # When an unlabeled set includes both seat and total dimensions,
+        # the smaller height is not an attributed measurement of the seat.
+        values[kind] = max(values.get(kind, 0), value)
+    return finish(values, "Rijksmuseum · dimension (max per whole axis)", join(lines, " | "), "zitting")
+
+
+def cma_dimensions(r):
+    text = clean(r.get("measurements"))
+    raw = (r.get("dimensions") or {}).get("overall") or {}
+    values = {k: converted(raw.get(k), "m") for k in AXES}
+    if all(values.values()):
+        return finish(values, "CMA · dimensions / overall (m)", text)
+    return text_dimensions(text, "CMA · measurements")
+
+
+def finna_dimensions(lines):
+    """Finnish LIDO statements. Use the largest unqualified whole axis.
+
+    A second, smaller unlabelled height can be a seat or a different part.
+    Only an explicit seat label counts as a seat observation.
+    """
+    values = {}
+    seat = ""
+    axes = {"korkeus": "height", "leveys": "width", "syvyys": "depth"}
+    for item in lines:
+        text = clean(item).lower()
+        match = re.fullmatch(
+            rf"(korkeus|leveys|syvyys)(?:,\s*(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä))?"
+            rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?", text)
+        seat_match = re.fullmatch(
+            rf"(?:istuinkorkeus|istuimen korkeus|korkeus,?\s*\(?istu(?:in|inosa|imen etureuna)\)?)"
+            rf"\s*:?\s*({NUM})\s*(cm|mm|m)", text)
+        if match:
+            axis = axes[match[1]]
+            n = converted(match[2], match[3])
+            if n is not None:
+                values[axis] = max(values.get(axis, 0), n)
+        elif seat_match:
+            values["seat_height"] = converted(*seat_match.groups())
+            seat = clean(item)
+    return finish(values, "Finna · measurements (max per whole axis)", join(lines, " | "), seat)

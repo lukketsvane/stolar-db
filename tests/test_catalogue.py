@@ -1,0 +1,166 @@
+import unittest
+
+from katalog.catalogue import nm_dates, normalize, reasons, select
+from katalog.common import FACTS, by_id, clean, read_rows, safe_id
+from katalog.contact import seat_plan
+from katalog.measurements import (
+    converted, finna_dimensions, met_dimensions, nm_dimensions,
+    rm_dimensions, text_dimensions, va_dimensions,
+)
+from katalog.sources import base, date_label, origin
+
+
+def fact(key="CH-1", number=None):
+    a = base(key, "CH", key, number or "A1", "Folding chair", "Chair",
+             "https://example.org/item", "https://example.org/api", "https://example.org/photo/" + key,
+             "https://creativecommons.org/publicdomain/zero/1.0/", "Example museum")
+    a.update(text_dimensions("H. 81.0 cm, W. 41.3 cm, D. 48 cm", "Museum"))
+    origin(a, "ca. 1900", 1895, 1905, "Catalogue", [], [], [], "Beech and leather")
+    a["image_sha256"] = "a" * 64
+    return a
+
+
+class Catalogue(unittest.TestCase):
+    def test_unknowns_stay_explicit(self):
+        row = normalize(fact())
+        self.assertEqual(row["maker_status"], "unrecorded")
+        self.assertEqual(row["location_status"], "unrecorded")
+        self.assertEqual(row["type_en"], "folding chair")
+        self.assertEqual(row["material_groups"], ["wood", "leather"])
+        self.assertEqual(row["makers"], [])
+        self.assertEqual(row["date_kind"], "approximate")
+        self.assertIsNone(row["weight_kg"])
+        self.assertIsNone(row["seat_height_cm"])
+        self.assertEqual(list(reasons(row)), [])
+
+    def test_duplicate_inventory_and_image(self):
+        first, second = fact(), fact("CH-2", "a1")
+        third = fact("CH-3", "A2")
+        fourth = fact("CH-4", "A3")
+        fourth.update(image_url=first["image_url"], image_sha256="b" * 64)
+        rows, excluded = select([first, second, third, fourth], {})
+        self.assertEqual(list(rows), ["CH-1"])
+        self.assertEqual(excluded["CH-2"], ["shared_accession:CH-1"])
+        self.assertEqual(excluded["CH-3"], ["shared_image_sha256:CH-1"])
+        self.assertEqual(excluded["CH-4"], ["shared_image_url:CH-1"])
+        rows, _ = select([first, second], {"CH-1": "bad_photo"})
+        self.assertEqual(list(rows), ["CH-2"])
+
+    def test_contract_rejects_missing_measurement_and_image(self):
+        row = normalize(fact())
+        row.update(width_cm=None, depth_cm=0, image_sha256=None, object_type="chair leg")
+        self.assertTrue({"missing_width_cm", "missing_depth_cm", "missing_source_image", "outside_scope"}
+                        <= set(reasons(row)))
+        row.update(object_type="Adjustable chair")
+        self.assertNotIn("outside_scope", reasons(row))
+
+    def test_identity_and_display(self):
+        self.assertEqual(clean("  Ba\u030a\t &amp;   son "), "Bå & son")
+        for value in ("../test", "/item", "test\n", "left/right", "", "A..B", "x" * 102):
+            with self.assertRaises(ValueError):
+                safe_id(value)
+        with self.assertRaises(ValueError):
+            by_id([fact(), fact()])
+        with self.assertRaises(ValueError):
+            select([fact(), fact()], {})
+
+    def test_dating(self):
+        self.assertEqual(nm_dates("Første halvdel av 1800-tallet"), (1800, 1849))
+        self.assertEqual(nm_dates("1980- eller 1990-tallet"), (1980, 1999))
+        self.assertEqual(nm_dates("før 1907"), (None, 1906))
+        self.assertEqual(date_label("ca. 1790–03"), (1790, 1803))
+        self.assertEqual(date_label("1890s"), (1890, 1899))
+        self.assertEqual(date_label("before 1865"), (None, 1864))
+        self.assertEqual(date_label("after 1910"), (1911, None))
+        self.assertEqual(date_label("late 17th–early 18th century"), (1601, 1800))
+        self.assertEqual(date_label("1930"), (1930, 1930))
+        self.assertEqual(date_label("undated"), (None, None))
+
+    def test_archive_accessions(self):
+        rows = by_id(read_rows(FACTS / "met-history.jsonl"))
+        self.assertEqual(len(rows), 949)
+        self.assertEqual(len({x["accession"] for x in rows.values()}), len(rows))
+        self.assertEqual(rows["MET-208"]["accession"], "1975.310")
+        self.assertEqual(rows["MET-230982"]["accession"], "02.15")
+        for key, row in rows.items():
+            self.assertTrue(row["museum_url"].endswith("/" + key[4:]))
+            self.assertTrue(row["snapshot_path"].split("/")[-1].startswith(key[4:] + " "))
+            if row["image_url"]:
+                self.assertTrue(row["is_public_domain"])
+                self.assertTrue(row["image_url"].startswith("https://images.metmuseum.org/"))
+
+
+class Dimensions(unittest.TestCase):
+    def test_units(self):
+        self.assertEqual(converted("15,8", "in"), 40.132)
+        self.assertEqual(converted("925", "mm"), 92.5)
+        self.assertEqual(converted("1500", "g", weight=True), 1.5)
+        for number, unit in [("1", "kg"), (0, "cm"), ("5-6", "mm"), ("nan", "m"), (None, "cm")]:
+            self.assertIsNone(converted(number, unit))
+
+    def test_seat_rail_is_not_the_seat(self):
+        obj = {"dimensions": [
+            {"dimension": "Height", "value": "43", "unit": "cm", "part": "top of seat rail"},
+            {"dimension": "Height", "value": "99", "unit": "cm", "part": "overall"},
+            {"dimension": "Width", "value": "51", "unit": "cm"},
+            {"dimension": "Depth", "value": "53", "unit": "cm"},
+        ]}
+        row = va_dimensions(obj)
+        self.assertEqual(row["height_cm"], 99)
+        self.assertEqual(row["seat_rail_height_cm"], 43)
+        self.assertIsNone(row["seat_height_cm"])
+        obj["dimensions"].append({"dimension": "Height", "value": "46", "unit": "cm", "part": "of seat"})
+        self.assertEqual(va_dimensions(obj)["seat_height_cm"], 46)
+        obj["dimensions"].append({"dimension": "Height", "value": "65", "unit": "cm", "part": "floor to arm"})
+        self.assertEqual(va_dimensions(obj)["height_cm"], 99)
+
+    def test_va_height_with_a_different_number_in_note(self):
+        rec = {"systemNumber": "O118736", "dimensions": [
+            {"dimension": "Height", "unit": "cm", "value": "104", "note": "Seat height: 39cm"}]}
+        self.assertEqual(va_dimensions(rec)["height_cm"], 104)
+        self.assertEqual(va_dimensions(rec)["seat_height_cm"], 39)
+
+    def test_nm_main_statement(self):
+        attr = {"Mål": {"items": ["H 108 x B 73 x D 127 cm"], "children": {"Høyde": ["40 cm"]}}}
+        dims = nm_dimensions(attr, None)
+        self.assertEqual((dims["height_cm"], dims["width_cm"], dims["depth_cm"]), (108, 73, 127))
+        self.assertIsNone(dims["seat_height_cm"])
+        self.assertIsNone(nm_dimensions(attr, "108")["seat_height_cm"])
+
+    def test_unlabelled_smaller_number_is_not_seat_height(self):
+        values = finna_dimensions(["korkeus: 42 cm", "korkeus: 91 cm", "leveys: 41,5 cm", "syvyys: 50 cm"])
+        self.assertEqual(values["height_cm"], 91)
+        self.assertIsNone(values["seat_height_cm"])
+        self.assertEqual(finna_dimensions(["korkeus: 91 cm", "korkeus, istuin: 39 cm"])["seat_height_cm"], 39)
+        data = {"dimension": [{"classified_as": ["height"], "unit": {"id": "aat/300379098"}, "value": n}
+                              for n in (97, 45)]}
+        self.assertEqual(rm_dimensions(data, str)["height_cm"], 97)
+        self.assertIsNone(rm_dimensions(data, str)["seat_height_cm"])
+
+    def test_met_seat_and_metric_triple(self):
+        text = "Overall (92.9 × 44.8 × 47.6 cm) Other: H. of seat: 18 in. (45.7 cm)"
+        d = met_dimensions({"dimensions": text})
+        self.assertEqual(d["seat_height_cm"], 45.7)
+        self.assertIn(d["seat_height_label"], text)
+        self.assertEqual(d["width_cm"], 44.8)
+        self.assertIsNone(met_dimensions({"dimensions": text.replace("H. of seat", "Other")})["seat_height_cm"])
+
+    def test_part_positions_and_conflicts(self):
+        r = dict(museum="VA", depth_cm=49.2, width_cm=50.0,
+                 measurement_text="Width 46 cm at front of seat | Width 40 cm at back of seat | "
+                                  "Depth 39 cm of seat | Width 55 cm front seat rail")
+        p = seat_plan(r)
+        self.assertEqual((p["seat_front_width_cm"], p["seat_back_width_cm"]), (46, 40))
+        self.assertEqual(p["seat_depth_cm"], 39)
+        self.assertIsNone(p["seat_width_cm"])
+        r["measurement_text"] += " | Depth 47 cm of seat | Width 82 cm of seat"
+        p = seat_plan(r)
+        self.assertIsNone(p["seat_depth_cm"])
+        self.assertIsNone(p["seat_width_cm"])
+        r.update(museum="FI", measurement_text="leveys, istuin takaa: 38 cm | syvyys, istuin: 38 cm")
+        self.assertEqual(seat_plan(r)["seat_back_width_cm"], 38)
+        self.assertEqual(seat_plan(r)["seat_depth_cm"], 38)
+
+
+if __name__ == "__main__":
+    unittest.main()
