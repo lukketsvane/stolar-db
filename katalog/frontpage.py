@@ -45,6 +45,7 @@ Pakk ut heile galleriet og opne `index.html` i nettlesaren. Du kan søkje på na
 | Undersøkje ein stol i Python | [Opne i Colab]({COLAB}{EXPLORE}) · [Last ned for Jupyter](STOLAR/v2/{EXPLORE}) |
 | Søkje og analysere lokalt | [SQLite med fritekstsøk · {db_size}]({DOWNLOAD}stolar.sqlite) |
 | Opne tabellen i eit rekneark | [CSV og dei andre tabellformata]({DOWNLOAD}catalogue.zip) |
+| Samanlikne oppriss av stolane | [Tre vinklar per modell](katalog/CLIENT.md#compare-models-from-three-angles) · [Vis i Colab]({COLAB}{EXPLORE}) |
 | Lese heile postar i kode | [Parquet]({RAW}catalogue.parquet) · [JSONL]({RAW}catalogue.jsonl) · [JSON Schema](STOLAR/v2/schema.json) |
 | Byggje ei nettvising | [JSON-indeks med lenkjer til komprimerte modellar]({RAW}api.json) |
 | Hente dei fullstendige 3D-modellane | [GLB-filer etter museum](STOLAR/v2/README.md#fullstendige-3d-modellar-etter-kjelde) · [Vel etter ID](katalog/CLIENT.md) |

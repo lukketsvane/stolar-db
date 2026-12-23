@@ -120,6 +120,14 @@ def validate_glbs(folder, rows):
             raise ValueError("Unexpected Khronos report: " + r["id"])
 
 
+def write_elevations(folder, rows, library):
+    from . import elevations
+
+    path = folder / card.ELEVATIONS
+    hashes = elevations.write(folder, rows, path, library)
+    elevations.check(path, rows, hashes)
+
+
 def stage(cache, folder, *, pilot=False):
     """Write a new stage. Never merge assets from two versions of a release."""
     if folder.exists():
@@ -148,6 +156,8 @@ def stage(cache, folder, *, pilot=False):
     write_json(folder / "stats.json", stats)
     write_tables(folder, rows)
     check_tables(folder, rows)
+    print("Rendering and checking three elevations per object", flush=True)
+    write_elevations(folder, rows, cache / "raster.so")
     example = next((r for r in rows if r["id"] == "NMK.2005.0638"), rows[0])
     (folder / "README.md").write_text(card.render(stats, example, pilot=pilot, rows=rows), encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("TERMS.md"), folder / "TERMS.md")

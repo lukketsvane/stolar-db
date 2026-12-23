@@ -406,6 +406,46 @@ class Assets(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify(self.row, metrics, self.blob, image[:-2])
 
+    @unittest.skipUnless(found("pyarrow") and shutil.which("g++"), "PyArrow and C++17 required")
+    def test_elevations_keep_model_identity_and_shared_scale(self):
+        from io import BytesIO
+        import numpy as np
+        import pyarrow.parquet as pq
+        from PIL import Image
+        from katalog import elevations
+        from katalog.common import digest
+        from katalog.preview import renderer
+        from test_database import sample
+
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            lib = folder / "raster.so"
+            subprocess.run(["g++", "-fPIC", "-std=c++17", "-shared", "-O2", str(ROOT / "katalog/raster.cpp"),
+                            "-o", str(lib)], check=True)
+            with self.assertRaisesRegex(ValueError, "shared scale"):
+                renderer(lib)(self.arrays, span=.001)
+            row = sample(self.row["id"], "A", "001")
+            row.update(model_path="object.glb", model_sha256=digest(self.blob))
+            (folder / row["model_path"]).write_bytes(self.blob)
+            path = folder / "views" / "train.parquet"
+            hashes = elevations.write(folder, [row], path, lib)
+            elevations.check(path, [row], hashes)
+            table = pq.read_table(path)
+            self.assertIn(b'"_type":"Image"', table.schema.metadata[b"huggingface"])
+            value, = table.to_pylist()
+            self.assertEqual(value["views_sha256"], digest(value["views"]["bytes"]))
+            with Image.open(BytesIO(value["views"]["bytes"])) as im:
+                self.assertEqual(im.size, (3 * elevations.SIZE, elevations.SIZE))
+                mask = np.asarray(im).min(axis=2) < 205
+                heights = [np.ptp(np.where(panel)[0]) for panel in np.hsplit(mask, 3)]
+                self.assertLessEqual(np.ptp(heights), 2)
+            with self.assertRaisesRegex(ValueError, "Mismatched elevation"):
+                elevations.check(path, [dict(row, title="Other")], hashes)
+            with self.assertRaisesRegex(ValueError, "Mismatched elevation"):
+                elevations.check(path, [row], {row["id"]: "0" * 64})
+            with self.assertRaisesRegex(ValueError, "Changed model"):
+                elevations.write(folder, [dict(row, model_sha256="0" * 64)], folder / "other.parquet", lib)
+
     def test_image_fingerprint(self):
         import io
         from PIL import Image

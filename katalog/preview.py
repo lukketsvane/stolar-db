@@ -12,7 +12,7 @@ def renderer(lib):
     raster.argtypes = [ct.c_int, ct.c_int, ct.c_void_p, ct.c_void_p, ct.c_void_p, ct.c_void_p]
     raster.restype = None
 
-    def render(arrays, yaw=32, pitch=12, size=384):
+    def render(arrays, yaw=32, pitch=12, size=384, *, span=None):
         v, f, n, rgb = arrays
         if not 32 <= size <= 2048 or not len(v) or f.min() < 0 or f.max() >= len(v):
             raise ValueError("Invalid canvas or triangle indices")
@@ -23,7 +23,10 @@ def renderer(lib):
         pos = v @ transform
         pos -= (pos.min(axis=0) + pos.max(axis=0)) / 2
         canvas = 2 * size
-        pos *= .90 * canvas / max(np.ptp(pos[:, :2], axis=0))
+        extent = max(np.ptp(pos[:, :2], axis=0))
+        if span is not None and (not np.isfinite(span) or span <= 0 or span + 1e-7 < extent):
+            raise ValueError("Projection exceeds the shared scale")
+        pos *= .90 * canvas / (extent if span is None else span)
         pos[:, 1] *= -1
         pos[:, :2] += canvas / 2
         normals = n @ transform

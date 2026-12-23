@@ -175,7 +175,7 @@ python -m katalog.lod "$W" --input "$W/selected.jsonl"
 python -m katalog.distribute "$W" "$W/utgaave" "$W/nettdata" "$W/arkiv"
 ```
 
-`katalog.release` køyrer glTF-kontrollen frå Khronos og samanliknar alle felt i JSONL, CSV, SQLite og Parquet. `katalog.publish` utan ekstra val kontrollerer filene lokalt. Sjå [rettleiinga for publisering](CLIENT.md#optional-publication-to-hugging-face) for opplasting til Hugging Face.
+`katalog.release` køyrer glTF-kontrollen frå Khronos og samanliknar alle felt i JSONL, CSV, SQLite og Parquet. Frå kvar GLB lagar vi òg eit bilete med tre oppriss i same målestokk. Vi les tilbake kvart bilete frå den ekstra Parquet-fila i `views/` og sjekkar koplinga til modellen. `katalog.publish` utan ekstra val kontrollerer filene lokalt. Sjå [rettleiinga for publisering](CLIENT.md#optional-publication-to-hugging-face) for opplasting til Hugging Face.
 
 `katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub Releases. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
 

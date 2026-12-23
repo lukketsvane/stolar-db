@@ -14,9 +14,10 @@ from pathlib import Path
 MINIMUM = 3001
 MARKER = "stolar-release.json"
 MANIFEST = "SHA256SUMS"
+ELEVATIONS = "views/train-00000-of-00001.parquet"
 ROOT_FILES = {
     "README.md", "TERMS.md", "FIELDS.md", "schema.json", "stats.json", "catalogue.jsonl",
-    "STOLAR.csv", "stolar.sqlite", "validator.jsonl", "data/train-00000-of-00001.parquet",
+    "STOLAR.csv", "stolar.sqlite", "validator.jsonl", "data/train-00000-of-00001.parquet", ELEVATIONS,
 }
 LFS_RULES = b"".join(
     ("*." + ext + " filter=lfs diff=lfs merge=lfs -text\n").encode()

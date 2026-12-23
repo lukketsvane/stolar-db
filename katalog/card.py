@@ -5,6 +5,7 @@ import re
 from urllib.parse import quote
 
 from .common import MUSEUMS
+from .publish import ELEVATIONS
 from .schema import RELEASE, REPOSITORY, TAG, VERSION
 
 PARQUET = "data/train-00000-of-00001.parquet"
@@ -89,9 +90,14 @@ tags:
 - synthetic
 configs:
 - config_name: default
+  default: true
   data_files:
   - split: train
     path: {PARQUET}
+- config_name: elevations
+  data_files:
+  - split: train
+    path: {ELEVATIONS}
 ---
 
 # {title}
@@ -102,11 +108,12 @@ configs:
 {gallery(rows)}
 ## Explore the data
 
-The single `train` split is the whole catalogue. It has no predefined training or evaluation subsets. The [GitHub release]({RELEASE}) provides archive downloads. The [source repository]({REPOSITORY}/tree/{TAG}) includes the processing code, review decisions and a web viewer.
+Both configurations cover the same {n:,} objects in the same order. Join them by `id` and count each object once. Each has a single `train` split with no predefined training or evaluation subsets. The [GitHub release]({RELEASE}) provides archive downloads. The [source repository]({REPOSITORY}/tree/{TAG}) includes the processing code, review decisions and a web viewer.
 
 | File | Contents |
 |---|---|
 | `{PARQUET}` | Typed records with lists and structured creator, origin and date fields |
+| `{ELEVATIONS}` | Three orthographic views per model in one embedded WebP, with dimensions, attribution and the model checksum |
 | `catalogue.jsonl` | One complete UTF-8 JSON object per line |
 | `STOLAR.csv` | Same fields with arrays encoded as JSON and blank scalar values for nulls |
 | `stolar.sqlite` | Local database with full-text search, child tables, indexes and reporting views |
@@ -129,6 +136,22 @@ from datasets import load_dataset
 chairs = load_dataset(os.environ["STOLAR_REPO"], split="train")
 print(len(chairs), chairs[0]["id"], chairs[0]["title"], chairs[0]["museum_url"])
 ```
+
+### Compare three views of a model
+
+The `elevations` configuration includes a 672 × 224 px image of each mesh. The squares show the model along +Z, +X and −Z, usually front, side and back. They share one scale within each image. Use the catalogue dimensions to compare sizes across objects. All surfaces have the same neutral finish so the outline is easy to see. The images show the reconstructed geometry, including any gaps or simplifications. They contain no museum photography.
+
+```python
+import os
+from datasets import load_dataset
+
+views = load_dataset(os.environ["STOLAR_REPO"], "elevations", split="train")
+item = views[0]
+print(item["id"], item["title"], item["model_path"])
+item["views"].save("three-views.png")
+```
+
+Install Pillow for image decoding. You can also use `datasets.Image(decode=False)` to access the original WebP bytes and check them against `views_sha256`. For a match to the catalogue, compare both `id` and `model_sha256`.
 
 ### Fetch a single chair
 

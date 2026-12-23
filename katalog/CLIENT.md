@@ -57,6 +57,26 @@ The verifier checks the manifest, identities, GLB validation reports and hashes.
 
 The [v1 lookup table](https://github.com/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/v1-crosswalk.csv) also comes with the offline gallery. Search `id` for the earlier `Objekt-ID`. Rows marked `included` use that same ID in the new catalogue. Other rows list the reasons for exclusion. A reference to a shared photograph does not establish that two objects are identical. Use `legacy_page_url` to read the original record at its archived revision.
 
+## Compare models from three angles
+
+The catalogue archive includes `views/train-00000-of-00001.parquet`. Each row pairs the object ID and model checksum with a 672 × 224 px WebP. The three squares show the mesh from +Z, +X and −Z at the same scale within a row. A uniform finish makes the outline visible. These views share IDs with the complete catalogue. They include the same model approximations.
+
+With PyArrow installed, you can extract the first image from a metadata download.
+
+```python
+import hashlib
+from pathlib import Path
+import pyarrow.parquet as pq
+
+path = Path("chairs/views/train-00000-of-00001.parquet")
+with pq.ParquetFile(path) as table:
+    row = next(table.iter_batches(batch_size=1)).to_pylist()[0]
+image = row["views"]["bytes"]
+assert hashlib.sha256(image).hexdigest() == row["views_sha256"]
+Path("three-views.webp").write_bytes(image)
+print(row["id"], row["title"], row["model_path"])
+```
+
 ## Optional publication to Hugging Face
 
 The maintainer can [open the publisher in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Publish.ipynb). It downloads the release from GitHub, checks the files and displays the reuse terms. Upload is off by default. Choose `stage` or `public` in the final cell and use the hidden prompt. Never paste a token into the notebook.

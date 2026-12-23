@@ -76,6 +76,8 @@ Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og dju
 | [Alle førehandsvisingar]({DOWNLOAD}previews.zip) | Eitt WebP-bilete av kvar modell. |
 | [Kopling til første utgåve](v1-crosswalk.csv) | Alle dei 2 048 eldre ID-ane med status og grunngjeving for eventuelle utelatingar. |
 
+I `catalogue.zip` ligg òg `views/train-00000-of-00001.parquet`. Kvar rad har eit bilete med tre oppriss av éin modell, frå framsida, sida og baksida. Alle tre brukar same målestokk. [Sjå korleis du hentar ut bileta](../../katalog/CLIENT.md#compare-models-from-three-angles), eller samanlikn dei i [Colab]({COLAB}{EXPLORE}).
+
 Vi skil mellom totalhøgd, setehøgd og høgd til setesargen. Når eit sete har eit eige mål, kan du lese målepunktet i feltet med endinga `_label`. Uoppgjevne mål står tomme. Dei er aldri rekna ut frå modellen.
 
 ## Les katalogen med Hugging Face Datasets

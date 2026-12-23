@@ -101,6 +101,44 @@ def explore(example):
         for match in matches:
             print(*match, sep=" · ")
     ''', code=True)
+    yield cell("angles", '''
+        ## Compare silhouettes
+
+        With PyArrow installed, the next cell shows the selected chair and its closest shapes.
+        The three views use the same scale within each row. Check the measurements to compare
+        sizes between rows. The neutral finish lets you compare form across different materials.
+        The images come from the catalogue download, so there is no need to fetch more models.
+    ''')
+    yield cell("elevations", '''
+        from html import escape
+
+        try:
+            import pyarrow.parquet as pq
+        except ImportError:
+            print("Install pyarrow and run this cell again to see the three views.")
+        else:
+            keys = [chair_id, *(row[0] for row in matches)]
+            table = pq.read_table(chairs / "views/train-00000-of-00001.parquet",
+                                  columns=["id", "views", "views_sha256", "model_sha256"],
+                                  filters=[("id", "in", keys)])
+            angles = {r["id"]: r for r in table.to_pylist()}
+            cards = []
+            for key in keys:
+                record = catalogue[key]
+                entry = angles[key]
+                blob = entry["views"]["bytes"]
+                if (entry["model_sha256"] != record["model_sha256"]
+                        or hashlib.sha256(blob).hexdigest() != entry["views_sha256"]):
+                    raise ValueError("Mismatched views for " + key)
+                label = escape(f'{key} · {record["title"]} · {record["institution"]}')
+                size = " × ".join(str(record[k + "_cm"]) for k in ("height", "width", "depth"))
+                source = base64.b64encode(blob).decode("ascii")
+                cards.append(f'<figure style="max-width:672px;margin:0 0 24px">'
+                             f'<figcaption><b>{label}</b><br>H × W × D in cm &nbsp; {size}</figcaption>'
+                             f'<img src="data:image/webp;base64,{source}" width="672" '
+                             'style="width:100%;height:auto" alt="Front, side and back projections"></figure>')
+            display(HTML("".join(cards)))
+    ''', code=True)
     yield cell("more", '''
         # Remove the leading # from one line to download more files into the same folder.
         # fetch("--id", *(row[0] for row in matches))
