@@ -35,6 +35,35 @@ class Assets(unittest.TestCase):
         cls.blob, cls.metrics, cls.arrays = process(mesh.export(file_type="glb"), cls.row, "TripoSR", target=4000)
         cls.inspected = inspect(cls.blob, cls.row)
 
+    def test_reviewed_yaw_matches_sides_before_fitting_dimensions(self):
+        import numpy as np
+        from itertools import product
+        from katalog.geometry import fit, rotate_y
+
+        row = dict(width_cm=48, height_cm=57, depth_cm=28)
+        corners = np.array(list(product((-.24, .24), (0, .57), (-.14, .14))))
+        native = rotate_y(corners, 154)
+        fitted, stats = fit(native, row, keep_up=True, yaw_deg=-154)
+        np.testing.assert_allclose(fitted, corners, atol=1e-10)
+        self.assertEqual(stats["yaw_deg"], -154)
+        self.assertEqual(stats["scale_ratio"], 1)
+        for angle in (-181, 181, 3.5, True, "10"):
+            with self.assertRaisesRegex(ValueError, "yaw"):
+                fit(native, row, keep_up=True, yaw_deg=angle)
+        with self.assertRaisesRegex(ValueError, "reverse"):
+            fit(native, row, keep_up=True, yaw_deg=0, reverse=True)
+
+    def test_process_records_explicit_front_and_rescores_fit(self):
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+
+        correction = dict(yaw_deg=0, reason="Orient the front edge")
+        data, stats, _ = process(self.blob, self.row, "TripoSR", correction=correction)
+        self.assertEqual(stats["yaw_deg"], 0)
+        self.assertGreaterEqual(stats["symmetry_residual"], 0)
+        self.assertGreaterEqual(stats["back_offset"], 0)
+        inspect(data, {**self.row, "geometry_note": correction["reason"]})
+
     def test_embedded_replacement_matches_catalogue(self):
         from katalog.common import digest
         from katalog.geometry import process

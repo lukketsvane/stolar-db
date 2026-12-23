@@ -234,8 +234,10 @@ def rotate_y(v, degrees):
     return v @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
 
-def alignment(v, target):
-    """Estimate yaw from bilateral symmetry, the high back and overall proportions."""
+def alignment(v, target, *, yaw_deg=None):
+    """Estimate yaw or score a reviewed direction in the same coordinate system."""
+    if yaw_deg is not None and (type(yaw_deg) is not int or abs(yaw_deg) > 180):
+        raise ValueError("Reviewed yaw must be a whole number from -180 to 180 degrees")
     # Compute reflection error in original space to reuse one tree across angles.
     span = np.ptp(v, axis=0)
     pts = (v - v.min(axis=0) - span / 2) / span.max()
@@ -263,18 +265,25 @@ def alignment(v, target):
         score = sym + .045 * scale_error - .021 * back
         return score, yaw, sym, offset, back
 
-    best = min(evaluate(a) for a in range(-90, 90, 6))
-    best = min(best, *(evaluate(a) for a in range(best[1] - 4, best[1] + 5)))
-    _, yaw, residual, offset, back = best
-    if offset > 0:
-        yaw += 180
-    if yaw > 180:
-        yaw -= 360
+    if yaw_deg is None:
+        best = min(evaluate(a) for a in range(-90, 90, 6))
+        best = min(best, *(evaluate(a) for a in range(best[1] - 4, best[1] + 5)))
+        _, yaw, residual, offset, back = best
+        if offset > 0:
+            yaw += 180
+        if yaw > 180:
+            yaw -= 360
+    else:
+        # A symmetric stool can face a diagonal. Lock the reviewed front
+        # before fitting its three dimensions, including the sign of the axis.
+        _, yaw, residual, _, back = evaluate(yaw_deg)
     return yaw, round(float(residual), 5), round(float(back), 4)
 
 
-def fit(v, row, rotation=None, *, keep_up=False, reverse=False):
+def fit(v, row, rotation=None, *, keep_up=False, reverse=False, yaw_deg=None):
     """Y up, centre of floor at the origin, calibrated to the museum's W/H/D."""
+    if yaw_deg is not None and reverse:
+        raise ValueError("Cannot reverse a reviewed yaw")
     target = np.array([row[k + "_cm"] for k in ("width", "height", "depth")], dtype=float) / 100
     if not np.isfinite(target).all() or min(target) <= 0 or min(np.ptp(v, axis=0)) <= 0:
         raise ValueError("Missing physical or mesh dimensions")
@@ -282,7 +291,7 @@ def fit(v, row, rotation=None, *, keep_up=False, reverse=False):
         from scipy.spatial.transform import Rotation
         v = Rotation.from_euler("xyz", rotation, degrees=True).apply(v)
     v, up, support = (v, [0., 1., 0.], 0.) if keep_up else level(v)
-    yaw, symmetry, back = alignment(v, target)
+    yaw, symmetry, back = alignment(v, target, yaw_deg=yaw_deg)
     if reverse:
         yaw = yaw + 180 if yaw <= 0 else yaw - 180
     aligned = rotate_y(v, yaw)
@@ -466,7 +475,7 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "fragment_box_m",
+    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
                       "detail", "shells", "reason"}:
         raise ValueError("Unsupported geometry correction")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
@@ -480,7 +489,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
             raise ValueError("Unknown level of detail")
     v, f, colors, comp = reduce_mesh(v, f, colors, target=target, main_only=edit.get("main_only", False))
     v, f, colors = repair(v, f, colors)
-    options = {"keep_up": edit.get("keep_up", False), "reverse": edit.get("reverse", False)}
+    options = {"keep_up": edit.get("keep_up", False), "reverse": edit.get("reverse", False),
+               "yaw_deg": edit.get("yaw_deg")}
     if "fragment_box_m" in edit:
         fitted, _ = fit(v, row, rotation, **options)
         keep, f, cleaned = isolate_fragment(fitted, f, edit["fragment_box_m"])
