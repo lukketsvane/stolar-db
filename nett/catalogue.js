@@ -60,6 +60,8 @@
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
     cited: ['Med litteraturtilvisingar', 'With references'],
+    useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
+    exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
     more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
     collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
     name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
@@ -888,14 +890,23 @@
       'subject of':'Omhandla', 'used by':'Brukt av',
     };
     const grouped = new Map();
-    for (const item of row.associated_entities) {
+    for (const item of row.associated_entities || []) {
       const role = item.role === 'käyttö' ? t('Bruksstad','Place used') :
         t(roles[item.role.toLowerCase()] || item.role, item.role);
       if (!grouped.has(role)) grouped.set(role, []);
       const label = item.authority ? item.name + ' (' + item.authority + ')' : item.name;
       grouped.get(role).push(label);
     }
-    return details(t('Historie og tilknyting','History and associations'), facts(grouped));
+    const events = (row.history_events || []).map(event => {
+      if (event.kind === 'use') {
+        return [t('Brukstid','Period of use'), event.date_label.replace(/^käyttöaika /i, '')];
+      }
+      let when = event.date_label;
+      if (event.date_kind === 'opening') when = t('Opna ','Opened ') + event.start_date;
+      if (event.date_kind === 'dates') when = event.start_date + ' – ' + event.end_date;
+      return [t('Utstilling','Exhibition'), [event.title, when].filter(Boolean).join(' · ')];
+    });
+    return details(t('Historie og tilknyting','History and associations'), facts([...events, ...grouped]));
   }
   function bibliography(row) {
     const list = el('ol','bibliography');
@@ -1041,7 +1052,7 @@
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
-    if (row.associated_entities?.length) infoSide.append(historyDetails(row));
+    if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
     if (row.bibliography?.length) infoSide.append(bibliography(row));

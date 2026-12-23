@@ -14,6 +14,8 @@ RELATIONS = {
     "places": ("place_relations", ("name", "role", "authority", "qualifier")),
     "material_ids": ("material_authorities", ("name", "authority")),
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
+    "history_events": ("history_events", ("kind", "title", "source", "source_id", "date_label", "date_kind",
+                                          "year_from", "year_to", "start_date", "end_date")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
     "bibliography": ("bibliography", ("citation", "locator", "url", "authority")),
@@ -106,6 +108,8 @@ def create(db):
     for field in ("aat_id", "wikidata_id", "language"):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
+    db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
+    db.execute("CREATE INDEX exhibition_ids ON history_events(source, source_id) WHERE source_id IS NOT NULL")
     db.execute("CREATE INDEX search_terms_label_nn ON search_terms(label_nn COLLATE NOCASE)")
     db.execute("CREATE UNIQUE INDEX search_terms_object ON search_terms(kind, label_en, chair_id)")
     for table in TERMS:
@@ -173,6 +177,7 @@ def search_values(row):
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
               *(item["relation"] for item in row["related_objects"]),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
+              *(item[f] for item in row["history_events"] for f in ("kind", "title", "source", "date_label")),
               *(item[f] for item in row["bibliography"] for f in ("citation", "locator", "authority")),
               *(item["label"] for item in row["term_links"])], " "),
     )

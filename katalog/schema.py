@@ -1,5 +1,6 @@
 """A single, documented type contract for JSONL, Parquet, CSV and SQLite."""
 
+from . import history
 from .catalogue import MATERIALS, TYPES
 
 VERSION = "2.0.0"
@@ -98,6 +99,21 @@ COLUMNS = {
                                              kind=choice("Kind of association.", ("agent", "place", "event", "culture")),
                                              role=string("Source relationship. Finnish käyttö denotes use."),
                                              authority=string("Museum-local authority ID.", optional=True)))),
+    "history_events": array("Documented periods of use and exhibitions, separate from object dating.",
+                            record(dict(
+                                kind=choice("Use of the object or a public exhibition.", ["use", "exhibition"]),
+                                title=string("Exhibition title from the source.", optional=True),
+                                source=choice("Catalogue event or field.", history.SOURCES),
+                                source_id=string("Exhibition ID scoped to the source.", optional=True, pattern=r"^\d+$"),
+                                date_label=string("Original display date or the museum opening date.", optional=True),
+                                date_kind=choice("The type of date. Text retains an uncertain or complex period "
+                                                 "without inferring year bounds.", history.KINDS),
+                                year_from=year("Stated first year, year of use or year of opening."),
+                                year_to=year("Stated final year or year of use. An opening alone supplies no end."),
+                                start_date=string("Exact start or opening day, ISO 8601.", optional=True,
+                                                  pattern=r"^\d{4}-\d{2}-\d{2}$"),
+                                end_date=string("Exact last day, ISO 8601.", optional=True,
+                                                pattern=r"^\d{4}-\d{2}-\d{2}$")))),
     "bibliography": array("Short references supplied by the museum. One entry per recorded citation.",
                           record(dict(citation=string("Reference in plain text."),
                                       locator=string("Page, figure, lot or other source detail.", optional=True),

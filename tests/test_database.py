@@ -3,7 +3,7 @@
 import sqlite3
 import unittest
 
-from katalog import database
+from katalog import database, history
 from katalog.catalogue import normalize
 from katalog.schema import COLUMNS, types
 from test_catalogue import fact
@@ -66,6 +66,21 @@ class Database(unittest.TestCase):
             self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH ?", (term,)).fetchall(),
                              [("CH-3",)])
         self.assertEqual(self.db.execute("SELECT * FROM places WHERE name='Tammisaari'").fetchall(), [])
+
+    def test_search_history_independently_of_production(self):
+        chair = sample("FI-3", "R3", "ACC 03")
+        chair["history_events"] = [
+            history.event(history.USE, None, "käyttöaika 1951-1965"),
+            history.event(history.SHOW, "Käsityö", "23.4.2021 29.5.2022"),
+        ]
+        database.insert(self.db, [chair])
+        database.verify(self.db, self.rows + [chair])
+        self.assertEqual(self.db.execute(
+            "SELECT kind,year_from,year_to FROM history_events ORDER BY position"
+        ).fetchall(), [("use", 1951, 1965), ("exhibition", 2021, 2022)])
+        self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Käsityö'").fetchall(),
+                         [("FI-3",)])
+        self.assertEqual(self.db.execute("SELECT * FROM dating_events WHERE chair_id = 'FI-3'").fetchall(), [])
 
     def test_maker_directory_is_normalized_and_searchable(self):
         first, second = sample("VA-4", "R4", "ACC 04"), sample("VA-5", "R5", "ACC 05")

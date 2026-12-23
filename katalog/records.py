@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import context, vocabulary
+from . import context, history, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
@@ -52,6 +52,7 @@ def check_row(row, *, parts=None):
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
     vocabulary.validate(row)
     context.validate(row)
+    history.validate(row)
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
     for link in row["related_objects"]:
@@ -114,10 +115,16 @@ def validate(rows):
     if not rows:
         raise ValueError("The catalogue is empty")
     seen, groups, profiles = {}, defaultdict(list), {}
+    exhibitions = {}
     parts = component_reviews()
     for row in rows:
         check_row(row, parts=parts)
         key = row["id"]
+        for item in row["history_events"]:
+            if item["source_id"]:
+                identifier = item["source"], item["source_id"]
+                if exhibitions.setdefault(identifier, item) != item:
+                    raise ValueError(f"Inconsistent exhibition at {key}")
         for profile in row["maker_profiles"]:
             identity = row["museum"], profile["authority"]
             if profiles.setdefault(identity, profile) != profile:
@@ -164,6 +171,7 @@ def summary(rows):
                                          if t["kind"] == kind)
            for kind in ("wood", "technique", "style", "place")},
         "associations_by_role": histogram(t["role"] for r in rows for t in r["associated_entities"]),
+        "history_events": histogram(t["kind"] for r in rows for t in r["history_events"]),
         "citations": sum(len(r["bibliography"]) for r in rows),
         "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),
         "date_notes": histogram(r["date_note"] for r in rows if r["date_note"]),

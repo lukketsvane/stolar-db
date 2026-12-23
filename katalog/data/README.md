@@ -35,6 +35,19 @@ Vi vel ei komplett, datert måling av sjølve gjenstanden når denne kan skiljas
 
 Eit særskilt mål i `dimensionsNote` frå V&A må ha både målepunkt og eining. For `O80448` er setehøgda 46 cm, medan toppen av sargen er 39,5 cm over golvet. Dersom det finst fleire høgder utan opplysning om målepunktet, brukar vi den største for heile gjenstanden. Feltet `weight_label` viser kva tal, eining og eventuelle atterhald som høyrer til vekta i `weight_kg`.
 
+## Bruk og utstillingar
+
+`date_events` gjeld formgjeving og produksjon. I `history_events` finn du tidsrom for bruk og utstillingar som musea har knytt til stolen. Opplysningane der påverkar ikkje dateringa av møbelet. Finna brukar `käyttö` for bruk og `näyttely` for utstilling. Vi tek vare på usikre bruksperiodar som tekst. Datoar i utstillingstitlar og opningsdatoar utan sluttdato gir ingen sluttdato i registeret.
+
+I SQLite kan du finne stolane museet oppgir var i bruk i 1958. Spørjinga avgrensar seg til tidsrom med to kjende grenser.
+
+```sql
+SELECT c.id, c.institution, c.title, c.dating, h.date_label
+FROM chairs AS c JOIN history_events AS h ON c.id = h.chair_id
+WHERE h.kind = 'use' AND 1958 BETWEEN h.year_from AND h.year_to
+ORDER BY c.institution, c.id;
+```
+
 ## Kven har laga stolen?
 
 Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom designar, produsent og møbeltapetserar. `qualifier` tek vare på atterhald ved ei tilskriving. Den opphavlege teksten står i `attribution`. Manglar det opplysningar om opphav, viser `maker_status` korleis museet har registrert dette.

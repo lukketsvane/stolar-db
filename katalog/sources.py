@@ -8,7 +8,7 @@ import re
 from datetime import UTC, datetime
 from urllib.parse import quote
 
-from . import context, vam, vocabulary
+from . import context, history, vam, vocabulary
 from .common import clean, join, many, unique
 from .measurements import (cma_dimensions, met_dimensions, nm_dimensions,
                            rm_dimensions, text_dimensions, va_dimensions)
@@ -316,6 +316,7 @@ def cleveland(r):
     rec["other_numbers"] = [dict(number=n, kind="Former accession number")
                             for n in unique(r.get("former_accession_numbers")) if n != rec["accession"]]
     rec["bibliography"] = context.references("CMA", r)
+    rec["history_events"] = history.cleveland(r)
     rec["accession_year"] = year(r.get("accession_date"))
     rec["record_modified"] = modified(r.get("updated_at"))
     mobile = (r.get("models") or {}).get("mobile")

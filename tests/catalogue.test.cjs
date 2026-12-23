@@ -41,6 +41,19 @@ test('filter by full mesh connectivity independently of colour and model source'
   assert.equal(core.toQuery(params).get('connected'), '1');
 });
 
+test('exhibitions and use periods stay distinct from production date filters', () => {
+  const show = {kind:'exhibition', title:'The Nordic Chair', date_label:'1998-05-01'};
+  const use = {kind:'use', date_label:'käyttöaika 1950-1970'};
+  const rows = [item('A', 1880, {history_events:[show]}), item('B', 1950, {history_events:[show,use]}),
+    item('C', 1960, {history_events:[use]}), item('D', 1998)];
+  const p = core.fromQuery('exhibitions=1&useDates=1&q=nordic');
+  assert.deepEqual(core.filters(rows, p).rows.map(r => r.id), ['B']);
+  assert.equal(core.toQuery(p).get('exhibitions'), '1');
+  assert.equal(core.toQuery(p).get('useDates'), '1');
+  assert.equal(core.filters(rows, {...p, yearMin:1998}).rows.length, 0);
+  assert.equal(core.filters(rows, {...p, q:'', exhibitions:false}).rows.length, 2);
+});
+
 test('condensed labels preserve qualified maker and place attributions', () => {
   const person = {name: 'Jan Ermans', qualifier: 'attributed to'};
   assert.equal(core.qualified(person, true), 'Attributed to Jan Ermans');
