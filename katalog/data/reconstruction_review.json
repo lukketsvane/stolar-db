@@ -295,6 +295,38 @@
     "source_mesh_sha256": "c0a54a531ed6193c6a53178cd95e4cb038de52a6dfb6a12ba0163a1be95b5ad4",
     "threshold": 7
   },
+  "MET-198808": {
+    "image_sha256": "b9bb6ba48c1e4ce2f2fc263a3c2ac4c5f00aecc580d6af21a8de9d646964a7d5",
+    "method": "TripoSR",
+    "reason": "Reconnect the curved metal band under the stool seat",
+    "reference": "museum",
+    "source_mesh_sha256": "546c6330b5f67ea08aeff585bb14f107cff6f3f23894601cc97ec8e7fcddb0e4",
+    "threshold": 11
+  },
+  "MET-199501": {
+    "image_sha256": "dc6ee1f86abb023462478e5442481163f1d26946ec17bd9ad708fe53f1ae9611",
+    "method": "TripoSR",
+    "reason": "Restore the missing span of the diagonal stretcher between the feet",
+    "reference": "museum",
+    "source_mesh_sha256": "1313cdb25ada063397da8bdd9639cd309bc39f1a4493de63d00cfd6e483ae764",
+    "threshold": 4
+  },
+  "MET-203729": {
+    "image_sha256": "af6b1922d6dd415f408cdf6ae45d00b6fa16e94dd51cced768ea9795f7e57e1d",
+    "method": "TripoSR",
+    "reason": "Reconnect the narrow crossbar between the rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "c5f709b68bb2f9fcc66e0c1a20e5ebd0977e00d7bf857eefcca73260c1f160d6",
+    "threshold": 11
+  },
+  "MET-203742": {
+    "image_sha256": "bd84f720b74413393457e7e824528bf6ff664e9ae80efef4508887820ed0d38e",
+    "method": "TripoSR",
+    "reason": "Join the floating remnant of the pierced back to the central ornament",
+    "reference": "museum",
+    "source_mesh_sha256": "33893cd38de672d61111a74f063fb8416f97bbd7683b4e1c5f848d1d1ae01979",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
