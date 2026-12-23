@@ -7,6 +7,14 @@
     "source_mesh_sha256": "e00f83b33c5e2fd1cd6ae24b8e538abc081f32bf11d4140f9804d79fd806d94d",
     "threshold": 11
   },
+  "CH-1900-25-14": {
+    "image_sha256": "f5a87ad1e761fa48800a677190fdd327000b10a7284f920c42f152a670f49c85",
+    "method": "TripoSR",
+    "reason": "Recover the interlaced lattice and the slender stretchers from a front view",
+    "reference": "museum",
+    "source_mesh_sha256": "26a0a5e947c9dfc0391298e70a9d4d7f54dcdf6f7514d0b186aea31de7a228ae",
+    "threshold": 11
+  },
   "CH-1924-6-1": {
     "image_sha256": "60b3f4d4595f0eee8ec0a9abb7c24ccf5e576f3ee5a22938a248f4d6f2b05ff8",
     "method": "TripoSR",
@@ -47,6 +55,22 @@
     "source_mesh_sha256": "e15a08add6791985c9ecdb30b440be49c4bea68d87de0a9fca848e609b5a3f29",
     "threshold": 11
   },
+  "CH-1938-58-1083": {
+    "image_sha256": "76009a1ea7002d36dcc2f08338fde8e7f5d013f6982f1d7638112bab2184d927",
+    "method": "TripoSR",
+    "reason": "Recover the full ornamental rail across the open back from a front view",
+    "reference": "museum",
+    "source_mesh_sha256": "148306c9d09e6446a2a53d7f3a66ebdef7568027e18aeb641d0b4a652f4072db",
+    "threshold": 25
+  },
+  "CH-1949-16-1-a_b": {
+    "image_sha256": "9c1bc20dab1ededc86e9239e4e1c0ed2f193c62b270a82494105e6f7765598e4",
+    "method": "TripoSR",
+    "reason": "Reattach the carved crest and retain the curved stretcher below the tapestry seat",
+    "reference": "museum",
+    "source_mesh_sha256": "2e8bf409d7461a3dfdb9a9463b8846119f5f4ff34c244a926a6b3868bc196a0b",
+    "threshold": 6
+  },
   "CH-1962-75-1": {
     "image_sha256": "d4157a7b7a7be196b053f4da0c90e32e351d5dba016098590fda984a9891c189",
     "method": "TripoSR",
@@ -70,6 +94,14 @@
     "reference": "museum",
     "source_mesh_sha256": "9665179675bf2f4744ac91e7d08f5a2bfd256d7e106f56a164852377b32e8647",
     "threshold": 6
+  },
+  "CH-1997-133-1": {
+    "image_sha256": "b44f2daad75fa606178b6ddab0dd58c8dacb008e5062bd9e5b3c1c658636385b",
+    "method": "TripoSR",
+    "reason": "Retain the narrow supports and curved braces below the seat. The model simplifies the openwork on the back",
+    "reference": "museum",
+    "source_mesh_sha256": "1d2c7a22eac428418e445eeb09012492291a787f4b9ca9bc465945aebf24c728",
+    "threshold": 17
   },
   "CH-2000-74-1": {
     "image_sha256": "b59c9ae3bffafee498e085ad776b11b3c397488d6770195b69bd15409251ac70",
@@ -1390,6 +1422,22 @@
     "reference": "museum",
     "source_mesh_sha256": "fe91a59ab80a129799a6ca278cb14075653276793dbc26dfe8e200d4e0390ed2",
     "threshold": 11
+  },
+  "NMAAHC-2014.22": {
+    "image_sha256": "0b5b7b7cda6c162749960a4b73e47c15fa9ba91f00d9e4a7bc4f7d30e0c4fc91",
+    "method": "TripoSR",
+    "reason": "Restore both curved arms and both levels of stretchers from the angled view. Some thin spindles merge in the model",
+    "reference": "museum",
+    "source_mesh_sha256": "0a5095d735ad29d5efab70bc8a99a385db969a9b52f75cc8ce6241e396691f77",
+    "threshold": 17
+  },
+  "NMAAHC-2016.104.7": {
+    "image_sha256": "078c034e75c9d3c8151e3a09de271ebd0231c610d97a2673f5cf4c6b632b4c17",
+    "method": "TripoSR",
+    "reason": "Recover the carved crest and pointed finial from a three-quarter view",
+    "reference": "museum",
+    "source_mesh_sha256": "aa89ef13fd251b6745ef96f23c11b8e9f68ac1a811f6b7cecb8cea236104d132",
+    "threshold": 25
   },
   "NMAH-303725": {
     "image_sha256": "654a156ba5c593b92064a25dcdf38cb067b3ae2df68d9188100eb2a09569fe7a",

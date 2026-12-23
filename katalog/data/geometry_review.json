@@ -2,6 +2,7 @@
   "CH-1926-22-60-a_b": {"reason": "Join the cross stretcher to the side rail on the ladder-back chair", "stretchers_mm": [[-63.9, 109.5, 39.3, -147.5, 109.5, 35.7, 7]]},
   "CH-1931-88-65": {"reason": "Restore the short gap where the central stretcher meets the side rail", "stretchers_mm": [[-111.9, 159, 26.8, -176.5, 155, 24.4, 7]]},
   "CH-1967-66-1": {"main_only": true, "reason": "Remove a detached fifth leg inferred between the four complete feet visible in the museum image"},
+  "CH-1997-133-1": {"reason": "Rejoin the horizontal bar to the curved brace below the front of the folding seat", "stretchers_mm": [[26, 199, 142, 157, 204, 154, 11.9]]},
   "CH-2010-5-1": {"reason": "Reconnect the ends of the thin rear stretcher below the cushion", "stretchers_mm": [[-125, 294, -145, 125, 307, -153, 7.9]]},
   "CMA-150682": {"level_top": "seat_and_legs", "reason": "Level the square stool seat and correct the common sideways lean of all four legs in the oblique view", "yaw_deg": 140},
   "CMA-150683": {"level_top": "seat_and_legs", "reason": "Level the square stool seat and correct the common sideways lean of all four legs in the oblique view", "yaw_deg": -130},
