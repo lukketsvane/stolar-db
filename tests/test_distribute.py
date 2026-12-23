@@ -204,6 +204,26 @@ class Distribution(TestCase):
             with self.assertRaises(ValueError):
                 download.range_payload(binary[lo:hi], kind, sizes[selected] - 1)
 
+    @mock.patch.object(download.time, "sleep")
+    def test_transient_transfer_retries_only(self, sleep):
+        busy = download.HTTPError("https://example.org", 503, "Busy", {"Retry-After": "7"}, BytesIO())
+        fetch = mock.Mock(side_effect=[busy, download.URLError(TimeoutError()), True])
+        self.assertTrue(download.transfer("test.zip", fetch))
+        self.assertEqual(sleep.call_args_list, [mock.call(7), mock.call(2)])
+        sleep.reset_mock()
+        fetch = mock.Mock(side_effect=ConnectionResetError())
+        with self.assertRaises(ConnectionResetError):
+            download.transfer("test.zip", fetch)
+        self.assertEqual(fetch.call_count, 4)
+        self.assertEqual(sleep.call_count, 3)
+        for exc in (download.HTTPError("https://example.org", 403, "Denied", {}, BytesIO()),
+                    download.HTTPError("https://example.org", 429, "Slow", {"Retry-After":"90"}, BytesIO()),
+                    ValueError("Wrong checksum"), download.URLError("Untrusted issuer")):
+            fetch = mock.Mock(side_effect=exc)
+            with self.assertRaises(type(exc)):
+                download.transfer("test.zip", fetch)
+            fetch.assert_called_once_with()
+
     def test_invalid_zip_ranges(self):
         index = self.example()
         info = index["files"]["previews.zip"]

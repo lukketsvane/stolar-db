@@ -8,6 +8,8 @@ Extract the entire archive and open the extracted folder in a terminal. Python 3
 
 Choose a new folder for the data. The following commands use `chairs`. Reuse the folder to add assets or to resume an interrupted download. Existing files are checked before reuse. A conflicting file stops the download and is left untouched.
 
+The downloader retries temporary network failures up to three times per request. If a transfer still fails, rerun the same command. A failed checksum stops the download immediately.
+
 ```sh
 python3 -m katalog.download chairs
 ```

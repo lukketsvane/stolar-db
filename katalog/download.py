@@ -9,12 +9,15 @@ a path outside the expected catalogue layout.
 import argparse
 from contextlib import contextmanager
 import hashlib
+from http.client import IncompleteRead
 from io import BytesIO
 import json
 from pathlib import Path
 import re
+import socket
 import tempfile
-from urllib.error import HTTPError
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 import zlib
@@ -28,6 +31,32 @@ DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
 MODEL_ARCHIVE = re.compile(r"models-([A-Z]{2,8})-[0-9]{2,4}\.zip")
 EXPECTED = {"catalogue.zip": "metadata", "previews.zip": "previews",
             "stolar.sqlite": "sqlite", "stolar-offline.zip": "gallery"}
+
+
+def transfer(name, fetch, *args):
+    """Retry transient network errors only. Never retry integrity failures."""
+    for attempt in range(4):
+        delay = 2 ** attempt
+        try:
+            return fetch(*args)
+        except HTTPError as exc:
+            exc.close()
+            if attempt == 3 or exc.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            wait = (exc.headers or {}).get("Retry-After")
+            if wait:
+                # Honour server backoff. Return control for long or dated waits.
+                if not wait.isdecimal() or len(wait) > 2 or int(wait) > 60:
+                    raise
+                delay = max(delay, int(wait))
+        except URLError as exc:
+            if attempt == 3 or not isinstance(exc.reason, (ConnectionError, TimeoutError, socket.gaierror)):
+                raise
+        except (ConnectionError, TimeoutError, IncompleteRead):
+            if attempt == 3:
+                raise
+        print(f"Retrying {name} in {delay}s", flush=True)
+        time.sleep(delay)
 
 
 def index_files(index, *, pilot=False):
@@ -93,10 +122,14 @@ def attachment(name, files, source=None):
         with tempfile.TemporaryDirectory() as temp:
             url = DOWNLOAD + name
             path = Path(temp) / name
-            request = Request(url, headers={"User-Agent": "stolar-db/" + VERSION})
-            with urlopen(request, timeout=120) as response:
-                check(response.geturl().startswith("https://"), "Expected an HTTPS release asset")
-                copy_stream(response, path, limit=info["bytes"], size=info["bytes"], expected_sha256=info["sha256"])
+
+            def retrieve():
+                request = Request(url, headers={"User-Agent": "stolar-db/" + VERSION})
+                with urlopen(request, timeout=120) as response:
+                    check(response.geturl().startswith("https://"), "Expected an HTTPS release asset")
+                    copy_stream(response, path, limit=info["bytes"], size=info["bytes"], expected_sha256=info["sha256"])
+
+            transfer(name, retrieve)
             yield path
 
 
@@ -193,8 +226,10 @@ def assets(archive, files, source, target, members, hashes, pending, sizes):
             and all(0 < sizes[name] <= 16 << 20 for name in subset)):
         print(f"{archive} · {len(subset)} selected", flush=True)
         for name, span in zip(sorted(members), info["ranges"], strict=True):
-            if name in subset and (span[1] - span[0] > 16 << 20 or not download_member(
-                    archive, info, span, target, name, hashes[name], sizes[name])):
+            if name not in subset:
+                continue
+            if span[1] - span[0] > 16 << 20 or not transfer(
+                    name, download_member, archive, info, span, target, name, hashes[name], sizes[name]):
                 break
         else:
             return
