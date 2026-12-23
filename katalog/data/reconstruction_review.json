@@ -47,6 +47,14 @@
     "source_mesh_sha256": "5d87c5271714f1ba3d8adb59f9b785d56b62e461aed9c2f8bdf628cacf8745e7",
     "threshold": 11
   },
+  "MET-151": {
+    "image_sha256": "76be8fb3f44db6938904de47a0dee84cd61feda425be4f9e2d216c9e6d5fe4ed",
+    "method": "TripoSR",
+    "reason": "Rebuild the frame from the view showing the full ladder back, woven seat and foot rails",
+    "reference": "museum",
+    "source_mesh_sha256": "3e5178819201c6f0c867b1170ff9d648b3f696ddf36fcc4ae76497660f4bdb6a",
+    "threshold": 25
+  },
   "MET-15297": {
     "image_sha256": "71bf6f6887cbc51795fde59a84d908e641a48c9500dfe7ad7a858fdb9ddca27c",
     "method": "TripoSR",
@@ -54,6 +62,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ec54469bda4af63f0526cf2a0d6be7caff5206920903d41582dd24b9f8c7fb39",
     "threshold": 17
+  },
+  "MET-1543": {
+    "image_sha256": "1cf54a2dff0cf15858bb3ee34bddfcba4458f09c05cee1526ca9abdbf485f320",
+    "method": "TripoSR",
+    "reason": "Use the full studio view to reconnect the thin spindles and side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "185a131df61915eed9c2ad31944c30bd788e3e8603a59b07c217fa33bff72335",
+    "threshold": 6
   },
   "MET-1545": {
     "image_sha256": "848c6aa318bf148febc1f7aedf1762fac40b94b193c4137bf4bed760360c9ee2",
@@ -119,6 +135,14 @@
     "source_mesh_sha256": "be333709280cf37450dc4184cbed0d292340dc15f6cd189516875394f94b8cc1",
     "threshold": 17
   },
+  "MET-1623": {
+    "image_sha256": "2e2fdee8066a5d68d70d4e8f30b05a9ed80358ef9b10dfae48781c305580dc22",
+    "method": "TripoSR",
+    "reason": "Reconnect the pierced back and lower stretchers using a frontal photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "a3f2ec05504a5e589542a64ffff9e424d80705608da768de3c7950e732c61839",
+    "threshold": 11
+  },
   "MET-1633": {
     "image_sha256": "56eaed47d9d045a1965787db03a6b80183e2ce1f7e69d55e6505b36de310cad4",
     "method": "TripoSR",
@@ -134,6 +158,14 @@
     "reference": "museum",
     "source_mesh_sha256": "5d1911fcff71d0b2200f3b919b7a903df1e82adedb0bbeb35ead9dd44f73009a",
     "threshold": 17
+  },
+  "MET-1672": {
+    "image_sha256": "7bc701e2619b25127eba3557bf09225186859ee8beb5b317647e9b7c49cf8fc3",
+    "method": "TripoSR",
+    "reason": "Recover the thin legs and side rails using a photograph with the full lower frame visible",
+    "reference": "museum",
+    "source_mesh_sha256": "db579e0f8252ec2cd061c20aa8c385d197501cce17527f407f247f50724c8ad9",
+    "threshold": 25
   },
   "MET-1675": {
     "image_sha256": "9e595874266a35a27d795064220931d4aa6bb893f08b92bab5d239bb6a561e07",
@@ -159,6 +191,22 @@
     "source_mesh_sha256": "c468bae9d53ed004a607bbd298392f25dd1ef6efb721dde91387315741f85535",
     "threshold": 3
   },
+  "MET-1684": {
+    "image_sha256": "447dba13946711b35319571f8afadeba15ae4cd3baddb1de97f77b805f6aa54a",
+    "method": "TripoSR",
+    "reason": "Recover the cross stretcher and carved crest using a view of all four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "55308e086dcf73a6c894984e4da01cfe698c56052a6fb34c35bb507c74eb4e6a",
+    "threshold": 25
+  },
+  "MET-16857": {
+    "image_sha256": "281477ecd5dd03b83e296998ec2a6d958d94d8e51658f8c19ab6eaf0c39465ae",
+    "method": "TripoSR",
+    "reason": "Rebuild the upholstery and legs from a side view with the outline of the arm clearly visible",
+    "reference": "museum",
+    "source_mesh_sha256": "4dca0696fe10caa44bd96c391a129f52266ff8252f49eb99a565c1214bcc29fc",
+    "threshold": 25
+  },
   "MET-1713": {
     "image_sha256": "3e57e464ea2b4c6bcbb7526126a52fe013e87c449f1322a976dcedcd229d34f2",
     "method": "TripoSR",
@@ -166,6 +214,22 @@
     "reference": "museum",
     "source_mesh_sha256": "939bcd5d7194b4c4c0216d5c4211d9b5d631700325a03c2328d69ad728e43b77",
     "threshold": 5
+  },
+  "MET-1729": {
+    "image_sha256": "0b72ca787670fe5a5f28ab915ff547f748b27c4d3171bd08fa568b7e11586669",
+    "method": "TripoSR",
+    "reason": "Retain the oval back, central ornament and four tapered legs from the frontal view",
+    "reference": "museum",
+    "source_mesh_sha256": "ca161c7fc17efdce606b895a089725dae01f1782e5e8fc9170da590b841d6ec7",
+    "threshold": 25
+  },
+  "MET-17473": {
+    "image_sha256": "9a754764cbeacb58bfe12df87af55ebe480ba75e17113a81ce08c9420a648921",
+    "method": "TripoSR",
+    "reason": "Recover the legs and decorated back from the oblique view of the four-legged chair",
+    "reference": "museum",
+    "source_mesh_sha256": "97f79baaaac52c43cbc6b2ed76d43060ec2bfffbd8e97139a4b97246a61ee2c2",
+    "threshold": 6
   },
   "MET-1751": {
     "image_sha256": "ddea4307208463e81145953ff2019ac9c7257b29e7cd87903ea14188fab9c7e0",
@@ -231,6 +295,14 @@
     "source_mesh_sha256": "d7510344556c428d2fb20772660181eaed66c6f49f097b39d027c11a0d4c1b22",
     "threshold": 3
   },
+  "MET-189348": {
+    "image_sha256": "a6dcc1fdba96205fa23cef3870602b23497c28fd4aa97a08756bc5b4d9f98e72",
+    "method": "TripoSR",
+    "reason": "Recover the single front leg and two side legs in the diamond arrangement beneath the curved seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4d42142525f5cf09cad6db8708715238f1831113b929b1b19952c5c486fb6a8d",
+    "threshold": 25
+  },
   "MET-1896": {
     "image_sha256": "d4632a54f847f61f3c236692e15857bc448bd8252374cbc0104f18b065929bcc",
     "method": "TripoSR",
@@ -271,6 +343,14 @@
     "source_mesh_sha256": "5d4ccd77f09ad9007ad9298493ab6be54c23f6548c45de54863a2b8761258ab1",
     "threshold": 7
   },
+  "MET-191602": {
+    "image_sha256": "ea4935c666abe7ee48ae8756cfbed56a61003a34eff5bacf34f34543446ee0b9",
+    "method": "TripoSR",
+    "reason": "Keep the curved arms and separate legs in the view showing the carved wings",
+    "reference": "museum",
+    "source_mesh_sha256": "b3439c547de9ef7da177ab7bbea366006192808fa9553b366a26790e85866225",
+    "threshold": 25
+  },
   "MET-192765": {
     "image_sha256": "10c623ab3c339b5be594a0c00b54a1a6b68b4b4c313adb91369ecdc09808654d",
     "method": "TripoSR",
@@ -294,6 +374,14 @@
     "reference": "museum",
     "source_mesh_sha256": "74134d0d128f7cda6e07bd0fcb008cc8c0d87560033a135e2e53726c5772bb99",
     "threshold": 11
+  },
+  "MET-194662": {
+    "image_sha256": "c028571d807766191ab9bd966a5d1af58983b9f1b7d136fff0f79cb2493ef1e9",
+    "method": "TripoSR",
+    "reason": "Use the frontal view to resolve the front, back and two outer legs below the continuous arm rail",
+    "reference": "museum",
+    "source_mesh_sha256": "cec35c7869a62086fbc398ec5a27f6ea02a6a2ac87e19b99dfefe5539d88d5e1",
+    "threshold": 25
   },
   "MET-196841": {
     "image_sha256": "ba5cfd1b0f9c7e34b84a649ae79215601224ac91e75f82504598044bc20ba5ee",
@@ -319,6 +407,14 @@
     "source_mesh_sha256": "546c6330b5f67ea08aeff585bb14f107cff6f3f23894601cc97ec8e7fcddb0e4",
     "threshold": 11
   },
+  "MET-199033": {
+    "image_sha256": "67aaacbd1d3599b9e3d2fe303d5ee3cfbfdf86a2528bb468eba17050ae0f6ed3",
+    "method": "TripoSR",
+    "reason": "Restore the complete four-legged frame from the view of the seat and arms",
+    "reference": "museum",
+    "source_mesh_sha256": "411373446dee273c0bf6c4e6d7d86c096f96f75eb5f2cb14ad70bdfc57718e06",
+    "threshold": 25
+  },
   "MET-199501": {
     "image_sha256": "dc6ee1f86abb023462478e5442481163f1d26946ec17bd9ad708fe53f1ae9611",
     "method": "TripoSR",
@@ -327,12 +423,44 @@
     "source_mesh_sha256": "1313cdb25ada063397da8bdd9639cd309bc39f1a4493de63d00cfd6e483ae764",
     "threshold": 4
   },
+  "MET-201601": {
+    "image_sha256": "79b61e73e5c95bb3c308a8a55e71eecc731e2eae87e352e59efd4b5df1db105b",
+    "method": "TripoSR",
+    "reason": "Recover the arm supports and narrow legs using the view of the full upholstered chair",
+    "reference": "museum",
+    "source_mesh_sha256": "9e5f526bea8b7d4f7446cd35ba12d313bc48e533edacc390498b34fdd45c92a4",
+    "threshold": 25
+  },
+  "MET-202333": {
+    "image_sha256": "db3ecede6a36f6a2320270b43cea74de9eff95378a7313b849fd5fc56b24282f",
+    "method": "TripoSR",
+    "reason": "Unify the outer surface of the armchair around the upholstered frame",
+    "reference": "museum",
+    "source_mesh_sha256": "3006407018c38d6be56b9a00fdc7db450deacf027f550dd00cc552033493539f",
+    "threshold": 11
+  },
+  "MET-203718": {
+    "image_sha256": "0d7046288723bd2ece6d07fd5354e2afa755b963edaa14566c188b1b65ca3909",
+    "method": "TripoSR",
+    "reason": "Recover the crossed front legs and the two rear supports using the front view",
+    "reference": "museum",
+    "source_mesh_sha256": "9ce12b5848c80d46048b855817e6e80f2a26a2b4fb956babe5c346cf9d166a7a",
+    "threshold": 6
+  },
   "MET-203729": {
     "image_sha256": "af6b1922d6dd415f408cdf6ae45d00b6fa16e94dd51cced768ea9795f7e57e1d",
     "method": "TripoSR",
     "reason": "Reconnect the narrow crossbar between the rear legs",
     "reference": "museum",
     "source_mesh_sha256": "c5f709b68bb2f9fcc66e0c1a20e5ebd0977e00d7bf857eefcca73260c1f160d6",
+    "threshold": 11
+  },
+  "MET-203739": {
+    "image_sha256": "df2b1dbe533e6b85604cc3cc3bda49cac03000e8f25a1e64b128256f7534faf8",
+    "method": "TripoSR",
+    "reason": "Reconnect the four supports to the low stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "d49e56c0a3996b1776abad1fa869ed0508d7537edbf73661a64f8e438203da76",
     "threshold": 11
   },
   "MET-203742": {
@@ -343,6 +471,14 @@
     "source_mesh_sha256": "33893cd38de672d61111a74f063fb8416f97bbd7683b4e1c5f848d1d1ae01979",
     "threshold": 11
   },
+  "MET-203756": {
+    "image_sha256": "7102e68caa55dd6f98013a8b3cb8097363dcc5acc5b80b07dad683f9e42591a0",
+    "method": "TripoSR",
+    "reason": "Recover the open back and the links around the central carved ornament",
+    "reference": "museum",
+    "source_mesh_sha256": "eb47778438f0cd91ceca82ec063f078b9dc153bf855996cc6724ea12089b918e",
+    "threshold": 6
+  },
   "MET-204639": {
     "image_sha256": "0b54140f13644d1a6df990575b7c1e2a21e716d76f1e04103624c778134d7ee6",
     "method": "TripoSR",
@@ -350,6 +486,14 @@
     "reference": "museum",
     "source_mesh_sha256": "39ff056c4969fe6575df952c54740e66064d3cdbc1b143a175b9ee50446ebeea",
     "threshold": 11
+  },
+  "MET-205523": {
+    "image_sha256": "746d28ac7d39930f71acea0e50d0610f39e06e64a313c41177efbe864aa66fbe",
+    "method": "TripoSR",
+    "reason": "Recover the curved crest and arm panels from the view showing the whole frame",
+    "reference": "museum",
+    "source_mesh_sha256": "7869b5f9bf3ca6114c1364c1c82fbcbd8de6dad24e5aca12f1f3ceb1c9ac2134",
+    "threshold": 25
   },
   "MET-205592": {
     "image_sha256": "09f19735f4cc8953e4275e408fbfaff30ba47a0fcd5a7c4f0424eae439c50308",
@@ -375,6 +519,14 @@
     "source_mesh_sha256": "6ddcac88afac15147f889eb506bf72ffcf6535f40ebb8a0f38bd182e09ff416f",
     "threshold": 7
   },
+  "MET-208": {
+    "image_sha256": "ae3084bfc583155091f59228f84eaf7a1c4ac62602ee3c905fadea7c26863ead",
+    "method": "TripoSR",
+    "reason": "Use the side view to keep the narrow arm supports and the turned stretcher connected",
+    "reference": "museum",
+    "source_mesh_sha256": "4f6afbdfe89c36fe87fbb22ee56266d70c7f5ae87b8eeb26f84296e4b52db109",
+    "threshold": 6
+  },
   "MET-209206": {
     "image_sha256": "baccd29e7080c6f349808c3d93dec62a5334e88ec150b8502513dd772f7460c1",
     "method": "TripoSR",
@@ -397,14 +549,6 @@
     "reason": "Remove the isolated fragments under the fringed upholstery",
     "reference": "museum",
     "source_mesh_sha256": "376a50faf937889ea3648ac001834ebf0ee223bddfc4d418bf6cceb4190934d7",
-    "threshold": 11
-  },
-  "MET-214": {
-    "image_sha256": "d247044985dfb81b852afdb3caf73b48a1d7afe26e75cc14dae3c56d2f047c8e",
-    "method": "TripoSR",
-    "reason": "Reconnect the Gothic chair’s lower arches and posts",
-    "reference": "museum",
-    "source_mesh_sha256": "92e2107c7dea6bbb76751c27b5fe1b75d42adda3d79b5b5a9c344add841f73da",
     "threshold": 11
   },
   "MET-220": {
@@ -503,12 +647,116 @@
     "source_mesh_sha256": "46d97aefc577eb5c18ab1de6bfbb58c4665b94d51dce27f09bb42b28ac8e91e9",
     "threshold": 25
   },
+  "MET-236106": {
+    "image_sha256": "942018e236f10ce3ff6b549202127f6a4cc4e808031ea080fa390673c10679a1",
+    "method": "TripoSR",
+    "reason": "Separate the outline of the carved chair from the room behind it using a studio photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "6897f25c7f365092ba688a4fc7445adb6da3cbb42c2f1ef02e486204056f451c",
+    "threshold": 25
+  },
+  "MET-236579": {
+    "image_sha256": "01e15b642f639d5699b34655c66807374b34f0a1af8532a4e61b5ddae0275bc2",
+    "method": "TripoSR",
+    "reason": "Use the full view to recover both sides of the open back and the top ring",
+    "reference": "museum",
+    "source_mesh_sha256": "f46da6165306c3ea03900efbea835f53b1a46f1197a02c2eb2ba8f57d3528b5e",
+    "threshold": 25
+  },
+  "MET-236580": {
+    "image_sha256": "cbce3dcd211056c10066e53bbf54eba5cb5fe162101621ab35bbbc79130d7d2c",
+    "method": "TripoSR",
+    "reason": "Recover the curved feet and cupped seat using the view showing the whole chair",
+    "reference": "museum",
+    "source_mesh_sha256": "cb658857f46c75c3f3cc343dd9e9d81189848f4e6f4fd3e0570900cc6bfe43fb",
+    "threshold": 25
+  },
+  "MET-236581": {
+    "image_sha256": "fa3546a17ff5fdc7d69093af40e5ff738c6e7a2e33a3dd861e8bbafaa502b807",
+    "method": "TripoSR",
+    "reason": "Retain the pierced crest and curved legs from the full view of the chair",
+    "reference": "museum",
+    "source_mesh_sha256": "601fac15202cd34f68bbdac645ca7c5517924816ccac41472fa05c2c5b09bc91",
+    "threshold": 25
+  },
+  "MET-237965": {
+    "image_sha256": "cb9f86aab9931a68ede78aa369fd07c37a5af318babee47477d8028e4cb75271",
+    "method": "TripoSR",
+    "reason": "Close the gap in the diagonal arm of the X stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "c0e6ae280f93141ed879b9015a7fc3ba4cb6ebe1cebd35ebcf6861e5d369d01a",
+    "threshold": 11
+  },
+  "MET-239163": {
+    "image_sha256": "aa33e1f1ceeea824e056a51d59a11d2140bd34d2d9075d50c158e7a623c679d3",
+    "method": "TripoSR",
+    "reason": "Use the studio photograph to recover all four curved legs and both arms",
+    "reference": "museum",
+    "source_mesh_sha256": "7b61007aed63f4a63f2c40910465b58cf4901ed1501dff1a6af079e878e4f2f3",
+    "threshold": 25
+  },
+  "MET-264": {
+    "image_sha256": "3c4ae27ebee3f991f82e015d76aadfb13858d08a21a987e6b961888aa679c001",
+    "method": "TripoSR",
+    "reason": "Retain all the uprights of the back and both arm supports using a frontal photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "eeb09b6b6090715de96afa350be77e8a62441da00107163a230562c032c4bd39",
+    "threshold": 25
+  },
+  "MET-267": {
+    "image_sha256": "6a82b80c85155f966fc2207c9e37a72b79849ea8b105f216de494f376cd031cf",
+    "method": "TripoSR",
+    "reason": "Reconnect the thin curved rails between the two sides of the back",
+    "reference": "museum",
+    "source_mesh_sha256": "c7cf8b714d9f78d233f704dcea89fe5a9b258ab1248de2503e95e55e4862ac7b",
+    "threshold": 6
+  },
+  "MET-3478": {
+    "image_sha256": "72f507d95c78ad14d8f58bd3425b7a939543197c39418a58c35a054f7a58287c",
+    "method": "TripoSR",
+    "reason": "Rebuild the wing back and short feet from a studio view of the full chair",
+    "reference": "museum",
+    "source_mesh_sha256": "44d4f5600d3bd256f407e9b979117ca7093053d459b83372e1e3d7d1e093f6e7",
+    "threshold": 25
+  },
+  "MET-3482": {
+    "image_sha256": "be2fcfdc0c8a74847f5101fa80878bf92f6a320cf6bbba536ec5da678aec4ccc",
+    "method": "TripoSR",
+    "reason": "Recover the turned centre of the stretcher between the two side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "66a24e9fd74a45e5789f356eb2ade1f5c110cc100c69b92bb380e31887603ed2",
+    "threshold": 25
+  },
+  "MET-3486": {
+    "image_sha256": "83182e234df204d9b2302c80e9e2221079565ef78dc59de3a989e6966e495ebe",
+    "method": "TripoSR",
+    "reason": "Retain the turned decoration and the surrounding rails between the four feet",
+    "reference": "museum",
+    "source_mesh_sha256": "af4e7c17fc034b7e1a0d9ec006949ca6fb5bffe165cdc24e73eabf40ef41ff5d",
+    "threshold": 6
+  },
+  "MET-3494": {
+    "image_sha256": "9973e5ae247c05f590ef8cd628cac91a368d29628406ca005fb01213689afd30",
+    "method": "TripoSR",
+    "reason": "Use a studio photograph to reconnect the lower crosspieces and all four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "0f725d1fb66baa6f13bbff1b0167fcc82a2da952971c3bbef588e2cf0504c03a",
+    "threshold": 6
+  },
   "MET-4274": {
     "image_sha256": "74f5f29aee10c21641ec856de90012a50c7c79022f11e2999dfa16df65492786",
     "method": "TripoSR",
     "reason": "Reconnect the lower rungs and the high chair frame",
     "reference": "museum",
     "source_mesh_sha256": "d6c7e8621694c992f577a47d31949bd7a327d12286bf6d673c12e918f236d42d",
+    "threshold": 11
+  },
+  "MET-453235": {
+    "image_sha256": "d6fe3bdd80d20e7b10da69b881d20ddaa180ac0608957b0223dcd048973fdcca",
+    "method": "TripoSR",
+    "reason": "Rebuild the lower frame from the side showing the junctions of the two sets of rails",
+    "reference": "museum",
+    "source_mesh_sha256": "fc1213f0106732091518b3b2fc763a144d311c75d6400f77f68bf5912854e66e",
     "threshold": 11
   },
   "MET-461136": {
@@ -542,6 +790,30 @@
     "reference": "museum",
     "source_mesh_sha256": "22e9d371448831093268e8fa67c549c5bf7cc3e26ed4494d980531b47ab66ddd",
     "threshold": 11
+  },
+  "MET-708694": {
+    "image_sha256": "3f6057d43e57d96d5d3832f57b1f880113a6ff4ddb03dfd681e72363579dddc9",
+    "method": "TripoSR",
+    "reason": "Join the curved stretcher to the four legs below the pierced back and arms",
+    "reference": "museum",
+    "source_mesh_sha256": "65801c2917ad2267bffad4cc31757de122f302d86b28618931c93cbc6c7872ca",
+    "threshold": 11
+  },
+  "MET-7552": {
+    "image_sha256": "9eba06442c80c72cf6b88de154ee95188c321c62a5720774fb4ee05c4fa19691",
+    "method": "TripoSR",
+    "reason": "Use the museum studio photograph to exclude stray geometry around the curved legs",
+    "reference": "museum",
+    "source_mesh_sha256": "9331dc70cd59fbcc58896e3ada8b4b15c7df6c6fbc1db1c1bd23e82d9b6e8d79",
+    "threshold": 25
+  },
+  "MET-7915": {
+    "image_sha256": "4fa093d2e2e63f33edf6cf2df71e40e4f89e219a32b8955a874586e8b9c97ea0",
+    "method": "TripoSR",
+    "reason": "Recover the two curved leg frames from the other side of the stool",
+    "reference": "museum",
+    "source_mesh_sha256": "a207374247764f2982f7103864bc303be34aade89eebb6a5b698fe835ce8dba1",
+    "threshold": 25
   },
   "MET-822420": {
     "image_sha256": "2026b7c0ddfb3abf30b46a1ec13823d4d0fb453c3e7810bdd1ba8ab71a4531df",
@@ -919,6 +1191,14 @@
     "source_mesh_sha256": "eb4008ee3eceb1290efbee09e247ab81edff62e7acd68c30916bc595aed28ab9",
     "threshold": 11
   },
+  "RM-20042018": {
+    "image_sha256": "073d5047a1f227b0989b317ea55001d07cc03ef166105a027188aaefcd06909f",
+    "method": "TripoSR",
+    "reason": "Keep the turned foot rails connected at both ends",
+    "reference": "museum",
+    "source_mesh_sha256": "6f820d08643a907a95f1e7f89f15a459667a51a006c0b427846a5da024aad2d4",
+    "threshold": 11
+  },
   "RM-20042227": {
     "image_sha256": "338df32bab2505f2e01c0b7c39d33e871adf4238eb481b38824b65e879a60b6d",
     "method": "TripoSR",
@@ -942,6 +1222,14 @@
     "reference": "museum",
     "source_mesh_sha256": "019cd746dd1756d26a717fe73f0a1282df10402cb172cb84b42a6aa5acb83aab",
     "threshold": 7
+  },
+  "RM-20054724": {
+    "image_sha256": "d3dabeb272479a82409da72c7e8d51b055dabc7e33bf7e013f00f793a72d1f6c",
+    "method": "TripoSR",
+    "reason": "Recover the turned back supports and the legs of the corner chair",
+    "reference": "museum",
+    "source_mesh_sha256": "cde8296ef159209daa9774307eda466e3d4488e2f585aa5cdd1cbc8ce2015408",
+    "threshold": 11
   },
   "RM-20062992": {
     "image_sha256": "920f172605e0fc6d7c40fa033172e33242c886be805eaf2b7218cbdbc724876d",
