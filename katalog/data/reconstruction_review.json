@@ -223,6 +223,22 @@
     "source_mesh_sha256": "4d97af4ad7d1e8094a5805d927dd28afac431b04eba41248dac77b3919cdb36c",
     "threshold": 25
   },
+  "FI-heinolanmuseo.hkm-101133": {
+    "image_sha256": "2b6101c9a6953b7f7682512187cc2a56151fdc5339caf36a6adef04f1a432a3c",
+    "method": "TripoSR",
+    "reason": "Reinforce the narrow joints above and below the central lyre decoration. The smallest openings are filled",
+    "reference": "museum",
+    "source_mesh_sha256": "dc64312b53f8d313842619641aa61d4748f4decd908715a442887e04d92e81d3",
+    "threshold": 6
+  },
+  "FI-heinolanmuseo.hkm-90582": {
+    "image_sha256": "7ea7598427b22af64a4bc16879436cc4b9f5352c61bc21d6a4252e7f460b21b0",
+    "method": "TripoSR",
+    "reason": "Join the separated tubular rear leg to the underside of the padded seat",
+    "reference": "museum",
+    "source_mesh_sha256": "75cf4a10c0bc7a3003b9a53628d40b7173326db922cd219bb4cddc5ccd2c5fa0",
+    "threshold": 11
+  },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
     "method": "TripoSR",
@@ -1079,6 +1095,14 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "MIA-124294": {
+    "image_sha256": "7266afaf78ab4561b9c9c8f1202c2ddd15c8e14bd9883ca14c94ff16574ac48d",
+    "method": "TripoSR",
+    "reason": "Join the thin stretchers under the seat while retaining the curved open ends beneath the oval upholstery",
+    "reference": "museum",
+    "source_mesh_sha256": "9a1f836dd2fddbf92bc2729727219caffca6143f86c09b62aa7b91600012ab31",
+    "threshold": 6
+  },
   "MIA-1437": {
     "image_sha256": "de9e6c7bf017747b028ad72641ea6fa504de27e65da044b98a289e5c401b80e9",
     "method": "TripoSR",
@@ -1094,6 +1118,30 @@
     "reference": "museum",
     "source_mesh_sha256": "598fd26f77ad4dc77edae1cb7da16b50e14d7ed9c859e8bdf94346163f72cdff",
     "threshold": 6
+  },
+  "MIA-24408": {
+    "image_sha256": "d48ea6412a2abca5dc6f56354b546b945cd9b8f0f19724dff922c9dc2dfcb159",
+    "method": "TripoSR",
+    "reason": "Recover the front and rear stretchers and the openings in the narrow vertical splat. Some fine details remain joined",
+    "reference": "museum",
+    "source_mesh_sha256": "013593ff3a4202e66dea8b618aca0d953e0cda3ce6fef1ea50328d9abd3daf41",
+    "threshold": 25
+  },
+  "MIA-24905": {
+    "image_sha256": "7d707c3fe26900d377267285581cfbda1789f01cfcac00267330b8aab06d1e62",
+    "method": "TripoSR",
+    "reason": "Connect the lateral crosspieces inside the oval back. The smallest carved openings at the top and bottom are partly filled",
+    "reference": "museum",
+    "source_mesh_sha256": "f19265ff73bcba25b36cab1c7140c582302e69d32a55a864b3dbc00e32830f52",
+    "threshold": 6
+  },
+  "MIA-27729": {
+    "image_sha256": "51e481dfa9358e79d20fb51baf9ddd79248d42ff2a9a73078147f3d6c1b069cb",
+    "method": "TripoSR",
+    "reason": "Remove the floating fragment at the slatted enclosure and keep both back rails and arms. The enclosure slats read as a single surface",
+    "reference": "museum",
+    "source_mesh_sha256": "2763478a6b80fd97e7ed5b065af2933a5d12fc9af162799e4df18851ba46eb6e",
+    "threshold": 11
   },
   "MIA-3125": {
     "image_sha256": "24d2f02aea35b8625f2dd772498582c248cf5b8b5f971e3c07b1b089569be437",
@@ -1151,6 +1199,22 @@
     "source_mesh_sha256": "87e8453f01f4ddb7403c811b5ad87da21acdb73bc774eda4ace1d36bb3eac26e",
     "threshold": 6
   },
+  "MIA-96509": {
+    "image_sha256": "fd858f6a86ead566f972789f7a0fe179a8e3c4262700258445b0ee58b4bbb1a4",
+    "method": "TripoSR",
+    "reason": "Strengthen the narrow joint at the base of the central splat and retain both slender arms",
+    "reference": "museum",
+    "source_mesh_sha256": "aff9378ef66b83201d3bd2adffe0883b0577bae6f00950059c5c306c0ee99ded",
+    "threshold": 6
+  },
+  "MIA-99318": {
+    "image_sha256": "26a70eb1d844b57007b48d7d705581d5934238e97093cabcded127421444092b",
+    "method": "TripoSR",
+    "reason": "Remove the cast floor shadow between the legs and retain the low H-shaped stretcher and all four feet",
+    "reference": "museum",
+    "source_mesh_sha256": "3c5c66e7b148ff86e2fb7302202a77247120e3585297ae942d50edc908a88557",
+    "threshold": 11
+  },
   "MNF-GME-1676-005": {
     "image_sha256": "f02c46cfc690a2d6d543980404d9784d3c508b66417b6a6f1a6e23b511d278c4",
     "method": "TripoSR",
@@ -1166,6 +1230,14 @@
     "reference": "museum",
     "source_mesh_sha256": "2a5e76189ed5ba5754d1eb4efc3956d22388d0bd04e79a3924ed52a89115b9da",
     "threshold": 11
+  },
+  "MNF-GMT-13629-000": {
+    "image_sha256": "3b11676e1c16ac1b622598d67c000444273e2f7a8fc146d1ede5ab1bd2040698",
+    "method": "TripoSR",
+    "reason": "Restore the upholstered back to the inside edge of the carved frame and retain the two open arms",
+    "reference": "museum",
+    "source_mesh_sha256": "6228d33e56f4bc584cee474edf271000395019ce18d2cc42f2fec43023ad3547",
+    "threshold": 25
   },
   "MNF-GMT-14061-002": {
     "image_sha256": "79352b798cc1def72abc9134554720ccb72f7e558a81df17663678279eddb95c",
@@ -1189,6 +1261,30 @@
     "reason": "Keep the fringe attached along the upholstered seat edge",
     "reference": "museum",
     "source_mesh_sha256": "15f7b59758704544b4b748a1440c92d3f27177ee8b0c25be972bc0004d79f46f",
+    "threshold": 11
+  },
+  "MNF-GMT-26038-000": {
+    "image_sha256": "9b0dabf3ba26406a20f286ea9f5bbe249b16e1989ccab9a6ec1c75360bd82292",
+    "method": "TripoSR",
+    "reason": "Keep the animal-head arm supports and rear legs without the previous excess depth adjustment. The thin back spindles are partly fused",
+    "reference": "museum",
+    "source_mesh_sha256": "d2569aa520d3a14e6a5807e770c80e4170bb9fd790594692a1a4937d1202ba40",
+    "threshold": 25
+  },
+  "MNF-GMT-29727-004": {
+    "image_sha256": "39aff0134e6ae60674f73a856a4453bab30310d14a2d7fc5084883af9793fed4",
+    "method": "TripoSR",
+    "reason": "Join all three small ornaments between the two lower rails across the chair back",
+    "reference": "museum",
+    "source_mesh_sha256": "0ee7ddcf9a877cb07de4e7c30b8ffd2f2b7ea935c3b5e0c3fe08a9287e2ed4f6",
+    "threshold": 25
+  },
+  "MNF-GMT-3661-000": {
+    "image_sha256": "02369bf3c8b4e2a8a206b4275d73a8797512f6fefdf78c18dbdf10751c7121bd",
+    "method": "TripoSR",
+    "reason": "Restore the slender back and keep both arm supports and the square feet. Some narrow spindles merge in the reconstruction",
+    "reference": "museum",
+    "source_mesh_sha256": "bf0b7a4f74bbb417044a0e5c7fb0f16f0b42447f4f0f5aaded646784e3327bde",
     "threshold": 11
   },
   "NMAAHC-2012.2.3": {
