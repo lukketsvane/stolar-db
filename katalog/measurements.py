@@ -273,3 +273,37 @@ def finna_dimensions(lines):
     if len(seats) == 1:
         values["seat_height"], seat = next(iter(seats.items()))
     return finish(values, basis, join(lines, " | "), seat)
+
+
+def mia_dimensions(text):
+    """Use the overall H × W × D line. Cross-check paired metric and imperial figures."""
+    label = clean(text)
+    basis = "Mia · dimension (H × W × D)"
+    line = next((clean(s) for s in (text or "").splitlines() if clean(s)), "")
+    measured = TRIPLE.search(line)
+    inches = r"\d+(?:[- ]\d+/\d+)?"
+    imperial = re.match(
+        rf"^(?:H\.\s*)?({inches})\s*[×x]\s*(?:W\.\s*)?({inches})\s*[×x]\s*"
+        rf"(?:D\.\s*)?({inches})\s*in(?:\.|ches)?\b\.?", line, re.I)
+    if re.search(r"\b(?:object part|seat only|chair back|frame only|diameter)\b", line, re.I):
+        return finish({}, basis, label)
+    converted_values = []
+    if imperial:
+        for token in imperial.groups():
+            count, *fraction = re.split("[- ]", token)
+            value = int(count)
+            if fraction:
+                top, bottom = map(int, fraction[0].split("/"))
+                if not 0 < top < bottom:
+                    return finish({}, basis, label)
+                value += top / bottom
+            converted_values.append(round(value * 2.54, 3))
+    if measured:
+        metric = [number(s) for s in measured.groups()]
+        if not all(metric) or any(abs(cm - check) > .25 for cm, check in zip(metric, converted_values)):
+            return finish({}, basis, label)
+        return finish(dict(zip(AXES, metric)), basis, label)
+    # Never infer units for an unlabelled string or assign a single cm value to three axes.
+    if imperial and imperial.end() == len(line) and re.match(r"^H\.", line, re.I):
+        return finish(dict(zip(AXES, converted_values)), basis + " · in to cm", label)
+    return finish({}, basis, label)

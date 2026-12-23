@@ -23,7 +23,7 @@ class Snapshot(unittest.TestCase):
         self.assertFalse(self.held.keys() & self.chairs.keys())
         self.assertEqual(self.all.keys(), self.chairs.keys() | self.held.keys())
         self.assertGreater(len(self.chairs), 3000)
-        self.assertTrue({"VA", "NM", "RM", "MET", "FI", "CMA", "CH", "NMAH", "NMAAHC"}
+        self.assertTrue({"VA", "NM", "RM", "MET", "FI", "CMA", "CH", "NMAH", "NMAAHC", "MIA"}
                         <= {row["museum"] for row in self.chairs.values()})
         for k, row in self.chairs.items():
             self.assertEqual(list(reasons(row)), [], k)
@@ -49,6 +49,19 @@ class Snapshot(unittest.TestCase):
                     self.assertRegex(row[field], r"^https://\S+$", (key, field))
         original = dict(self.all["O118736"], image_url="https://example.org/test chair%20photo.jpg")
         self.assertEqual(normalize(original)["image_url"], "https://example.org/test%20chair%20photo.jpg")
+
+    def test_minneapolis(self):
+        for r in self.chairs.values():
+            if r["museum"] == "MIA":
+                code = int(r["source_id"])
+                self.assertEqual(r["id"], f"MIA-{code}")
+                self.assertEqual(r["image_url"], f"https://{code % 7}.api.artsmia.org/800/{code}.jpg")
+                self.assertEqual(r["image_rights"], "https://creativecommons.org/publicdomain/mark/1.0/")
+                self.assertEqual(r["object_rights"], "Public Domain")
+        self.assertIn("MIA-190", self.chairs)
+        self.assertEqual(self.chairs["MIA-190"]["makers"][0]["role"], "Designer")
+        self.assertEqual(self.held["MIA-4964"], ["different_object"])
+        self.assertIn("multiple_objects", self.held["MIA-259"])
 
     def test_model_inputs(self):
         original = legacy_sources()

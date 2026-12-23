@@ -35,11 +35,13 @@
     'plant fibre': 'Plantefiber', polymer: 'Plast og gummi', padding: 'Polstring',
     glass: 'Glas', composite: 'Kompositt', paper: 'Papir', stone: 'Stein', ceramic: 'Keramikk',
     'synthetic leather': 'Kunstlær', 'bone and ivory': 'Bein og elfenbein', shell: 'Skjel og perlemor',
+    'horn and antler': 'Horn og gevir',
     'surface finish': 'Overflatebehandling',
   };
   const museums = {
     VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',
     CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
+    MIA: 'Minneapolis Institute of Art',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {

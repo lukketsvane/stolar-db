@@ -2,6 +2,27 @@
 
 Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga utgåve av katalogen. Ein post blir berre med i den publiserte utgåva når både metadata og 3D-modellen er kontrollerte.
 
+## Slik les du filene
+
+| Fil | Innhald |
+|---|---|
+| `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
+| `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
+| `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
+| `image_review.json` | Grupper av inventarnummer med same motiv. Berre den første godkjende modellen i kvar gruppe blir med. |
+| `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
+| `geometry_review.json` | Endringar i orientering og detaljnivå, eller fjerning av lause restar. Kvar endring har ei grunngjeving. |
+| `component_review.json` | Modellar der vi har samanlikna skilde delar med museumsfotoet og godkjent dei. |
+| `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
+
+Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+
+## Minneapolis Institute of Art
+
+Vi fann objekt gjennom [det opne samlingsuttrekket](https://github.com/artsmia/collection/tree/790eb625934680f2eeccb262391618d2ca948486) og kontrollerte ID og inventarnummer mot [den levande katalogen](https://collections.artsmia.org/). Det finst fleire kopiar av mange postar i uttrekket. Vi brukte berre éin post per museums-ID. Datering, namngjeven opphavsperson, avdeling, stil og mål kjem frå posten i `record_url`.
+
+Berre objekt merkte `Public Domain` med full offentleg biletvising og utan særskilt biletmerknad vart vurderte. Sjå [vilkåra til museet](https://new.artsmia.org/copyright-and-image-access). Når museet gav opp både tommar og centimeter, kontrollerte vi at dei tre måla stemde overeins. Eit enkelt mål eller ein diameter kan ikkje erstatte manglande breidd eller djupn. Eit landsnamn i kunstnarfeltet er ikkje eit personnamn. Vi tek vare på den opphavlege tilskrivinga i `attribution`.
+
 ## Historisk kryssjekk av The Met
 
 [met-history.jsonl](met-history.jsonl) inneheld 949 postar med opplysningar frå The Metropolitan Museum of Art. Vi har samanstilt to eldre uttrekk av opne museumsdata.

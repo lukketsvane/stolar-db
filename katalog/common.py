@@ -20,6 +20,7 @@ MUSEUMS = {
     "RM": "Rijksmuseum",
     "MET": "The Metropolitan Museum of Art",
     "CMA": "Cleveland Museum of Art",
+    "MIA": "Minneapolis Institute of Art",
     "CH": "Cooper Hewitt, Smithsonian Design Museum",
     "FI": "Finna",
     "NMAFA": "National Museum of African Art, Smithsonian Institution",

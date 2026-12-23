@@ -24,6 +24,10 @@ class Catalogue(unittest.TestCase):
     def test_multilingual_terms(self):
         for medium, groups in [
                 ("Ironwood and satinwood", ["wood"]),
+                ("Huang hua-li, huanghuali", ["wood"]),
+                ("Mahogony", ["wood"]),
+                ("Horns, antlers, and velvet", ["textile", "horn and antler"]),
+                ("Hornbeam wood", ["wood"]),
                 ("Puuvillakangas, teollinen", ["textile"]),
                 ("Reikäkoristelua, puuvilla, keinonahka", ["textile", "synthetic leather"]),
                 ("Steel, faux leather", ["metal", "synthetic leather"]),

@@ -78,7 +78,7 @@ def seating_type(row):
 
 # Conservative, multilingual search facets. Exact museum vocabulary stays separate.
 MATERIALS = {
-    "wood": r"wood|walnut|mahogan|cherry|maple|rosewood|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
+    "wood": r"wood|walnut|mahog[ao]n|cherry|maple|huang[ -]?hua[ -]?li|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
             r"plywood|cedar|teak|elm\b|\boak\b|\bash\b|hickory|timber|trevirke|treverk|kryssfiner|\bfiner|"
             r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind)\b|valnøtt|palisander|mahogni|"
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
@@ -107,6 +107,7 @@ MATERIALS = {
     "stone": r"marble|granite|stone\b|marmor|\bstein\b|\bkivi\b",
     "ceramic": r"earthenware|ceramic|stoneware|pottery|porcelain|kerami|porselen|faience|fajanse",
     "bone and ivory": r"\bbone\b|ivory(?![- ]colou?r)|elfenben|elfenbein|norsunluu",
+    "horn and antler": r"\b(?:horns?|antlers?|gevir|sarvi|sarvet|gewei)\b",
     "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor",
     "surface finish": r"\bgild(?:ed|ing)\b|\bgilt\b|lacquer|gesso|\bstain(?:ed)?\b|\bpaint(?:ed|ing)?\b|"
                       r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome",

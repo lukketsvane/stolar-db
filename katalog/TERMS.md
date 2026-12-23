@@ -15,6 +15,7 @@ Use `object_rights` and `object_rights_holders` for the museum's notices about t
 | RM | Rijksmuseum | See the [collection data service](https://data.rijksmuseum.nl/) and the individual CC0 or Public Domain Mark link. |
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
+| MIA | Minneapolis Institute of Art | The [collection data](https://github.com/artsmia/collection) is CC0. Only photographs of objects marked Public Domain with full public image access were used. See [Mia's image policy](https://new.artsmia.org/copyright-and-image-access). |
 | CH, NMAH, NMAAHC | Smithsonian Institution | [Smithsonian Open Access](https://www.si.edu/openaccess). Selected reference images are marked CC0. |
 | FI | Collections published through Finna | Rights and credit are specific to the record. Retain the named rights holder, the institution, the source link, a description of the changes and the applicable licence. |
 

@@ -40,6 +40,9 @@ def check_row(row):
         if row["museum"] == "VA":
             expect(link["url"] == f"https://collections.vam.ac.uk/item/{link['source_id']}/",
                    "Wrong related museum object")
+        if row["museum"] == "MIA":
+            expect(link["url"] == f"https://collections.artsmia.org/art/{link['source_id']}",
+                   "Wrong related museum object")
     for name, value in row.items():
         if isinstance(value, str):
             expect(value == value.strip() and "\x00" not in value, "Unclean text in " + name)
