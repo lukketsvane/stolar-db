@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, groups, history, kanto, marks, mobilier, unit_pairs, views, vocabulary
+from . import concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier, unit_pairs, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -57,6 +57,8 @@ def check_row(row, *, parts=None, corrections=None):
         mobilier.validate(row)
     if row["museum"] == "JPGM":
         getty.validate(row)
+    if row["museum"] == "MKG":
+        hamburg.validate(row)
     if row["museum"] == "FI":
         kanto.validate(row)
     expect(row["marks"] == marks.for_chair(row), "Mark differs from its museum entry")

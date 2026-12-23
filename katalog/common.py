@@ -24,6 +24,7 @@ MUSEUMS = {
     "MIA": "Minneapolis Institute of Art",
     "MNF": "Mobilier national",
     "JPGM": "J. Paul Getty Museum",
+    "MKG": "Museum für Kunst und Gewerbe Hamburg",
     "CH": "Cooper Hewitt, Smithsonian Design Museum",
     "FI": "Finna",
     "NMAFA": "National Museum of African Art, Smithsonian Institution",

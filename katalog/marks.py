@@ -9,6 +9,7 @@ from .lido import values
 FIELDS = {
     "VA": ("marksAndInscriptions",),
     "FI": ("inscriptionDescription",),
+    "MKG": ("inscriptionDescription",),
     "MNF": ("legacy_inventory_number",),
     "CH": ("notes.Inscribed", "notes.Markings"),
     "CMA": ("inscriptions.inscription",),

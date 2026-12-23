@@ -42,6 +42,7 @@
     VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',
     CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
     MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national', JPGM: 'J. Paul Getty Museum',
+    MKG: 'Museum für Kunst und Gewerbe Hamburg',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {

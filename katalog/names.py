@@ -119,7 +119,7 @@ PLACES = aliases((
     ("Lombardy", "Lombardia"),
     ("Low Countries", "Nederlanda"),
     ("Mexico", "Mexico"),
-    ("Milan", "Milano", "Milan (city)"),
+    ("Milan", "Milano", "Milan (city)", "Mailand"),
     ("Moluccas", "Molukkane", "Molukken"),
     ("Munich", "München"),
     ("Naples", "Napoli", "Naples (city)"),
@@ -155,7 +155,7 @@ PLACES = aliases((
     ("United States", "USA", "United States of America"),
     ("Upper Egypt", "Øvre Egypt"),
     ("Venice", "Venezia", "Venice (city)"),
-    ("Vienna", "Wien", "Vienna (city)"),
+    ("Vienna", "Wien", "Vienna (city)", "Wien (Stadt)"),
     ("Washington DC", "Washington D.C."),
 ))
 

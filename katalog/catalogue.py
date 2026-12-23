@@ -44,7 +44,7 @@ TYPE_PATTERNS = [
     ("corner chair", r"corner chair|hjørnestol|hoekstoel|kulmatuoli"),
     ("wing chair", r"\bwing(?:back)? chair|chair, wing|ørelappstol|korvatuoli"),
     ("dining chair", r"dining (?:arm)?chair|eetkamerstoel|spisest|ruokasalin tuoli|ruokapöydän tuoli"),
-    ("armchair", r"arm ?chair|chair, arm|armst[oø]|fauteuil|berg[eè]re|karmstol|nojatuoli|käsinojallinen|elbow chair"),
+    ("armchair", r"arm ?chair|chair, arm|armst[oø]|fauteuil|berg[eè]re|karmstol|armlehnstuhl|nojatuoli|käsinojallinen|elbow chair"),
     ("side chair", r"side ?chair|chair, side|sidestol"),
 ]
 LABELS = [(group, re.compile(pattern, re.I)) for group, pattern in TYPE_PATTERNS]
@@ -85,11 +85,11 @@ MATERIALS = {
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
-            r"\b(?:bois|acajou|noyer|hêtre|palissandre|chêne|frêne|merisier|cerisier|ébène)\b",
+            r"\b(?:bois|acajou|noyer|hêtre|palissandre|chêne|frêne|merisier|cerisier|ébène|buche|eiche|nussbaum|holz|sperrholz)\b",
     "metal": r"metal|stahl|steel|iron(?!wood)|copper|brass|alumini?um|bronze|silver|(?<!poly)chrome|chromium|"
              r"stål|(?<!k)jern(?!yl)|chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer|zinc|teräs|"
              r"rauta|messinki|metalli|kupari|bronse|pronssi|\bzink\b|pewter|gold leaf|gullblad|"
-             r"\b(?:métal|cuivre|laiton)\b",
+             r"\b(?:métal|cuivre|laiton|kupfer|zinn)\b",
     "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
                r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
                r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
@@ -101,7 +101,7 @@ MATERIALS = {
                          r"(?:teko|keino)nahka|kunstlær|naugahyde",
     "plant fibre": r"rattan|cane(?:d|work)?\b|caning|wicker|rush(?:work)?\b|reed\b|straw|raffia|bast\b|"
                    r"fiber cord|plant fib|rotting|rottink|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
-                   r"\briet\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
+                   r"\b(?:riet|binsen)\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
     "polymer": r"polykarbonat|aramid|epoxy|\bABS\b|plastic|plast|poly(?:prop|eth|est|ure|amid|carb)|acrylic|acryl|rubber|nylon|\bpvc\b|"
                r"resin|vinyl|fibreglass|fiberglass|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
     "padding": r"upholster|padded|stuffed|foam|horse ?hair|hestetagl|polstr|stopp|skum|fyll|pehmuste|jouhi|vaahtomuovi",
@@ -110,11 +110,11 @@ MATERIALS = {
     "paper": r"paper|papier|papir|papp\b|cardboard|pahvi",
     "stone": r"marble|granite|stone\b|marmor|\bstein\b|\bkivi\b",
     "ceramic": r"earthenware|ceramic|stoneware|pottery|porcelain|kerami|porselen|faience|fajanse",
-    "bone and ivory": r"\bbone\b|ivory(?![- ]colou?r)|elfenben|elfenbein|norsunluu",
+    "bone and ivory": r"\bbone\b|ivory(?![- ]colou?r)|elfenben|elfenbein|norsunluu|\bknochen\b",
     "horn and antler": r"\b(?:horns?|antlers?|gevir|sarvi|sarvet|gewei)\b",
     "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor",
     "surface finish": r"\bgild(?:ed|ing)\b|\bgilt\b|lacquer|gesso|\bstain(?:ed)?\b|\bpaint(?:ed|ing)?\b|"
-                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome|\b(?:doré|bois peint)\b",
+                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome|\b(?:doré|bois peint|gebeizt|bemalt)\b",
 }
 TAGS = [(group, re.compile(pattern, re.I)) for group, pattern in MATERIALS.items()]
 UNKNOWN = re.compile(
@@ -167,7 +167,7 @@ def date_kind(r):
         return "upper_bound"
     if r["year_to"] is None:
         return "lower_bound"
-    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin|arvio)\b|\bn\.|\?", label):
+    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin|arvio|um)\b|\bn\.|\?", label):
         return "approximate"
     if re.search(r"century|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
         return "period"
@@ -211,6 +211,8 @@ def reconcile_date(row):
         elif any(v["role"] == "suunnittelu" for v in row["date_events"]):
             row["date_source"] = "Finna · LIDO suunnittelu"
             row["date_note"] = "design_date_only"
+    if row["museum"] == "MKG" and row["date_source"] == "MKG · Entwurf":
+        row["date_note"] = "design_date_only"
     if (row["id"] == "MET-460620" and row["year_from"] == row["year_to"] == 15 and
             row["dating"] == "15th or 16th century (textiles) and 16th century, second half (woodwork)"):
         # The numeric museum field contains a century number. Follow the

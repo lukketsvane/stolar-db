@@ -115,6 +115,15 @@ def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False, exclude=(), inclu
     return (cv2.flip(prepared, 1) if mirror else prepared), np.uint8(soft * 255)
 
 
+def isolate(image, size, box):
+    """Crop one reviewed object before segmentation, in original source pixels."""
+    height, width = image.shape[:2]
+    if (size != [width, height] or len(box) != 4 or any(type(n) is not int for n in box)
+            or not 0 <= box[0] < box[2] <= width or not 0 <= box[1] < box[3] <= height):
+        raise ValueError("Object crop does not match the reviewed photo")
+    return image[box[1]:box[3], box[0]:box[2]].copy()
+
+
 def write_png(path, img):
     temporary = path.with_suffix(".partial.png")
     if not cv2.imwrite(str(temporary), img):
@@ -152,7 +161,10 @@ def main():
         img = cv2.imread(str(source))
         if img is None:
             raise ValueError("Unreadable photo: " + key)
-        cropped, alpha = prepare(img, mask(session, img), **corrections.get(key, {}))
+        options = dict(corrections.get(key, {}))
+        if "isolate" in options:
+            img = isolate(img, **options.pop("isolate"))
+        cropped, alpha = prepare(img, mask(session, img), **options)
         write_png(folder / "masks" / output.name, alpha)
         write_png(output, cropped)
         print(i, key, flush=True)
