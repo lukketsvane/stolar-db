@@ -79,6 +79,14 @@
     "source_mesh_sha256": "286d887b9e9459da2777ee2e0c2201b6941d05ac850ce401ae5c86dc7c5b6dfa",
     "threshold": 11
   },
+  "CH-2010-5-1": {
+    "image_sha256": "20723e5c09b615134e00b8fa6d530d2e9ceda8ad0649a046f33799c659a34ae3",
+    "method": "TripoSR",
+    "reason": "Preserve the square openings in the back and the thin turned front legs",
+    "reference": "museum",
+    "source_mesh_sha256": "d9544d617ec6ef18a69edc814fe8a7b2fa53a9189ab44d9640af1d30e3e88df0",
+    "threshold": 11
+  },
   "CMA-104571": {
     "image_sha256": "caec2dc7a38235a1648bb476b25dea3d75cf446a733c008daf3a8e030c85b25c",
     "method": "TripoSR",
@@ -550,6 +558,14 @@
     "reference": "museum",
     "source_mesh_sha256": "d7510344556c428d2fb20772660181eaed66c6f49f097b39d027c11a0d4c1b22",
     "threshold": 3
+  },
+  "MET-189332": {
+    "image_sha256": "b3eba09ecfab9c92b3d9c67312fb3132dbd9d8d8243c134a7848f756c02e5d2e",
+    "method": "TripoSR",
+    "reason": "Retain the upholstered back as a continuous surface and preserve the open sides beneath both arms",
+    "reference": "museum",
+    "source_mesh_sha256": "ed61405a756dd278bcf84a2682861aa44b822f5398687ef87ebb4a393539e4b0",
+    "threshold": 6
   },
   "MET-189348": {
     "image_sha256": "a6dcc1fdba96205fa23cef3870602b23497c28fd4aa97a08756bc5b4d9f98e72",
@@ -1135,6 +1151,14 @@
     "source_mesh_sha256": "f19265ff73bcba25b36cab1c7140c582302e69d32a55a864b3dbc00e32830f52",
     "threshold": 6
   },
+  "MIA-25013": {
+    "image_sha256": "89bfc0a679c064ef4c4d8062e95665659d0e65a1ebf4ee7eb56ddab80ea635e7",
+    "method": "TripoSR",
+    "reason": "Recover the carved back outline and expose the space under the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "e333b1439215928c083c4c912a104596910728a1281ae7f7f48c9e7eeefc3ec2",
+    "threshold": 6
+  },
   "MIA-27729": {
     "image_sha256": "51e481dfa9358e79d20fb51baf9ddd79248d42ff2a9a73078147f3d6c1b069cb",
     "method": "TripoSR",
@@ -1197,6 +1221,14 @@
     "reason": "Restore the rear connection of the lower frame and the small supports below the arms",
     "reference": "museum",
     "source_mesh_sha256": "87e8453f01f4ddb7403c811b5ad87da21acdb73bc774eda4ace1d36bb3eac26e",
+    "threshold": 6
+  },
+  "MIA-96503": {
+    "image_sha256": "3b6816ed660f18f906eaf3908f78d4855eb6e3631ca280a8ce777dedae714f13",
+    "method": "TripoSR",
+    "reason": "Recover both rear legs and the two levels of stretchers under the cane seat",
+    "reference": "museum",
+    "source_mesh_sha256": "8b071d61e43fa7e2872765b4941536f4a1005c4591bff8a6bd63d1f75b8b6306",
     "threshold": 6
   },
   "MIA-96509": {
