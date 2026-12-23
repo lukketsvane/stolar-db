@@ -37,6 +37,27 @@ class MuseumPhotos(unittest.TestCase):
                        dict(image_credit="Someone else"), dict(source="CMA · alternate_images")):
             self.assertFalse(views.matches(row, {**extra, **change}))
 
+    def test_victoria_checks_sensitive_flag_credit_and_accession(self):
+        row = dict(sample(), museum="VA", id="O42", source_id="O42", image_rights=views.VA_TERMS)
+        images = dict(_images_meta=[
+            dict(assetRef="A1", copyright="© V&A", sensitiveImage=False),
+            dict(assetRef="A2", copyright="Credit", sensitiveImage=True),
+            dict(assetRef="A3", copyright="Credit"),
+            dict(assetRef="A4", sensitiveImage=False),
+            dict(assetRef="OTHER", copyright="Credit", sensitiveImage=False),
+            dict(assetRef="../invalid", copyright="Credit", sensitiveImage=False),
+        ])
+        source = dict(record=dict(systemNumber="O42", accessionNumber="X.2",
+                                  images=["A1", "A2", "A3", "A4", "../invalid"]), meta=dict(images=images))
+        photo, = views.candidates(row, source)
+        self.assertEqual(photo["image_credit"], "© V&A")
+        self.assertEqual(photo["image_rights"], views.VA_TERMS)
+        self.assertEqual(photo["image_url"], "https://framemark.vam.ac.uk/collections/A1/full/!800,800/0/default.jpg")
+        self.assertFalse(views.matches(row, dict(photo, image_rights=views.CC0)))
+        self.assertFalse(views.matches(row, dict(photo, image_url=photo["image_url"] + "?other")))
+        with self.assertRaisesRegex(ValueError, "Wrong source"):
+            list(views.candidates(dict(row, accession="Other"), source))
+
     def test_cleveland_requires_cc0_and_accession_path(self):
         row = dict(sample(), museum="CMA", id="CMA-42", image_credit="Cleveland Museum of Art")
         url = "https://openaccess-cdn.clevelandart.org/X.2/X.2_alt1_web.jpg"

@@ -26,7 +26,9 @@ Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å les
 
 `katalog.views` knyter foto til gjenstanden med både post-ID og inventarnummer. Met gjev oss `primaryImageSmall` og `additionalImages`, Cleveland `alternate_images` og Finna `imagesExtended`. For Finna sjekkar vi biletnummer og rettar for kvart einskilt foto. Ved Met brukar vi storleiken `web-large`. Vi har kontrollert at bileta kan lesast, og lagra storleiken og SHA-256 for den versjonen vi fekk. Musea kan seinare byte ut filene.
 
-Innanfor kvar post tek vi bort gjentekne lenkjer, identiske filer og like pikseldata. Vi tek òg bort bilete som skil seg frå eit tidlegare bilete med høgst fem bit i det visuelle fingeravtrykket. Denne regelen kan òg fjerne svært like motiv. Kjeldebiletet til modellen kjem alltid først i samanlikninga. Det står i `image_url`. Dei andre bileta kan vise detaljar og heile møbelsett. Vi tel dei aldri som eigne stolar.
+Ved V&A må biletnummeret stå både i `record.images` og i `_images_meta`. Vi krev eiga kreditering for kvart bilete og at museet har sett `sensitiveImage` til `false`. Vi brukar den offentlege IIIF-tenesta med inntil 800 pikslar på lengste side. Museet sine [vilkår for bilete](https://www.vam.ac.uk/info/va-websites-terms-conditions) gjeld òg når du finn biletet gjennom STOLAR.
+
+Innanfor kvar post tek vi bort gjentekne lenkjer, identiske filer og like pikseldata. Vi tek òg bort bilete som skil seg frå eit tidlegare bilete med høgst fem bit i det visuelle fingeravtrykket. Denne regelen kan òg fjerne svært like motiv. Kjeldebiletet til modellen kjem alltid først i samanlikninga. Bruk `archived_image_url` der det finst, elles `image_url`. Dei andre bileta kan vise detaljar og heile møbelsett. Vi tel dei aldri som eigne stolar.
 
 ```sql
 SELECT c.id, c.title, i.image_url, i.image_credit, i.image_rights, i.width_px, i.height_px

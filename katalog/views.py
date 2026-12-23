@@ -13,6 +13,8 @@ from .common import FACTS, by_id, clean, join, read_rows, unique
 from .sources import CC0, PDM
 
 BY = "https://creativecommons.org/licenses/by/4.0/"
+VA_TERMS = "https://www.vam.ac.uk/info/va-websites-terms-conditions"
+VA_ASSET = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 TERMS = {"CC BY 4.0": BY, "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}
 MEASURED = ("sha256", "pixel_sha256", "phash", "width_px", "height_px")
 
@@ -27,6 +29,10 @@ def matches(row, image):
     if parts.scheme != "https" or parts.fragment or ".." in unquote(parts.path).split("/"):
         return False
     source, rights = image["source"], image["image_rights"]
+    if row["museum"] == "VA":
+        return (parts.netloc == "framemark.vam.ac.uk" and not parts.query
+                and bool(re.fullmatch(r"/collections/" + VA_ASSET + r"/full/!800,800/0/default\.jpg", parts.path))
+                and source == "VA · images" and rights == row["image_rights"] == VA_TERMS)
     if row["museum"] == "FI":
         query = parse_qs(parts.query, keep_blank_values=True)
         indexes = query.pop("index", [])
@@ -62,7 +68,20 @@ def candidates(row, raw):
         if str(number) != row["source_id"] or clean(accession) != row["accession"]:
             raise ValueError("Wrong source record for " + row["id"])
 
-    if row["museum"] == "MET":
+    if row["museum"] == "VA":
+        record = raw["record"]
+        identity(record["systemNumber"], record["accessionNumber"])
+        images = raw.get("images") or raw.get("meta", {}).get("images") or {}
+        allowed = set(record.get("images") or [])
+        for item in images.get("_images_meta") or []:
+            asset = item.get("assetRef")
+            credit = clean(item.get("copyright"))
+            if (not credit or item.get("sensitiveImage") is not False or not isinstance(asset, str)
+                    or asset not in allowed or not re.fullmatch(VA_ASSET, asset)):
+                continue
+            yield link(f"https://framemark.vam.ac.uk/collections/{asset}/full/!800,800/0/default.jpg",
+                       "images", VA_TERMS, credit)
+    elif row["museum"] == "MET":
         identity(raw["objectID"], raw["accessionNumber"])
         if raw.get("isPublicDomain") is not True or row["image_rights"] != CC0:
             return

@@ -13,7 +13,7 @@ Each item in `other_images` carries its own credit, original link and reuse term
 | Code | Collection | Source information |
 |---|---|---|
 | NM | Nasjonalmuseet | [Collection and item credits](https://www.nasjonalmuseet.no/samlingen/). Check terms and the credited photographer on the object page. |
-| VA | Victoria and Albert Museum | [Museum website and collection terms](https://www.vam.ac.uk/info/va-websites-terms-conditions). Some uses, including commercial image use, may require separate permission. |
+| VA | Victoria and Albert Museum | [Museum website and collection terms](https://www.vam.ac.uk/info/va-websites-terms-conditions). Additional views link to the museum's own image service. Check the credit on each image. Some uses, including commercial image use, may require separate permission. |
 | RM | Rijksmuseum | See the [collection data service](https://data.rijksmuseum.nl/) and the individual CC0 or Public Domain Mark link. |
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
