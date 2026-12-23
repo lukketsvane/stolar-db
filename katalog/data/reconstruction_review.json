@@ -879,6 +879,22 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "NMAH-303725": {
+    "image_sha256": "654a156ba5c593b92064a25dcdf38cb067b3ae2df68d9188100eb2a09569fe7a",
+    "method": "TripoSR",
+    "reason": "Join the rear stretcher and the loose finial above the carved back",
+    "reference": "museum",
+    "source_mesh_sha256": "2386523caae84a6ea2fc0503f71cad5942ec1966aa8ed4b1b9604b481f57d837",
+    "threshold": 3
+  },
+  "NMAH-306576": {
+    "image_sha256": "7e7ba32a83ceeb0209ecb2e467f5c4142d26b707e474a53b79c3a0f235db52f3",
+    "method": "TripoSR",
+    "reason": "Reconnect the finial to the upright beside the pierced crest",
+    "reference": "museum",
+    "source_mesh_sha256": "93755bb04d341c57c4ec393eff6223ad0d71862b1c18765c49a485ed951bd29a",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
@@ -1223,6 +1239,14 @@
     "source_mesh_sha256": "e26ac4209171848b03b9ec0470b6da2b078c9e4fdfb87acce7afee8ed6d102e8",
     "threshold": 17
   },
+  "RM-200320655": {
+    "image_sha256": "2851ae2f13bfaaaac220ef4ead8b2df48f783166c510f5b72666cac8cba1f7f3",
+    "method": "TripoSR",
+    "reason": "Reconstruct the continuous left side of the H stretcher described in the museum record",
+    "reference": "museum",
+    "source_mesh_sha256": "883e1d76be20e32744e9b63124422ff3b6781e6168155b966249ebbee39bfc0f",
+    "threshold": 6
+  },
   "RM-200320936": {
     "image_sha256": "dd72f9dd75af3b65f35333ca3ca0b083ab64b4c04e7876e0652aff093c1a813e",
     "method": "TripoSR",
@@ -1285,6 +1309,22 @@
     "reason": "Recover the turned back supports and the legs of the corner chair",
     "reference": "museum",
     "source_mesh_sha256": "cde8296ef159209daa9774307eda466e3d4488e2f585aa5cdd1cbc8ce2015408",
+    "threshold": 11
+  },
+  "RM-20056324": {
+    "image_sha256": "3710f9004b60085620247a62d69732e5663d36245fc8506bc3cc2e0e2542147e",
+    "method": "TripoSR",
+    "reason": "Join both diagonal stretchers to the curved legs under the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "1593c12e2a424cd41c2a564e3bfe93956e0ad59c6d7730ed3a31c9fffdd48db7",
+    "threshold": 11
+  },
+  "RM-20056325": {
+    "image_sha256": "a7972f017381f5145bf711ab86866f53cfb2c9b0f42776790cbff5d15c83973a",
+    "method": "TripoSR",
+    "reason": "Close the break between the diagonal stretcher and the rear leg",
+    "reference": "museum",
+    "source_mesh_sha256": "7699dddc88828550f3e9a5b599cd8fe714db2e11574d9fb0993f84298d946617",
     "threshold": 11
   },
   "RM-20062992": {
