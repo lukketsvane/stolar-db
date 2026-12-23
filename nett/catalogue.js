@@ -78,8 +78,12 @@
   const museum = row => row.museum === 'FI' ? row.institution : museums[row.museum] || row.institution;
   const rights = key => ({museum: t('Museumsvilkår', 'Museum terms'), PDM: 'Public Domain Mark'})[key] || key;
   const rowName = row => row.title;
-  const role = person => [person.name, person.role, person.qualifier].filter(Boolean).join(' · ');
-  const readDate = row => row.dating;
+  const readDate = row => {
+    if (row.museum !== 'FI') return row.dating;
+    const label = row.dating.replace(/^valmistusaika\s+/i, '');
+    return row.date_note === 'design_date_only' ?
+      t('Formgitt ', 'Designed ') + label.replace(/^(suunniteltu|suunnitteluaika)\s+/i,'') : label;
+  };
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
@@ -698,6 +702,39 @@
     group.append(el('summary','',name),body);
     return group;
   }
+  function identifiers(values) {
+    if (!values.length) return null;
+    const group = div('authorities');
+    for (const item of values) {
+      const {name, role, qualifier, authority} = typeof item === 'string' ?
+        {name:item, authority:item} : item;
+      const entry = div();
+      if (/^https:\/\/[^\s]+$/.test(authority)) entry.append(link(name, authority, 'authority-link'));
+      else entry.append(name);
+      if (role) entry.append(' · ' + role);
+      if (qualifier) entry.append(' · ' + qualifier);
+      if (authority && authority !== name && !entry.firstElementChild) entry.append(' · ' + authority);
+      group.append(entry);
+    }
+    return group;
+  }
+  function dateNote(key) {
+    const messages = {
+      era_differs_from_creation_range: t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
+        'The indexed period differs from the production years. The catalogue uses production years.'),
+      production_event_preferred: t('Dateringa følgjer produksjonen i museumsposten. Eit anna årstal kan gjelde utforminga.',
+        'The date follows the museum’s production event. A separate date may refer to the design.'),
+      design_date_only: t('Årstalet gjeld utforminga. Produksjonsåret er ukjent.',
+        'The year refers to the design. The production date is unknown.'),
+      woodwork_from_century_label: t('Dateringa gjeld treverket.', 'The date refers to the woodwork.'),
+    };
+    return messages[key] || key;
+  }
+  function dateEvent(event) {
+    const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design')}[event.role] || event.role;
+    return [role,event.label,event.qualifier && !event.label.includes(event.qualifier) ? event.qualifier : '']
+      .filter(Boolean).join(' · ');
+  }
   async function copyText(value, confirmation) {
     try {
       await navigator.clipboard.writeText(value);
@@ -754,27 +791,24 @@
       [t('Vekt','Weight'), row.weight_kg ? format(row.weight_kg) + ' kg' : null],
       [label('institution'), row.institution], [t('Inventarnr.', 'Accession'), row.accession],
     ]));
-    const roles = row.makers.length ? row.makers.map(role).join('\n') :
+    const roles = row.makers.length ? identifiers(row.makers) :
       t(...(makers[row.maker_status] || makers.unrecorded));
     const origin = [
       [t('Andre namn','Other names'), row.alternative_titles],
       [t('Nemning','Object term'),row.object_type],
       [t('Opphavspersonar','Makers'),roles], [t('Tilskriving','Attribution'),row.attribution],
-      [t('Stader','Places'),row.place_relations.map(role).join('\n')],
+      [t('Stader','Places'),identifiers(row.place_relations)],
       [t('Kultur','Culture'),row.culture], [t('Samling','Collection'),row.collections],
       [t('Emne','Subjects'),row.keywords], [t('Materialord','Material terms'),row.materials],
       [t('Datert av kjelda','Source date'),row.source_dating],
       [t('Datofelt','Date source'),row.date_source],
-      [t('Hendingar','Events'),row.date_events.map(v => [v.label,v.role,v.qualifier].filter(Boolean).join(' · ')).join('\n')],
+      [t('Hendingar','Events'),row.date_events.map(dateEvent).join('\n')],
       [t('Årsintervall','Year interval'), (row.year_from ?? '…') + ' – ' + (row.year_to ?? '…')],
       [t('År for innkomst','Accession year'),row.accession_year],
       [t('Kreditering','Credit'),row.credit_line],
       [t('Endra hos kjelda','Source updated'), row.record_modified],
     ];
-    if (row.date_note) origin.push([t('Datomerknad','Date note'), row.date_note === 'era_differs_from_creation_range' ?
-      t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
-        'The indexed period differs from the production years. The catalogue uses production years.') :
-      t('Dateringa gjeld treverket.', 'The date refers to the woodwork.')]);
+    if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
@@ -784,10 +818,16 @@
       [name, cm(row[k+'_cm']) + ' · ' + row[k+'_label']]);
     infoSide.append(details(t('Mål og målepunkt','Measurements and evidence'),
       facts([...seat, [t('Kjelde','Source'),row.measurement_source]]), el('p','',row.measurement_text)));
-    const credit = [row.title, row.institution, row.accession, row.image_credit, row.museum_url,
-      row.image_url, row.image_rights, 'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.'].join('\n');
+    const credit = [row.title, row.institution, row.accession, row.museum_url,
+      row.object_rights, ...(row.object_rights_holders || []), row.image_credit, row.image_url, row.image_rights,
+      'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.']
+      .filter(Boolean).join('\n');
     infoSide.append(details(t('Kjelder og rettar','Sources and rights'), facts([
       ['STOLAR', row.id], [t('Kjelde-ID','Source ID'),row.source_id],
+      [t('Andre ID-ar','Other IDs'),identifiers(row.object_authorities)],
+      [t('Material-ID-ar','Material IDs'),identifiers(row.material_authorities)],
+      [t('Rettar til verket','Work rights'),row.object_rights],
+      [t('Rettshavarar','Rights holders'),row.object_rights_holders],
       [t('Foto','Image'),row.image_credit],
       [t('Biletrettar','Image terms'), link(rights(Core.rights(row)),row.image_rights)],
       [t('Oppløysing','Resolution'), row.image_width_px + ' × ' + row.image_height_px + ' px'],

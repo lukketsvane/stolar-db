@@ -102,7 +102,7 @@ def date_kind(r):
         return "upper_bound"
     if r["year_to"] is None:
         return "lower_bound"
-    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin)\b|\bn\.|\?", label):
+    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin|arvio)\b|\bn\.|\?", label):
         return "approximate"
     if re.search(r"century|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
         return "period"
@@ -129,6 +129,20 @@ def reconcile_date(row):
             if start > row["year_to"] or end < row["year_from"]:
                 row["date_note"] = "era_differs_from_creation_range"
                 row["dating"] = "–".join(unique([row["year_from"], row["year_to"]]))
+        events = [v for v in row["date_events"] if v["role"] == "valmistus"]
+        if len(events) == 1:
+            label = events[0]["label"]
+            if label != row["source_dating"] and not row["date_note"]:
+                row["date_note"] = "production_event_preferred"
+            start, end = events[0]["year_from"], events[0]["year_to"]
+            if start and end and (start, end) != (row["year_from"], row["year_to"]):
+                row["year_from"], row["year_to"] = start, end
+                row["date_note"] = "production_event_preferred"
+            row["dating"] = label
+            row["date_source"] = "Finna · LIDO valmistus · creation_daterange"
+        elif any(v["role"] == "suunnittelu" for v in row["date_events"]):
+            row["date_source"] = "Finna · LIDO suunnittelu"
+            row["date_note"] = "design_date_only"
     if (row["id"] == "MET-460620" and row["year_from"] == row["year_to"] == 15 and
             row["dating"] == "15th or 16th century (textiles) and 16th century, second half (woodwork)"):
         # The numeric museum field contains a century number. Follow the
@@ -197,6 +211,8 @@ def normalize(fact):
                               "culture_only" if row["culture"] else "unrecorded")
     row["image_sha256"] = row.get("image_sha256")
     row["archived_image_url"] = row.get("archived_image_url")
+    row["object_rights"] = row.get("object_rights") or None
+    row["object_rights_holders"] = unique(row.get("object_rights_holders"))
     if row["credit_line"] in ("Ervervelsesopplysninger under arbeid", "Under arbeid"):
         row["credit_line"] = None
     return row

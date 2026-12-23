@@ -74,7 +74,15 @@ class Snapshot(unittest.TestCase):
         fi = self.chairs["FI-heinolanmuseo.hkm-102427"]
         self.assertEqual((fi["dating"], fi["source_dating"], fi["date_note"]),
                          ("1899", "1898", "era_differs_from_creation_range"))
-        self.assertTrue("Tampere" in fi["geographic_terms"] and "Tampere" not in fi["places"])
+        # The generic geographic index alone was ambiguous. Full LIDO
+        # explicitly records Tampere in the 1899 production event.
+        self.assertIn("Tampere", fi["geographic_terms"])
+        self.assertIn("Tampere", fi["places"])
+        self.assertIn(("Tampere", "valmistuspaikka"),
+                      [(p["name"], p["role"]) for p in fi["place_relations"]])
+        usage = self.chairs["FI-ksm.158530144259900"]
+        self.assertIn("käyttöpaikka Jyväskylä, Jyväskylän Lyseo", usage["geographic_terms"])
+        self.assertFalse(usage["places"])
         r = self.chairs["FI-kerava_mui.mui-103590"]
         self.assertEqual((r["dating"], r["source_dating"]), ("1952", "1920-l."))
         r = self.chairs["MET-460620"]
@@ -92,6 +100,20 @@ class Snapshot(unittest.TestCase):
             self.assertEqual(comparison["met_history_dating"], self.history[key]["dating"])
         with self.assertRaises(ValueError):
             history_fields(dict(self.chairs[min(common)], accession="mismatch"), self.history)
+
+    def test_event_scope_and_credits(self):
+        fi = self.chairs["FI-kerava_mui.mui-103590"]
+        self.assertEqual({(r["role"], r["year_from"]) for r in fi["date_events"]},
+                         {("suunnittelu", 1920), ("valmistus", 1952)})
+        self.assertEqual(fi["object_rights_holders"], ["Keravan museopalvelut Sinkka"])
+        self.assertIn("käsityö", self.chairs["FI-tmk.160990126740900"]["techniques"])
+        self.assertIn("myöhäisempire", self.chairs["FI-tmk.160990126740900"]["styles"])
+        self.assertEqual(self.chairs["FI-ksm.162944844860400"]["year_to"], 1979)
+        self.assertEqual(self.chairs["FI-ksm.163006806516000"]["year_to"], 1974)
+        self.assertEqual(self.chairs["MET-1720"]["object_rights"], "Public Domain")
+        self.assertIn("Thomas Day", self.chairs["NMAAHC-2017.108.2"]["makers"][0]["name"])
+        self.assertGreater(sum(bool(r["styles"]) for r in self.chairs.values() if r["museum"] == "NM"), 200)
+        self.assertGreater(sum(bool(r["accession_year"]) for r in self.chairs.values() if r["museum"] == "NM"), 340)
 
     def test_schema_consistency(self):
         schema = json_schema()

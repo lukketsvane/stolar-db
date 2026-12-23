@@ -266,6 +266,9 @@ dialog[open] { display: flex; flex-direction: column; }
 .facts { display: grid; grid-template-columns: minmax(75px, 28%) 1fr; gap: 11px 14px; font-size: 14px; line-height: 1.53; }
 .facts dt { color: var(--muted); }
 .facts dd { overflow-wrap: anywhere; white-space: pre-line; }
+.authorities > div+div { margin-top: 5px; }
+.authority-link { color: var(--accent); }
+.authority-link svg { width: 13px; height: 13px; vertical-align: middle; }
 .info > .facts { margin-bottom: 17px; }
 .info details:first-of-type { border-top: 1px solid var(--line); }
 .info details > div { padding-bottom: 17px; }

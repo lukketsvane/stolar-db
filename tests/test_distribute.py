@@ -140,7 +140,7 @@ class Distribution(TestCase):
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
                    seat_height_cm=None, weight_kg=None, model_method="TripoSR", makers=[], places=[], culture=None,
                    materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],
-                   image_url="https://example.org/image")
+                   object_rights="CC0", object_rights_holders=[], image_url="https://example.org/image")
         for hub in (None, "https://huggingface.co/datasets/sample/stolar-db"):
             api = distribute.api([row], dict(meta, hub=hub))["chairs"][0]
             self.assertEqual(api["glb_sha256"], hashfile(model))

@@ -128,7 +128,7 @@ def web_report(cache, web, rows):
 
 
 def api(rows, info):
-    """Small, link-oriented index. The canonical 100-field table is catalogue.jsonl."""
+    """Small, link-oriented index. The canonical table is catalogue.jsonl."""
     entries = []
     for row in rows:
         key = row["id"]
@@ -136,7 +136,8 @@ def api(rows, info):
         chair = {k: row[k] for k in (
             "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
             "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "weight_kg",
-            "museum_url", "image_rights", "image_credit", "model_method", "model_sha256", "model_path",
+            "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
+            "model_method", "model_sha256", "model_path",
         )}
         chair.update(
             name=row["title"], designer=" · ".join(dict.fromkeys(m["name"] for m in row["makers"])) or None,

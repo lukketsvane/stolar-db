@@ -7,7 +7,7 @@ from katalog.measurements import (
     converted, finna_dimensions, met_dimensions, nm_dimensions,
     rm_dimensions, text_dimensions, va_dimensions,
 )
-from katalog.sources import base, date_label, origin
+from katalog.sources import base, date_label, nm_accession_year, origin
 
 
 def fact(key="CH-1", number=None):
@@ -21,6 +21,14 @@ def fact(key="CH-1", number=None):
 
 
 class Catalogue(unittest.TestCase):
+    def test_explicit_acquisitions_only(self):
+        for label in ["Kjøpt 1892", "Gave1892", "Testamentarisk gave, innkommet 1892",
+                      "Kjøpt på auksjon 1892", "1892-1892, Gave", "Overført 1892"]:
+            self.assertEqual(nm_accession_year(label), 1892, label)
+        for label in [None, "Tidligere innkommet, antagelig 1900", "1892-1898, Gave",
+                      "Innkommet før 2009", "Ervervet mellom 1976 og 2011", "Ukjent"]:
+            self.assertIsNone(nm_accession_year(label), label)
+
     def test_unknowns_stay_explicit(self):
         row = normalize(fact())
         self.assertEqual(row["maker_status"], "unrecorded")

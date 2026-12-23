@@ -6,6 +6,8 @@ STOLAR combines research code, collection facts, object links and digital recons
 
 Every entry identifies the holding institution, object page, inventory number, image credit and source rights reference. The records retain factual observations and short catalogue terms. The original photographs and the external Cleveland model files are not packaged here. A link to a museum service does not transfer rights or guarantee continuing access.
 
+Use `object_rights` and `object_rights_holders` for the museum's notices about the work. Use `image_credit` and `image_rights` for the source photograph. An empty field means no notice was recorded for that field. It gives no assurance that rights have expired. A named artist, design, model or trademark can have separate protections.
+
 | Code | Collection | Source information |
 |---|---|---|
 | NM | Nasjonalmuseet | [Collection and item credits](https://www.nasjonalmuseet.no/samlingen/). Check terms and the credited photographer on the object page. |

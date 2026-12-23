@@ -21,6 +21,7 @@ TERMS = {
     "techniques": "techniques",
     "keywords": "keywords",
     "collections": "collections",
+    "work_rights_holders": "object_rights_holders",
 }
 TEXT_TYPES = {"array": "TEXT", "integer": "INTEGER", "boolean": "INTEGER", "number": "REAL", "string": "TEXT"}
 UNIQUE = {"model_sha256", "shape_sha256", "image_sha256", "pixel_sha256", "preview_sha256",

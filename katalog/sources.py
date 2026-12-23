@@ -49,6 +49,7 @@ def base(key, museum, source_id, number, title, obj, url, record, image, rights,
                 title=clean(title) or clean(obj), object_type=clean(obj),
                 museum_url=clean(url), record_url=clean(record), image_url=clean(image),
                 image_rights=clean(rights), image_credit=clean(credit), collections=[],
+                object_rights=None, object_rights_holders=[],
                 alternative_titles=[], geographic_terms=[], place_roles=[],
                 accession_year=None, object_authorities=[], record_modified=None,
                 museum_model_url=None, museum_model_sha256=None, place_relations=[],
@@ -64,6 +65,15 @@ def origin(row, label, start, end, basis, makers, places, materials, medium, *,
                credit_line=clean(credit) or None)
 
 
+def nm_accession_year(label):
+    """Read a single explicit acquisition year. Bounds, loans and approximations stay blank."""
+    match = re.fullmatch(
+        r"(?:(?:gave|kjøpt(?: på auksjon| på verdensutstillingen i paris)?|kjøp|ervervet|"
+        r"testamentarisk gave,? innkommet|overført|innlemmet i samlingene),? *)?(\d{4})(?:-\1, gave)?",
+        clean(label), flags=re.I)
+    return int(match[1]) if match else None
+
+
 def nm(obj, raw, approved):
     info, attrs = obj["info"], obj["attrs"]
     key = raw["Objekt-ID"]
@@ -73,6 +83,9 @@ def nm(obj, raw, approved):
 
     def attr(label):
         return attrs.get(label, {}).get("value", "")
+
+    def text(label):
+        return clean(re.sub(r"<[^>]*>", " ", attrs.get(label, {}).get("html", "")))
 
     if attr("Inventarnr.").casefold() != key.casefold():
         raise ValueError(key)
@@ -90,11 +103,13 @@ def nm(obj, raw, approved):
     origin(rec, date, start, end, "Datering · STOLAR.csv", people, links("Produksjonssted"),
            links("Materiale"), attr("Teknikk og materiale") or info.get("material"),
            techniques=links("Teknikk") + links("Dekorteknikk"), keywords=links("Emneord"),
+           styles=links("Stilperiode"),
            credit=attr("Ervervelse"))
     seat = raw["Setehøgde (cm)"] if approved["sete_ok"] == "1" else None
     rec.update(nm_dimensions(attrs, seat))
-    alt = attrs.get("Alternativ betegnelse", {}).get("html", "")
-    rec["alternative_titles"] = unique([re.sub(r"<[^>]*>", " ", alt)])
+    rec["alternative_titles"] = unique([text("Alternativ betegnelse"), text("Andre titler")])
+    rec["object_rights"] = text("Opphavsrett") or None
+    rec["accession_year"] = nm_accession_year(rec["credit_line"])
     rec["collections"] = unique([attr("Eier og samling")])
     rec["keywords"] = unique(rec["keywords"] + links("Klassifikasjon"))
     if rec["places"]:
@@ -238,6 +253,7 @@ def met(r, bulk):
                      or p.get("constituentULAN_URL") or p.get("constituentID")) for p in r.get("constituents") or []]
     if bulk["Object Number"] != r["accessionNumber"] or bulk["Is Public Domain"] != "True":
         raise ValueError("Met accession/rights mismatch: " + code)
+    rec["object_rights"] = "Public Domain"
     # The bulk export can include several alternatives while the API exposes
     # a single place. Retain both and never combine alternatives into one address.
     place = []
@@ -288,6 +304,7 @@ def cleveland(r):
            "creation_date", makers, [], [], r.get("technique"), culture=join(many(r.get("culture"))),
            keywords=[r["type"]], credit=r.get("creditline"))
     rec.update(cma_dimensions(r))
+    rec["object_rights"] = clean(r.get("copyright")) or None
     rec["collections"] = unique([r.get("department"), r.get("collection")])
     rec["accession_year"] = year(r.get("accession_date"))
     rec["record_modified"] = modified(r.get("updated_at"))
@@ -357,7 +374,8 @@ def smithsonian(obj):
     rec = base(key, code, source_id, number, obj["title"], obj_type, link.replace("http://", "https://"),
                guid, image, CC0, ds["data_source"])
     people = [person(a["content"], a["label"]) for a in ft.get("name", []) if
-              re.search("manufacturer|designed|designer|artist|attributed|maker|made|after|producer", a["label"], re.I)]
+              re.fullmatch(r"manufacturer|manufactured by|created by|designed by|designer|artist|"
+                           r"attributed to|maker|made by|after|producer", clean(a["label"]), re.I)]
     dates = labels("date", "date", "date made", "date created", "date designed")
     date = clean((dates or [""])[0])
     materials = labels("physicalDescription", "medium", "physical description", "materials", "material")
@@ -372,6 +390,10 @@ def smithsonian(obj):
     rec.update(text_dimensions(converted, "Smithsonian · physicalDescription"))
     rec["measurement_text"] = text or None
     rec["collections"] = unique(labels("setName"))
+    rec["object_rights"] = join(labels("objectRights"), " · ") or None
+    rec["object_authorities"] = unique([source_id, guid, *labels("identifier", "catalog number")])
+    rec["attribution"] = join([a["label"] + " " + a["content"] for a in ft.get("name", [])
+                               if a["label"].casefold() in {"style of", "possibly", "attributed to"}], " | ") or None
     rec["geographic_terms"] = unique(labels("place"))
     rec["place_roles"] = unique(v["label"] for v in origins)
     rec["place_relations"] = [place_relation(v["content"], v["label"]) for v in origins]
@@ -411,8 +433,6 @@ def finna(r):
         if name and role.casefold() in {"valmistaja", "suunnittelija", "tekijä", "muotoilija",
                                        "valmistuttaja", "valmistaja varma", "valmistaja aikaisemmin attribuoitu"}:
             people.append(person(name, role))
-        elif not re.search(r"kuvaaja|omistaja|lahjoittaja|käyttäjä", a, re.I):
-            people.append(person(a))
     for name in raw.get("manufacturer_str_mv", []):
         if not any(name == p["name"] for p in people):
             people.append(person(name, "valmistaja"))
