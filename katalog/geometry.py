@@ -510,8 +510,12 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
                 raise ValueError("Back rails must span a short horizontal gap above the seat")
         elif max(a[1], b[1]) > .50 * bounds[1, 1]:
             raise ValueError("A lower stretcher must be in the lower half of the frame")
+        # A short end of a bowed back rail can descend toward its post.
+        # Keep the tighter slope limit for longer spans and straight rails.
+        bowed_end = back and bool(spec[7]) and length <= .20 * width
+        slope_limit = .42 if bowed_end else .12
         if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
-                or (not upright and abs(delta[1]) > .12 * length)):
+                or (not upright and abs(delta[1]) > slope_limit * length)):
             raise ValueError("Unexpected stretcher size or slope")
         for p in (a, b):
             outer = p + np.array([.017, bounds[1, 1] + .1, .013])

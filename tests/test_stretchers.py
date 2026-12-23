@@ -122,6 +122,19 @@ class StretcherTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 restore_stretchers(self.v, self.f, None, [], back_rails=[upper + arc])
 
+    def test_only_short_bowed_ends_can_slope_into_a_post(self):
+        from katalog.geometry import regions, restore_stretchers
+        # Move the two inner faces closer together to make a short gap.
+        v = self.v.copy()
+        v[abs(v[:, 0]) < .06, 0] *= .3
+        short = [-19, 308, 0, 19, 323, 0, 4]
+        xyz, faces, _ = restore_stretchers(v, self.f, None, [], back_rails=[short + [3, 0]])
+        self.assertEqual(regions(xyz, faces)[0], 1)
+        for bad in (short, short + [0, 3], [-49, 308, 0, 49, 345, 0, 4, 3, 0],
+                    [-19, 308, 0, 19, 327, 0, 4, 3, 0]):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "slope"):
+                restore_stretchers(v, self.f, None, [], back_rails=[bad])
+
     def test_bridge_cannot_cut_through_an_unrelated_upright(self):
         import numpy as np
         from katalog.geometry import restore_stretchers
