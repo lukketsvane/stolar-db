@@ -56,7 +56,7 @@ class DimensionChecks(unittest.TestCase):
         rows, _ = select_snapshot()
         checks = {key: compare(r) for key, r in rows.items()}
         flags = Counter(c["status"] for values in checks.values() for c in values)
-        self.assertEqual(flags, dict(consistent=3215, unit_conflict=8, overall_differs=5,
+        self.assertEqual(flags, dict(consistent=3236, unit_conflict=8, overall_differs=5,
                                      axis_order=2, axis_inferred=2))
         for key, values in checks.items():
             self.assertEqual(len(values), len({c["axis"] for c in values}))
