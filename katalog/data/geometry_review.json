@@ -21,6 +21,7 @@
   "MET-199033": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-203735": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-207682": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
+  "MET-214": {"main_only": true, "reason": "Discard the separate floating tip in front of the carved crest"},
   "NMK.2006.0076": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
   "NMK.2016.0141": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "NMK.2016.0142": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},

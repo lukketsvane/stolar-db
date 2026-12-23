@@ -359,6 +359,62 @@
     "source_mesh_sha256": "6ddcac88afac15147f889eb506bf72ffcf6535f40ebb8a0f38bd182e09ff416f",
     "threshold": 7
   },
+  "MET-209206": {
+    "image_sha256": "baccd29e7080c6f349808c3d93dec62a5334e88ec150b8502513dd772f7460c1",
+    "method": "TripoSR",
+    "reason": "Reconnect the stretchers beneath the upholstered seat and remove a loose fragment",
+    "reference": "museum",
+    "source_mesh_sha256": "dc20d96a8cad4baece690463181d22675a8f2e2a298e1586df351762e9323de6",
+    "threshold": 4
+  },
+  "MET-213": {
+    "image_sha256": "b54cf9c1222f474bac61b4488abe249c2e5563de61998c8d41274f8e0f2a6a67",
+    "method": "TripoSR",
+    "reason": "Remove the isolated sliver between the vertical back splats",
+    "reference": "museum",
+    "source_mesh_sha256": "a99af661576bd9b4e5b29a1b1cd598e08737e4540524e2c2c4c37c47e47b28a4",
+    "threshold": 11
+  },
+  "MET-21362": {
+    "image_sha256": "8173f9ea8bd9ee000c88de2a664f9aec8e53a366e4ec4ea5293852f2561dae9d",
+    "method": "TripoSR",
+    "reason": "Remove the isolated fragments under the fringed upholstery",
+    "reference": "museum",
+    "source_mesh_sha256": "376a50faf937889ea3648ac001834ebf0ee223bddfc4d418bf6cceb4190934d7",
+    "threshold": 11
+  },
+  "MET-214": {
+    "image_sha256": "d247044985dfb81b852afdb3caf73b48a1d7afe26e75cc14dae3c56d2f047c8e",
+    "method": "TripoSR",
+    "reason": "Reconnect the Gothic chair’s lower arches and posts",
+    "reference": "museum",
+    "source_mesh_sha256": "92e2107c7dea6bbb76751c27b5fe1b75d42adda3d79b5b5a9c344add841f73da",
+    "threshold": 11
+  },
+  "MET-220": {
+    "image_sha256": "a9487fcfd365b3600ab40b8f63fd95495a23c9133e9bd07e3e4a51428b83996d",
+    "method": "TripoSR",
+    "reason": "Reconnect the curved back rail, lower stretcher and detached foot",
+    "reference": "museum",
+    "source_mesh_sha256": "af698b6f09de08a94673e3c154952681ee308a41098ddbc6b430a51fe7857be0",
+    "threshold": 11
+  },
+  "MET-225": {
+    "image_sha256": "0802106a1b972eaa28eea70ba8c5c3c0a2e31308cdcf882dcebc049f7adec41d",
+    "method": "TripoSR",
+    "reason": "Strengthen the thin connections of the lower rail and splayed frame",
+    "reference": "museum",
+    "source_mesh_sha256": "3019f5414e93b9b20abaa1a73b108f4a9f935994f519d52bfd45406e2bb8649f",
+    "threshold": 11
+  },
+  "MET-231": {
+    "image_sha256": "a96916b7bf15edfa0342f3332ea4497c04c0f9278561a8f9e9ace957321f6e81",
+    "method": "TripoSR",
+    "reason": "Rejoin the two loose ornaments to the upper carved back",
+    "reference": "museum",
+    "source_mesh_sha256": "9cd4c4495224b3f814715dcf35451ba3fea6c3ba7f099cb1e4476fdbbff3c1e1",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
