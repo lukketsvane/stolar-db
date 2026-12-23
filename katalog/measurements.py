@@ -103,8 +103,18 @@ def _labelled(text):
 
 
 def text_dimensions(text, basis):
-    match = _labelled(clean(text))
+    line = clean(text)
+    match = _labelled(line)
     dims = dict(zip(AXES, map(number, match.groups()))) if match else {}
+    # The Met and Smithsonian occasionally add the weight to the overall
+    # metric tuple, or label it separately just after the tuple. Never take
+    # an unlabelled API number, or a weight on a separate component line.
+    if match and not re.search(r"\b(?:frame|seat|part|cushion|base|package|shipping)\b", line, re.I):
+        amount = re.fullmatch(
+            rf"(?:,\s*|\)?\s+weight:?\s*(?:{NUM}\s*lbs?\.?\s*\()?)({NUM})\s*kg\)?\.?",
+            line[match.end():], re.I)
+        if amount:
+            dims["weight"] = number(amount[1])
     return finish(dims, basis, text)
 
 
@@ -154,11 +164,46 @@ VA_EXTENTS = {
 }
 
 
+def va_seat_note(note):
+    """Read a standalone metric statement, preserving its measurement position."""
+    if re.search(r"https?://", note, re.I):
+        return None
+    statements = list(re.finditer(
+        rf"(?:^|[.;]\s+)(?P<label>(?:(?:upholstered )?seat height|height of seat)\s*:?\s*"
+        rf"(?P<after>{NUM})\s*cm(?: at highest point| to the top of the rail)?|"
+        rf"(?P<before>{NUM})\s*cm seat height|seat (?P<high>{NUM})\s*cm high)"
+        rf"(?=$|[.;]| (?:Dimensions from catalogue|From catalogue|Measured on object)\b)",
+        note, re.I))
+    if len(statements) != 1:
+        return None
+    match = statements[0]
+    label = match["label"]
+    field = "seat_rail_height" if "rail" in label.lower() else "seat_height"
+    return field, number(match["before"] or match["after"] or match["high"]), label
+
+
+def va_basis(basis, note):
+    """Carry explicit source limitations through to the normalised fields."""
+    if "given for all six chairs" in note:
+        basis += " · shared inventory dimensions for six chairs"
+    if "Measurements of individual chairs need to be checked" in note:
+        basis += " · handbook dimensions may vary across chairs"
+    if re.search(r"\b(?:not checked|to be checked)\b", note, re.I):
+        basis += " · not checked against object"
+    if "Suspect it may be" in note:
+        basis += " · height and width questioned by museum"
+    if re.match(r"(?:dimensions|measurements) taken from\b", note, re.I) and "https://" in note:
+        basis += " · external reference cited by museum"
+    return basis
+
+
 def va_dimensions(r):
     candidates = {}
     lines = []
     metric = {}
     imperial = set()
+    direct = {}
+    note_text = clean(r.get("dimensionsNote"))
     for d in r.get("dimensions") or []:
         typ = clean(d.get("dimension")).lower()
         if typ not in (*AXES, "weight"):
@@ -175,23 +220,35 @@ def va_dimensions(r):
         rank = 0
         # Some "maximum across seat" widths and "top rail to front
         # feet" depths explicitly describe the object's full envelope.
-        maximum = bool(re.search(r"\b(?:max(?:imum)?|greatest|full height|total|overall)\b", desc))
+        maximum = bool(re.search(r"\b(?:max(?:imum)?|greatest|full height|total|overall)\b",
+                                 re.sub(r"\bby max\b", "", desc)))
         rail_depth = typ == "depth" and "rail" in desc and "front" in desc and "seat" not in desc
-        if desc in VA_EXTENTS.get(typ, ()):
+        if typ == "weight" and part.lower() == "high chair only":
+            rank = 1
+        elif part.lower() in {"cushion", "seat cushion", "back cushion"}:
+            continue
+        elif desc in VA_EXTENTS.get(typ, ()):
             rank = -1
         elif typ in ("width", "depth") and (maximum or rail_depth):
             rank = -1
         elif "seat" in desc or "rail" in desc:
             if typ != "height":
                 continue
-            if re.search("from seat to (?:the )?(?:back|top)|thickness|underside|including seat|of back", desc):
+            if re.search("from seat to (?:the )?(?:back|top)|thickness|underside|including seat|of back|"
+                         "height of seat back|to top rail", desc):
                 continue
-            if "rail" in desc and "topmost point of seat" not in desc:
+            rail = re.fullmatch(rf"Height of top of seat rail from the floor: ({NUM})\s*cm", note, re.I)
+            if part.lower() == "seat" and rail:
+                candidates.setdefault("seat_rail_height", []).append((0, number(rail[1]), note))
+                typ, label = "seat_height", part
+            elif "rail" in desc and "topmost point of seat" not in desc:
                 typ = "seat_rail_height"
             elif re.search(r"\b(frame|part|block|slip|cushion only|board)\b", desc):
                 continue
             elif "seat" in desc:
                 typ = "seat_height"
+                if re.search(r"\b(?:base of seat|without cushion|seat at front)\b", desc):
+                    rank = 1
             else:
                 continue
         elif re.search("stacked|collapsed|folded|without legs|floor to arm|without back|detached|underneath", desc):
@@ -207,18 +264,36 @@ def va_dimensions(r):
             continue
         elif part.lower().startswith(("max", "overall", "whole", "total")):
             rank = -1
+        if typ in AXES and unit == "cm" and not part and re.fullmatch(
+                r"taken from (?:the )?oi?bject\.?", desc):
+            # Prefer a complete dated set only. Several chairs can share
+            # one record and an incomplete set must not override one axis.
+            rank = 1
+            date = (d.get("date") or {}).get("earliest")
+            if date:
+                direct.setdefault(date, []).append((typ, value, label))
         candidates.setdefault(typ, []).append((rank, value, label))
         if typ in AXES and unit in ("mm", "cm", "m"):
             metric.setdefault(typ, []).append((rank, value, label))
         if typ in AXES and unit in ("in", "ft"):
             imperial.add(typ)
-    selected = {typ: min(entries, key=lambda x: x[0]) for typ, entries in candidates.items()}
+    def select_field(typ, entries):
+        # Multiple unqualified heights can include one smaller measurement
+        # with no part name. It cannot be attributed to the seat.
+        return min(entries, key=lambda x: (x[0], -x[1] if typ in AXES else 0))
+
+    selected = {typ: select_field(typ, entries) for typ, entries in candidates.items()}
     # A historical note in inches can disagree with the metric dimensions.
     # Keep both transcriptions, but avoid building a hybrid across unit sets.
-    basis = "V&A · dimensions"
+    basis = va_basis("V&A · dimensions", note_text)
     if imperial and len(metric) == len(AXES):
-        selected.update({axis: min(metric[axis], key=lambda x: x[0]) for axis in AXES})
+        selected.update({axis: select_field(axis, metric[axis]) for axis in AXES})
         basis += " · complete metric set"
+    for date, readings in sorted(direct.items(), reverse=True):
+        if len(readings) == 3 and {x[0] for x in readings} == set(AXES):
+            selected.update({axis: (0, n, label) for axis, n, label in readings})
+            basis += " · using complete object measurements " + date
+            break
     values = {k: v[1] for k, v in selected.items()}
     if r.get("systemNumber") in VA_SEAT_NOTES | {"O119009"}:
         for d in r["dimensions"]:
@@ -232,6 +307,13 @@ def va_dimensions(r):
                 if match:
                     values[field] = number(match[1])
                     selected[field] = (0, number(match[1]), match[0])
+    extra = va_seat_note(note_text)
+    if extra:
+        field, n, label = extra
+        lines.append("V&A dimensionsNote · " + label)
+        if field not in values:
+            values[field] = n
+            selected[field] = (0, n, label)
     return finish(values, basis, join(lines, " | "),
                   selected.get("seat_height", (0, 0, ""))[2],
                   selected.get("seat_rail_height", (0, 0, ""))[2])
@@ -308,7 +390,9 @@ def finna_dimensions(lines):
     # Some institutions put several named dimensions on one line. Only
     # split at an axis name. Decimal commas must remain part of the number.
     parts = [part for line in lines for part in re.split(
-        r"[,;]\s*(?=(?:korkeus|leveys|syvyys|pituus|istuin\w+|paino)\b)", clean(line), flags=re.I)]
+        r"[,;]\s*(?=(?:(?:etu|taka)?korkeus|leveys|syvyys|pituus|istuin(?:korkeus|leveys|syvyys)|"
+        r"istuimen korkeus|paino)\b)",
+        clean(line), flags=re.I)]
     for item in parts:
         text = clean(item).lower()
         match = re.fullmatch(
@@ -316,7 +400,8 @@ def finna_dimensions(lines):
             rf"(?:(?:,\s*|\s+)(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä|tuoli|etu|taka))?"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?", text)
         seat_match = re.fullmatch(
-            rf"(?:istuinkorkeus|istuimen korkeus|(?:etu)?korkeus,?\s*\(?istu(?:in|inosa|imen etureuna)\)?)"
+            rf"(?:istuinkorkeus|istuimen korkeus|(?:etu)?korkeus,?\s*"
+            rf"\(?istu(?:in|inosa|inkorkeus|imen etureuna|imen keskeltä)\)?)"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)", text)
         weight = re.fullmatch(rf"paino\s*:?\s*({NUM})\s*(kg|g)", text)
         if match:

@@ -7,6 +7,20 @@ from .measurements import NUM, converted
 
 SEAT_KEYS = ("seat_width", "seat_depth", "seat_front_width", "seat_back_width")
 
+WEIGHT = re.compile(rf"(?<![\w.,-])({NUM})\s*(kg|g|lb)\b", re.I)
+
+
+def weight_label(row):
+    """Return the statement supporting the recorded mass, including any qualifiers."""
+    weight = row.get("weight_kg")
+    if weight is None:
+        return None
+    for text in row["measurement_text"].split(" | "):
+        if any(converted(*m.groups(), weight=True) == weight for m in WEIGHT.finditer(text)):
+            return text
+    raise ValueError(f"{row.get('id')}: No matching weight in measurement text")
+
+
 # Deliberately narrow. A measurement of an apron, rail, inset cushion, cover,
 # or canted edge is not the full width or depth of a seat.
 SEAT = re.compile(

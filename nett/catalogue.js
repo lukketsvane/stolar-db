@@ -1003,13 +1003,16 @@
       dims.append(part);
     }
     infoSide.append(actions, dims);
+    const mass = row.weight_kg == null ? null :
+      (/\b(?:approx\w*|circa)\b/i.test(row.weight_label) ? '≈ ' : '') + format(row.weight_kg) + ' kg' +
+      (/high chair only/i.test(row.weight_label) ? t(' utan puter',' without cushions') : '');
     infoSide.append(facts([
       [label('material'), row.medium],
       [t('Opphav', 'Origin'), row.places.length ? Core.locations(row, en) : row.culture],
       [t('Stil og periode', 'Style and period'), row.styles],
       [t('Teknikk', 'Technique'), row.techniques],
       [label('seatHeight'), row.seat_height_cm != null ? cm(row.seat_height_cm) : null],
-      [t('Vekt','Weight'), row.weight_kg ? format(row.weight_kg) + ' kg' : null],
+      [t('Vekt','Weight'), mass],
       [label('institution'), row.institution], [t('Inventarnr.', 'Accession'), row.accession],
     ]));
     const roles = row.makers.length ? identifiers(row.makers) :
@@ -1049,7 +1052,8 @@
     ].filter(([k]) => row[k+'_cm'] != null).map(([k,name]) =>
       [name, cm(row[k+'_cm']) + ' · ' + row[k+'_label']]);
     infoSide.append(details(t('Mål og målepunkt','Measurements and evidence'),
-      facts([...seat, [t('Kjelde','Source'),row.measurement_source]]), el('p','',row.measurement_text)));
+      facts([...seat, [t('Vekt','Weight'),row.weight_label], [t('Kjelde','Source'),row.measurement_source]]),
+      el('p','',row.measurement_text)));
     const credit = [row.title, row.institution, row.accession, row.museum_url,
       row.object_rights, ...(row.object_rights_holders || []), row.image_credit, row.image_url, row.image_rights,
       'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.']

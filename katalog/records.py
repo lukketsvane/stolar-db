@@ -7,6 +7,7 @@ from . import context, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
+from .contact import weight_label
 from .index_terms import search_terms
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews
 from .schema import COLUMNS, SEATS, VERSION, json_schema
@@ -78,6 +79,7 @@ def check_row(row, *, parts=None):
             axis = "width_cm" if part.endswith("width") else "depth_cm"
             expect(10 <= value <= row[axis], "Invalid " + part)
     expect(row["weight_kg"] is None or row["weight_kg"] > 0, "Invalid weight")
+    expect(row["weight_label"] == weight_label(row), "Weight evidence does not match the source")
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
     legacy = row["museum"] in ("NM", "VA")
     if legacy:

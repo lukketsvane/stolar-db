@@ -31,6 +31,10 @@ Høgd, breidd og djupn gjeld heile møbelet. Mål av setet, framkanten, bakkante
 
 V&A oppgir enkelte mål i fot og tommar. Til dømes svarar 1 fot og 11½ tommar til 59,69 cm. Når museet gir alle tre måla i metriske einingar i tillegg til eldre mål i tommar, brukar vi det samla metriske settet. Du kan samanlikne begge seriane i avskrifta. Eit omrekna mål kan ha fleire desimalar enn presisjonen i kjelda tilseier.
 
+Vi vel ei komplett, datert måling av sjølve gjenstanden når denne kan skiljast frå eldre katalogmål. For `O70723` viser `measurement_source` til målinga 5. april 2017. `O70726` har berre fått kontrollmålt høgda, så modellen følgjer dei samla måla frå inventarboka. Merknader om felles mål og mål som museet ikkje har kontrollert, står i same felt.
+
+Eit særskilt mål i `dimensionsNote` frå V&A må ha både målepunkt og eining. For `O80448` er setehøgda 46 cm, medan toppen av sargen er 39,5 cm over golvet. Dersom det finst fleire høgder utan opplysning om målepunktet, brukar vi den største for heile gjenstanden. Feltet `weight_label` viser kva tal, eining og eventuelle atterhald som høyrer til vekta i `weight_kg`.
+
 ## Kven har laga stolen?
 
 Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom designar, produsent og møbeltapetserar. `qualifier` tek vare på atterhald ved ei tilskriving. Den opphavlege teksten står i `attribution`. Manglar det opplysningar om opphav, viser `maker_status` korleis museet har registrert dette.

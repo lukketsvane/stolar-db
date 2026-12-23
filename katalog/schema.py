@@ -207,6 +207,8 @@ COLUMNS = {
     "measurement_source": string("Source measurement field and any axis selection rule."),
     "measurement_text": string("Source measurements or their labelled transcription, including part qualifiers."),
     "weight_kg": numeric("Recorded weight converted to kilograms.", optional=True),
+    "weight_label": string("Source statement supporting weight_kg, including any approximation or part qualifier.",
+                           optional=True),
 }
 SEATS = {
     "seat_height": "Seat height",

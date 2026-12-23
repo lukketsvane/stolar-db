@@ -2,7 +2,7 @@ import unittest
 
 from katalog.catalogue import nm_dates, normalize, reasons, select
 from katalog.common import FACTS, by_id, clean, read_rows, safe_id
-from katalog.contact import seat_plan
+from katalog.contact import seat_plan, weight_label
 from katalog.measurements import (
     converted, finna_dimensions, met_dimensions, nm_dimensions,
     rm_dimensions, text_dimensions, va_dimensions, va_value,
@@ -192,6 +192,49 @@ class Dimensions(unittest.TestCase):
         self.assertIn("Width 13 in", row["measurement_text"])
         self.assertIn("Width 34.3 cm", row["measurement_text"])
 
+    def test_va_explicit_metric_height_in_dimensions_note(self):
+        back = {"dimension": "Height", "unit": "cm", "value": "104"}
+        for note, label, cm in [
+            ("54.2cm seat height", "54.2cm seat height", 54.2),
+            ("Seat 54cm high. Back panel 18-23mm thick", "Seat 54cm high", 54),
+            ("Taken from object. Upholstered seat height 41.5cm", "Upholstered seat height 41.5cm", 41.5),
+            ("seat height 43.7cm at highest point", "seat height 43.7cm at highest point", 43.7),
+            ("Height of seat 42cm", "Height of seat 42cm", 42),
+        ]:
+            row = va_dimensions({"dimensions": [back], "dimensionsNote": note})
+            self.assertEqual((row["seat_height_cm"], row["seat_height_label"]), (cm, label))
+            self.assertIn("V&A dimensionsNote · " + label, row["measurement_text"])
+        for note in ("Seat height 55.5", "Seat height 49cm. Seat height 42cm", "Back seat height 44cm",
+                     "seat height 52cm without cushion", "Seat height 44cm. https://example.org",
+                     "Seat height 49cm to 53cm", "Seat height: 32mm", "Seat height 105cm"):
+            self.assertIsNone(va_dimensions({"dimensions": [back], "dimensionsNote": note})["seat_height_cm"])
+        top = "Seat height 49.5cm to the top of the rail"
+        row = va_dimensions({"dimensions": [back], "dimensionsNote": top + " Dimensions from catalogue: 130 cm"})
+        self.assertEqual((row["seat_rail_height_cm"], row["seat_rail_label"]), (49.5, top))
+        self.assertIsNone(row["seat_height_cm"])
+        seat = dict(back, value="46", part="seat", note="Height of top of seat rail from the floor: 39.5cm")
+        row = va_dimensions({"dimensions": [back, seat]})
+        self.assertEqual((row["seat_height_cm"], row["seat_rail_height_cm"]), (46, 39.5))
+        self.assertEqual(row["seat_rail_label"], seat["note"])
+
+    def test_va_prefer_complete_direct_set_and_preserve_original_measurements(self):
+        axes = ["Height", "Width", "Depth"]
+        inventory = [dict(dimension=a, value=n, unit="cm") for a, n in zip(axes, ["90.3", "50.85", "50.6"])]
+        direct = [dict(d, value=v, note="Taken from object", date={"earliest": "2017-04-05"})
+                  for d, v in zip(inventory, ("92", "58", "54.5"))]
+        direct[1]["note"] = "Taken from oibject"
+        for changes in (direct, direct[:1], direct + [dict(direct[0], value="94")]):
+            for values in (inventory + changes, list(reversed(inventory + changes))):
+                row = va_dimensions({"dimensions": values})
+                result = row["height_cm"], row["width_cm"], row["depth_cm"]
+                self.assertEqual(result, (92, 58, 54.5) if changes == direct else (90.3, 50.85, 50.6))
+                self.assertEqual("2017-04-05" in row["measurement_source"], changes == direct)
+                self.assertIn("Width 50.85 cm", row["measurement_text"])
+        extra = [dict(inventory[1], value="57", part="cushion", note="Measured by Max Donnelly"),
+                 dict(inventory[0], value="48"), dict(inventory[0], value="60", part="height of seat back")]
+        row = va_dimensions({"dimensions": extra + inventory})
+        self.assertEqual((row["height_cm"], row["width_cm"], row["seat_height_cm"]), (90.3, 50.85, None))
+
     def test_va_independent_seat_and_rail_notes(self):
         depth = {"dimension": "Depth", "unit": "cm", "value": "41", "note": "Height of seat 45.5cm"}
         rail = {"dimension": "Height", "unit": "cm", "value": "46", "note": "43cm to top of seat rail"}
@@ -239,6 +282,32 @@ class Dimensions(unittest.TestCase):
         self.assertIsNone(finna_dimensions(["95.5 x 48 x 45 cm"])["height_cm"])
         d = finna_dimensions(["korkeus 90 cm", "korkeus, istuin: 42 cm", "istuinkorkeus 43 cm"])
         self.assertIsNone(d["seat_height_cm"])
+
+    def test_finna_seat_part_labels_and_decimal_commas(self):
+        for label, value in (("korkeus, istuinosa: 47 cm", 47), ("korkeus (istuinkorkeus) 41,50 cm", 41.5),
+                             ("etukorkeus (istuimen keskeltä) 39,50 cm", 39.5)):
+            row = finna_dimensions(["korkeus: 87 cm, " + label + ", leveys: 57 cm"])
+            self.assertEqual((row["height_cm"], row["width_cm"]), (87, 57))
+            self.assertEqual((row["seat_height_cm"], row["seat_height_label"]), (value, label))
+        row = finna_dimensions(["korkeus: 92 cm", "korkeus, istuinosa: 47 cm", "istuinkorkeus: 49 cm"])
+        self.assertIsNone(row["seat_height_cm"])
+
+    def test_weight_source_and_qualifiers(self):
+        for text, kg in [
+            ("wt. approximated: 44 × 18 × 18 in., 10 lb. (112.7 × 47.6 × 46.4 cm, 4.5 kg)", 4.5),
+            ("(91.1 x 57.8 x 55.9 cm) Weight: 20 lbs (9.1 kg)", 9.1),
+        ]:
+            row = text_dimensions(text, "Museum")
+            self.assertEqual((row["weight_kg"], weight_label(row)), (kg, text))
+        for extra in (" Weight: 53", " Cushion weight: 2 kg", " Weight 12 kg, 9 kg", " Weight: 12 g"):
+            self.assertIsNone(text_dimensions("91 x 45 x 53 cm" + extra, "Museum")["weight_kg"])
+        row = va_dimensions({"dimensions": [
+            dict(dimension="Weight", unit="kg", value="0.3", part="legs"),
+            dict(dimension="Weight", unit="kg", value="7", part="High Chair Only")]})
+        self.assertEqual(weight_label(row), "Weight 7 kg High Chair Only")
+        self.assertEqual(weight_label(dict(weight_kg=1.5, measurement_text="H 116 | 1500 g")), "1500 g")
+        with self.assertRaises(ValueError):
+            weight_label(dict(weight_kg=1.5, measurement_text="Weight 21.5 kg"))
 
     def test_met_seat_and_metric_triple(self):
         text = "Overall (92.9 × 44.8 × 47.6 cm) Other: H. of seat: 18 in. (45.7 cm)"

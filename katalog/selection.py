@@ -7,7 +7,7 @@ from pathlib import Path
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
-from .contact import seat_plan
+from .contact import seat_plan, weight_label
 from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
@@ -103,7 +103,7 @@ def merge(row, photo, model, history, v1, maker_index=None):
         raise ValueError("Source photograph mismatch: " + row["id"])
     old = v1.get(row["id"], {})
     result = {
-        **row, **seat_plan(row), **photo, **model, **history_fields(row, history),
+        **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model, **history_fields(row, history),
         "maker_profiles": for_chair(row, maker_index), "search_terms": search_terms(row),
         "legacy_type": clean(old.get("type")) or None,
         "legacy_style": clean(old.get("style")) or None,

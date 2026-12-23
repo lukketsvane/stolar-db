@@ -228,7 +228,8 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         self.assertEqual(assets["web/CH/CH-42.js"], b'window.StolarGeometry("CH-42","Z2xURg==");\n')
         self.assertIn("assets/viewer.min.js", assets)
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
-                   seat_height_cm=None, weight_kg=None, model_method="TripoSR", makers=[], places=[], culture=None,
+                   seat_height_cm=None, seat_height_label=None, weight_kg=None, weight_label=None,
+                   measurement_source="Met · dimensions", model_method="TripoSR", makers=[], places=[], culture=None,
                    source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
                    place_relations=[],
                    materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],
