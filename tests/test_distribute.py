@@ -3,6 +3,8 @@
 from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 from unittest import TestCase, mock
 from zipfile import ZipFile
@@ -84,6 +86,36 @@ class Distribution(TestCase):
         with self.assertRaisesRegex(ValueError, "Attachment checksum"):
             download.recover(index, self.dest, source=self.out, pilot=True)
         self.assertFalse((self.dest / "models").exists())
+
+    def test_no_network_when_complete(self):
+        index = self.example()
+        download.recover(index, self.dest, source=self.out, pilot=True)
+        with mock.patch.object(download, "attachment", side_effect=AssertionError("unexpected request")):
+            self.assertEqual(download.recover(index, self.dest, pilot=True), 1)
+        (self.dest / self.rows[0]["model_path"]).unlink()
+        with mock.patch.object(download, "attachment", wraps=download.attachment) as fetch:
+            download.recover(index, self.dest, source=self.out, pilot=True)
+            self.assertEqual([call.args[0] for call in fetch.call_args_list], ["models-CH-01.zip"])
+
+    def test_standalone_source_kit(self):
+        index = self.example()
+        client = self.root / "kit"
+        package = self.out / distribute.CLIENT
+        with ZipFile(package) as zipped:
+            zipped.extractall(client)
+        self.assertEqual(index, read_json(client / "STOLAR/v2" / distribute.INDEX))
+        sums = (self.out / publish.MANIFEST).read_text()
+        self.assertIn(f"{hashfile(package)}  {package.name}", sums)
+        # Isolate the kit from the development checkout and site packages.
+        code = """from katalog.common import DATA
+import json, pathlib, sys
+from katalog import download, publish
+index = json.loads((DATA / download.INDEX).read_bytes())
+target, source = map(pathlib.Path, sys.argv[1:])
+assert download.recover(index, target, source=source, pilot=True) == 1
+assert publish.verify(target, minimum=1)[1] == 1"""
+        subprocess.run([sys.executable, "-E", "-S", "-c", code, self.dest, self.out],
+                       cwd=client, check=True, capture_output=True)
 
     def test_deterministic_archives(self):
         files = [("a.txt", b"sample"), ("preview/VA/A.webp", b"payload")]

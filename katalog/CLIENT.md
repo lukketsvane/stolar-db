@@ -1,0 +1,57 @@
+# STOLAR download tools
+
+Extract the entire archive and open the extracted folder in a terminal. Python 3.12 is the tested version. The downloader and verifier only need Python’s standard library. They use the enclosed index for this release, including the size and SHA-256 of each archive.
+
+## Get the collection
+
+Choose a new folder for the data. The following commands use `chairs`. Reuse the folder to add assets or to resume an interrupted download. Existing files are checked before reuse. A conflicting file stops the download and is left untouched.
+
+```sh
+python3 -m katalog.download chairs
+```
+
+For a smaller download, choose one of these commands.
+
+```sh
+python3 -m katalog.download chairs --metadata
+python3 -m katalog.download chairs --previews
+python3 -m katalog.download chairs --museum NM VA
+python3 -m katalog.download chairs --id O120564 O120670
+```
+
+All modes keep the entire catalogue, terms and manifest. Filters apply to the preview and model files. Individual items are delivered in museum archives, so even one request may transfer an archive containing other items. Only your selected models are extracted.
+
+If you already downloaded the ZIP files from GitHub Releases, place them together in a folder. For instance, with the archives in `downloads`, run the following.
+
+```sh
+python3 -m katalog.download chairs --from-dir downloads
+```
+
+Run a full verification after downloading all models and previews.
+
+```sh
+python3 -m katalog.publish chairs
+```
+
+The verifier checks the manifest, identities, GLB validation reports and hashes. A complete directory with no extra files is required. Read `chairs/TERMS.md` before reusing any object.
+
+## Optional publication to Hugging Face
+
+The two commands above do not upload anything. The following steps are for the maintainer of the collection. Use a virtual environment, a write-enabled Hub account and the complete verified directory. Sign in using the CLI prompt. Keep credentials out of scripts and command-line arguments.
+
+```sh
+python3 -m pip install huggingface-hub==0.36.2
+hf auth login
+hf auth whoami
+python3 -m katalog.publish chairs --stage
+```
+
+This creates a private dataset called `stolar-db` in the signed-in personal account. The publisher can resume an interrupted transfer for this release. It will stop if the repository belongs to another release. To choose another dataset name, pass the same `--name` for staging and publication.
+
+To make the checked dataset publicly accessible, run the publication command. It checks the uploaded file list and contents first.
+
+```sh
+python3 -m katalog.publish chairs --public
+```
+
+The repository includes the complete processing and validation code at [lukketsvane/stolar-db](https://github.com/lukketsvane/stolar-db). The software licence in this archive applies to the code. Data and image rights vary by record.

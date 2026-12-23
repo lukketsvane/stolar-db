@@ -29,6 +29,7 @@ DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
 CATALOGUE = "catalogue.zip"
 PREVIEWS = "previews.zip"
 OFFLINE = "stolar-offline.zip"
+CLIENT = "stolar-tools.zip"
 INDEX = "stolar-archives.json"
 PART_SIZE = 90 * (1 << 20)
 WEB = ("catalogue-core.js", "catalogue.js", "catalogue.css", "stolar.svg")
@@ -216,6 +217,15 @@ def offline_files(web, rows, info):
         yield row["preview_path"], web / row["preview_path"]
 
 
+def client_files(index):
+    """Small, standalone Python source kit with its own trusted release index."""
+    yield "README.md", ROOT / "katalog" / "CLIENT.md"
+    yield "LICENSE", ROOT / "LICENSE"
+    yield f"STOLAR/v2/{INDEX}", index
+    for name in ("__init__", "common", "schema", "catalogue", "download", "publish"):
+        yield f"katalog/{name}.py", ROOT / "katalog" / (name + ".py")
+
+
 def archives(folder, output, rows, hashes, parts, web, info, pilot):
     """The union of the data ZIPs is exactly the verified Hub tree."""
     output.mkdir(parents=True, exist_ok=False)
@@ -247,8 +257,10 @@ def archives(folder, output, rows, hashes, parts, web, info, pilot):
                     pilot=pilot)
     write_json(output / INDEX, manifest)
     hardlink(output / INDEX, web / INDEX)
+    # The tools contain the index, so cover them in the external checksums.
+    zip_files(output / CLIENT, client_files(output / INDEX))
     with (output / MANIFEST).open("x", encoding="ascii", newline="\n") as f:
-        for name in sorted({*files, INDEX}):
+        for name in sorted({*files, INDEX, CLIENT}):
             f.write(f"{hashfile(output / name)}  {name}\n")
 
 

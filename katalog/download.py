@@ -99,23 +99,48 @@ def hashes_from_manifest(raw, expected):
     return hashes
 
 
+def available(target, name, sha, size=None):
+    """Allow a transfer to resume without requesting already verified archives."""
+    path = target / name
+    check(path.resolve() == path and path.is_relative_to(target) and not path.is_symlink(),
+          "Unexpected link: " + name)
+    if not path.exists():
+        return False
+    check(path.is_file() and (size is None or path.stat().st_size == size) and hashfile(path) == sha,
+          "Existing file differs: " + name)
+    return True
+
+
 def install(archive, target, expected, hashes, wanted, sizes):
     """Never extractall. Check names, hashes and existing files independently."""
     check(set(archive.namelist()) == expected and len(archive.namelist()) == len(expected),
           "Unexpected archive content")
     for name in sorted(expected & wanted):
         path = target / name
-        check(path.resolve() == path and path.is_relative_to(target) and not path.is_symlink(),
-              "Unexpected link: " + name)
         size = archive.getinfo(name).file_size
         check(0 < size < 512 << 20 and size == sizes.get(name, size), "Invalid size: " + name)
-        if path.exists():
-            check(path.is_file() and path.stat().st_size == size and hashfile(path) == hashes[name],
-                  "Existing file differs: " + name)
+        if available(target, name, hashes[name], size):
             continue
         path.parent.mkdir(exist_ok=True, parents=True)
         with archive.open(name) as stream:
             copy_stream(stream, path, limit=size, size=size, expected_sha256=hashes[name])
+
+
+def catalogue(target, files, source, index):
+    names = ROOT_FILES | {MANIFEST}
+    if available(target, MANIFEST, index["manifest_sha256"]):
+        check((target / MANIFEST).stat().st_size <= 32 << 20, "Oversized manifest")
+        hashes = hashes_from_manifest((target / MANIFEST).read_bytes(), index["manifest_sha256"])
+        check(ROOT_FILES <= hashes.keys(), "Missing dataset metadata")
+        if all(available(target, name, hashes[name]) for name in ROOT_FILES):
+            return hashes
+    with attachment("catalogue.zip", files, source) as file, ZipFile(file) as archive:
+        check(archive.getinfo(MANIFEST).file_size <= 32 << 20, "Oversized manifest")
+        hashes = hashes_from_manifest(archive.read(MANIFEST), index["manifest_sha256"])
+        check(ROOT_FILES <= hashes.keys(), "Missing dataset metadata")
+        check(hashes["catalogue.jsonl"] == index["catalogue_sha256"], "Catalogue digest mismatch")
+        install(archive, target, names, hashes, names, {})
+        return hashes
 
 
 def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, previews=False, pilot=False):
@@ -123,11 +148,8 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
     target = target.resolve()
     target.mkdir(parents=True, exist_ok=True)
     names = ROOT_FILES | {MANIFEST}
-    with attachment("catalogue.zip", files, source) as file, ZipFile(file) as archive:
-        check(archive.getinfo(MANIFEST).file_size <= 32 << 20, "Oversized manifest")
-        hashes = hashes_from_manifest(archive.read(MANIFEST), index["manifest_sha256"])
-        check(hashes["catalogue.jsonl"] == index["catalogue_sha256"], "Catalogue digest mismatch")
-        install(archive, target, names, hashes, names, {})
+    hashes = catalogue(target, files, source, index)
+    check(hashes["catalogue.jsonl"] == index["catalogue_sha256"], "Catalogue digest mismatch")
     rows = by_id(read_rows(target / "catalogue.jsonl"))
     check(len(rows) == index["entries"], "Unexpected catalogue size")
     check(set(ids).issubset(rows), "Unknown ID in request")
@@ -152,8 +174,10 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
     check(wanted or metadata, "No assets match this request")
     if metadata:
         return len(rows)
-    with attachment("previews.zip", files, source) as file, ZipFile(file) as archive:
-        install(archive, target, all_previews, hashes, wanted, sizes)
+    pending = {name for name in wanted if not available(target, name, hashes[name], sizes[name])}
+    if pending & all_previews:
+        with attachment("previews.zip", files, source) as file, ZipFile(file) as archive:
+            install(archive, target, all_previews, hashes, pending, sizes)
     # The ordered catalogue and the per-archive counts identify every part,
     # even if the transport size limit changes between releases.
     ordered = [r["model_path"] for r in sorted(rows.values(), key=lambda r: (r["museum"], r["id"]))]
@@ -167,10 +191,10 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
         cursor = end
         check(members and all(path.startswith("models/" + part[1] + "/") for path in members),
               "Archive ordering mismatch")
-        if not members & wanted:
+        if not members & pending:
             continue
         with attachment(name, files, source) as file, ZipFile(file) as archive:
-            install(archive, target, members, hashes, wanted, sizes)
+            install(archive, target, members, hashes, pending, sizes)
     check(cursor == len(rows), "Missing model archive")
     if wanted == all_previews | all_models:
         verify(target, minimum=1 if pilot else MINIMUM)
