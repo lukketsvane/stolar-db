@@ -727,6 +727,14 @@
     "source_mesh_sha256": "8db64fb15ef38dc41c18f3339c58e2a3f3efc8a3aff963b9ae0604fe0cc11119",
     "threshold": 3
   },
+  "RM-200145260": {
+    "image_sha256": "d13ed5faf3e6a39a4cd229d8d048cd314fbab4215d2158bb9d5efd032d4515e3",
+    "method": "TripoSR",
+    "reason": "Restore a continuous X-shaped lower stretcher including the left section",
+    "reference": "museum",
+    "source_mesh_sha256": "9a08a08536e14a850b62976ed43845c72815974fa796fc5a4368dd8de50a971e",
+    "threshold": 11
+  },
   "RM-200318707": {
     "image_sha256": "6390c951de5508742fe2ad720d4e002baaf0534e88950a7462f54047ce801187",
     "method": "TripoSR",
