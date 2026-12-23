@@ -1807,12 +1807,28 @@
     "source_mesh_sha256": "781b189a8532bb6e4d10d6c25996cbe70d88d5724e8a2e9cfbba38ca7d233c81",
     "threshold": 25
   },
+  "O1323794": {
+    "image_sha256": "cabccba64dbb58bff60a121e46d12e80060a7d74009511dece017d0ab89c7cf4",
+    "method": "TripoSR",
+    "reason": "Recover the continuous bent tube around the base and the open back of the red cantilever chair",
+    "reference": "museum",
+    "source_mesh_sha256": "dbc37e3e6bef9de295cb964bf38fc7cd2732c5b6b3fd3cfe37c62ebf7f4da387",
+    "threshold": 25
+  },
   "O1360736": {
     "image_sha256": "9e9c101aa41c48d179e26535bf9cb201fec80d6e3f088eeb948a1e3393e1e469",
     "method": "TripoSR",
     "reason": "Recover four legs and the opening in the split plywood back from the frontal view",
     "reference": "museum",
     "source_mesh_sha256": "de5d43aa2240580ef3b9cc1d110b61e5e8dbc99de35a9ad6b676d52c6eb0e441",
+    "threshold": 25
+  },
+  "O142225": {
+    "image_sha256": "20fe9343fba5a51ef7ccc7a54df35322f51750964461441dcd441adf868333c0",
+    "method": "TripoSR",
+    "reason": "Use a larger mirrored input to keep the ladder openings and the four feet on the same plane",
+    "reference": "museum",
+    "source_mesh_sha256": "39ab7ead49a5f3702f4d392e2eb80d370c201810786d76469c35ecd94159413a",
     "threshold": 25
   },
   "O144055": {
@@ -1853,6 +1869,14 @@
     "reason": "Use the museum view showing the arms of the listed armchair. Another image in this record shows an armless seat",
     "reference": "museum",
     "source_mesh_sha256": "524d385889092881d9d5ae862bd8a043e977282ded828e8a38ca522a2bf76ac1",
+    "threshold": 25
+  },
+  "O1813844": {
+    "image_sha256": "b6aad417981e75ec7ff684678a9a68bdb2fec05d79487c4fdc6b20ce4a333b2d",
+    "method": "TripoSR",
+    "reason": "Retain the two separate front supports and the single sloping plywood panel at the rear",
+    "reference": "museum",
+    "source_mesh_sha256": "521f32f3f694666c16837171ee795bd84cc66b7f4ac3eec8ec5515b860e40388",
     "threshold": 25
   },
   "O21544": {
@@ -1925,6 +1949,14 @@
     "reason": "Create the first model for this archive record from the identified museum photograph and retain the narrow legs and rails",
     "reference": "museum",
     "source_mesh_sha256": "fb62c531fc3eda8b1513f7116968fc4c376b48b6b3344b2a9304f879f4bf2cef",
+    "threshold": 11
+  },
+  "O71035": {
+    "image_sha256": "c4d8e7eb98903e8e1a6c07e613ef1cf00743592a5e5f20b49007abdca46f2703",
+    "method": "TripoSR",
+    "reason": "Retain the turned posts and connect the thin side stretchers to the rear feet",
+    "reference": "museum",
+    "source_mesh_sha256": "d84370abbf08b21374f744f907ecb416d5d8ecfac33bcc0f8e60144adcbb59bd",
     "threshold": 11
   },
   "O71057": {

@@ -153,6 +153,43 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         expect(cards.first).to_be_visible()
         element("#home").click()
         expect(element("#chips button")).to_have_count(0)
+        if "MET-198808" in available:
+            if mobile:
+                element("#open-filter").click()
+            group = element("[data-group=type]")
+            target = group.locator('input[value="folding stool"]')
+            if not target.is_visible():
+                group.locator(".show-more").click()
+            search = group.locator(".facet-search")
+            if search.is_visible():
+                # Secondary type, queried by its Norwegian label in English.
+                search.fill("Klappkrakk")
+                expect(target).to_be_visible()
+                expect(group.locator('input[value="armchair"]')).to_be_hidden()
+                capture("type-search")
+            target.check()
+            if mobile:
+                element("#apply-filter").click()
+            expect(element("#chips")).to_contain_text("Folding stool")
+            expect(element('article > a[data-id="MET-198808"]')).to_have_count(1)
+            element("#home").click()
+            expect(element("#chips button")).to_have_count(0)
+            print(name, "additional type search passed", flush=True)
+        if "RM-200107102" in available:
+            if mobile:
+                element("#open-filter").click()
+            for axis, value in [("seatWidth", "47"), ("seatDepth", "39")]:
+                element(f"input[name={axis}Min]").fill(value)
+                element(f"input[name={axis}Max]").fill(value)
+            if mobile:
+                element("#apply-filter").click()
+            expect(element("#chips")).to_contain_text("Seat width")
+            expect(element("#chips")).to_contain_text("Seat depth")
+            expect(element('article > a[data-id="RM-200107102"]')).to_have_count(1)
+            fit()
+            element("#home").click()
+            expect(element("#chips button")).to_have_count(0)
+            print(name, "combined seat measurements passed", flush=True)
         if "NMK.2018.0423" in available:
             if mobile:
                 element("#open-filter").click()
