@@ -7,6 +7,14 @@
     "source_mesh_sha256": "e00f83b33c5e2fd1cd6ae24b8e538abc081f32bf11d4140f9804d79fd806d94d",
     "threshold": 11
   },
+  "CH-1924-6-1": {
+    "image_sha256": "60b3f4d4595f0eee8ec0a9abb7c24ccf5e576f3ee5a22938a248f4d6f2b05ff8",
+    "method": "TripoSR",
+    "reason": "Include the pierced upper ornament, the curved support beneath it and all four legs in the fitted crop",
+    "reference": "museum",
+    "source_mesh_sha256": "8b8bedb021739a08d844025b4edb461cf1656cad7cf30a782e571061a3be1186",
+    "threshold": 11
+  },
   "CH-1927-20-3": {
     "image_sha256": "83d2ba1ae6b50c228ff788a372a2579f96b4570d7833281d0fd6371b31c74514",
     "method": "TripoSR",
@@ -214,6 +222,22 @@
     "reference": "museum",
     "source_mesh_sha256": "4d97af4ad7d1e8094a5805d927dd28afac431b04eba41248dac77b3919cdb36c",
     "threshold": 25
+  },
+  "JPGM-103RKR": {
+    "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
+    "method": "TripoSR",
+    "reason": "Connect all four legs through the low crossed stretchers under the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "7335b11459701639842d9b3a564b7d06751c8bd900756259b1c576a26c11feee",
+    "threshold": 6
+  },
+  "JPGM-103RT9": {
+    "image_sha256": "4906f07ec581a91babba2e4725901c2de0a45e3d142a20ba3020da1f905c7170",
+    "method": "TripoSR",
+    "reason": "Recover both looped arms beside the oval back and their slender seat supports from a tighter crop",
+    "reference": "museum",
+    "source_mesh_sha256": "814bbfbf80b6a97079fb9f5622ef08f9ed6ba383811de5e892b14f406deee6d2",
+    "threshold": 6
   },
   "MET-13367": {
     "image_sha256": "03b64cd069aba39d78f35ce0c40770d9a18796e26548d8d2edd0116c8a33d003",
