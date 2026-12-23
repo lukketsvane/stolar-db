@@ -10,7 +10,7 @@ import tempfile
 from unittest import TestCase, mock
 from zipfile import ZipFile
 
-from katalog import distribute, download, guide, publish
+from katalog import distribute, download, guide, notebooks, publish
 from katalog.common import by_id, digest, hashfile, read_rows
 from katalog.inputs import read_json
 from test_publish import small_release, tree
@@ -46,6 +46,8 @@ class Distribution(TestCase):
         self.assertIn("models/CH/CH-42.glb", page)
         self.assertIn(guide.DOWNLOAD + "models-CH-01.zip", page)
         self.assertIn(guide.DOWNLOAD + "stolar-offline.zip", page)
+        self.assertIn(guide.RAW + "catalogue.parquet", page)
+        self.assertIn('load_dataset("parquet", data_files=url, split="train")', page)
         self.assertNotIn("huggingface.co", page)
         index["files"]["models-CH-02.zip"] = index["files"].pop("models-CH-01.zip")
         with self.assertRaisesRegex(ValueError, "Incomplete model archives"):
@@ -60,6 +62,45 @@ class Distribution(TestCase):
                                     catalogue_gzip_bytes=len(small)))
         with self.assertRaises(FileExistsError):
             distribute.compress_table(self.folder)
+
+    def test_notebooks_pin_tools_and_do_not_publish_on_run_all(self):
+        index = self.example()
+        kit = self.out / distribute.CLIENT
+        notebooks.write(self.web, kit, self.rows)
+        for name in (notebooks.EXPLORE, notebooks.PUBLISH):
+            notebook = read_json(self.web / name)
+            self.assertEqual(notebook["nbformat"], 4)
+            cells = notebook["cells"]
+            self.assertEqual(len({c["id"] for c in cells}), len(cells))
+            code = {}
+            for cell in cells:
+                if cell["cell_type"] == "code":
+                    self.assertEqual(cell["outputs"], [])
+                    code[cell["id"]] = compile("".join(cell["source"]), name, "exec")
+            with mock.patch("urllib.request.urlopen", return_value=BytesIO(b"wrong kit")):
+                with self.assertRaisesRegex(ValueError, "do not match"):
+                    exec(code["download-tools"], {})
+            scope = {}
+            scratch = self.root / (name + "-work")
+            with (mock.patch("urllib.request.urlopen", return_value=BytesIO(kit.read_bytes())) as request,
+                  mock.patch("tempfile.mkdtemp", return_value=str(scratch)), mock.patch("builtins.print")):
+                exec(code["download-tools"], scope)
+                self.assertEqual(request.call_args.args[0].full_url, guide.DOWNLOAD + kit.name)
+                self.assertEqual(read_json(scope["client"] / "STOLAR/v2" / distribute.INDEX), index)
+            if name == notebooks.PUBLISH:
+                with (mock.patch("subprocess.run") as run, mock.patch("getpass.getpass") as prompt,
+                      mock.patch("builtins.print")):
+                    exec(code["send"], scope)
+                    run.assert_not_called()
+                    prompt.assert_not_called()
+                    public = "".join(cells[-1]["source"]).replace('action = ""', 'action = "public"')
+                    prompt.return_value = "dummy credential"
+                    exec(public, scope)
+                    self.assertEqual(run.call_count, 2)
+                    self.assertEqual(run.call_args.args[0][-1], "--public")
+                    self.assertNotIn(prompt.return_value, str(run.call_args.args[0]))
+                    self.assertEqual(run.call_args.kwargs["env"]["HF_TOKEN"], prompt.return_value)
+                    self.assertNotIn("token", scope)
 
     def test_bounded_parts_and_order(self):
         make = lambda k, n: dict(museum=k.split("-")[0], id=k, model_bytes=n)

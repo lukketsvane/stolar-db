@@ -22,6 +22,7 @@ from .archive import CROSSWALK, write_crosswalk
 from .card import PARQUET
 from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
 from .download import range_payload
+from . import notebooks
 from .guide import DOWNLOAD, RAW, write as write_guide
 from .inputs import read_json, write_json
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
@@ -335,6 +336,7 @@ def assemble(cache, folder, web, output, *, hub=None, pilot=False):
         write_crosswalk(web, rows, report)
     archives(folder, output, rows, hashes, parts, web, info, pilot)
     if not pilot:
+        notebooks.write(web, output / CLIENT, rows)
         write_guide(web, read_json(web / INDEX), rows, hub)
     print(f"Built {count} objects, {len(parts)} model archives and a local gallery", flush=True)
 

@@ -118,9 +118,21 @@ The single `train` split is the whole catalogue. It has no predefined training o
 | `validator.jsonl` | Per-model Khronos glTF checks and file digests |
 | `SHA256SUMS` | SHA-256 for every other release file |
 
+### Read the catalogue with Hugging Face Datasets
+
+Use the dataset name shown on this page as `STOLAR_REPO`. Loading the catalogue reads the Parquet file. The preview and model paths point to separate files in this dataset.
+
+```python
+import os
+from datasets import load_dataset
+
+chairs = load_dataset(os.environ["STOLAR_REPO"], split="train")
+print(len(chairs), chairs[0]["id"], chairs[0]["title"], chairs[0]["museum_url"])
+```
+
 ### Fetch a single chair
 
-Set `STOLAR_REPO` to the full Hub dataset name shown on its dataset page. This example downloads the catalogue and the two assets belonging to one record.
+This example downloads the JSONL catalogue and the two assets belonging to one record.
 
 ```python
 import hashlib

@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import re
 
 from .common import MUSEUMS, hashfile
+from .notebooks import COLAB, EXPLORE, PUBLISH
 from .schema import RELEASE, REPOSITORY, TAG, VERSION
 
 DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
@@ -77,7 +78,21 @@ Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og dju
 
 Vi skil mellom totalhøgd, setehøgd og høgd til setesargen. Når eit sete har eit eige mål, kan du lese målepunktet i feltet med endinga `_label`. Uoppgjevne mål står tomme. Dei er aldri rekna ut frå modellen.
 
+## Les katalogen med Hugging Face Datasets
+
+Med Python-pakka `datasets` kan du lese alle postane frå GitHub utan å laste ned bilete og modellar. `train` omfattar heile samlinga. Bruk ID-en til å hente 3D-modellen.
+
+```python
+from datasets import load_dataset
+
+url = "{RAW}catalogue.parquet"
+chairs = load_dataset("parquet", data_files=url, split="train")
+print(len(chairs), chairs[0]["id"], chairs[0]["title"], chairs[0]["museum_url"])
+```
+
 ## Hent ein enkelt stol
+
+[Opne dømet i Colab]({COLAB}{EXPLORE}) eller [last ned notatboka]({EXPLORE}) for å undersøkje ein stol i Jupyter. Du får måla, kjeldene, modellen og ei liste over liknande stolar. Skriv inn ein annan ID for å byte stol.
 
 [Last ned verktøya]({DOWNLOAD}stolar-tools.zip), pakk ut filene og køyr kommandoen i mappa med `katalog/`. Du treng Python. Byt ut `{key}` med ID-en du er ute etter.
 
@@ -86,6 +101,8 @@ python3 -m katalog.download stolar --id {key}
 ```
 
 Du finn modellen i `stolar/{example['model_path']}` og biletet i `stolar/{example['preview_path']}`. Last ned fleire ved å skrive ID-ane etter kvarandre. Sjå [rettleiinga](../../katalog/CLIENT.md) for heile samlinga og kontroll av filene.
+
+Den som forvaltar samlinga, kan òg [overføre utgåva til Hugging Face i Colab]({COLAB}{PUBLISH}). Notatboka startar med lokal kontroll. Opplasting krev ei eiga handling og skrivetilgang.
 
 ## Fullstendige 3D-modellar etter kjelde
 

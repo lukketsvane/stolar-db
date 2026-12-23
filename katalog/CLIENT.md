@@ -4,6 +4,8 @@ Extract the entire archive and open the extracted folder in a terminal. Python 3
 
 ## Get the collection
 
+[Open the example in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) to try one chair, see its preview and look up the six closest 3D forms. For a local copy, use the commands below.
+
 Choose a new folder for the data. The following commands use `chairs`. Reuse the folder to add assets or to resume an interrupted download. Existing files are checked before reuse. A conflicting file stops the download and is left untouched.
 
 ```sh
@@ -40,6 +42,8 @@ The verifier checks the manifest, identities, GLB validation reports and hashes.
 The [v1 lookup table](https://github.com/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/v1-crosswalk.csv) also comes with the offline gallery. Search `id` for the earlier `Objekt-ID`. Rows marked `included` use that same ID in the new catalogue. Other rows list the reasons for exclusion. A reference to a shared photograph does not establish that two objects are identical. Use `legacy_page_url` to read the original record at its archived revision.
 
 ## Optional publication to Hugging Face
+
+The maintainer can [open the publisher in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Publish.ipynb). It downloads the release from GitHub, checks the files and displays the reuse terms. Upload is off by default. Choose `stage` or `public` in the final cell and use the hidden prompt. Never paste a token into the notebook.
 
 The two commands above do not upload anything. The following steps are for the maintainer of the collection. Use a virtual environment, a write-enabled Hub account and the complete verified directory. Sign in using the CLI prompt. Keep credentials out of scripts and command-line arguments.
 

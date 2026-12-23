@@ -6,6 +6,7 @@ from .card import FEATURED, gallery
 from .common import DATA, V1, hashfile, read_rows
 from .guide import DOWNLOAD, RAW, amount, partition_table, size
 from .inputs import read_json
+from .notebooks import COLAB, EXPLORE
 from .publish import MINIMUM
 from .schema import RELEASE, REPOSITORY, TAG, VERSION
 
@@ -41,6 +42,7 @@ Pakk ut heile galleriet og opne `index.html` i nettlesaren. Du kan søkje på na
 
 | Eg vil | Fil eller rettleiing |
 |---|---|
+| Undersøkje ein stol i Python | [Opne i Colab]({COLAB}{EXPLORE}) · [Last ned for Jupyter](STOLAR/v2/{EXPLORE}) |
 | Søkje og analysere lokalt | [SQLite med fritekstsøk · {db_size}]({DOWNLOAD}stolar.sqlite) |
 | Opne tabellen i eit rekneark | [CSV og dei andre tabellformata]({DOWNLOAD}catalogue.zip) |
 | Lese heile postar i kode | [Parquet]({RAW}catalogue.parquet) · [JSONL]({RAW}catalogue.jsonl) · [JSON Schema](STOLAR/v2/schema.json) |

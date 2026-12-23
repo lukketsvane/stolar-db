@@ -60,6 +60,7 @@ class DatasetCard(unittest.TestCase):
         self.assertIn("local test subset", result)
         self.assertIn("| RM | Rijksmuseum | 1 |", result)
         self.assertIn(card.PARQUET, result)
+        self.assertIn('load_dataset(os.environ["STOLAR_REPO"], split="train")', result)
         self.assertIn(self.row["id"], result)
         self.assertNotIn(card.FEATURED[-1], result)
         self.assertIn('chair["model_sha256"]', result)
