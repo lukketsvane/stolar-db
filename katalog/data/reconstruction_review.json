@@ -327,6 +327,38 @@
     "source_mesh_sha256": "33893cd38de672d61111a74f063fb8416f97bbd7683b4e1c5f848d1d1ae01979",
     "threshold": 11
   },
+  "MET-204639": {
+    "image_sha256": "0b54140f13644d1a6df990575b7c1e2a21e716d76f1e04103624c778134d7ee6",
+    "method": "TripoSR",
+    "reason": "Reconnect the rear foot beneath the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "39ff056c4969fe6575df952c54740e66064d3cdbc1b143a175b9ee50446ebeea",
+    "threshold": 11
+  },
+  "MET-205592": {
+    "image_sha256": "09f19735f4cc8953e4275e408fbfaff30ba47a0fcd5a7c4f0424eae439c50308",
+    "method": "TripoSR",
+    "reason": "Rejoin the detached finial on the arm support",
+    "reference": "museum",
+    "source_mesh_sha256": "30602ba29f2f0d4ba2624fe2ab5c0b1d0d886c58bcbb64b84d5de9475c120357",
+    "threshold": 11
+  },
+  "MET-207320": {
+    "image_sha256": "3ed802d719a03056ebb324f3ff2a6c999e1035a6d11ca639943e7a8fc4a076e7",
+    "method": "TripoSR",
+    "reason": "Reconnect the independent rear leg to the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "66c9a3ab891b7c5f7c7d261e557014ada5a321ceabb3ba1acdccfb02e915ce3c",
+    "threshold": 7
+  },
+  "MET-207558": {
+    "image_sha256": "ff5e7c1166cf1417fa0f448bc20ccb6296f557c20411f1567f0b7f0ed5fb91ec",
+    "method": "TripoSR",
+    "reason": "Remove small isolated surfaces in the carved stool frame and seat",
+    "reference": "museum",
+    "source_mesh_sha256": "6ddcac88afac15147f889eb506bf72ffcf6535f40ebb8a0f38bd182e09ff416f",
+    "threshold": 7
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
@@ -645,6 +677,14 @@
     "reason": "Reconnect the spiral leg and its curved stretchers",
     "reference": "museum",
     "source_mesh_sha256": "8ca289ea21c49d5ba038030b14c633aebe3e9534a7c13faf3737f8169428b303",
+    "threshold": 7
+  },
+  "RM-20054424": {
+    "image_sha256": "44cc12fe26be0b7d6de0cbcdb0c5a225f676792f1038b87265ec1a01fc7a0dd9",
+    "method": "TripoSR",
+    "reason": "Reconnect the two breaks in the turned rear leg while preserving the carved frame",
+    "reference": "museum",
+    "source_mesh_sha256": "019cd746dd1756d26a717fe73f0a1282df10402cb172cb84b42a6aa5acb83aab",
     "threshold": 7
   },
   "RM-20062992": {
