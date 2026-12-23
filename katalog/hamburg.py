@@ -154,10 +154,14 @@ def chair(element):
 def validate(row):
     """Keep source references and manufacturing and design dates distinct."""
     source = row["source_id"]
+    expected = dimensions(row["measurement_text"])
+    # The public schema spells out the height qualifier in selection.merge.
+    if "seat_rail_height_label" in row:
+        expected["seat_rail_height_label"] = expected.pop("seat_rail_label")
     if (source not in PAGES or row["id"] != "MKG-" + source
             or (row["museum_url"], row["record_url"]) != pages(source, row["accession"])
             or row["image_rights"] not in (BY, CC0)
-            or any(row[k] != v for k, v in dimensions(row["measurement_text"]).items())):
+            or any(k not in row or row[k] != v for k, v in expected.items())):
         raise ValueError("MKG record mismatch")
     production = [e for e in row["date_events"] if e["role"] != "Entwurf"]
     date, = production or row["date_events"]

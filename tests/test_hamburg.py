@@ -45,6 +45,16 @@ class Hamburg(unittest.TestCase):
         with self.assertRaises(ValueError):
             hamburg.validate(dict(wagner, depth_cm=55.5))
 
+    def test_published_measurements_match_the_source(self):
+        for observation in self.rows.values():
+            row = observation.copy()
+            row["seat_rail_height_label"] = row.pop("seat_rail_label")
+            hamburg.validate(row)
+            with self.assertRaises(ValueError):
+                hamburg.validate(dict(row, seat_rail_height_label="Sitz"))
+            with self.assertRaises(ValueError):
+                hamburg.validate(dict(row, width_cm=row["width_cm"] + 1))
+
     def test_terms_use_the_original_german_evidence(self):
         wagner = {s["label_en"]: s["matched_text"] for s in search_terms(self.rows["dc00002043"])}
         self.assertEqual(wagner["beech"], "Buche")
