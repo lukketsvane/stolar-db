@@ -16,6 +16,15 @@ LOCAL = {
     "RM": re.compile(r"https://id\.rijksmuseum\.nl/\d+"),
     "FI": FINNISH,
 }
+# Linked Art uses technique on both the production and its component events.
+# These Rijksmuseum concepts describe the contributor's function. Keep the
+# identifiers as well as the labels, even on anonymous contributions.
+RIJKS_ROLES = {
+    "https://id.rijksmuseum.nl/" + number for number in (
+        "2205151", "2205308", "2205597", "2205798",  # designer, furniture maker, maker, executor
+        "2205295", "2205671", "2202371", "2205167", "2205316",  # textile and other contributors
+    )
+}
 
 
 def add(out, label, kind, *, language=None, authority=None, references=()):
@@ -47,8 +56,16 @@ def met(record):
     return terms
 
 
+def rijks_production(record):
+    """Yield distinct kinds of production evidence from the same Linked Art property."""
+    event = record.get("produced_by") or {}
+    for part in [event, *event.get("part", [])]:
+        for item in part.get("technique", []):
+            yield ("maker_role" if item.get("id") in RIJKS_ROLES else "technique"), item
+
+
 def rijks(record):
-    """Read multilingual Linked Art notations on objects, materials and techniques."""
+    """Read multilingual Linked Art notations on objects, materials, techniques and roles."""
     terms = []
 
     def labels(items, kind):
@@ -63,9 +80,8 @@ def rijks(record):
 
     labels(record.get("classified_as", []), "object_type")
     labels(record.get("made_of", []), "material")
-    production = record.get("produced_by") or {}
-    for event in [production, *production.get("part", [])]:
-        labels(event.get("technique", []), "technique")
+    for kind, item in rijks_production(record):
+        labels([item], kind)
     return terms
 
 
@@ -97,6 +113,8 @@ def validate(row):
                 raise ValueError("Unexpected vocabulary ID on " + row["id"])
         if row["museum"] not in {"MET", "RM"} and (term["aat_id"] or term["wikidata_id"]):
             raise ValueError("Unconfirmed external vocabulary ID on " + row["id"])
+        if (term["kind"] == "maker_role") != (authority in RIJKS_ROLES):
+            raise ValueError("Unmatched maker role on " + row["id"])
         if row["museum"] == "MET" and term["label"] not in row["keywords"]:
             raise ValueError("Unlinked subject on " + row["id"])
         seen.add(key)

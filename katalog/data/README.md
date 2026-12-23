@@ -61,6 +61,8 @@ ORDER BY e.name, c.id;
 
 ## Rijksmuseum
 
+I Linked Art kan feltet `technique` vise både til eit arbeid og til rolla til den som gjorde det. Vi skil dei ved hjelp av omgreps-ID-ane frå museet. For [RM-200318392](https://id.rijksmuseum.nl/200318392) finn du til dømes *vergulden* (forgylling) under `technique` og *meubelmaker* (møbelsnikkar) under `maker_role` i `term_links`. Rolla kan vere kjend sjølv når ingen har namnsett snikkaren. Feltet `techniques` samlar éi nemning per teknikk frå produksjonen og delhendingane.
+
 Utgangspunktet er [Linked Art-tenesta til Rijksmuseum](https://data.rijksmuseum.nl/). Vi følgde lenkjer frå kvar objektpost til stadnamn, opphavspersonar, samlingar og andre gjenstandar. For å kople inn nye opplysningar må både museums-ID og inventarnummer stemme. `related_objects` tek vare på tilhøvet slik museet omtalar det. Eit anna eksemplar av same modell kan ha sitt eige inventarnummer.
 
 Vi skil den som laga gjenstanden frå den som kan ha inspirert utforminga. Namn på moglege opphavspersonar og stader får ein merknad i `qualifier`. Til dømes er Jan Ermans knytt til `RM-200391151` med atterhald. Samlingstilhøyrsle i «Entire Public Domain Set» står i `collections`. Vilkåra for akkurat det biletet vi brukte, står i `image_rights`.

@@ -214,7 +214,7 @@ def rijks(r):
     dates = many(production.get("timespan"))
     start = min((t["begin_of_the_begin"] for t in dates if t.get("begin_of_the_begin")), default=None)
     end = max((t["end_of_the_end"] for t in dates if t.get("end_of_the_end")), default=None)
-    makers, places, techniques, attribution = [], [], [], []
+    makers, places, attribution = [], [], []
     for part in production.get("part", []):
         note = rm_text(part.get("referred_to_by", []), "435416")
         attribution.append(note)
@@ -225,7 +225,7 @@ def rijks(r):
             link = place_relation(notation(place), "produced_by", place.get("id"))
             if link["name"] and link not in rec["place_relations"]:
                 rec["place_relations"].append(link)
-        techniques.extend(map(notation, part.get("technique", [])))
+    techniques = [notation(item) for kind, item in vocabulary.rijks_production(r) if kind == "technique"]
     materials = [notation(m) for m in r.get("made_of", [])]
     rec["material_authorities"] = [dict(name=clean(notation(x)), authority=clean(x["id"]))
                                    for x in r.get("made_of", []) if notation(x) and x.get("id")]

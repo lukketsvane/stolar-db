@@ -62,10 +62,30 @@ class Vocabulary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid vocabulary"):
             vocabulary.validate(dict(id="sample", museum="RM", term_links=links * 2))
 
+    def test_rijks_production_distinguishes_methods_and_roles(self):
+        def term(key, label):
+            return dict(id="https://id.rijksmuseum.nl/" + key, notation=[{"@language": "en", "@value": label}])
+
+        gild = term("2206822", "gild")
+        maker = term("2205308", "furniture maker (person)")
+        turn = term("22018", "turning")
+        event = dict(technique=[gild], part=[dict(technique=[maker, turn, gild])])
+        terms = vocabulary.rijks(dict(produced_by=event))
+        self.assertEqual([(t["kind"], t["label"]) for t in terms], [
+            ("technique", "gild"), ("maker_role", "furniture maker (person)"), ("technique", "turning")])
+        with self.assertRaisesRegex(ValueError, "Unmatched maker role"):
+            vocabulary.validate(dict(id="sample", museum="RM", term_links=[dict(terms[1], kind="technique")]))
+
     def test_source_snapshot(self):
         rows, _ = select_snapshot()
         for row in rows.values():
             vocabulary.validate(row)
+            if row["museum"] == "RM":
+                methods = {t["label"] for t in row["term_links"] if t["kind"] == "technique"}
+                roles = {t["label"] for t in row["term_links"] if t["kind"] == "maker_role"}
+                self.assertLessEqual(set(row["techniques"]), methods)
+                self.assertFalse(set(row["techniques"]) & roles)
+        self.assertTrue(any(row["museum"] == "RM" and "gild" in row["techniques"] for row in rows.values()))
         self.assertEqual({k["language"] for row in rows.values() for k in row["term_links"] if k["language"]},
                          {"fi", "sv", "se", "nl", "en"})
         self.assertTrue(any(t["label"] == "stuolut" and t["language"] == "se"

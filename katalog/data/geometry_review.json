@@ -1,8 +1,12 @@
 {
+  "MET-1616": {"main_only": true, "reason": "Remove a floating duplicate crest above the seat"},
+  "MET-1633": {"main_only": true, "reason": "Remove a loose fragment under the seat"},
   "MET-1634": {"main_only": true, "reason": "Remove a loose sliver near the floor"},
   "MET-1656": {"main_only": true, "reason": "Remove a loose fragment under the seat"},
   "MET-1659": {"main_only": true, "reason": "Remove a loose fragment under the seat"},
+  "MET-1672": {"main_only": true, "reason": "Remove a stray part on the floor next to a complete foot"},
   "MET-1700": {"main_only": true, "reason": "Remove a loose fragment under the seat"},
+  "MET-1743": {"main_only": true, "reason": "Remove a stray part on the floor next to a complete foot"},
   "NMK.2006.0076": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
   "O112076": {"keep_up": true, "reason": "Preserve the horizontal base of the upholstered stool"},
   "O1135721": {"main_only": true, "reason": "Remove the floor label in front of the turned legs"},

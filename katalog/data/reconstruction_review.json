@@ -39,6 +39,38 @@
     "source_mesh_sha256": "a9807c795188be537b78d440c3d10fe1cd439a84270cf877212f6b896ceeb9d5",
     "threshold": 7
   },
+  "MET-1616": {
+    "image_sha256": "c052c55463c51cd03d3cff5e7a10b8e628ae6ee7b1f72ef505ef979e0387ed41",
+    "method": "TripoSR",
+    "reason": "Recover the curved crest and join the back supports",
+    "reference": "museum",
+    "source_mesh_sha256": "cf27a9a4fa4dcfb28089ba12b5606dc714acd1fb3df032cc7a5ff40af20e966b",
+    "threshold": 17
+  },
+  "MET-1622": {
+    "image_sha256": "f13823f2ef6e57f876cc3aac7b3f0c3f87b7fd942b3ae07b45ed7fb90c5864b8",
+    "method": "TripoSR",
+    "reason": "Connect the narrow spindles between the openwork and the lower back rail",
+    "reference": "museum",
+    "source_mesh_sha256": "be333709280cf37450dc4184cbed0d292340dc15f6cd189516875394f94b8cc1",
+    "threshold": 17
+  },
+  "MET-1633": {
+    "image_sha256": "56eaed47d9d045a1965787db03a6b80183e2ce1f7e69d55e6505b36de310cad4",
+    "method": "TripoSR",
+    "reason": "Reconnect the top rail to the back posts",
+    "reference": "museum",
+    "source_mesh_sha256": "a8c446cfca85375b6981a556d5d66f3250637b16a7c677fcfb50cfd9960aedc3",
+    "threshold": 17
+  },
+  "MET-1675": {
+    "image_sha256": "9e595874266a35a27d795064220931d4aa6bb893f08b92bab5d239bb6a561e07",
+    "method": "TripoSR",
+    "reason": "Join the crossed rails in the back and remove a detached sliver",
+    "reference": "museum",
+    "source_mesh_sha256": "949acfd6d3155ef8c31f941fad8da35c90a1ac266e12ef54ef3c0a510450f298",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
@@ -46,6 +78,14 @@
     "reference": "archive",
     "source_mesh_sha256": "ec6c47cc1e5814f792f97b1d8153675dfc4e39a019ced7037303af891c7c3451",
     "threshold": 25
+  },
+  "O1156228": {
+    "image_sha256": "ab776a2c5c188deb5258a8c32a2049b7ed2bfdb85334736e9c9e97d6597e9d99",
+    "method": "TripoSR",
+    "reason": "Rebuild the broken archive mesh and recover the seat, continuous back and four legs",
+    "reference": "archive",
+    "source_mesh_sha256": "d4064fc71dd84812a20012af26c642699c89f24ffedf264914b4e12c98dde582",
+    "threshold": 11
   },
   "O1160024": {
     "image_sha256": "b9bd45130533011c606df5cc31b9759ad85bbaae0b9e24d2f4af55604a3e4e3b",

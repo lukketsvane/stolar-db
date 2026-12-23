@@ -784,6 +784,7 @@
     const kinds = {
       subject:t('Emne','Subject'), category:t('Kategori','Category'), object_type:t('Nemning','Object type'),
       material:t('Materiale','Material'), technique:t('Teknikk','Technique'), style:t('Stil','Style'),
+      maker_role:t('Rolle i produksjonen','Maker role'),
     };
     const groups = Core.conceptGroups(row.term_links);
     const body = div('term-list');
