@@ -1079,6 +1079,30 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "MIA-3294": {
+    "image_sha256": "04ab205a8ba202a9a5f29788469542d02b42c386dedb6d0dea3420b5d4391917",
+    "method": "TripoSR",
+    "reason": "Reconnect the carved crest and curved lower frame while preserving the four separate feet",
+    "reference": "museum",
+    "source_mesh_sha256": "9d877ef8b84534673784878251a065e4c621e575984d9a00a8516f90f0febe61",
+    "threshold": 6
+  },
+  "MIA-3549": {
+    "image_sha256": "b15298869bb3d69547c9d66919e786553ef877bc76b2f01ef2a0956c183b6e16",
+    "method": "TripoSR",
+    "reason": "Retain the carved ornament and openings between the turned front legs",
+    "reference": "museum",
+    "source_mesh_sha256": "f600405e3d3d73069b6a09d7ecbfd4c11ee47b89ecfa81fe8ed8be18df477488",
+    "threshold": 11
+  },
+  "MIA-4050": {
+    "image_sha256": "1480ca0d1df4300fe9c7292b1025fa49714894fbbab145b86affe9feb41db984",
+    "method": "TripoSR",
+    "reason": "Join the fragments along the enclosed seat base and preserve the openings in the tall back",
+    "reference": "museum",
+    "source_mesh_sha256": "07e872196248f9d5429c5ebc7bc806b5574966ffe127d07916ba33af52255ed6",
+    "threshold": 6
+  },
   "MIA-4649": {
     "image_sha256": "e17dc919af85646f66d0d48ee84da41327fb5876a31220dfe0e8095022591cdf",
     "method": "TripoSR",
@@ -1086,6 +1110,22 @@
     "reference": "museum",
     "source_mesh_sha256": "9e66aa6709046e79160d57ff2f43b6d8642dcd5b0e9cf2cbef80b0d321f33ecf",
     "threshold": 25
+  },
+  "MIA-4818": {
+    "image_sha256": "4a45e31f7b7bbf8580180963bc12675ca1cfa3af6e31a6e75165e533510041a4",
+    "method": "TripoSR",
+    "reason": "Recover both slender lower rails while keeping the openwork back distinct",
+    "reference": "museum",
+    "source_mesh_sha256": "58b909d5e84ceb8d91401ebc7e067d87ee838dc047f25389c43ad7628400ce83",
+    "threshold": 6
+  },
+  "MIA-4876": {
+    "image_sha256": "5489e6019604733b16ef12df09ab3e0f353e19f1a5f8716320eb94b0bf41b546",
+    "method": "TripoSR",
+    "reason": "Restore the rear connection of the lower frame and the small supports below the arms",
+    "reference": "museum",
+    "source_mesh_sha256": "87e8453f01f4ddb7403c811b5ad87da21acdb73bc774eda4ace1d36bb3eac26e",
+    "threshold": 6
   },
   "MNF-GME-1676-005": {
     "image_sha256": "f02c46cfc690a2d6d543980404d9784d3c508b66417b6a6f1a6e23b511d278c4",
