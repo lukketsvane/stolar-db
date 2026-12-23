@@ -41,6 +41,10 @@ Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. D
 
 Nokre arkivmodellar syner to møblar i same fotografi. Der vi kan kjenne att den katalogførte gjenstanden, vel `keep_object` den eine av to skilde former. Vi kontrollerer SHA-256 for råmodellen og at det er eit tomrom mellom formene. Den valde forma får måla til gjenstanden. Når museet har registrert eit par med mål for éin stol, viser vi éin representant og opplyser om dette i `geometry_note`. Paret tel som éin post.
 
+På somme modellar har ein rett sprosse mellom stolbeina fått eit brot under rekonstruksjonen. Vi fyller berre eit slikt gap når både fotografiet og delane som står att, viser kvar sprossa gjekk. I `geometry_review.json` oppgir `stretchers_mm` to punkt og ein radius i millimeter for kvar slik reparasjon. Tala er anslag i koordinatsystemet til den ferdige modellen. Dei er ikkje mål frå museet.
+
+For `RM-20063052` ser ein til dømes ei tynn tverrsprosse mellom sidene. Modellen mangla ein del av henne. Dei to endepunkta for reparasjonen må liggje inni dei opphavlege delane. Vi kontrollerer at sprossa kryssar eit ope gap, at modellen heng saman etterpå, og at yttergrensene er uendra. Du finn forklaringa i `geometry_note` i katalogen og i sjølve GLB-fila.
+
 ## Slik les du måla
 
 Høgd, breidd og djupn gjeld heile møbelet. Mål av setet, framkanten, bakkanten og sargen har eigne felt. I `measurement_text` finn du måla slik museet skreiv dei, eller ei avskrift av verdiane med einingar og merknader. `measurement_source` viser kva kjeldefelt vi har brukt.

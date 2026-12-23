@@ -413,6 +413,68 @@ def remove_background(v, f, colors, box):
     return xyz, faces, colors
 
 
+def restore_stretchers(v, f, colors, spans):
+    """Bridge reviewed gaps in straight stretchers between existing parts of a frame.
+
+    The two anchors and radius are estimates in fitted millimetres. Every
+    anchor must be inside the input solid. Each bridge must cross open space
+    and leave the outer dimensions and the surrounding geometry in place.
+    """
+    import manifold3d as ma
+
+    if not isinstance(spans, list) or not 1 <= len(spans) <= 4:
+        raise ValueError("Expected between one and four reviewed bars")
+    points = np.ascontiguousarray(v, dtype=np.float32)
+    part = ma.Manifold(ma.Mesh(vert_properties=points, tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
+    if part.is_empty() or part.volume() <= 0:
+        raise ValueError("Expected a solid frame")
+    bounds = np.array([points.min(0), points.max(0)])
+    connecting = part
+    for segment in spans:
+        spec = np.asarray(segment, dtype=float)
+        if spec.shape != (7,) or not np.isfinite(spec).all():
+            raise ValueError("Invalid stretcher dimensions")
+        a, b = spec[:6].reshape(2, 3) / 1000
+        radius = spec[6] / 1000
+        delta = b - a
+        length = np.linalg.norm(delta)
+        width = np.ptp(bounds, axis=0)[np.argmax(abs(delta))]
+        if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
+                or abs(delta[1]) > .12 * length or max(a[1], b[1]) > .50 * bounds[1, 1]):
+            raise ValueError("Unexpected stretcher size or slope")
+        for p in (a, b):
+            outer = p + np.array([.017, bounds[1, 1] + .1, .013])
+            if len(part.ray_cast(p, outer)) % 2 != 1:
+                raise ValueError("Both stretcher ends must sit inside the original frame")
+        if len(part.ray_cast(a, b)) < 2:
+            raise ValueError("The specified span contains no gap")
+        axis = delta / length
+        side = np.cross(axis, [0., 1., 0.])
+        side /= np.linalg.norm(side)
+        pose = np.column_stack([side, np.cross(axis, side), axis, a])
+        bar = ma.Manifold.cylinder(length, radius, quality=24).transform(pose)
+        joined = connecting + bar
+        gain = (joined.volume() - connecting.volume()) / bar.volume()
+        if not .02 < gain < .94:
+            raise ValueError("Insufficient free space or intersection along the stretcher")
+        connecting = joined
+    if not 1 < connecting.volume() / part.volume() < 1.02:
+        raise ValueError("Unexpected volume after bridging gaps")
+    out = connecting.to_mesh()
+    xyz = np.array(out.vert_properties[:, :3], dtype=float)
+    faces = np.array(out.tri_verts, dtype=np.int32)
+    if not np.array_equal([xyz.min(0), xyz.max(0)], bounds) or regions(xyz, faces)[0] != 1:
+        raise ValueError("Stretcher repair changed bounds or left disconnected parts")
+    if colors is not None:
+        distance, indices = cKDTree(v).query(xyz, k=4)
+        weights = 1 / (distance + 1.e-10)
+        rgb = np.sum(colors[indices] * weights[:, :, None], axis=1) / weights.sum(1)[:, None]
+        retained = distance[:, 0] < 1.e-6
+        rgb[retained] = colors[indices[retained, 0]]
+        colors = rgb
+    return xyz, faces, colors
+
+
 def normals(v, f):
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
     face = np.cross(b - a, c - a)
@@ -512,11 +574,13 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors = decode(blob)
     edit = correction or {}
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
-                      "detail", "shells", "keep_object", "reason"}:
+                      "detail", "shells", "keep_object", "reason", "stretchers_mm"}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
                                   or not edit.get("reason")):
         raise ValueError("Object selection requires a separate documented review")
+    if "stretchers_mm" in edit and not edit.get("reason"):
+        raise ValueError("Stretcher repairs require a documented review")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
     if "detail" in edit:
         if edit["detail"] == "wire":
@@ -548,6 +612,11 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors, residue = trim_residue(v, f, colors)
     if "shells" in edit:
         v, f, colors = retain_body(v, f, colors, edit["shells"])
+        comp.update(components=1, largest_component_fraction=1.0)
+    if "stretchers_mm" in edit:
+        v, f, colors = restore_stretchers(v, f, colors, edit["stretchers_mm"])
+        v, f, colors, cleaned = collapse_degenerate(v, f, colors)
+        cleanup.update(cleaned)
         comp.update(components=1, largest_component_fraction=1.0)
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],

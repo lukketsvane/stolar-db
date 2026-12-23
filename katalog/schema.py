@@ -272,7 +272,7 @@ COLUMNS.update({
     "reconstruction_threshold": numeric("Density threshold for the TripoSR surface, if applicable.",
                                         integer=True, minimum=1, maximum=100, optional=True),
     "reconstruction_note": string("Reason for using a reviewed replacement reconstruction.", optional=True),
-    "geometry_note": string("Reason for a manual mesh cleanup or orientation adjustment.", optional=True),
+    "geometry_note": string("Reason for a reviewed repair, cleanup or orientation adjustment to the mesh.", optional=True),
     "model_units": choice("Unit of mesh coordinates.", ["metres"]),
     "model_up": choice("Up axis of the fitted GLB.", ["+Y"]),
     "model_sha256": checksum("SHA-256 of the distributed full-resolution model."),

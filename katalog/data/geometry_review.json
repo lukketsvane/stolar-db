@@ -188,6 +188,7 @@
   "RM-20063035": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063036": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063045": {"main_only": true, "reason": "Remove loose fragments from the back and seat. Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
+  "RM-20063052": {"reason": "Interpolate the missing part of the straight lower crossbar between side rails, following the museum photograph and the surviving centre section. The thickness is approximate.", "stretchers_mm": [[-48, 113, -29, 162, 106, -30, 9.5]]},
   "RM-20063997": {"main_only": true, "reason": "Remove the detached finial above the carved crest"},
   "RM-20064955": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20064956": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},

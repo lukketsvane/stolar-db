@@ -211,6 +211,8 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 
 The TripoSR count includes {stats["rebuilt_archive_models"]:,} records from the earlier catalogue given a new model from an identified photograph. Their museum IDs and accessions are unchanged. `reconstruction_note` explains why we created a new model, `reconstruction_threshold` identifies the density level used for surface extraction, and `geometry_note` documents individual changes to the mesh. The photograph digest refers to `archived_image_url` when present and otherwise to `image_url`.
 
+A straight stretcher can appear broken in the initial reconstruction. Where the photograph and the surviving sections show its position, a reviewed repair may span the gap. Read `geometry_note` for details. The thickness of any added section is an estimate. These repairs preserve the outer dimensions.
+
 The full files were checked for valid bounds and normals, closed oriented edges, positive enclosed volume, zero-area faces, duplicate geometry, valid previews and agreement with the record. Each passed Khronos glTF validation without errors or warnings. This does not verify historical accuracy, manufacturability, strength, hidden joints or fine ornament.
 
 {n - filled["component_note"]:,} full models have a single connected mesh. The other {filled["component_note"]:,} have separate pieces such as a wire base, a backrest, a carved insert or individual strands of fringe. Read `component_note` for the reviewed details and any gaps. For a single connected surface, filter on `components = 1`. This count describes the digital mesh. It does not count the physical parts of the chair.
