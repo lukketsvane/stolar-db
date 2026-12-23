@@ -664,7 +664,11 @@ def encode(v, f, n, rgb, extras):
 
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
-    edit = correction or {}
+    edit = dict(correction or {})
+    reflect = edit.pop("restore_handedness", False)
+    if (type(reflect) is not bool or
+            reflect and (method != "TripoSR" or not reconstruction or not edit.get("reason"))):
+        raise ValueError("Expected a reviewed TripoSR reconstruction for a reflected input")
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top",
                       "remove_box_m", "remove_boxes_m", "fragment_box_m",
                       "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
@@ -725,6 +729,11 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         v, f, colors, cleaned = collapse_degenerate(v, f, colors)
         cleanup.update(cleaned)
         comp.update(components=1, largest_component_fraction=1.0)
+    if reflect:
+        # The fitted origin is centred in X. Reverse the winding to preserve
+        # the outward direction of every triangle, including inner surfaces.
+        v[:, 0] *= -1
+        f = f[:, [0, 2, 1]]
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",

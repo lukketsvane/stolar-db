@@ -35,6 +35,32 @@ class Assets(unittest.TestCase):
         cls.blob, cls.metrics, cls.arrays = process(mesh.export(file_type="glb"), cls.row, "TripoSR", target=4000)
         cls.inspected = inspect(cls.blob, cls.row)
 
+    def test_reflected_photograph_is_unflipped_after_fitting(self):
+        import numpy as np
+        from katalog.common import digest
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+
+        review = dict(method="TripoSR", threshold=11, reason="Preserve the thin supports", reference="museum",
+                      image_sha256="a" * 64, source_mesh_sha256=digest(self.blob))
+        correction = dict(restore_handedness=True, reason="Undo input reflection")
+        _, expected, (v, f, n, colors) = process(self.blob, self.row, "TripoSR", reconstruction=review)
+        data, stats, (points, faces, normals, rgb) = process(self.blob, self.row, "TripoSR",
+                                                            reconstruction=review, correction=correction)
+        np.testing.assert_array_equal(points, v * [-1, 1, 1])
+        np.testing.assert_array_equal(faces, f[:, [0, 2, 1]])
+        np.testing.assert_allclose(normals, n * [-1, 1, 1], atol=1e-6)
+        np.testing.assert_array_equal(rgb, colors)
+        for field in ("surface_area_m2", "solid_fraction", "vertices", "triangles"):
+            self.assertEqual(stats[field], expected[field])
+        inspect(data, dict(self.row, model_method=review["method"], reconstruction_threshold=review["threshold"],
+                           reconstruction_note=review["reason"], archived_image_url=None,
+                           geometry_note=correction["reason"], image_sha256=review["image_sha256"],
+                           source_mesh_sha256=review["source_mesh_sha256"]))
+        for method, source in (("Hunyuan3D-2", review), ("TripoSR", None)):
+            with self.assertRaisesRegex(ValueError, "reflected input"):
+                process(self.blob, self.row, method, correction=correction, reconstruction=source)
+
     def test_reviewed_yaw_matches_sides_before_fitting_dimensions(self):
         import numpy as np
         from itertools import product

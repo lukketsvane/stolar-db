@@ -14,7 +14,7 @@ from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
 from .provenance import (ARCHIVE_METHOD, NEW_METHOD, archived_mesh, component_note, component_reviews,
-                         frame_repairs, reviews, threshold, validate_review)
+                         frame_repairs, geometry_reviews, reviews, threshold, validate_review)
 from .schema import COLUMNS
 
 
@@ -179,7 +179,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
     components = component_reviews(directory)
-    corrections = read_json(directory / "geometry_review.json")
+    corrections = geometry_reviews(directory)
     reconstructions = reviews(directory)
     reviewed = set(model_reviews) | set(components) | set(corrections) | {k for group in image_reviews for k in group}
     reviewed.update(reconstructions)

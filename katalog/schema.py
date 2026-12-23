@@ -322,7 +322,7 @@ COLUMNS.update({
                          ["MET · primaryImageSmall", "MET · additionalImages", "CMA · images", "CMA · alternate_images",
                           "FI · imagesExtended", "VA · images", "CH · online_media", "NMAH · online_media",
                           "NMAAHC · online_media", "NM · images", "MKG · resourceSet", "WAM · media.csv",
-                          "MV · media"]),
+                          "MV · media", "WM · figure"]),
         "sha256": checksum("SHA-256 of the linked image at verification time."),
         "pixel_sha256": checksum("SHA-256 of little-endian dimensions and EXIF-oriented RGB pixels."),
         "phash": string("64-bit perceptual hash for repeat detection.", pattern="^[a-f0-9]{16}$"),

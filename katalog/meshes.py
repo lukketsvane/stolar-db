@@ -11,7 +11,7 @@ import zstandard
 from .common import FACTS, by_id, digest, dumps, fingerprint, hashfile, read_rows, safe_id
 from .geometry import process
 from .preview import renderer, webp
-from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, validate_review
+from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, geometry_reviews, reviews, validate_review
 
 
 def atomic(path, data):
@@ -78,7 +78,7 @@ def main():
     source = json.loads((cache / "legacy-manifest.json").read_bytes())
     rows = by_id(read_rows(args.input or cache / "working.jsonl"))
     rotations = json.loads(args.rotations.read_bytes()) if args.rotations.exists() else {}
-    corrections = json.loads(args.review.read_bytes())
+    corrections = geometry_reviews(path=args.review)
     reconstructions = reviews()
     render = renderer(args.raster.resolve())
     summary = Counter()

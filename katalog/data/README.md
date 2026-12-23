@@ -2,6 +2,17 @@
 
 Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga utgåve av katalogen. Ein post blir berre med i den publiserte utgåva når både metadata og 3D-modellen er kontrollerte.
 
+Ved nokre få rekonstruksjonar fangar modellen opp fleire spiler når vi spegelvender fotoet. Feltet `mirror` i `foreground_review.json` styrer dette. Etter skalering og reparasjon spegelvender vi modellen tilbake. Koordinatane i `geometry_review.json` gjeld før dette siste steget. `frame_repairs` i den ferdige katalogen viser plasseringa i den publiserte GLB-fila.
+
+## Wien Museum
+
+Koden `WM` viser til [Wien Museum](https://sammlung.wienmuseum.at/en/). Vi las dei engelske objektsidene og tok vare på dei tyske titlane og måleorda. Utvalet omfattar enkeltstolar med eigen post og eige inventarnummer. To postar har «sitting room suite» som samlingskategori og «Sessel» som tittel. Måla og fotoa gjeld éin stol i kvart tilfelle.
+
+* `wien.py` krev anten «Höhe×Breite×Tiefe» eller eit eige namn på kvar akse. «Sitzhöhe» er setehøgd. Vi utelèt umerkte talrekkjer og mål for fleire stillingar.
+* Eit år etter «after» gjev berre ei nedre grense. «around» står att i `dating` og blir merkt som omtrentleg datering. «presumably» følgjer namnet i `makers.qualifier`.
+* Tidlegare eigarar står i `associated_entities`. Til dømes knyter museet Egon Schiele til fire armstolar som tidlegare eigar. Eit namn utan ei presis rolle står med feltnamnet «Artists/Producer».
+* Fotografen og [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) kjem frå biletteksten til kvart foto. Objekt-ID-en i fotolenkja må stemme med nettsida. Vi lagar ein JPEG-kopi av WebP-fila til modellbygginga. Ved behov held vi fargekortet utanfor utsnittet av stolen med ei maske i `foreground_review.json`.
+
 ## Museums Victoria
 
 Koden `MV` viser til [Museums Victoria](https://collections.museumsvictoria.com.au/developers). Både objektposten og kvart foto i dette utvalet har lisensen [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `victoria.py` kontrollerer registreringsnummer, biletnummer, fotograf og rettar kvar for seg. Opphavspersonane står slik museet skriv dei i objektposten. Fotokrediteringa beheld skrivemåten frå biletposten, også når namna er stava ulikt.

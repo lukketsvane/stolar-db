@@ -45,6 +45,7 @@
     MKG: 'Museum für Kunst und Gewerbe Hamburg',
     WAM: 'Walters Art Museum',
     MV: 'Museums Victoria',
+    WM: 'Wien Museum',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {

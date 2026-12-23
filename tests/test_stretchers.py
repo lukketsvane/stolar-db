@@ -1,14 +1,35 @@
 """Synthetic frame fragments for testing repairs to chair models."""
 
 from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from katalog.provenance import frame_repairs
+from katalog.inputs import write_json
+from katalog.provenance import frame_repairs, geometry_reviews
 
 
 class RepairRecords(unittest.TestCase):
     row = dict(id="example", height_cm=86, width_cm=54, depth_cm=49)
     span = [-91, 125.5, -8, 66, 127, -6, 6.5]
+
+    def test_repair_anchors_are_in_final_mesh_coordinates(self):
+        rail = [-86, 720, -192, 10, 720, -192, 5, 11, -5]
+        edit = dict(reason="Join the rail.", back_rails_mm=[rail])
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            write_json(path / "geometry_review.json", {"a": edit, "b": edit})
+            write_json(path / "foreground_review.json", {"a": {"mirror": True}, "c": {"mirror": True}})
+            reviewed = geometry_reviews(path)
+            self.assertTrue(reviewed["c"]["restore_handedness"])
+            self.assertEqual(edit, reviewed["b"])
+            self.assertEqual(reviewed["a"]["back_rails_mm"], [rail])
+            reflected, = frame_repairs(self.row, reviewed["a"])
+            ordinary, = frame_repairs(self.row, reviewed["b"])
+            self.assertEqual(reflected, dict(ordinary, x1_mm=86, x2_mm=-10))
+            write_json(path / "geometry_review.json", reviewed)
+            with self.assertRaisesRegex(ValueError, "photo review"):
+                geometry_reviews(path)
 
     def test_exported_frame_order_and_units(self):
         self.assertEqual(frame_repairs(self.row, None), [])

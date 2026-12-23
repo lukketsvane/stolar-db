@@ -26,11 +26,11 @@ TYPES = {
     "folding stool": "Klappkrakk", "backstool": "Ryggkrakk",
 }
 TYPE_PATTERNS = [
-    ("child's chair", r"\bchild(?:ren)?\b|high ?chair|booster seat|barnestol|kinderstoel|lasten|lapsen tuoli|syöttötuoli"),
+    ("child's chair", r"\bchild(?:ren)?\b|high ?chair|booster seat|barnestol|kinderstoel|kinderhochsessel|lasten|lapsen tuoli|syöttötuoli"),
     ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel|fauteuil de trône"),
     ("sgabello", r"\bsgabell[oi]\b"),
     ("backstool", r"\bbackstool"),
-    ("stool", r"(?<!back)stool|tabouret|taboeret|taburetti|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
+    ("stool", r"(?<!back)stool|tabouret|taboeret|taburetti|krakk|kruk|hocker\b|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
     ("folding stool", r"\bfolding stool|stool, folding|tabouret pliant|klappkrakk|taittojakkara"),
     ("folding chair", r"\bfolding(?! stools?)|vouwstoel|klapstoel|klappstol|taittotuoli|"
@@ -68,7 +68,7 @@ TYPE_PATTERNS = [
     ("slat-back chair", r"slat[- ]back(?:ed)? (?:arm)?chair|säleselkäinen tuoli"),
     ("high-back chair", r"high[- ]back(?:ed)? (?:arm)?chair|stoel met (?:een )?hoge rug|hø[yg]rygg[ae]t? stol"),
     ("armchair", r"arm ?chair|chair, arm|armstoel(?:en)?|armst[oø]l|fauteuil|berg[eè]re|karmstol|"
-                 r"armlehnstuhl|nojatuoli|käsinojallinen|elbow chair"),
+                 r"armlehn(?:stuhl|sessel)|nojatuoli|käsinojallinen|elbow chair"),
     ("side chair", r"side ?chair|chair, side|sidestol"),
 ]
 LABELS = [(group, re.compile(pattern, re.I)) for group, pattern in TYPE_PATTERNS]

@@ -27,6 +27,7 @@ MUSEUMS = {
     "MKG": "Museum für Kunst und Gewerbe Hamburg",
     "WAM": "Walters Art Museum",
     "MV": "Museums Victoria",
+    "WM": "Wien Museum",
     "CH": "Cooper Hewitt, Smithsonian Design Museum",
     "FI": "Finna",
     "NMAFA": "National Museum of African Art, Smithsonian Institution",

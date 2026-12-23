@@ -102,7 +102,7 @@ def date_kind(r):
         return "upper_bound"
     if r["year_to"] is None:
         return "lower_bound"
-    if re.search(r"\b(ca|c|circa|about|possibly|antagelig|omkring|approx|noin|arvio|um)\b|\bn\.|\?", label):
+    if re.search(r"\b(ca|c|circa|about|around|possibly|antagelig|omkring|approx|noin|arvio|um)\b|\bn\.|\?", label):
         return "approximate"
     if re.search(r"century|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
         return "period"

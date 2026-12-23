@@ -32,6 +32,29 @@ def repair_dimensions(span, *, back_rail):
     return tuple(span)
 
 
+def geometry_reviews(directory=FACTS, *, path=None):
+    """Apply the inverse of any horizontal input flip after all fitted-space edits.
+
+    Manual repair coordinates belong to the fitted model before this last step.
+    Derive the inverse from the actual photo recipe so it cannot get out of sync.
+    """
+    edits = read_json(path or directory / "geometry_review.json")
+    for key, change in edits.items():
+        if "restore_handedness" in change:
+            raise ValueError("Reflections must come from the photo review for " + key)
+    for key, options in read_json(directory / "foreground_review.json").items():
+        if not options.get("mirror"):
+            continue
+        if options["mirror"] is not True:
+            raise ValueError("Invalid photo reflection for " + key)
+        change = edits.get(key, {})
+        note = "Undo the horizontal reflection used during reconstruction"
+        if change:
+            note = change["reason"].rstrip(".") + ". " + note
+        edits[key] = dict(change, reason=note, restore_handedness=True)
+    return edits
+
+
 def frame_repairs(row, correction):
     """Describe the reviewed additions in the same order the mesh builder applied them."""
     if not correction:
@@ -49,6 +72,8 @@ def frame_repairs(row, correction):
                 if not (abs(x) < row["width_cm"] * 5 and 0 < y < row["height_cm"] * 10
                         and abs(z) < row["depth_cm"] * 5):
                     raise ValueError("Repair anchor outside fitted bounds for " + row["id"])
+            if correction.get("restore_handedness"):
+                span = (-span[0], span[1], span[2], -span[3], *span[4:])
             result.append(dict(kind=kind, **dict(zip(FRAME_FIELDS, span))))
     if len(result) > 4 or any(r in result[:i] for i, r in enumerate(result)):
         raise ValueError("Excess or repeated frame repairs for " + row["id"])

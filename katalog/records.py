@@ -3,14 +3,15 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier, unit_pairs, victoria, views, vocabulary, walters
+from . import (concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier,
+               unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, reasons
-from .common import FACTS, safe_id
+from .common import safe_id
 from .contact import seat_plan, weight_label
 from .index_terms import search_terms
-from .inputs import read_json
-from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews, frame_repairs
+from .provenance import (ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews,
+                         frame_repairs, geometry_reviews)
 from .seating import primary_type, type_terms
 from .schema import COLUMNS, SEARCH_KINDS, SEATS, VERSION, json_schema
 
@@ -64,6 +65,8 @@ def check_row(row, *, parts=None, corrections=None):
         victoria.validate(row)
     if row["museum"] == "WAM":
         walters.validate(row)
+    if row["museum"] == "WM":
+        wien.validate(row)
     if row["museum"] == "MKG":
         hamburg.validate(row)
     if row["museum"] == "FI":
@@ -123,7 +126,7 @@ def check_row(row, *, parts=None, corrections=None):
         expect(row["reconstruction_note"], "Missing reconstruction review")
     expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
     if corrections is None:
-        corrections = read_json(FACTS / "geometry_review.json")
+        corrections = geometry_reviews()
     edit = corrections.get(key)
     expect(row["geometry_note"] == (edit["reason"] if edit else None), "Stale geometry note")
     expect(row["frame_repairs"] == frame_repairs(row, edit), "Incorrect frame repair coordinates")
@@ -148,7 +151,7 @@ def validate(rows):
     exhibitions = {}
     memberships = groups.memberships(rows)
     parts = component_reviews()
-    corrections = read_json(FACTS / "geometry_review.json")
+    corrections = geometry_reviews()
     for row in rows:
         check_row(row, parts=parts, corrections=corrections)
         key = row["id"]

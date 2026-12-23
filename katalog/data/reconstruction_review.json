@@ -559,6 +559,14 @@
     "source_mesh_sha256": "0f6a45041d4973d501992b0df84fd81be888cdfc50d40ace7c8b321deae43edf",
     "threshold": 6
   },
+  "FI-tmk.160992941517900": {
+    "image_sha256": "25b95c95fc1438407466cceb898f1e7e57ad15c00fb1840f4e7493f5aff330fd",
+    "method": "TripoSR",
+    "reason": "Connect both tiers of stretchers to the four chair legs and retain the openings between the back slats.",
+    "reference": "museum",
+    "source_mesh_sha256": "915ad2156e0d4bffabc2982771105e03d8eb935976ce9dd858400912c1b8cb1a",
+    "threshold": 6
+  },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
     "method": "TripoSR",
@@ -1863,6 +1871,14 @@
     "source_mesh_sha256": "dbc37e3e6bef9de295cb964bf38fc7cd2732c5b6b3fd3cfe37c62ebf7f4da387",
     "threshold": 25
   },
+  "O134644": {
+    "image_sha256": "fe81eede41a068ec312582edc5ac23d301245e3f310a97608740bda7f4af5b3c",
+    "method": "TripoSR",
+    "reason": "Use the second museum view to join both medallions to the corner chair back.",
+    "reference": "museum",
+    "source_mesh_sha256": "827b6380ccba630d3aa97727e55e924a5310631992968ab8674844c8cddc8f09",
+    "threshold": 25
+  },
   "O1360736": {
     "image_sha256": "9e9c101aa41c48d179e26535bf9cb201fec80d6e3f088eeb948a1e3393e1e469",
     "method": "TripoSR",
@@ -1885,6 +1901,14 @@
     "reason": "Reconstruct the black Supporto chair from a single-object view without the white chair",
     "reference": "museum",
     "source_mesh_sha256": "7359a867b87ce5c43795f34af04d81a2907e15515aa50cabf3d579abedcd4b76",
+    "threshold": 25
+  },
+  "O1465537": {
+    "image_sha256": "609a4256c7b01954bfe5107f5c17cf29123eace4bdf6be1d0c4acc986660f7d4",
+    "method": "TripoSR",
+    "reason": "Use the reverse view to keep the top, shelf and both side panels intact.",
+    "reference": "museum",
+    "source_mesh_sha256": "31f68d0b2354464e0ae9ab9b58ef206526b96060b30cffa0868240cb8a825629",
     "threshold": 25
   },
   "O1525530": {
@@ -1949,6 +1973,14 @@
     "reason": "Rebuild the ladder back without the floating label beside the archive mesh",
     "reference": "archive",
     "source_mesh_sha256": "63925e2f49a4fb3081fc8f3e481b2adfb75c3687a87278dd5735d9187cceb197",
+    "threshold": 25
+  },
+  "O322052": {
+    "image_sha256": "5a0ad561dafaad89a136542145b413188609e4a415c1a124d1f4ef5026d60e88",
+    "method": "TripoSR",
+    "reason": "Use the opposite side to restore the low stretchers between the curved legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "b18f1778cb673338c318687b2b44956eb249b0c5742ecf843b05c3925b096e75",
     "threshold": 25
   },
   "O372125": {
@@ -2022,6 +2054,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ba0ede30e29163bd59bafcff785d69ae11404b219795be48c7cb709cdb62afea",
     "threshold": 11
+  },
+  "O80397": {
+    "image_sha256": "409a88add4865e0c4bc8a2b6b4a7ede8eabac48dda11ad7421cf5256975097e9",
+    "method": "TripoSR",
+    "reason": "Use a wider photograph to recover all four feet below the carved apron.",
+    "reference": "museum",
+    "source_mesh_sha256": "0ef546cfc2491ec8380d775aec78587abf72eca6f58556939c4651dd9f7b46ba",
+    "threshold": 25
   },
   "O83923": {
     "image_sha256": "24814a894cdfc6dc951389f3183b6ad0ab736ecfab5352bae97745bc8a207ffd",
@@ -2222,5 +2262,13 @@
     "reference": "museum",
     "source_mesh_sha256": "586dee1cb55236c88a0c1f184a4ec55e1e40a0dc4d544f9133d4d2fcf42ef902",
     "threshold": 7
+  },
+  "WAM-28157": {
+    "image_sha256": "8f9e6d25aaeabc6593b14e4c3f3b7e46a4cc5865630416cfc2c476f74dd51d21",
+    "method": "TripoSR",
+    "reason": "Join the two slender finials to the sides of the tall back while retaining the recessed seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "ef09af4e66e2a3e0625ff2164fedfada1d041cc0722abe018a3e7dd3a3bcf8bb",
+    "threshold": 6
   }
 }

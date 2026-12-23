@@ -9,7 +9,7 @@ from functools import lru_cache
 import re
 from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
 
-from . import victoria, walters
+from . import victoria, walters, wien
 from .common import FACTS, by_id, clean, join, read_rows, unique
 from .sources import CC0, PDM, smithsonian_number
 
@@ -63,6 +63,9 @@ def matches(row, image):
                     and source == "MV · media" and rights == row["image_rights"] == BY
                     and credit == row["image_credit"] == victoria.credit(item)
                     and url in {victoria.image_url(n) for n in item["media"]})
+    if row["museum"] == "WM":
+        return (source == "WM · figure" and rights == row["image_rights"] == BY
+                and credit == row["image_credit"] and wien.image_matches(row["source_id"], url, credit))
     if row["museum"] == "WAM":
         return (source == "WAM · media.csv" and rights == row["image_rights"] == CC0
                 and credit == row["image_credit"] and walters.image_matches(row["accession"], url))
@@ -121,6 +124,13 @@ def candidates(row, raw):
         identity(raw["id"], raw["registrationNumber"])
         for url in victoria.media(raw):
             yield link(url, "media", BY)
+    elif row["museum"] == "WM":
+        code, page = wien.identity(raw)
+        identity(code, wien.text(wien.details(raw)["Inventory number"]))
+        if page != row["museum_url"]:
+            raise ValueError("Wien Museum page differs from source")
+        for url, credit in wien.media(raw).items():
+            yield link(url, "figure", BY, credit)
     elif row["museum"] == "WAM":
         art, photos = raw
         identity(art["ObjectID"], art["AccessionNumber"])
