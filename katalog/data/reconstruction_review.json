@@ -103,6 +103,14 @@
     "source_mesh_sha256": "275bbeabfaa3510df1e0b410dee9aed928f1d90964310830cecbc427b6884b6b",
     "threshold": 25
   },
+  "CMA-122305": {
+    "image_sha256": "d3786b8a6fa7e999e458e023ee6304c2b19409228f9efeb666222b869f202e38",
+    "method": "TripoSR",
+    "reason": "Restore the upright stance of the two carved supports using an oblique museum view",
+    "reference": "museum",
+    "source_mesh_sha256": "725117f61ad620c3997c898ba5473f754f7dd8ec4f31dbd6bf8fda99e9122ce4",
+    "threshold": 6
+  },
   "CMA-125220": {
     "image_sha256": "3147e4d8b6f3aa04abbd36231911b0b24695042ae972ecc3e1b6a7ba96ceea99",
     "method": "TripoSR",
@@ -143,6 +151,14 @@
     "source_mesh_sha256": "cdc6a394fa022be70df4e695c9a0a28a1118ae029b274c454151a1145e1a25ac",
     "threshold": 11
   },
+  "CMA-131813": {
+    "image_sha256": "17c6f80cf4b117d819d96a658859b9bb71ada640594fb8e8290d57e85ca88121",
+    "method": "TripoSR",
+    "reason": "Use the oblique photograph to recover both crossed supports and the rails beneath the footstool",
+    "reference": "museum",
+    "source_mesh_sha256": "ef60582683c1bfc64885740499de2f5ad92de61b665b138a1067ef0c5bc0baf8",
+    "threshold": 6
+  },
   "CMA-137166": {
     "image_sha256": "9a61727e4127c998da988d5226f959b7b01a1dd948b88d93835e457693c46526",
     "method": "TripoSR",
@@ -150,6 +166,14 @@
     "reference": "museum",
     "source_mesh_sha256": "5c678f9eeefba584e839e0cb146da90747f83106cc071b82be317532336e6ae1",
     "threshold": 25
+  },
+  "CMA-151885": {
+    "image_sha256": "5b9531bc83ef9e21ec743f8c7f39464252f89f51cbe6c4094d2e9e87c2ba69b6",
+    "method": "TripoSR",
+    "reason": "Use the oblique photograph to separate the arm supports and restore the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "28a22a5e194db639a856af053b2244f6ee76734f584ea3ee6f9689da0a8fe4da",
+    "threshold": 6
   },
   "CMA-95020": {
     "image_sha256": "bbec0ed76f7d9beb95909517b2c0422823e61a32d28c787efd7384dd6d8b4391",
@@ -911,6 +935,14 @@
     "source_mesh_sha256": "d6c7e8621694c992f577a47d31949bd7a327d12286bf6d673c12e918f236d42d",
     "threshold": 11
   },
+  "MET-42746": {
+    "image_sha256": "06f4271febe8c5853094bbf984d7342e3fa1c084ebdb0a3c7ffa487b7692ca68",
+    "method": "TripoSR",
+    "reason": "Recover the broken section of the apron below the seat by tightening the crop around the stool",
+    "reference": "museum",
+    "source_mesh_sha256": "f36b3b98628c2ab6cc046136716ad8ac66866650091c10224941f4d2e4070f87",
+    "threshold": 25
+  },
   "MET-453235": {
     "image_sha256": "d6fe3bdd80d20e7b10da69b881d20ddaa180ac0608957b0223dcd048973fdcca",
     "method": "TripoSR",
@@ -991,12 +1023,60 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "MNF-GME-1676-005": {
+    "image_sha256": "f02c46cfc690a2d6d543980404d9784d3c508b66417b6a6f1a6e23b511d278c4",
+    "method": "TripoSR",
+    "reason": "Close a small opening where the upholstered back meets the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "a0085ebebbe70f1bcb08952d49411680c6ae21d5a5c60f5a820929efdd3babc2",
+    "threshold": 11
+  },
+  "MNF-GMT-1294-003": {
+    "image_sha256": "f62b10edd97c886bd2812108b43c8cac5122407488a3565693f43e8e2d020abb",
+    "method": "TripoSR",
+    "reason": "Keep the narrow carved detail attached beside the armrest",
+    "reference": "museum",
+    "source_mesh_sha256": "2a5e76189ed5ba5754d1eb4efc3956d22388d0bd04e79a3924ed52a89115b9da",
+    "threshold": 11
+  },
+  "MNF-GMT-14061-002": {
+    "image_sha256": "79352b798cc1def72abc9134554720ccb72f7e558a81df17663678279eddb95c",
+    "method": "TripoSR",
+    "reason": "Connect the front castor to the foot of the leg",
+    "reference": "museum",
+    "source_mesh_sha256": "2260b2d4357f344f956da8dc05aab6a8579c36b49c9ebf55228b05ccaee52ec7",
+    "threshold": 11
+  },
+  "MNF-GMT-1441-001": {
+    "image_sha256": "34cbe149a10dab643e9d014ccb86c648c347217e558c731efa4f51439c00bf36",
+    "method": "TripoSR",
+    "reason": "Keep the carved scroll underneath the apron joined to the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "de3dd2f339e15b3bf610b826552f03e22452be4fe8b0f3fe147d8cbf88a4305c",
+    "threshold": 6
+  },
+  "MNF-GMT-1447-001": {
+    "image_sha256": "9d0c140f9415afd4f4415790e8c539a2dbc92cefa787a0335b2a6d2d80dfa6cf",
+    "method": "TripoSR",
+    "reason": "Keep the fringe attached along the upholstered seat edge",
+    "reference": "museum",
+    "source_mesh_sha256": "15f7b59758704544b4b748a1440c92d3f27177ee8b0c25be972bc0004d79f46f",
+    "threshold": 11
+  },
   "NMAAHC-2012.2.3": {
     "image_sha256": "d5c6cce79f629b5ab9859abfe4c75f52be0cd795f4b33da5dee3829933b99a61",
     "method": "TripoSR",
     "reason": "Connect the narrow wicker sides and the feet beneath the seat",
     "reference": "museum",
     "source_mesh_sha256": "d7d537b847ffbcc6c5cca21e8e3eff2a6a8820b059a73cd924b914a4c13d5e08",
+    "threshold": 6
+  },
+  "NMAAHC-2013.150.2": {
+    "image_sha256": "da4593615decb70f720af774ec5e519818c1898d25c7fbe6123d51303348049b",
+    "method": "TripoSR",
+    "reason": "Recover the curved inner back and the circular rail beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "c797873847c40bbba688e18d9930d2c14dfac05406b60ec71c182c99715cee98",
     "threshold": 6
   },
   "NMAAHC-2013.71.13": {

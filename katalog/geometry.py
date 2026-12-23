@@ -313,6 +313,57 @@ def fit(v, row, rotation=None, *, keep_up=False, reverse=False, yaw_deg=None):
     }
 
 
+def level_stool(v, f, mode):
+    """Straighten the flat seat of a reviewed square stool, preserving the floor.
+
+    Fit an area-weighted plane to the middle of the seat. Correct the vertical
+    scale at each horizontal position. Only a stool with four matching straight
+    legs is eligible for the optional common shear.
+    """
+    width, height, depth = size = np.ptp(v, axis=0)
+    if mode not in ("seat", "seat_and_legs") or abs(width - depth) > .001:
+        raise ValueError("Expected a reviewed square stool")
+    a, b, c = v[f].transpose(1, 0, 2)
+    points = (a + b + c) / 3
+    normals = np.cross(b - a, c - a)
+    area = normals[:, 1] * .5
+    x, y, z = points.T
+    central = ((normals[:, 1] > .92 * np.linalg.norm(normals, axis=1)) &
+               (y > .76 * height) & (abs(x) < .415 * width) & (abs(z) < .415 * depth))
+    design = np.column_stack((x, z, np.ones(len(x))))
+    mask = central.copy()
+    for _ in range(4):
+        if area[mask].sum() < .45 * width * depth:
+            raise ValueError("Insufficient flat seat area")
+        weights = np.sqrt(area[mask])
+        slope, _, rank, _ = np.linalg.lstsq(design[mask] * weights[:, None], y[mask] * weights, rcond=None)
+        if rank != 3:
+            raise ValueError("Cannot determine seat plane")
+        mask = central & (np.abs(y - design @ slope) < .016 * height)
+    top = v[:, [0, 2]] @ slope[:2] + slope[2]
+    if (area[mask].sum() < .45 * width * depth or top.min() < .76 * height
+            or top.max() > 1.10 * height or np.linalg.norm(slope[:2]) > .27):
+        raise ValueError("Seat correction exceeds review limits")
+    result = np.array(v, dtype=float, copy=True)
+    result[:, 1] *= height / top
+    result[:, 1] *= height / result[:, 1].max()
+    if mode == "seat_and_legs":
+        drift = []
+        for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            corner = (sx * result[:, 0] > .21 * width) & (sz * result[:, 2] > .21 * depth)
+            centres = []
+            for h in (.11, .24, .37, .50):
+                band = result[corner & (abs(result[:, 1] / height - h) < .05)]
+                if len(band) < 4 or np.max(np.ptp(band[:, [0, 2]], axis=0)) > .23 * width:
+                    raise ValueError("Expected four narrow stool legs")
+                centres.append((band.max(0) + band.min(0)) * .5)
+            centres = np.asarray(centres)
+            drift.append(np.polyfit(centres[:, 1], centres[:, [0, 2]], 1)[0])
+        delta = np.mean(drift, axis=0)
+        if np.linalg.norm(delta) > .15 or np.max(np.std(drift, axis=0)) > .06:
+            raise ValueError("Legs do not share a small lean")
+        result[:, [0, 2]] -= (result[:, 1:2] - height * .5) * delta
+    return (result - result.min(0)) * (size / np.ptp(result, axis=0)) - [width / 2, 0, depth / 2]
 def single_object(v, f, choice, source_digest):
     """Select one reviewed object from a pair without cutting or joining surfaces.
 
@@ -610,7 +661,8 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "remove_boxes_m", "fragment_box_m",
+    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top",
+                      "remove_box_m", "remove_boxes_m", "fragment_box_m",
                       "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
@@ -644,6 +696,11 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         if colors is not None:
             colors = colors[keep]
     v, spatial = fit(v, row, rotation, **options)
+    if "level_top" in edit:
+        if (row.get("type_en") != "stool" or not edit.get("reason") or "yaw_deg" not in edit
+                or edit.keys() - {"level_top", "reason", "yaw_deg"}):
+            raise ValueError("Seat levelling requires a separate review and a known stool orientation")
+        v = level_stool(v, f, edit["level_top"])
     if "remove_box_m" in edit:
         if "remove_boxes_m" in edit:
             raise ValueError("Use one set of cut coordinates")

@@ -53,6 +53,48 @@ class Assets(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reverse"):
             fit(native, row, keep_up=True, yaw_deg=0, reverse=True)
 
+    def test_level_only_a_reviewed_flat_seat_and_parallel_supports(self):
+        from itertools import product
+
+        import numpy as np
+        from katalog.geometry import level_stool, process
+
+        # The reference seat spans half a metre. Simulate height drift from
+        # an oblique view and a common sideways drift in the supports.
+        points, faces = [], []
+        for x, z in product(range(21), repeat=2):
+            points.append([x / 40 - .25, .5, z / 40 - .25])
+            if x and z:
+                i = len(points) - 1
+                faces.extend([(i - 22, i - 21, i), (i - 22, i, i - 1)])
+        for x, z in product((-.18, .18), repeat=2):
+            for h in (0., .11, .24, .37, .50):
+                for dx, dz in product((-.01, .01), repeat=2):
+                    points.append([x + dx + .04 * h, h / 2, z + dz])
+        v, f = np.array(points), np.array(faces)
+        v[:, 1] *= .94 + .1 * v[:, 0] + .14 * v[:, 2]
+        before = v.copy()
+        corrected = level_stool(v, f, "seat_and_legs")
+        np.testing.assert_array_equal(v, before)
+        np.testing.assert_allclose(corrected[:441, 1], .5, atol=1e-10)
+        np.testing.assert_allclose(np.ptp(corrected, 0), [.5, .5, .5])
+        np.testing.assert_allclose(corrected[441::20, 1], 0.)
+        np.testing.assert_allclose(corrected[441::20, 0], corrected[457::20, 0], atol=1e-10)
+        self.assertAlmostEqual(level_stool(v, f, "seat")[457, 0] - v[441, 0], .02)
+        with self.assertRaisesRegex(ValueError, "flat seat"):
+            level_stool(v, f[:50], "seat")
+        with self.assertRaisesRegex(ValueError, "four narrow"):
+            level_stool(v[:-20], f, "seat_and_legs")
+        with self.assertRaisesRegex(ValueError, "reviewed square"):
+            level_stool(v * [1, 1, .8], f, "seat")
+        with self.assertRaisesRegex(ValueError, "reviewed square"):
+            level_stool(v, f, True)
+        shifted = v.copy()
+        shifted[441:461, 0] += np.repeat([0, 0, .013, .026, .04], 4)
+        with self.assertRaisesRegex(ValueError, "do not share"):
+            level_stool(shifted, f, "seat_and_legs")
+        with self.assertRaisesRegex(ValueError, "separate review"):
+            process(self.blob, self.row, "TripoSR", correction=dict(level_top="seat", reason="Level seat"))
     def test_process_records_explicit_front_and_rescores_fit(self):
         from katalog.geometry import process
         from katalog.inspect_glb import inspect
