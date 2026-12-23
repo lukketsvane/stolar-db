@@ -1,15 +1,64 @@
 """Render the dataset card from the checked release, without hard-coded counts."""
 
+import html
+import re
+from urllib.parse import quote
+
+from .common import MUSEUMS
 from .schema import RELEASE, REPOSITORY, TAG, VERSION
 
 PARQUET = "data/train-00000-of-00001.parquet"
+# The chosen records illustrate changes in construction from a folding
+# frame to a sculptural upholstered chair. Only released objects can appear.
+FEATURED = ("RM-20054877", "RM-20054829", "OK-1966-0108", "O1175028")
 
 
-def render(stats, example, *, pilot=False):
+def cell(text):
+    """Keep catalogue text inside one Markdown table cell."""
+    value = html.escape(" ".join(text.split()), quote=False)
+    return re.sub(r"[\\|\[\]_*~`]", lambda m: f"&#{ord(m[0])};", value)
+
+
+def gallery(rows):
+    chosen = {r["id"]: r for r in rows if r["id"] in FEATURED}
+    items = [chosen[key] for key in FEATURED if key in chosen]
+    if not items:
+        return ""
+
+    def line(values):
+        return "| " + " | ".join(values) + " |"
+
+    def url(link):
+        return quote(link, safe="/:.-_%=?&+#")
+
+    def render_item(row):
+        alt = cell(f"{row['title']}, {row['accession']}")
+        return f"[![{alt}](./{row['preview_path']})]({url(row['museum_url'])})"
+
+    def caption(row):
+        title = row["title"].split(", ")[0]
+        return f"[{cell(title)}]({url(row['museum_url'])})"
+
+    return "\n".join([
+        "",
+        line(cell(r["dating"]) for r in items),
+        line(":---:" for _ in items),
+        line(render_item(r) for r in items),
+        line(caption(r) for r in items),
+        line(f"{cell(r['museum'])} · {cell(r['accession'])}" for r in items),
+        line(f"[{cell(r['image_credit'])}]({url(r['image_rights'])})" for r in items),
+        "",
+        "Each render links to the museum object. The photo credits link to the source terms.",
+        "",
+    ])
+
+
+def render(stats, example, *, pilot=False, rows=()):
     n = stats["entries"]
     filled = stats["populated"]
     title = "STOLAR " + VERSION + (" · local test subset" if pilot else "")
-    sources = "\n".join(f"| {key} | {value:,} |" for key, value in stats["sources"].items())
+    sources = "\n".join(f"| {key} | {cell(MUSEUMS[key])} | {value:,} |"
+                        for key, value in sorted(stats["sources"].items(), key=lambda x: (-x[1], x[0])))
     sample = example["id"]
     terms = f"{REPOSITORY}/blob/{TAG}/STOLAR/v2/TERMS.md"
     return f"""---
@@ -48,7 +97,7 @@ configs:
 {n:,} accessioned chairs, armchairs, stools and other single-seat objects from {len(stats["institutions"])} institutions. Each record has a source link, title, inventory number, dating, materials, overall height, width and depth, a standalone 3D model and a transparent preview. The catalogue is multilingual. The normalized types are available in Nynorsk and English.
 
 **The models are AI reconstructions.** The collection measurements come from catalogues. Meshes were fitted to those dimensions. Their shape, hidden surfaces, colours and details are approximate.
-
+{gallery(rows)}
 ## Explore the data
 
 The single `train` split is the whole catalogue. It has no predefined training or evaluation subsets. The [GitHub release]({RELEASE}) provides archive downloads. The [source repository]({REPOSITORY}/tree/{TAG}) includes the processing code, review decisions and a web viewer.
@@ -71,6 +120,7 @@ The single `train` split is the whole catalogue. It has no predefined training o
 Set `STOLAR_REPO` to the full Hub dataset name shown on its dataset page. This example downloads the catalogue and the two assets belonging to one record.
 
 ```python
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -85,6 +135,8 @@ with fetch("catalogue.jsonl").open(encoding="utf-8") as stream:
 print(chair["title"], chair["height_cm"], chair["museum_url"])
 model = fetch(chair["model_path"])
 preview = fetch(chair["preview_path"])
+assert hashlib.sha256(model.read_bytes()).hexdigest() == chair["model_sha256"]
+assert hashlib.sha256(preview.read_bytes()).hexdigest() == chair["preview_sha256"]
 ```
 
 ### Search offline
@@ -99,14 +151,15 @@ LIMIT 20;
 
 ## Coverage and provenance
 
-| Source code | Objects |
-|---|---:|
+| Code | Collection or service | Objects |
+|---|---|---:|
 {sources}
 
 Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI covers several institutions contributing to Finna. Accession numbers are strings. Keep prefixes, punctuation and leading zeroes. The object is the unit of observation. Several objects may share a design.
 
 * All {n:,} records use the same {stats["fields"]}-field schema. Undocumented facts remain null or empty lists. A date can have an open bound. Negative years denote BCE.
 * {filled["makers"]:,} have named contributors. `maker_status` distinguishes anonymous, unidentified and unrecorded authorship. Consult attribution qualifiers before assigning credit.
+* {filled["places"]:,} records have production places. Another {stats["location_status"].get("culture_only", 0):,} have a cultural attribution alone. A holding institution's address is never used to fill a missing place of production.
 * {filled["seat_height_cm"]:,} have a documented seat height. {filled["seat_rail_height_cm"]:,} have a separate rail height. A missing seat measurement is never inferred from a model. Part-specific measurements include their evidence labels.
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection.
 * {stats["historical_comparisons"]:,} records are linked to an earlier Met catalogue by object ID and accession. Values from a more recent source take priority.
@@ -115,6 +168,8 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 ## Geometry and quality
 
 {stats["method"].get("Hunyuan3D-2", 0):,} models use geometry from the earlier Hunyuan3D-2 archive. {stats["method"].get("TripoSR", 0):,} were reconstructed with TripoSR. The processing removes minute disconnected islands, reduces the mesh, estimates its orientation, fits all three measured extents and embeds provenance. Models with vertex colours retain an approximate colour interpretation. The other objects use a neutral display material. When an official museum model was available, its separate link and SHA-256 are included.
+
+The TripoSR count includes {stats["rebuilt_archive_models"]:,} objects whose archived models were rebuilt. Their museum IDs and accessions are unchanged. `reconstruction_note` explains replacement decisions, `reconstruction_threshold` identifies the density level used for surface extraction, and `geometry_note` documents individual changes to the mesh. The photograph digest refers to `archived_image_url` when present and otherwise to `image_url`.
 
 The full files were checked for valid bounds and normals, closed oriented edges, positive enclosed volume, zero-area faces, duplicate geometry, valid previews and agreement with the record. Each passed Khronos glTF validation without errors or warnings. This does not verify historical accuracy, manufacturability, strength, hidden joints or fine ornament.
 

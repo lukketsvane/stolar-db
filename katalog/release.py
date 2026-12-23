@@ -145,7 +145,7 @@ def stage(cache, folder, *, pilot=False):
     write_tables(folder, rows)
     check_tables(folder, rows)
     example = next((r for r in rows if r["id"] == "NMK.2005.0638"), rows[0])
-    (folder / "README.md").write_text(card.render(stats, example, pilot=pilot), encoding="utf-8")
+    (folder / "README.md").write_text(card.render(stats, example, pilot=pilot, rows=rows), encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("TERMS.md"), folder / "TERMS.md")
     manifest(folder, rows)
     hashes, count = verify(folder, minimum=1 if pilot else MINIMUM)
