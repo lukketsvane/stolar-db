@@ -1,4 +1,4 @@
-"""Synthetic frame fragments for the photo-reviewed straight stretcher repair."""
+"""Synthetic frame fragments for testing repairs to chair models."""
 
 from importlib.util import find_spec
 import unittest
@@ -18,7 +18,16 @@ class RepairRecords(unittest.TestCase):
         result = frame_repairs(self.row, edits)
         self.assertEqual([r["kind"] for r in result], ["stretcher", "back_rail", "upright"])
         self.assertEqual(result[0], dict(kind="stretcher", x1_mm=-91, y1_mm=125.5, z1_mm=-8,
-                                         x2_mm=66, y2_mm=127, z2_mm=-6, radius_mm=6.5))
+                                         x2_mm=66, y2_mm=127, z2_mm=-6, radius_mm=6.5,
+                                         arc_y_mm=0, arc_z_mm=0))
+        edits["back_rails_mm"][0].extend([11, -5])
+        arc = frame_repairs(self.row, edits)[1]
+        self.assertEqual((arc["arc_y_mm"], arc["arc_z_mm"]), (11, -5))
+        for field in ["stretchers_mm", "uprights_mm"]:
+            with self.assertRaises(ValueError):
+                frame_repairs(self.row, {field: [self.span + [10, -8]], "reason": "Reviewed"})
+        with self.assertRaises(ValueError):
+            frame_repairs(self.row, dict(back_rails_mm=[[-90, 850, 0, 90, 850, 0, 6, 20, 0]], reason="Arc"))
 
     def test_invalid_spans_are_not_exported(self):
         for bad in [[self.span] * 2, [self.span[:-1]], [self.span[:-1] + [float('nan')]],
@@ -98,6 +107,20 @@ class StretcherTests(unittest.TestCase):
         for bad in [self.span, [-62, 300, 0, 62, 300, 0, 6], [0, 300, -20, 0, 300, 20, 6]]:
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Back rails"):
                 restore_stretchers(self.v, self.f, None, [], back_rails=[bad])
+
+    def test_bowed_rail_preserves_anchor_points_and_reaches_reviewed_offset(self):
+        import numpy as np
+        from katalog.geometry import normals, regions, restore_stretchers
+
+        upper = [-52, 347, 0, 52, 347, 0, 6]
+        v, f, _ = restore_stretchers(self.v, self.f, None, [], back_rails=[upper + [17, -6]])
+        self.assertEqual(regions(v, f)[0], 1)
+        self.assertEqual(normals(v, f)[2]["open_edges"], 0)
+        centre = v[np.isclose(v[:, 0], 0)]
+        np.testing.assert_allclose((centre.min(0) + centre.max(0)) / 2, [0, .364, -.006], atol=1e-6)
+        for arc in ([28, 0], [0, 0], [0], [0, float("nan")]):
+            with self.assertRaises(ValueError):
+                restore_stretchers(self.v, self.f, None, [], back_rails=[upper + arc])
 
     def test_bridge_cannot_cut_through_an_unrelated_upright(self):
         import numpy as np

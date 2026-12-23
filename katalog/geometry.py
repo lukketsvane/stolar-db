@@ -426,6 +426,7 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
     and leave the outer dimensions and the surrounding geometry in place.
     """
     import manifold3d as ma
+    from .provenance import repair_dimensions
 
     if back_rails is None:
         back_rails = []
@@ -441,9 +442,8 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
     bounds = np.array([points.min(0), points.max(0)])
     connecting = part
     for i, segment in enumerate(spans + back_rails + uprights):
-        spec = np.asarray(segment, dtype=float)
-        if spec.shape != (7,) or not np.isfinite(spec).all():
-            raise ValueError("Invalid stretcher dimensions")
+        back = len(spans) <= i < len(spans) + len(back_rails)
+        spec = np.asarray(repair_dimensions(segment, back_rail=back), dtype=float)
         a, b = spec[:6].reshape(2, 3) / 1000
         radius = spec[6] / 1000
         delta = b - a
@@ -453,7 +453,7 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
         if upright:
             if abs(delta[1]) < .97 * length or length > min(.125, .16 * bounds[1, 1]):
                 raise ValueError("Uprights require a short, nearly vertical span")
-        elif i >= len(spans):
+        elif back:
             if (min(a[1], b[1]) <= .50 * bounds[1, 1] or abs(delta[0]) < .88 * length
                     or length > .42 * width):
                 raise ValueError("Back rails must span a short horizontal gap above the seat")
@@ -475,7 +475,17 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
         side = np.cross(axis, [0., 0., 1.] if upright else [0., 1., 0.])
         side /= np.linalg.norm(side)
         pose = np.column_stack([side, np.cross(axis, side), axis, a])
-        bar = ma.Manifold.cylinder(length, radius, quality=24).transform(pose)
+        if np.any(spec[7:]):
+            # Offset each of the 17 section centres from the straight chord by
+            # 4t(1-t) times the reviewed offsets. Both anchor points stay fixed.
+            offset = np.array([0, *spec[7:]]) / 1000
+            def bend(points):
+                t = points[:, 2:3] / length
+                return points @ pose[:, :3].T + a + (4 * t * (1 - t)) * offset
+
+            bar = ma.CrossSection.circle(radius, 24).extrude(length, 15).warp_batch(bend)
+        else:
+            bar = ma.Manifold.cylinder(length, radius, quality=24).transform(pose)
         joined = connecting + bar
         gain = (joined.volume() - connecting.volume()) / bar.volume()
         if not .02 < gain < .94:

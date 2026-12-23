@@ -407,11 +407,21 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             toggle.click()
             expect(toggle).to_have_attribute("aria-pressed", "true")
             expect(marks).to_have_count(len(repaired_record["frame_repairs"]))
-            before = marks.first.get_attribute("x1")
+            before = marks.first.get_attribute("d")
+            assert before and "NaN" not in before and " Q" in before
+            for span, path in zip(repaired_record["frame_repairs"], marks.all(), strict=True):
+                data = path.get_attribute("d")
+                x1, y1, cx, cy, x2, y2 = map(float, data.replace("M", "").replace("Q", "").split())
+                bend = max(abs(2 * cx - x1 - x2), abs(2 * cy - y1 - y2))
+                if span.get("arc_y_mm") or span.get("arc_z_mm"):
+                    assert bend > 0.01, data
+                else:
+                    assert bend < 0.01, data
+            assert marks.first.evaluate("p => parseFloat(getComputedStyle(p).strokeWidth)") >= 5
             element(".scene-tools button").filter(has_text="Side").click()
             element(".scene-tools [data-icon=ruler]").click()
             expect(element(".dimension-overlay text").first).to_be_visible()
-            expect(marks.first).not_to_have_attribute("x1", before)
+            expect(marks.first).not_to_have_attribute("d", before)
             element(".scene-tools button").filter(has_text="3D").click()
             fit()
             capture("repairs")
@@ -507,14 +517,18 @@ def main():
     parser.add_argument("--chromium")
     args = parser.parse_args()
     catalogue = args.offline.parent if args.offline else args.root / "STOLAR" / "v2"
+    def coverage(record):
+        spans = record.get("frame_repairs") or []
+        curved = any(p.get("arc_y_mm") or p.get("arc_z_mm") for p in spans)
+        return curved, len(spans)
+
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
         available, photo_record, repaired_record = set(), None, None
         for record in map(json.loads, handle):
             available.add(record["id"])
             if record.get("other_images") and not photo_record:
                 photo_record = record
-            if record.get("frame_repairs") and (not repaired_record or
-                    len(record["frame_repairs"]) > len(repaired_record["frame_repairs"])):
+            if record.get("frame_repairs") and (not repaired_record or coverage(record) > coverage(repaired_record)):
                 repaired_record = record
     expect.set_options(timeout=30000)
     with address(args.root, args.offline, args.file) as url, sync_playwright() as p:

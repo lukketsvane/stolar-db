@@ -102,9 +102,15 @@ function markRepairs(overlay, {camera, row}, width, height) {
     const [x1, y1] = pt(span.x1_mm, span.y1_mm, span.z1_mm);
     const [x2, y2] = pt(span.x2_mm, span.y2_mm, span.z2_mm);
     const thickness = clamp(span.radius_mm * 2 * pixelsPerMM, 5, 16);
+    // For a quadratic Bézier, the control point is twice the midpoint
+    // offset away from the chord. Orthographic projection preserves it.
+    const [cx, cy] = pt((span.x1_mm + span.x2_mm) / 2,
+                        (span.y1_mm + span.y2_mm) / 2 + 2 * (span.arc_y_mm || 0),
+                        (span.z1_mm + span.z2_mm) / 2 + 2 * (span.arc_z_mm || 0));
     for (const border of [true, false]) {
-      const line = document.createElementNS(svgNS, 'line');
-      for (const [key, val] of Object.entries({x1, y1, x2, y2})) line.setAttribute(key, val);
+      const line = document.createElementNS(svgNS, 'path');
+      line.setAttribute('d', `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`);
+      line.setAttribute('fill', 'none');
       line.setAttribute('stroke-linecap', 'round');
       line.setAttribute('stroke-width', border ? thickness + 3 : thickness);
       line.setAttribute('class', border ? 'repair-border' : 'repair-span');

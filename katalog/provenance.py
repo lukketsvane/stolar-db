@@ -14,7 +14,22 @@ from .inputs import read_json
 DEFAULT_THRESHOLD = 25
 ARCHIVE_METHOD = "Hunyuan3D-2"
 NEW_METHOD = "TripoSR"
-FRAME_FIELDS = ("x1_mm", "y1_mm", "z1_mm", "x2_mm", "y2_mm", "z2_mm", "radius_mm")
+FRAME_FIELDS = ("x1_mm", "y1_mm", "z1_mm", "x2_mm", "y2_mm", "z2_mm", "radius_mm",
+                "arc_y_mm", "arc_z_mm")
+
+
+def repair_dimensions(span, *, back_rail):
+    """Expand a straight span or validate a shallow, bowed chair-back rail."""
+    if (not isinstance(span, (list, tuple)) or len(span) not in (7, 9)
+            or not all(type(n) in (int, float) and math.isfinite(n) for n in span)):
+        raise ValueError("Invalid repair dimensions")
+    if len(span) == 7:
+        return (*span, 0, 0)
+    # At the halfway point the two signed offsets are relative to the chord.
+    length = math.dist(span[:3], span[3:6])
+    if not back_rail or not 0 < math.hypot(*span[7:]) <= min(45, .20 * length):
+        raise ValueError("Only short, shallow arcs on back rails are supported")
+    return tuple(span)
 
 
 def frame_repairs(row, correction):
@@ -24,12 +39,13 @@ def frame_repairs(row, correction):
     result = []
     for field, kind in (("stretchers_mm", "stretcher"), ("back_rails_mm", "back_rail"),
                         ("uprights_mm", "upright")):
-        for span in correction.get(field, []):
-            if (len(span) != len(FRAME_FIELDS) or not clean(correction.get("reason"))
-                    or not all(type(n) in (int, float) and math.isfinite(n) for n in span)
+        for raw in correction.get(field, []):
+            span = repair_dimensions(raw, back_rail=kind == "back_rail")
+            if (not clean(correction.get("reason"))
                     or not 3 <= span[6] <= 23 or math.dist(span[:3], span[3:6]) <= span[6] * 3):
                 raise ValueError("Invalid frame repair for " + row["id"])
-            for x, y, z in (span[:3], span[3:6]):
+            mid = [(a + b) / 2 + u for a, b, u in zip(span[:3], span[3:6], (0, *span[7:]))]
+            for x, y, z in (span[:3], span[3:6], mid):
                 if not (abs(x) < row["width_cm"] * 5 and 0 < y < row["height_cm"] * 10
                         and abs(z) < row["depth_cm"] * 5):
                     raise ValueError("Repair anchor outside fitted bounds for " + row["id"])

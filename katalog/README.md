@@ -51,14 +51,16 @@ For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar
 
 ## Sjå kvar vi har fylt ut mellomrom i ein modell
 
-På nokre modellar mangla eit stykke av ei sprosse, ein tverrpinne, eit bein eller eit ornament. Der fotografiet og endane som stod att, viste kvar stykket høyrde heime, har vi lagt til eit rett stykke mellom endane. Du finn desse modellane ved å velje «Modell med utfylte mellomrom i ramma» under «Meir om postane». Opne ein stol og vel «Vis utfyllingar». Markeringane følgjer modellen når du snur han. Dei er synlege også på baksida.
+På nokre modellar mangla eit stykke av ei sprosse, ein tverrpinne, eit bein eller eit ornament. Der fotografiet og endane som stod att, viste kvar stykket høyrde heime, har vi fylt ut mellomrommet. Du finn desse modellane ved å velje «Modell med utfylte mellomrom i ramma» under «Meir om postane». Opne ein stol og vel «Vis utfyllingar». Markeringane følgjer modellen når du snur han. Dei er synlege også på baksida.
 
-`geometry_note` forklarer tilpassinga. I `frame_repairs` finn du dei to festepunkta inne i modellen og radiusen vi brukte. Dette er overslag i millimeter. Origo ligg midt i grunnflata ved golvet, med Y-aksen opp. Del på 1 000 for å få koordinatane i meter slik dei står i GLB-fila. Lengda mellom punkta omfattar òg dei delane av stykket som ligg inne i ramma. Opplysningane gjeld arbeidet med 3D-modellen. Dei seier ingenting om restaurering av sjølve stolen.
+`geometry_note` forklarer tilpassinga. I `frame_repairs` finn du dei to festepunkta inne i modellen og radiusen vi brukte. Dette er overslag i millimeter. Origo ligg midt i grunnflata ved golvet, med Y-aksen opp. Del på 1 000 for å få koordinatane i meter slik dei står i GLB-fila. Lengda omfattar òg dei delane av stykket som ligg inne i ramma. Opplysningane gjeld arbeidet med 3D-modellen. Dei seier ingenting om restaurering av sjølve stolen.
+
+`arc_y_mm` og `arc_z_mm` fortel kor langt midten av ein bøygd sprosse ligg frå den rette linja mellom festepunkta, langs kvar akse. For eit rett stykke er begge verdiane null.
 
 Spørjinga under viser éi rad per stykke, i den rekkjefølgja vi la dei inn. Bruk `WHERE json_array_length(frame_repairs) = 0` i `chairs` for å velje modellar utan slike utfyllingar.
 
 ```sql
-SELECT chair_id, position, kind, x1_mm, y1_mm, z1_mm, x2_mm, y2_mm, z2_mm, radius_mm
+SELECT chair_id, position, kind, x1_mm, y1_mm, z1_mm, x2_mm, y2_mm, z2_mm, radius_mm, arc_y_mm, arc_z_mm
 FROM frame_repairs
 ORDER BY chair_id, position;
 ```

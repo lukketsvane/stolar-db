@@ -48,14 +48,17 @@ class Database(unittest.TestCase):
         chair = sample("CH-3", "R3", "ACC 03")
         chair["frame_repairs"] = [
             dict(kind="stretcher", x1_mm=-78.5, y1_mm=123, z1_mm=-11,
-                 x2_mm=65, y2_mm=122, z2_mm=-9, radius_mm=8.5),
+                 x2_mm=65, y2_mm=122, z2_mm=-9, radius_mm=8.5, arc_y_mm=0, arc_z_mm=0),
             dict(kind="upright", x1_mm=167, y1_mm=272, z1_mm=88,
-                 x2_mm=166, y2_mm=310, z2_mm=89, radius_mm=9),
+                 x2_mm=166, y2_mm=310, z2_mm=89, radius_mm=9, arc_y_mm=0, arc_z_mm=0),
+            dict(kind="back_rail", x1_mm=-88, y1_mm=640, z1_mm=-185,
+                 x2_mm=86, y2_mm=642, z2_mm=-181, radius_mm=7.5, arc_y_mm=20, arc_z_mm=-12),
         ]
         database.insert(self.db, [chair])
-        repairs = self.db.execute("SELECT kind, x1_mm, y2_mm, radius_mm FROM frame_repairs "
+        repairs = self.db.execute("SELECT kind, x1_mm, y2_mm, radius_mm, arc_y_mm, arc_z_mm FROM frame_repairs "
                                   "WHERE chair_id=? ORDER BY position", ("CH-3",)).fetchall()
-        self.assertEqual(repairs, [("stretcher", -78.5, 122, 8.5), ("upright", 167, 310, 9)])
+        self.assertEqual(repairs, [("stretcher", -78.5, 122, 8.5, 0, 0), ("upright", 167, 310, 9, 0, 0),
+                                   ("back_rail", -88, 642, 7.5, 20, -12)])
 
     def test_linked_objects_and_search(self):
         database.verify(self.db, self.rows)

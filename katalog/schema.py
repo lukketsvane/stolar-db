@@ -275,7 +275,7 @@ COLUMNS.update({
     "reconstruction_note": string("Reason for using a reviewed replacement reconstruction.", optional=True),
     "geometry_note": string("Reason for a reviewed repair, cleanup or orientation adjustment to the mesh.", optional=True),
     "frame_repairs": dict(array(
-        "Estimated straight sections added to close visible gaps in the reconstructed frame. "
+        "Estimated sections added to close visible gaps in the reconstructed frame. "
         "Anchor coordinates are in fitted millimetres relative to the centre of the footprint at ground level. "
         "Divide by 1,000 for GLB coordinates. An empty list means no such sections were added.",
         record({
@@ -285,6 +285,10 @@ COLUMNS.update({
                 minimum=0 if axis == "y" else None)
                for n in (1, 2) for axis in "xyz"},
             "radius_mm": numeric("Estimated radius of the inserted section in mm.", minimum=3, maximum=23),
+            **{f"arc_{axis}_mm": numeric(
+                f"Signed {axis.upper()} offset in mm at the midpoint of a bowed back rail. "
+                "Zero on straight sections. Add 4t(1−t) times this value to the straight interpolation "
+                "at fraction t of the span.", minimum=-45, maximum=45) for axis in "yz"},
         })), maxItems=4, uniqueItems=True),
     "model_units": choice("Unit of mesh coordinates.", ["metres"]),
     "model_up": choice("Up axis of the fitted GLB.", ["+Y"]),

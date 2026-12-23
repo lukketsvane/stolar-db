@@ -235,7 +235,7 @@ dialog[open] { display: flex; flex-direction: column; }
 .surface canvas:active { cursor: grabbing; }
 .surface canvas:focus-visible { outline-offset: -4px; }
 .dimension-overlay { pointer-events: none; overflow: visible; }
-.dimension-overlay path { stroke-width: 1; stroke: var(--accent); fill: none; }
+.dimension-overlay path:not([stroke-width]) { stroke-width: 1; stroke: var(--accent); fill: none; }
 .dimension-overlay .repair-span { stroke: #b73617; }
 .dimension-overlay .repair-border { stroke: #fff9ef; }
 .dimension-overlay text {
