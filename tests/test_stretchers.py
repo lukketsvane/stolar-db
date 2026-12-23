@@ -86,3 +86,25 @@ class StretcherTests(unittest.TestCase):
         f = np.vstack([self.f, self.f[(self.f < n).all(axis=1)] + len(self.v)])
         with self.assertRaisesRegex(ValueError, "exactly one connection"):
             restore_stretchers(v, f, None, [self.span])
+
+    def test_small_break_in_spindle_requires_two_aligned_ends(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import regions, restore_stretchers
+
+        def spindle(gap):
+            parts = []
+            for y in [.2, .6 + gap]:
+                box = trimesh.creation.box(extents=(.065, .40, .065))
+                parts.append(box.apply_translation((0, y, 0)))
+            model = trimesh.util.concatenate(parts)
+            return np.asarray(model.vertices), np.asarray(model.faces)
+
+        segment = [0, 380, 0, 0, 485, 0, 6]
+        v, f = spindle(.04)
+        points, faces, _ = restore_stretchers(v, f, None, [], uprights=[segment])
+        self.assertEqual(regions(points, faces)[0], 1)
+        with self.assertRaisesRegex(ValueError, "Uprights"):
+            restore_stretchers(v, f, None, [], uprights=[self.span])
+        with self.assertRaisesRegex(ValueError, "55 mm"):
+            restore_stretchers(*spindle(.065), None, [], uprights=[segment])

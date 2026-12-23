@@ -413,8 +413,8 @@ def remove_background(v, f, colors, box):
     return xyz, faces, colors
 
 
-def restore_stretchers(v, f, colors, spans, *, back_rails=None):
-    """Bridge reviewed gaps in straight stretchers and short back rails.
+def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
+    """Bridge individual, photo-reviewed gaps between surviving frame members.
 
     The two anchors and radius are estimates in fitted millimetres. Every
     anchor must be inside the input solid. Each bridge must cross open space
@@ -424,8 +424,10 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None):
 
     if back_rails is None:
         back_rails = []
-    if (not isinstance(spans, list) or not isinstance(back_rails, list)
-            or not 1 <= len(spans) + len(back_rails) <= 4):
+    if uprights is None:
+        uprights = []
+    groups = spans, back_rails, uprights
+    if not all(isinstance(group, list) for group in groups) or not 1 <= sum(map(len, groups)) <= 4:
         raise ValueError("Expected between one and four reviewed bars")
     points = np.ascontiguousarray(v, dtype=np.float32)
     part = ma.Manifold(ma.Mesh(vert_properties=points, tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
@@ -433,7 +435,7 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None):
         raise ValueError("Expected a solid frame")
     bounds = np.array([points.min(0), points.max(0)])
     connecting = part
-    for i, segment in enumerate(spans + back_rails):
+    for i, segment in enumerate(spans + back_rails + uprights):
         spec = np.asarray(segment, dtype=float)
         if spec.shape != (7,) or not np.isfinite(spec).all():
             raise ValueError("Invalid stretcher dimensions")
@@ -442,23 +444,30 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None):
         delta = b - a
         length = np.linalg.norm(delta)
         width = np.ptp(bounds, axis=0)[np.argmax(abs(delta))]
-        if i >= len(spans):
+        upright = i >= len(spans) + len(back_rails)
+        if upright:
+            if abs(delta[1]) < .97 * length or length > min(.125, .16 * bounds[1, 1]):
+                raise ValueError("Uprights require a short, nearly vertical span")
+        elif i >= len(spans):
             if (min(a[1], b[1]) <= .50 * bounds[1, 1] or abs(delta[0]) < .88 * length
                     or length > .42 * width):
                 raise ValueError("Back rails must span a short horizontal gap above the seat")
         elif max(a[1], b[1]) > .50 * bounds[1, 1]:
             raise ValueError("A lower stretcher must be in the lower half of the frame")
         if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
-                or abs(delta[1]) > .12 * length):
+                or (not upright and abs(delta[1]) > .12 * length)):
             raise ValueError("Unexpected stretcher size or slope")
         for p in (a, b):
             outer = p + np.array([.017, bounds[1, 1] + .1, .013])
             if len(part.ray_cast(p, outer)) % 2 != 1:
                 raise ValueError("Both stretcher ends must sit inside the original frame")
-        if len(part.ray_cast(a, b)) < 2:
+        hits = part.ray_cast(a, b)
+        if len(hits) < 2:
             raise ValueError("The specified span contains no gap")
+        if upright and (len(hits) != 2 or np.linalg.norm(np.subtract(hits[0].position, hits[1].position)) > .055):
+            raise ValueError("Expected a single gap of at most 55 mm in an upright")
         axis = delta / length
-        side = np.cross(axis, [0., 1., 0.])
+        side = np.cross(axis, [0., 0., 1.] if upright else [0., 1., 0.])
         side /= np.linalg.norm(side)
         pose = np.column_stack([side, np.cross(axis, side), axis, a])
         bar = ma.Manifold.cylinder(length, radius, quality=24).transform(pose)
@@ -587,12 +596,12 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors = decode(blob)
     edit = correction or {}
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
-                      "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm"}:
+                      "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
                                   or not edit.get("reason")):
         raise ValueError("Object selection requires a separate documented review")
-    rails = edit.keys() & {"stretchers_mm", "back_rails_mm"}
+    rails = edit.keys() & {"stretchers_mm", "back_rails_mm", "uprights_mm"}
     if rails and (not edit.get("reason") or any(not edit[name] for name in rails)):
         raise ValueError("Rail repairs require a documented review")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
@@ -629,7 +638,7 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         comp.update(components=1, largest_component_fraction=1.0)
     if rails:
         v, f, colors = restore_stretchers(v, f, colors, edit.get("stretchers_mm", []),
-                                         back_rails=edit.get("back_rails_mm"))
+                                         back_rails=edit.get("back_rails_mm"), uprights=edit.get("uprights_mm"))
         v, f, colors, cleaned = collapse_degenerate(v, f, colors)
         cleanup.update(cleaned)
         comp.update(components=1, largest_component_fraction=1.0)

@@ -44,7 +44,7 @@ Nokre arkivmodellar syner to møblar i same fotografi. Der vi kan kjenne att den
 
 På somme modellar har ein rett sprosse fått eit brot under rekonstruksjonen. Vi fyller berre eit slikt gap når fotografiet og delane som står att, viser kvar sprossa gjekk. I `geometry_review.json` gjeld `stretchers_mm` sprosser mellom beina og `back_rails_mm` korte brot i tverrsprosser i ryggen. Kvar reparasjon har to endepunkt og ein radius i millimeter. Tala er anslag i koordinatsystemet til den ferdige modellen. Dei er ikkje mål frå museet.
 
-Kontrollen krev at begge endepunkta ligg inne i den opphavlege forma, at det er eit gap mellom dei, og at kvar ny del gir nøyaktig éi ny kopling. Kjem ein ny sprosse til å gå tvers gjennom ein tredje del av stolen, stoppar bygginga. Yttermåla skal vere uendra.
+Feltet `uprights_mm` gjeld korte brot på høgst 55 mm i ein loddrett ryggspile eller eit stolbein. Kontrollen krev at begge endepunkta ligg inne i den opphavlege forma, at det er eit gap mellom dei, og at kvar ny del gir nøyaktig éi ny kopling. Kjem ein ny sprosse til å gå tvers gjennom ein tredje del av stolen, stoppar bygginga. Yttermåla skal vere uendra.
 
 For `RM-20063052` ser ein til dømes ei tynn tverrsprosse mellom sidene. Modellen mangla ein del av henne. Dei to endepunkta for reparasjonen må liggje inni dei opphavlege delane. Vi kontrollerer at sprossa kryssar eit ope gap, at modellen heng saman etterpå, og at yttergrensene er uendra. Du finn forklaringa i `geometry_note` i katalogen og i sjølve GLB-fila.
 

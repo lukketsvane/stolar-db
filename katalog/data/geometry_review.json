@@ -1,5 +1,10 @@
 {
+  "MET-145": {"reason": "Reconnect the two side stretchers to the back legs and close the small break in one back spindle", "stretchers_mm": [[-217.4, 295.1, -82.1, -221.2, 301.1, -152.7, 7.6], [208.5, 298.1, -80.9, 218.4, 304.5, -155.5, 7.7]], "uprights_mm": [[34.2, 556.7, -169.1, 37.4, 630.1, -170.9, 6.5]]},
+  "MET-14919": {"reason": "Continue the rear stretcher to the adjoining leg across the missing section", "stretchers_mm": [[-67.7, 150.8, -154.2, -162.4, 150.8, -168.3, 10.3]]},
+  "MET-1542": {"reason": "Interpolate the small gap in the turned crosspiece beneath the seat", "stretchers_mm": [[80.7, 337.2, -107.6, 23.4, 334.8, -110.8, 10.6]]},
+  "MET-1552": {"reason": "Continue the straight lower crosspiece to its surviving end by the leg", "stretchers_mm": [[72.7, 155.9, -179.3, 128, 153.4, -190.2, 5.7]]},
   "MET-1568": {"main_only": true, "reason": "Remove two detached finials above the front of the seat"},
+  "MET-1571": {"reason": "Interpolate the missing parts of the rear and side rungs", "stretchers_mm": [[85.7, 181.7, 149.6, 133.7, 181.7, 148.6, 8.9], [-199.2, 128.4, -50.2, -196.7, 136.9, -150.4, 3.8], [144.3, 114.1, 56.7, 150.8, 114.1, -14, 4.3]]},
   "MET-1574": {"main_only": true, "reason": "Remove an extra dangling leg fragment under the seat"},
   "MET-1613": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-1616": {"main_only": true, "reason": "Remove a floating duplicate crest above the seat"},
@@ -171,8 +176,13 @@
   "RM-200410466": {"main_only": true, "reason": "Remove the detached finial above the carved crest"},
   "RM-20041978": {"main_only": true, "reason": "Remove loose fragments from the back and seat"},
   "RM-20041979": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
+  "RM-20041996": {"reason": "Reconnect the small break in the lower turned rail", "stretchers_mm": [[-279.6, 107, 59.3, -287, 107, 131.8, 9.3]]},
+  "RM-20041999": {"reason": "Close the small interruption in one turned leg and one in the lower rail", "stretchers_mm": [[-135, 93, 143, -84, 91, 140, 13]], "uprights_mm": [[-212, 344.4, -169.5, -209.7, 401.9, -170.2, 13]]},
+  "RM-20042000": {"reason": "Interpolate small gaps in one turned leg and the left side stretcher", "stretchers_mm": [[200, 54, 9, 195, 55, -60, 13]], "uprights_mm": [[-193.2, 332.3, 169, -191.4, 394.7, 169.8, 14]]},
   "RM-20042098": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
+  "RM-20042246": {"reason": "Reconnect the broken side stretcher between its visible ends", "stretchers_mm": [[-168.2, 125.8, -62.3, -168.4, 129.2, -142.1, 7.8]]},
   "RM-20044012": {"back_rails_mm": [[135.6, 622.4, -200, 209, 621, -192, 17.7]], "reason": "Estimate two gaps in the lower side rails and the short section between the bottom back rail and the upright", "stretchers_mm": [[234, 67, -101, 235, 73, -214, 12], [-202, 79, -99, -210, 78, -142, 10]]},
+  "RM-20044013": {"reason": "Fill short gaps in the front and rear turned stretchers", "stretchers_mm": [[-109.1, 129.6, -158.6, -162.8, 129.6, -157.6, 4.5], [102, 144.5, 141.5, 198.1, 144.5, 133.9, 9.3]]},
   "RM-20054484": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20054485": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20054503": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
@@ -204,6 +214,7 @@
   "RM-20063045": {"main_only": true, "reason": "Remove loose fragments from the back and seat. Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20063052": {"reason": "Interpolate the two gaps on either side of the surviving centre section of the straight lower crossbar, following the museum photograph. The thickness is approximate.", "stretchers_mm": [[-38, 112.67, -29.05, 29, 110.43, -29.37, 9.5], [40, 110.07, -29.42, 162, 106, -30, 9.5]]},
   "RM-20063997": {"main_only": true, "reason": "Remove the detached finial above the carved crest"},
+  "RM-20064254": {"reason": "Complete the two short gaps where the lower rails meet the legs", "stretchers_mm": [[-84.3, 138.1, 165.3, -141.9, 131.5, 166.9, 7.7], [-173.4, 137.6, -99.4, -177.2, 137.6, -159.9, 9.8]]},
   "RM-20064955": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20064956": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20065067": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
@@ -211,5 +222,6 @@
   "RM-20075582": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-103, 204, 9, 160, 191, 7, 7.2], [-183, 215, -73, -193, 217, -121, 8]]},
   "RM-20075583": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-105, 203, 3, 165, 191, 3, 7.5], [-187, 213, -67, -197, 213, -137, 8]]},
   "RM-20075584": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-98, 204, 7, 166, 191, 6, 7.8], [-190, 214, -68, -200, 214, -132, 8]]},
-  "RM-20075586": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-82, 200, 19, 167, 189, 15, 7.4], [-186, 211, -59, -196, 211, -138, 8.5]]}
+  "RM-20075586": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-82, 200, 19, 167, 189, 15, 7.4], [-186, 211, -59, -196, 211, -138, 8.5]]},
+  "RM-20075587": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-75, 201, 10, 165, 190, 10, 8.1], [-188.6, 213.1, -67.5, -199, 220.6, -131.7, 5]]}
 }
