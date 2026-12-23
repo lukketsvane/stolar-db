@@ -21,6 +21,39 @@ def met():
 
 
 class MuseumPhotos(unittest.TestCase):
+    def test_smithsonian_media_requires_individual_cc0_and_matching_assets(self):
+        for museum, (unit, prefix) in views.SI_UNITS.items():
+            row = dict(sample(), museum=museum, source_id=unit.lower() + "_12", image_credit="Collection")
+            asset = prefix + "-CHA788_01"
+            image = dict(id="media:" + asset, type="Images", usage={"access": "CC0"},
+                         content=views.SI_IMAGES + asset)
+            others = [
+                dict(image, type="Video"), dict(image, usage=None), dict(image, usage={"access": "Restricted"}),
+                dict(image, id="media:" + prefix + "-other"), dict(image, content=image["content"] + "&x=1"),
+                dict(image, id="media:other-01", content=views.SI_IMAGES + "other-01"),
+                dict(image, content="https://example.org/?id=" + asset), dict(image, id=asset),
+            ]
+            details = dict(unit_code=unit, record_ID=row["source_id"], data_source="Collection",
+                           online_media={"media": [image, *others]})
+            content = dict(descriptiveNonRepeating=details,
+                           freetext={"identifier": [{"label": "Object number", "content": row["accession"]}]})
+            raw = {"content": content}
+            result, = views.candidates(row, raw)
+            self.assertEqual(result["image_url"], image["content"] + "&max=950")
+            self.assertEqual(result["source"], museum + " · online_media")
+            self.assertTrue(views.matches(row, result))
+            for changed in [dict(image_url=result["image_url"] + "&max=3000"),
+                            dict(image_rights=views.BY), dict(image_credit="Other"),
+                            dict(source="VA · images")]:
+                self.assertFalse(views.matches(row, dict(result, **changed)))
+            self.assertEqual(list(views.candidates(dict(row, image_rights=views.BY), raw)), [])
+            for attr in ["accession", "source_id", "image_credit"]:
+                with self.assertRaises(ValueError):
+                    list(views.candidates(dict(row, **{attr: "different"}), raw))
+            details["unit_code"] = "OTHER"
+            with self.assertRaises(ValueError):
+                list(views.candidates(row, raw))
+
     def test_met_link_is_source_bound(self):
         row = sample()
         extra = met()

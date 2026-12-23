@@ -10,12 +10,15 @@ import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .common import FACTS, by_id, clean, join, read_rows, unique
-from .sources import CC0, PDM
+from .sources import CC0, PDM, smithsonian_number
 
 BY = "https://creativecommons.org/licenses/by/4.0/"
 VA_TERMS = "https://www.vam.ac.uk/info/va-websites-terms-conditions"
 VA_ASSET = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 TERMS = {"CC BY 4.0": BY, "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}
+# Source record unit and the separate prefix used in Smithsonian image IDs.
+SI_UNITS = {"CH": ("CHNDM", "CHSDM"), "NMAH": ("NMAH", "NMAH"), "NMAAHC": ("NMAAHC", "NMAAHC")}
+SI_IMAGES = "https://ids.si.edu/ids/deliveryService?id="
 MEASURED = ("sha256", "pixel_sha256", "phash", "width_px", "height_px")
 
 
@@ -40,6 +43,11 @@ def matches(row, image):
                 and query == {"source": ["Solr"], "id": [row["source_id"]], "size": ["large"]}
                 and len(indexes) == 1 and bool(re.fullmatch("[1-9][0-9]*", indexes[0]))
                 and source == "FI · imagesExtended" and rights in TERMS.values())
+    if row["museum"] in SI_UNITS:
+        _, prefix = SI_UNITS[row["museum"]]
+        return (source == row["museum"] + " · online_media"
+                and rights == row["image_rights"] == CC0 and credit == row["image_credit"]
+                and bool(re.fullmatch(re.escape(SI_IMAGES + prefix) + r"-[A-Za-z0-9_-]{1,100}&max=950", url)))
     if parts.query or rights != CC0 or credit != row["image_credit"]:
         return False
     if row["museum"] == "MET":
@@ -81,6 +89,23 @@ def candidates(row, raw):
                 continue
             yield link(f"https://framemark.vam.ac.uk/collections/{asset}/full/!800,800/0/default.jpg",
                        "images", VA_TERMS, credit)
+    elif row["museum"] in SI_UNITS:
+        content = raw["content"]
+        details = content["descriptiveNonRepeating"]
+        identity(details["record_ID"], smithsonian_number(content["freetext"]))
+        unit, prefix = SI_UNITS[row["museum"]]
+        if details["unit_code"].upper() != unit or clean(details["data_source"]) != row["image_credit"]:
+            raise ValueError("Wrong Smithsonian unit or credit for " + row["id"])
+        if row["image_rights"] != CC0:
+            return
+        for item in (details.get("online_media") or {}).get("media") or []:
+            if item.get("type") != "Images" or (item.get("usage") or {}).get("access") != "CC0":
+                continue
+            asset = (item.get("id") or "").removeprefix("media:")
+            if (not re.fullmatch(prefix + r"-[A-Za-z0-9_-]{1,100}", asset)
+                    or item["id"] != "media:" + asset or item.get("content") != SI_IMAGES + asset):
+                continue
+            yield link(item["content"] + "&max=950", "online_media")
     elif row["museum"] == "MET":
         identity(raw["objectID"], raw["accessionNumber"])
         if raw.get("isPublicDomain") is not True or row["image_rights"] != CC0:

@@ -357,6 +357,12 @@ def date_label(text):
     return None, None
 
 
+def smithsonian_number(freetext):
+    """Keep the unit's first inventory identifier, including any punctuation."""
+    return next((v["content"] for v in freetext.get("identifier", [])
+                 if v["label"].lower() in {"id number", "accession number", "object number"}), "")
+
+
 def smithsonian(obj):
     ft = obj["content"]["freetext"]
     ds = obj["content"]["descriptiveNonRepeating"]
@@ -378,7 +384,7 @@ def smithsonian(obj):
     obj_type = join(labels("objectType", "object name")) or join(labels("objectType", "type"))
     if not re.search("chair|stool|tabouret|sgabello|fauteuil|berg.re|throne", obj_type, re.I):
         return None
-    number = (labels("identifier", "id number", "accession number", "object number") or [""])[0]
+    number = smithsonian_number(ft)
     image = media[0]["content"] + "&max=950"
     guid = ds["guid"].replace("http://n2t.net", "https://n2t.net")
     link = ds.get("record_link") or "https://www.si.edu/object/" + quote(source_id)
