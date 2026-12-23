@@ -47,6 +47,30 @@
     "source_mesh_sha256": "7976d66bddfd61daec254e5f929e98fa03e1e045efa6ae021b851f22dd556a04",
     "threshold": 6
   },
+  "CH-1968-137-1-c": {
+    "image_sha256": "5fadc7aa46e29daf362d3c671136041988a110375c21a4ecfaca331bb62e2b78",
+    "method": "TripoSR",
+    "reason": "Join the stretchers below the seat while keeping the four feet and central back post distinct",
+    "reference": "museum",
+    "source_mesh_sha256": "8a410466f8f956c1702477658f8b9b302508477e9e0cf060e0d61786845dd1fc",
+    "threshold": 11
+  },
+  "CH-1968-140-11": {
+    "image_sha256": "082d66a6d0c9128eb43b7658fdf8198eb91294ad0f232c5706f1ae3b4a01424c",
+    "method": "TripoSR",
+    "reason": "Recover the connection to the rear foot on the H-shaped stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "9665179675bf2f4744ac91e7d08f5a2bfd256d7e106f56a164852377b32e8647",
+    "threshold": 6
+  },
+  "CH-2000-74-1": {
+    "image_sha256": "b59c9ae3bffafee498e085ad776b11b3c397488d6770195b69bd15409251ac70",
+    "method": "TripoSR",
+    "reason": "Reconnect the low crossbars between the two pairs of folding legs",
+    "reference": "museum",
+    "source_mesh_sha256": "286d887b9e9459da2777ee2e0c2201b6941d05ac850ce401ae5c86dc7c5b6dfa",
+    "threshold": 11
+  },
   "CMA-104571": {
     "image_sha256": "caec2dc7a38235a1648bb476b25dea3d75cf446a733c008daf3a8e030c85b25c",
     "method": "TripoSR",
@@ -54,6 +78,38 @@
     "reference": "museum",
     "source_mesh_sha256": "adc0bb11ce95efd00a33cc60a6a084d00adf76169799d1d83fbf61d1532368ca",
     "threshold": 6
+  },
+  "CMA-105715": {
+    "image_sha256": "0a0af3ce772f223a32af5ba12b12cbfd8fceee9b1505fb0ffa603fcc978c49d5",
+    "method": "TripoSR",
+    "reason": "Restore the oval upholstered panel that was cut away from the back",
+    "reference": "museum",
+    "source_mesh_sha256": "b156fe841707cc33adc42c568790cf6f0f66725f1ce5d9e73a2fa60774c0811a",
+    "threshold": 25
+  },
+  "CMA-105716": {
+    "image_sha256": "4855c1218d55dafb519fcb4e129fcb9034fc45f6e4813b97ec6ce31f9ebb605b",
+    "method": "TripoSR",
+    "reason": "Preserve the upholstery inside the oval back frame",
+    "reference": "museum",
+    "source_mesh_sha256": "8e9a7a8c6d5fffd48ec4ec1d50b85814bf2b4b301f33950dd4ebc7707f2fb28c",
+    "threshold": 25
+  },
+  "CMA-122304": {
+    "image_sha256": "2c934c5382d1457454fc0645e0041f577500d00d9258008f0038a28802544e9c",
+    "method": "TripoSR",
+    "reason": "Use the side view to retain the carved front and rear supports with an open space between them",
+    "reference": "museum",
+    "source_mesh_sha256": "275bbeabfaa3510df1e0b410dee9aed928f1d90964310830cecbc427b6884b6b",
+    "threshold": 25
+  },
+  "CMA-125220": {
+    "image_sha256": "3147e4d8b6f3aa04abbd36231911b0b24695042ae972ecc3e1b6a7ba96ceea99",
+    "method": "TripoSR",
+    "reason": "Show the full cross stretcher and curved arm supports using the angled view",
+    "reference": "museum",
+    "source_mesh_sha256": "82db3bc5b95fe4a0ab67a69149db4e3c26b2d234ec12fffc904f5cf77d8712db",
+    "threshold": 25
   },
   "CMA-125221": {
     "image_sha256": "ed056f877fca69cfa8a60db524926f103dbfbbb50fb486997d13b44f7c67e3c8",
@@ -88,12 +144,20 @@
     "threshold": 11
   },
   "CMA-137166": {
-    "image_sha256": "d76a1c22d97b3261bfb0fbfc79fdf7ce59b5484322e18e041a4d95a1a5f5149d",
+    "image_sha256": "9a61727e4127c998da988d5226f959b7b01a1dd948b88d93835e457693c46526",
     "method": "TripoSR",
-    "reason": "Join the narrow decorative branch to the shield-shaped back",
+    "reason": "Resolve the open shield back and centred carving using the frontal view with four separate legs",
     "reference": "museum",
-    "source_mesh_sha256": "a7416eb257864e36eeda4b10b031235e5957942a297951599145c292447414e0",
-    "threshold": 11
+    "source_mesh_sha256": "5c678f9eeefba584e839e0cb146da90747f83106cc071b82be317532336e6ae1",
+    "threshold": 25
+  },
+  "CMA-95020": {
+    "image_sha256": "bbec0ed76f7d9beb95909517b2c0422823e61a32d28c787efd7384dd6d8b4391",
+    "method": "TripoSR",
+    "reason": "Use the oblique photograph to connect the upholstered back to both uprights and reproduce the square base",
+    "reference": "museum",
+    "source_mesh_sha256": "4d97af4ad7d1e8094a5805d927dd28afac431b04eba41248dac77b3919cdb36c",
+    "threshold": 25
   },
   "MET-13367": {
     "image_sha256": "03b64cd069aba39d78f35ce0c40770d9a18796e26548d8d2edd0116c8a33d003",
@@ -951,6 +1015,14 @@
     "source_mesh_sha256": "2386523caae84a6ea2fc0503f71cad5942ec1966aa8ed4b1b9604b481f57d837",
     "threshold": 3
   },
+  "NMAH-303997": {
+    "image_sha256": "a0224d5e7046b685e0e83a8d8686d915809910c85cc09a6f3f6b0e30b148403f",
+    "method": "TripoSR",
+    "reason": "Exclude the museum label below the tall chair so the legs and side rails remain upright",
+    "reference": "museum",
+    "source_mesh_sha256": "e08013596408f36dc43886ece60d6eed96bad2fea2fef9e7eebb9b7dd208d5c2",
+    "threshold": 25
+  },
   "NMAH-306576": {
     "image_sha256": "7e7ba32a83ceeb0209ecb2e467f5c4142d26b707e474a53b79c3a0f235db52f3",
     "method": "TripoSR",
@@ -958,6 +1030,14 @@
     "reference": "museum",
     "source_mesh_sha256": "93755bb04d341c57c4ec393eff6223ad0d71862b1c18765c49a485ed951bd29a",
     "threshold": 11
+  },
+  "NMAH-311209": {
+    "image_sha256": "c650924eb83c014f09ebfa10cb922444ff8a65c4b0473aaaece80dfa9935f51e",
+    "method": "TripoSR",
+    "reason": "Remove the display label from the crop to keep the high upholstered back and base in proportion",
+    "reference": "museum",
+    "source_mesh_sha256": "020e68d7a79d41167021f32f2f979d801817ddb7e1cc059803b46f7b38781763",
+    "threshold": 25
   },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
