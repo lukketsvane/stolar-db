@@ -29,6 +29,10 @@ For [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and Licence Ouvert
 
 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) is a public domain dedication. The [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) describes a work believed to be free of known copyright restrictions. Neither addresses every possible third-party right. Check applicable rights in the underlying design, trademarks, culturally sensitive heritage and local restrictions. The museums have not certified or endorsed the reconstructions.
 
+## Finnish authority data
+
+Linked Finnish maker profiles use [KANTO](https://finto.fi/finaf/en/) from the National Library of Finland (CC0). The Finnish occupation labels come from [MTS](https://finto.fi/mts/en/), also published by the National Library of Finland. MTS uses CC0 except for data from the [RDA Registry](https://www.rdaregistry.info/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). STOLAR selects terms, orders display names, separates years from names and links the profiles to individual credits. The `STOLAR:KANTO:` prefix marks editorial matches. The museum's original names and roles remain in `makers`.
+
 ## Models and attribution
 
 * Historical geometry comes from [STOLAR v1](https://github.com/lukketsvane/stolar-db/tree/a21e4b2f4844f026f80ba475bd8d24c788970d27/STOLAR), which identifies [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2) as its reconstruction method. This release processes the existing geometry. The upstream [model terms](https://github.com/Tencent/Hunyuan3D-2/blob/main/LICENSE) distinguish generated outputs from model derivatives.

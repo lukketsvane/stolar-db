@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import context, getty, history, mobilier, views, vocabulary
+from . import context, getty, history, kanto, mobilier, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
@@ -55,6 +55,8 @@ def check_row(row, *, parts=None):
         mobilier.validate(row)
     if row["museum"] == "JPGM":
         getty.validate(row)
+    if row["museum"] == "FI":
+        kanto.validate(row)
     context.validate(row)
     history.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)

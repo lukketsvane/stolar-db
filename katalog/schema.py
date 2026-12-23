@@ -163,13 +163,14 @@ COLUMNS = {
                                      role=string("Event such as made or designed.", optional=True),
                                      year_from=year("Earliest event year."), year_to=year("Latest event year."),
                                      qualifier=string("Source uncertainty.", optional=True)))),
-    "makers": array("Named contributors only. Names can identify people or organizations.", named("Maker name")),
+    "makers": array("Named contributors only. Names can identify people or organizations. "
+                    "STOLAR:KANTO: identifies editorial links to the National Library of Finland.", named("Maker name")),
     "maker_profiles": array(
         "Linked authority records in first-credit order. Join by museum and makers.authority. "
         "For roles, scope and attribution qualifiers consult makers.",
         record(dict(
-            authority=string("Identifier in the same source collection as the chair."),
-            name=string("Museum display name for this authority."),
+            authority=string("Join key within the source collection. STOLAR:KANTO: marks an editorial match."),
+            name=string("Display name from the authority record."),
             kind=choice("Type of contributor when distinguished by the source.",
                         ["person", "organisation", "group", "unknown"]),
             dates=string("Life, activity or company dates, sometimes with place or period qualifiers. "
@@ -181,7 +182,7 @@ COLUMNS = {
             wikidata_id=string("Wikidata identifier linked by the museum.", pattern=r"^Q[1-9]\d*$", optional=True),
             ulan_id=string("Getty Union List of Artist Names identifier linked by the museum.",
                            pattern=r"^\d+$", optional=True),
-            url=link("Museum authority record or the collection record supplying these details."),
+            url=link("Source of these details, including KANTO for linked Finnish contributors."),
         )),
     ),
     "maker_status": choice("Availability of named contributors.",

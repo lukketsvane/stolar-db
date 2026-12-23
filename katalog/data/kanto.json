@@ -1,0 +1,829 @@
+{
+  "000000228": {
+    "label": "Asko (yhtiö)",
+    "name": "Asko (yhtiö)",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Asko Oy",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-1089",
+          "FI-lahdenmuseo.lkm-1090",
+          "FI-lahdenmuseo.lkm-194",
+          "FI-lahdenmuseo.lkm-202",
+          "FI-lahdenmuseo.lkm-220",
+          "FI-lahdenmuseo.lkm-264",
+          "FI-lahdenmuseo.lkm-282",
+          "FI-lahdenmuseo.lkm-293",
+          "FI-lahdenmuseo.lkm-314",
+          "FI-lahdenmuseo.lkm-31544",
+          "FI-lahdenmuseo.lkm-31770",
+          "FI-lahdenmuseo.lkm-321",
+          "FI-lahdenmuseo.lkm-322",
+          "FI-lahdenmuseo.lkm-32242",
+          "FI-lahdenmuseo.lkm-32762",
+          "FI-lahdenmuseo.lkm-331",
+          "FI-lahdenmuseo.lkm-460185",
+          "FI-lahdenmuseo.lkm-466",
+          "FI-lahdenmuseo.lkm-467490",
+          "FI-lahdenmuseo.lkm-467637",
+          "FI-lahdenmuseo.lkm-480",
+          "FI-lahdenmuseo.lkm-57410",
+          "FI-lahdenmuseo.lkm-758",
+          "FI-lahdenmuseo.lkm-810",
+          "FI-lahdenmuseo.lkm-811",
+          "FI-lahdenmuseo.lkm-815",
+          "FI-lahdenmuseo.lkm-821",
+          "FI-lahdenmuseo.lkm-83457",
+          "FI-lahdenmuseo.lkm-864",
+          "FI-lahdenmuseo.lkm-92423",
+          "FI-lahdenmuseo.lkm-92818",
+          "FI-lahdenmuseo.lkm-94561",
+          "FI-lahdenmuseo.lkm-94562",
+          "FI-tmk.161001598386400",
+          "FI-tmk.161001598783200",
+          "FI-tmk.161001599188400",
+          "FI-tmk.161001600949000",
+          "FI-tmk.161009862529300"
+        ]
+      }
+    ]
+  },
+  "000009304": {
+    "label": "Isku (yhtiö)",
+    "name": "Isku (yhtiö)",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Isku Oy",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-heinolanmuseo.hkm-90582",
+          "FI-lahdenmuseo.lkm-98494",
+          "FI-tmk.161022805785100",
+          "FI-tmk.164303537651900",
+          "FI-tmk.164303704059900",
+          "FI-tmk.164303710798300",
+          "FI-tmk.164303713233800"
+        ]
+      }
+    ]
+  },
+  "000012455": {
+    "label": "Billnäsin tehdas",
+    "name": "Billnäsin tehdas",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [
+      "Billnäsin tehtaan osakeyhtiö",
+      "Billnäs bruk",
+      "B.B. (Billnäs bruk)"
+    ],
+    "credits": [
+      {
+        "name": "Billnäs",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-tmk.161005518528400",
+          "FI-tmk.161005519214600"
+        ]
+      },
+      {
+        "name": "Billnäs Bruk",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-lappeenrannanmuseot.FEBD4D90-1C77-491A-B508-F390F827CB3A"
+        ]
+      }
+    ]
+  },
+  "000015269": {
+    "label": "Suomen yleinen käsiteollisuusyhdistys",
+    "name": "Suomen yleinen käsiteollisuusyhdistys",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [
+      "Finlands allmänna hemslojdsförening",
+      "Finlands allmänna slöjdförening"
+    ],
+    "credits": [
+      {
+        "name": "Suomen Yleinen Käsiteollisuusyhdistys",
+        "role": "valmistuttaja",
+        "authority": null,
+        "objects": [
+          "FI-museovirasto.1C23559AE81C931316EC7B73D7173B46",
+          "FI-museovirasto.231D2D588F05A7A14CE393707D8AD5D7",
+          "FI-museovirasto.534C1F0BD852DC3D3F284C7CB0A529EF",
+          "FI-museovirasto.95ED8FDAA62C1604E5EE053AD1D48161"
+        ]
+      }
+    ]
+  },
+  "000016723": {
+    "label": "Artek",
+    "name": "Artek",
+    "kind": "organisation",
+    "first": "1935",
+    "last": null,
+    "occupations": {},
+    "aliases": [
+      "Artek oy ab"
+    ],
+    "credits": [
+      {
+        "name": "Artek Oy",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-tmk.161008295155200"
+        ]
+      },
+      {
+        "name": "Artek",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-ksm.165512110627600"
+        ]
+      }
+    ]
+  },
+  "000016724": {
+    "label": "Huonekalu- ja rakennustyötehdas",
+    "name": "Huonekalu- ja rakennustyötehdas",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Huonekalu- ja Rakennustyötehdas Oy",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-tmk.160999503173400"
+        ]
+      }
+    ]
+  },
+  "000017333": {
+    "label": "Iris-tehdas",
+    "name": "Iris-tehdas",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [
+      "Irisfabriken"
+    ],
+    "credits": [
+      {
+        "name": "Aktiebolaget Iris",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-porvoonmuseo.0A3BA273-E59C-408E-96D2-213E8AC666EB",
+          "FI-porvoonmuseo.2B151078-B052-49E3-A15F-927098486094",
+          "FI-porvoonmuseo.2CE38F2C-B390-491A-BA3B-4F0F68A36CCE",
+          "FI-porvoonmuseo.3499105A-B0DA-42B9-96AE-52A5A3F4C5DD",
+          "FI-porvoonmuseo.5F1ED28E-420E-4A37-9A34-6200CAEFBA5E",
+          "FI-porvoonmuseo.641EE886-B4FC-4723-AE31-D9E2F3E30927",
+          "FI-porvoonmuseo.AE8329E7-ADFE-4A16-A4E0-BFA2D800D10A",
+          "FI-porvoonmuseo.BFD86008-D1B1-40FA-B9D9-92073DB694CA",
+          "FI-porvoonmuseo.C7889CEA-4CCE-40EA-B7A0-B292B4B06DA4",
+          "FI-porvoonmuseo.DCF23C8D-1D4C-4743-916B-9A94C7C6023A"
+        ]
+      }
+    ]
+  },
+  "000017899": {
+    "label": "Juho Jussila (yhtiö)",
+    "name": "Juho Jussila (yhtiö)",
+    "kind": "organisation",
+    "first": null,
+    "last": null,
+    "occupations": {},
+    "aliases": [
+      "Jussila, Juho (yhtiö)"
+    ],
+    "credits": [
+      {
+        "name": "Juho Jussila Oy",
+        "role": "valmistaja",
+        "authority": null,
+        "objects": [
+          "FI-lastentarhamuseo.ltm-821"
+        ]
+      }
+    ]
+  },
+  "000054363": {
+    "label": "Ottelin, Olof, 1917-1971",
+    "name": "Olof Ottelin",
+    "kind": "person",
+    "first": "1917",
+    "last": "1971",
+    "occupations": {
+      "m2431": "pilapiirtäjä",
+      "m2844": "muotoilija",
+      "m2366": "sisustusarkkitehti",
+      "m2445": "suunnittelija"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Olof Ottelin",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-kerava_mui.mui-103278",
+          "FI-kerava_mui.mui-103297",
+          "FI-kerava_mui.mui-103298",
+          "FI-kerava_mui.mui-103419",
+          "FI-kerava_mui.mui-103420",
+          "FI-kerava_mui.mui-103421",
+          "FI-kerava_mui.mui-103426",
+          "FI-kerava_mui.mui-103552",
+          "FI-kerava_mui.mui-103573",
+          "FI-kerava_mui.mui-103617",
+          "FI-kerava_mui.mui-103618",
+          "FI-kerava_mui.mui-103619",
+          "FI-kerava_mui.mui-103620",
+          "FI-kerava_mui.mui-103621",
+          "FI-kerava_mui.mui-103622",
+          "FI-kerava_mui.mui-104149",
+          "FI-kerava_mui.mui-104894",
+          "FI-kerava_mui.mui-51467",
+          "FI-kerava_mui.mui-51476",
+          "FI-kerava_mui.mui-51486",
+          "FI-kerava_mui.mui-51544",
+          "FI-kerava_mui.mui-51575",
+          "FI-kerava_mui.mui-51603",
+          "FI-kerava_mui.mui-51620",
+          "FI-kerava_mui.mui-51629",
+          "FI-kerava_mui.mui-51649",
+          "FI-kerava_mui.mui-86648"
+        ]
+      },
+      {
+        "name": "Ottelin, Olof",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lastentarhamuseo.ltm-821"
+        ]
+      }
+    ]
+  },
+  "000057712": {
+    "label": "Saarinen, Eliel, 1873-1950",
+    "name": "Eliel Saarinen",
+    "kind": "person",
+    "first": "1873",
+    "last": "1950",
+    "occupations": {
+      "m2757": "arkkitehti"
+    },
+    "aliases": [
+      "Саарінен, Елієль",
+      "Sārinens, Eliels",
+      "Saarinen, Gottlieb Eliel",
+      "Σάαρινεν, Έλιελ",
+      "Сааринен, Элиэль"
+    ],
+    "credits": [
+      {
+        "name": "Saarinen, Eliel",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-museovirasto.1C23559AE81C931316EC7B73D7173B46",
+          "FI-museovirasto.1C61AA85408BA4BAD93F0D759C1BE29F",
+          "FI-museovirasto.231D2D588F05A7A14CE393707D8AD5D7",
+          "FI-museovirasto.2716A961CC3EE7AF8C49BE85E391E353",
+          "FI-museovirasto.2E53AA3471D3282D87AC6117690EC553",
+          "FI-museovirasto.313D7556EE4DD6FA3465BD632B0B0F32",
+          "FI-museovirasto.35A0DB9FF8E14DCFC291702E59BE3F1C",
+          "FI-museovirasto.4113B25A1893F687D778827BA5783DBA",
+          "FI-museovirasto.429767FF3B5CE3A23346D34D74F5D041",
+          "FI-museovirasto.452EC4BB678294A2009D5431ABDA9593",
+          "FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69",
+          "FI-museovirasto.4CE581A2469F1A15929780D3080D23A6",
+          "FI-museovirasto.4E4A4D0C6AED8F11A020E3EB859E56A9",
+          "FI-museovirasto.532EC5CA599DFE74D8EAB6A06677FDE0",
+          "FI-museovirasto.534C1F0BD852DC3D3F284C7CB0A529EF",
+          "FI-museovirasto.58822A669BDE6E75A6D3AFD15F53B457",
+          "FI-museovirasto.69AE78049091325BD5A004BB39477195",
+          "FI-museovirasto.7352C9DE98E6F29ADA02692DA5B0811E",
+          "FI-museovirasto.7DFD812A00EEB2227D39197FFD74CBF1",
+          "FI-museovirasto.7FF0A5B4E71D05A34062F2679BD8875C",
+          "FI-museovirasto.87AC2C33A32A2B71D2AC51740A4BA224",
+          "FI-museovirasto.95ED8FDAA62C1604E5EE053AD1D48161",
+          "FI-museovirasto.9894E72380E87C351B56397EAADEE891",
+          "FI-museovirasto.9DCE92EDECEA9262BE9BF321A2542B8E",
+          "FI-museovirasto.9F53E0B1B0C6778DEF635EE952D76D53",
+          "FI-museovirasto.A06EB56E173AB4D8A698490570B7CBEA",
+          "FI-museovirasto.A3954161671F05BD93E13C7E26E6A438",
+          "FI-museovirasto.ADB3E8BE361794D30589494E4667F7E6",
+          "FI-museovirasto.ADC5E5B26B936B6AECAE0A9A337AEB5B",
+          "FI-museovirasto.B2B1957BBF60786C683C10879D793AD6",
+          "FI-museovirasto.B3EAC447214714C4009BD65CCF2DFF8C",
+          "FI-museovirasto.BA238F0A2C80A81C6B8BF14523ECF2C3",
+          "FI-museovirasto.C37BC046A30B16DA1052D9E87DE08EF7",
+          "FI-museovirasto.C57AC73DDC408FA0FE426CAA459827F1",
+          "FI-museovirasto.CAF8C6A4D900EFA74D77DA25A41F006C",
+          "FI-museovirasto.CB0C0CCA155D8EF0E5703AAC97082166",
+          "FI-museovirasto.DC742C9A49BFA251B1A03161C9EBFABD",
+          "FI-museovirasto.EA254ED0E984695E370B277CF32606C6",
+          "FI-museovirasto.EEE2BF230174B8C586B136625BC31EF9",
+          "FI-museovirasto.F070AE60CFB7D42F9672DF5F6C0EC4CF",
+          "FI-museovirasto.F0CD7048CE56B62C830DA40319186F74",
+          "FI-museovirasto.F20A984DAEDC168C37BF3B06D569750F",
+          "FI-museovirasto.F5FA1A29018EEB0B34D809B2B3629BD0",
+          "FI-museovirasto.F74047976B1A6B0113AE0AE3BD1DC774",
+          "FI-museovirasto.FB0F82C9A902D92175053B0B1393B382"
+        ]
+      },
+      {
+        "name": "Eliel Saarinen",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-kerava_mui.mui-103442",
+          "FI-kerava_mui.mui-103443",
+          "FI-kerava_mui.mui-103444"
+        ]
+      }
+    ]
+  },
+  "000067065": {
+    "label": "Mannerheim Sparre, Eva, 1870-1957",
+    "name": "Eva Mannerheim Sparre",
+    "kind": "person",
+    "first": "1870",
+    "last": "1957",
+    "occupations": {
+      "m2505": "taiteilija",
+      "m3004": "kirjailija"
+    },
+    "aliases": [
+      "Sparre, Eva Mannerheim"
+    ],
+    "credits": [
+      {
+        "name": "Mannerheim Sparre, Eva",
+        "role": "tekijä",
+        "authority": "https://isni.org/isni/0000000116748812",
+        "objects": [
+          "FI-porvoonmuseo.2CE38F2C-B390-491A-BA3B-4F0F68A36CCE"
+        ]
+      }
+    ],
+    "isni": "0000000116748812"
+  },
+  "000068429": {
+    "label": "Lindfors, Stefan, 1962-",
+    "name": "Stefan Lindfors",
+    "kind": "person",
+    "first": "1962",
+    "last": null,
+    "occupations": {
+      "m2844": "muotoilija",
+      "m2446": "kuvanveistäjä"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Lindfors Stefan",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-194"
+        ]
+      }
+    ]
+  },
+  "000070912": {
+    "label": "Sparre, Louis, 1863-1964",
+    "name": "Louis Sparre",
+    "kind": "person",
+    "first": "1863",
+    "last": "1964",
+    "occupations": {
+      "m3004": "kirjailija",
+      "m2586": "taidemaalari",
+      "m2445": "suunnittelija",
+      "m3365": "graafikko",
+      "m816": "kreivi"
+    },
+    "aliases": [
+      "Sparre, L."
+    ],
+    "credits": [
+      {
+        "name": "Sparre, Louis",
+        "role": "suunnittelija",
+        "authority": "https://isni.org/isni/0000000066665487",
+        "objects": [
+          "FI-porvoonmuseo.0A3BA273-E59C-408E-96D2-213E8AC666EB",
+          "FI-porvoonmuseo.27C20A0A-FD96-4220-9359-57F75C93E0C9",
+          "FI-porvoonmuseo.2B151078-B052-49E3-A15F-927098486094",
+          "FI-porvoonmuseo.2CE38F2C-B390-491A-BA3B-4F0F68A36CCE",
+          "FI-porvoonmuseo.3499105A-B0DA-42B9-96AE-52A5A3F4C5DD",
+          "FI-porvoonmuseo.4FB4E51D-8176-40B2-B835-1A2190302184",
+          "FI-porvoonmuseo.5F1ED28E-420E-4A37-9A34-6200CAEFBA5E",
+          "FI-porvoonmuseo.641EE886-B4FC-4723-AE31-D9E2F3E30927",
+          "FI-porvoonmuseo.94CDB06D-264C-47DF-B6FF-A8D55E5B1A8F",
+          "FI-porvoonmuseo.9F8814AA-3F88-4104-9E6C-1DE9EDE24F08",
+          "FI-porvoonmuseo.AE8329E7-ADFE-4A16-A4E0-BFA2D800D10A",
+          "FI-porvoonmuseo.BFD86008-D1B1-40FA-B9D9-92073DB694CA",
+          "FI-porvoonmuseo.C7889CEA-4CCE-40EA-B7A0-B292B4B06DA4",
+          "FI-porvoonmuseo.DCF23C8D-1D4C-4743-916B-9A94C7C6023A"
+        ]
+      }
+    ],
+    "isni": "0000000066665487"
+  },
+  "000071170": {
+    "label": "Tapiovaara, Ilmari, 1914-1999",
+    "name": "Ilmari Tapiovaara",
+    "kind": "person",
+    "first": "1914",
+    "last": "1999",
+    "occupations": {
+      "m2366": "sisustusarkkitehti",
+      "m3368": "professori"
+    },
+    "aliases": [
+      "Tapiovaara, Yrjö Ilmari"
+    ],
+    "credits": [
+      {
+        "name": "Tapiovaara Ilmari",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-202",
+          "FI-lahdenmuseo.lkm-256",
+          "FI-lahdenmuseo.lkm-260",
+          "FI-lahdenmuseo.lkm-450"
+        ]
+      },
+      {
+        "name": "Ilmari Tapiovaara",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-ksm.158701648431400",
+          "FI-ksm.165512110627600"
+        ]
+      }
+    ]
+  },
+  "000078216": {
+    "label": "Bryggman, Erik, 1891-1955",
+    "name": "Erik Bryggman",
+    "kind": "person",
+    "first": "1891",
+    "last": "1955",
+    "occupations": {
+      "m3368": "professori",
+      "m2757": "arkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Erik Bryggman",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-tmk.160994625479700",
+          "FI-tmk.160994625890900",
+          "FI-tmk.161013381516000",
+          "FI-tmk.161047625318200"
+        ]
+      }
+    ]
+  },
+  "000081370": {
+    "label": "Blomstedt, Yrjö, 1871-1912",
+    "name": "Yrjö Blomstedt",
+    "kind": "person",
+    "first": "1871",
+    "last": "1912",
+    "occupations": {
+      "m5253": "piirustuksenopettaja",
+      "m3058": "kansatieteilijä"
+    },
+    "aliases": [
+      "Blomstedt, Yrjö Oskari"
+    ],
+    "credits": [
+      {
+        "name": "Blomstedt Yrjö",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-heinolanmuseo.hkm-102427"
+        ]
+      }
+    ]
+  },
+  "000083073": {
+    "label": "Ahrenberg, Jac., 1847-1914",
+    "name": "Jac. Ahrenberg",
+    "kind": "person",
+    "first": "1847",
+    "last": "1914",
+    "occupations": {
+      "m3004": "kirjailija",
+      "m2757": "arkkitehti"
+    },
+    "aliases": [
+      "J. A. (Jac. Ahrenberg)",
+      "Ahrenberg, Johan Jakob"
+    ],
+    "credits": [
+      {
+        "name": "Ahrenberg, Johan Jacob, Jac",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1"
+        ]
+      }
+    ]
+  },
+  "000113906": {
+    "label": "Aarnio, Eero, 1932-",
+    "name": "Eero Aarnio",
+    "kind": "person",
+    "first": "1932",
+    "last": null,
+    "occupations": {
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Aarnio Eero",
+        "role": "suunnittelija",
+        "authority": "http://urn.fi/URN:NBN:fi:au:finaf:000113906",
+        "objects": [
+          "FI-lahdenmuseo.lkm-31770",
+          "FI-lahdenmuseo.lkm-467637",
+          "FI-lahdenmuseo.lkm-471100",
+          "FI-lahdenmuseo.lkm-821",
+          "FI-lahdenmuseo.lkm-83457",
+          "FI-lahdenmuseo.lkm-864"
+        ]
+      }
+    ]
+  },
+  "000125231": {
+    "label": "Bryggman, Carin, 1920-1993",
+    "name": "Carin Bryggman",
+    "kind": "person",
+    "first": "1920",
+    "last": "1993",
+    "occupations": {
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Carin Bryggman",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-tmk.161003875045500",
+          "FI-tmk.161003875472400",
+          "FI-tmk.161003876739500",
+          "FI-tmk.161003877137700",
+          "FI-tmk.161003877540300",
+          "FI-tmk.161003878336900",
+          "FI-tmk.161015852682500",
+          "FI-tmk.161029722888300",
+          "FI-tmk.161029728891500",
+          "FI-tmk.161029732966900",
+          "FI-tmk.161029736747900",
+          "FI-tmk.161029740671300",
+          "FI-tmk.161029749592300",
+          "FI-tmk.161051420933900",
+          "FI-tmk.161918041641300"
+        ]
+      }
+    ]
+  },
+  "000127257": {
+    "label": "West, Werner, 1890-1959",
+    "name": "Werner West",
+    "kind": "person",
+    "first": "1890",
+    "last": "1959",
+    "occupations": {},
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Werner West",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-kerava_mui.mui-103314",
+          "FI-kerava_mui.mui-103316",
+          "FI-kerava_mui.mui-103317",
+          "FI-kerava_mui.mui-103322",
+          "FI-kerava_mui.mui-103323",
+          "FI-kerava_mui.mui-103324",
+          "FI-kerava_mui.mui-103325",
+          "FI-kerava_mui.mui-103326",
+          "FI-kerava_mui.mui-103327",
+          "FI-kerava_mui.mui-103328",
+          "FI-kerava_mui.mui-103329",
+          "FI-kerava_mui.mui-103427",
+          "FI-kerava_mui.mui-103428",
+          "FI-kerava_mui.mui-103531",
+          "FI-kerava_mui.mui-103533",
+          "FI-kerava_mui.mui-103535",
+          "FI-kerava_mui.mui-103536",
+          "FI-kerava_mui.mui-103537",
+          "FI-kerava_mui.mui-103553",
+          "FI-kerava_mui.mui-103560",
+          "FI-kerava_mui.mui-103561",
+          "FI-kerava_mui.mui-103567",
+          "FI-kerava_mui.mui-103571",
+          "FI-kerava_mui.mui-103572",
+          "FI-kerava_mui.mui-103583",
+          "FI-kerava_mui.mui-103584",
+          "FI-kerava_mui.mui-103585",
+          "FI-kerava_mui.mui-103586",
+          "FI-kerava_mui.mui-103590",
+          "FI-kerava_mui.mui-103591",
+          "FI-kerava_mui.mui-103598",
+          "FI-kerava_mui.mui-103602",
+          "FI-kerava_mui.mui-103603",
+          "FI-kerava_mui.mui-103604",
+          "FI-kerava_mui.mui-103605",
+          "FI-kerava_mui.mui-103607",
+          "FI-kerava_mui.mui-103876",
+          "FI-kerava_mui.mui-103880",
+          "FI-kerava_mui.mui-104895",
+          "FI-kerava_mui.mui-50954",
+          "FI-kerava_mui.mui-51029",
+          "FI-kerava_mui.mui-51049",
+          "FI-kerava_mui.mui-51123",
+          "FI-kerava_mui.mui-51153",
+          "FI-kerava_mui.mui-51165"
+        ]
+      }
+    ]
+  },
+  "000146935": {
+    "label": "Lappalainen, Ilmari, 1918-2006",
+    "name": "Ilmari Lappalainen",
+    "kind": "person",
+    "first": "1918",
+    "last": "2006",
+    "occupations": {
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Lappalainen Ilmari",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-1084",
+          "FI-lahdenmuseo.lkm-314",
+          "FI-lahdenmuseo.lkm-32242",
+          "FI-lahdenmuseo.lkm-467490",
+          "FI-lahdenmuseo.lkm-811",
+          "FI-lahdenmuseo.lkm-92423"
+        ]
+      },
+      {
+        "name": "Ilmari Lappalainen",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-tmk.161001599188400"
+        ]
+      }
+    ]
+  },
+  "000216710": {
+    "label": "Boman, Carl-Johan, 1883-1969",
+    "name": "Carl-Johan Boman",
+    "kind": "person",
+    "first": "1883",
+    "last": "1969",
+    "occupations": {
+      "m2756": "toimitusjohtaja",
+      "m2799": "tehtailija",
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Boman Carl-Johan",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-heinolanmuseo.hkm-101122"
+        ]
+      }
+    ]
+  },
+  "000237951": {
+    "label": "Pajamies, Esko, 1931-1990",
+    "name": "Esko Pajamies",
+    "kind": "person",
+    "first": "1931",
+    "last": "1990",
+    "occupations": {
+      "m2401": "trumpetisti",
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Pajamies Esko",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-293",
+          "FI-lahdenmuseo.lkm-480"
+        ]
+      }
+    ]
+  },
+  "000237953": {
+    "label": "Borg, Olli, 1921-1979",
+    "name": "Olli Borg",
+    "kind": "person",
+    "first": "1921",
+    "last": "1979",
+    "occupations": {
+      "m2605": "tutkija"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Borg Olli",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-220",
+          "FI-lahdenmuseo.lkm-322",
+          "FI-lahdenmuseo.lkm-466",
+          "FI-lahdenmuseo.lkm-758",
+          "FI-lahdenmuseo.lkm-815"
+        ]
+      }
+    ]
+  },
+  "000237957": {
+    "label": "Peippo, Jussi, 1933-1982",
+    "name": "Jussi Peippo",
+    "kind": "person",
+    "first": "1933",
+    "last": "1982",
+    "occupations": {
+      "m2366": "sisustusarkkitehti"
+    },
+    "aliases": [],
+    "credits": [
+      {
+        "name": "Peippo Jussi",
+        "role": "suunnittelija",
+        "authority": null,
+        "objects": [
+          "FI-lahdenmuseo.lkm-1089",
+          "FI-lahdenmuseo.lkm-262",
+          "FI-lahdenmuseo.lkm-282",
+          "FI-lahdenmuseo.lkm-460185"
+        ]
+      }
+    ]
+  }
+}

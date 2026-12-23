@@ -9,6 +9,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
+| `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
 | `other_images.jsonl.gz` | Fleire museumsfoto med lenkje, kreditering, rettar, biletstorleik og kontrollsummar for kvart foto. |
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
@@ -91,6 +92,15 @@ Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom
 Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseum, The Met, Cleveland Museum of Art og Mobilier national til namna i samlingsregistra. Nøkkelen er kombinasjonen av museum og lokal identifikator (`authority`). Vi slår aldri to personar saman berre fordi dei har same namn. Nokre museum viser òg til Wikidata eller Gettys Union List of Artist Names. Ein slik referanse kan hjelpe deg å finne den same formgjevaren i fleire samlingar.
 
 `maker_profiles` inneheld berre profilar som er knytte til stolen. I SQLite ligg namneformene i `maker_aliases`. Visninga `credits` koplar profilane til rollene og tek òg med dei som manglar profil. Årstal i ein profil gjeld personen eller verksemda. Sjå `dating` for alderen på stolen. For nokre V&A-gjenstandar har vi henta modellnamn og søkjeord frå museumsomtalen.
+
+### Finske designarar og verksemder
+
+[KANTO](https://finto.fi/finaf/fi/) er registeret til Nasjonalbiblioteket i Finland. I `kanto.json` viser `credits` nøyaktig kva for gjenstand, namn og rolle ei kopling gjeld. Nye gjenstandar får inga automatisk kopling. Kvar oppføring har ein nisifra nøkkel som svarar til siste del av nettadressa i `maker_profiles.url`.
+
+* Når Finna har ein KANTO-identifikator eller ein samsvarande ISNI, står han uendra i `makers.authority`. Til dømes viser Finna direkte til [Eero Aarnio](https://finto.fi/finaf/fi/page/000113906).
+* Når `makers.authority` byrjar med `STOLAR:KANTO:`, har vi gjort koplinga i STOLAR. Vi har kontrollert namn, tidsrom, rolle og kjeldene i registeret. Til dømes er dei fem møblane frå Lahti med namnet «Borg Olli» daterte til 1956–1969. Kjelda til [Olli Borg (1921–1979)](https://finto.fi/finaf/fi/page/000237953) omtalar han som interiørarkitekt. Ein namnebror i registeret er fødd i 1970.
+
+Vi tek vare på namnet og rolla slik museet har skrive dei. Profilen har eigne felt for namneformer, årstal og yrke. Dei finske yrkesnemningane kjem frå [MTS](https://finto.fi/mts/fi/) gjennom KANTO. Dei viser kva registeret opplyser om personen, medan `makers.role` gjeld arbeidet med denne gjenstanden. Sjå [vilkår og kreditering](../TERMS.md).
 
 ## Museumsord og omgrep
 

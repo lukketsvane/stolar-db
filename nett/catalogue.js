@@ -818,7 +818,12 @@
         [t('Andre namn','Other names'),names],
       ]));
       const sources = div('maker-links');
-      sources.append(link(t('Museumsdata', 'Museum data'),p.url,'authority-link'));
+      const source = row.museum === 'FI' && p.url.startsWith('https://finto.fi/finaf/fi/page/')
+        ? (p.authority.startsWith('STOLAR:KANTO:')
+          ? t('KANTO · kopla av STOLAR', 'KANTO · STOLAR match')
+          : t('KANTO · via museums-ID', 'KANTO · via museum ID'))
+        : t('Museumsdata', 'Museum data');
+      sources.append(link(source,p.url,'authority-link'));
       if (p.wikidata_id) sources.append(link('Wikidata','https://www.wikidata.org/wiki/' + p.wikidata_id,'authority-link'));
       if (p.ulan_id) sources.append(link('Getty ULAN','https://vocab.getty.edu/page/ulan/' + p.ulan_id,'authority-link'));
       const all = makerLink(row,p);
