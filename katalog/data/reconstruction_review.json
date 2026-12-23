@@ -319,6 +319,14 @@
     "source_mesh_sha256": "4ce6af18833ba42c7b1b76f971ca391a5be38bff1efa564cea6de7823850441f",
     "threshold": 25
   },
+  "OK-dep-01106": {
+    "image_sha256": "b28bf962dbadeb1bcbb7bb22af478d8b67c5897fe0013e365ad51d757a3d8a48",
+    "method": "TripoSR",
+    "reason": "Use a current museum photograph because no matching source image was retained with the old mesh and retain the narrow legs and rails",
+    "reference": "museum",
+    "source_mesh_sha256": "8db64fb15ef38dc41c18f3339c58e2a3f3efc8a3aff963b9ae0604fe0cc11119",
+    "threshold": 3
+  },
   "RM-20062992": {
     "image_sha256": "920f172605e0fc6d7c40fa033172e33242c886be805eaf2b7218cbdbc724876d",
     "method": "TripoSR",

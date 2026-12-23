@@ -41,6 +41,24 @@ I `term_links` finn du ord slik dei står hos museet, med ein post for kvar spr�
 
 Bruk `COUNT(DISTINCT chair_id)` når du tel stolar i SQLite-tabellen `term_links`. Eitt objekt kan ha fleire språklege variantar og fleire emne.
 
+## Brukshistorie og litteratur
+
+I `associated_entities` finn du namn og stader som museet knyter til stolen. Sjå alltid på `role`. Ein stol i stil med Duncan Phyfe er til dømes registrert med «Style of». Då kjem ikkje Phyfe inn som opphavsperson på grunnlag av denne tilknytinga. Ein tidlegare eigar får rolla «Owned by». Ordet «käyttö» i finske postar viser til bruk. Frå slike hendingar har vi valt ut kommune, by eller land. Vi tek ikkje med gateadresser eller namna på private brukarar frå desse felta.
+
+* [Smithsonian Open Access](https://www.si.edu/openaccess) gir mellom anna opplysningar om eigarar, brukarar, innsamling og motiv. «Indexed culture» er eit søkjeord hos museet. Staden der ein stol vart brukt, kan vere ein annan enn produksjonsstaden. Datoen i `record_modified` kjem frå `lastTimeUpdated` i samlingsuttrekket og er rekna om til UTC.
+* Hos National Museum of American History brukar vi «ID Number» til å identifisere den enkelte gjenstanden. Andre katalognummer og innkomstnummer står med dei opphavlege feltnamna i `other_numbers`. Tidlegare inventarnummer hos Cleveland Museum of Art ligg i same felt.
+* `bibliography` inneheld korte litteraturtilvisingar frå museumskatalogane. `locator` kan vise til ei side, ein figur eller eit nummer i ein auksjonskatalog. Same kjelde kan omtale fleire objekt. Vi tek vare på oppgjevne lenkjer til mellom anna Internet Archive og JSTOR. Tilgang til sjølve publikasjonen kan krevje innlogging.
+
+I SQLite kan du til dømes finne dokumenterte bruksstader og gå vidare til museumsposten.
+
+```sql
+SELECT c.id, c.title, e.name AS bruksstad, c.museum_url
+FROM chairs AS c
+JOIN associated_entities AS e ON e.chair_id = c.id
+WHERE e.kind = 'place' AND lower(e.role) IN ('place used', 'käyttö')
+ORDER BY e.name, c.id;
+```
+
 ## Rijksmuseum
 
 Utgangspunktet er [Linked Art-tenesta til Rijksmuseum](https://data.rijksmuseum.nl/). Vi følgde lenkjer frå kvar objektpost til stadnamn, opphavspersonar, samlingar og andre gjenstandar. For å kople inn nye opplysningar må både museums-ID og inventarnummer stemme. `related_objects` tek vare på tilhøvet slik museet omtalar det. Eit anna eksemplar av same modell kan ha sitt eige inventarnummer.

@@ -813,6 +813,36 @@
     }
     return details(t('Museumsord og omgrep','Museum vocabulary') + ' · ' + count(groups.length), body);
   }
+  function historyDetails(row) {
+    const roles = {
+      'associated with':'Tilknytt', 'client':'Kunde', 'collector':'Samlar', 'commissioned by':'Tinga av',
+      'indexed culture':'Kultur i emneregisteret', 'owned by':'Eigd av', 'place collected':'Innsamlingsstad',
+      'place used':'Bruksstad', 'retailer':'Forhandlar', 'style of':'I stil med', 'subject':'Emne',
+      'subject of':'Omhandla', 'used by':'Brukt av',
+    };
+    const grouped = new Map();
+    for (const item of row.associated_entities) {
+      const role = item.role === 'käyttö' ? t('Bruksstad','Place used') :
+        t(roles[item.role.toLowerCase()] || item.role, item.role);
+      if (!grouped.has(role)) grouped.set(role, []);
+      const label = item.authority ? item.name + ' (' + item.authority + ')' : item.name;
+      grouped.get(role).push(label);
+    }
+    return details(t('Historie og tilknyting','History and associations'), facts(grouped));
+  }
+  function bibliography(row) {
+    const list = el('ol','bibliography');
+    for (const item of row.bibliography) {
+      const entry = el('li','',item.citation);
+      if (item.locator) entry.append(' · ' + item.locator);
+      if (item.authority) entry.append(el('span','ref-number',' · ' + item.authority));
+      if (/^https:\/\/(archive\.org|www\.jstor\.org|www\.apollo-magazine\.com|libmma\.contentdm\.oclc\.org)\//.test(item.url)) {
+        entry.append(' ',link(t('Opne kjelda','Open source'),item.url,'authority-link'));
+      }
+      list.append(entry);
+    }
+    return details(t('Litteratur og kjelder','Bibliography') + ' · ' + count(row.bibliography.length), list);
+  }
   function dateNote(key) {
     const messages = {
       era_differs_from_creation_range: t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
@@ -929,8 +959,10 @@
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
+    if (row.associated_entities?.length) infoSide.append(historyDetails(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
+    if (row.bibliography?.length) infoSide.append(bibliography(row));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
       ['seat_width',t('Setebreidd','Seat width')], ['seat_depth',t('Setedjupn','Seat depth')],

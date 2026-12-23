@@ -1,0 +1,99 @@
+# Slik byggjer vi STOLAR
+
+Vil du bruke samlinga? [Nedlastingsrettleiinga](CLIENT.md) viser korleis du kan hente til dømes éin stol, alle modellane frå eit museum eller heile databasen. Du treng berre Python for å hente og kontrollere filene. Les [vilkår og kreditering](TERMS.md) før du brukar materiale vidare.
+
+Resten av denne sida er for deg som vil etterprøve utvalet eller byggje ei ny utgåve. Alle kommandoane tek utgangspunkt i rota av Git-prosjektet. Hald arbeidsmappa utanfor prosjektet. Ta vare på den gamle utgåva medan du byggjer ei ny.
+
+## Kontroller kjeldene utan å hente modellane
+
+Vi har testa med Linux, Python 3.12 og SQLite med FTS5. Set opp eit virtuelt miljø og vel ei eiga arbeidsmappe. Du kan hoppe over nedlastinga av dei store LFS-filene når du klonar Git-prosjektet med `GIT_LFS_SKIP_SMUDGE=1`.
+
+```sh
+W="$HOME/stolar-arbeid"
+python3.12 -m venv "$W/venv"
+. "$W/venv/bin/activate"
+python -m pip install -r katalog/requirements.txt
+python -m katalog.inputs "$W"
+python -m katalog.photo_audit "$W" --restore
+```
+
+[Oversikta over kjeldefilene](data/README.md) forklarer opphavet til dataa. I arbeidsmappa kan du no undersøkje utvalet.
+
+| Fil i arbeidsmappa | Kva du kan kontrollere |
+|---|---|
+| `working.jsonl` | Alle stolane som oppfyller kjeldekrava, med mål, datering, materiale, opphav og kreditering. |
+| `current_exclusions.json` | Grunnar til at andre observasjonar fall bort. |
+| `model_inputs.jsonl` | Kandidatane som står att etter at vi har teke ut tidlegare underkjende modellar. |
+| `legacy-manifest.json` | Lenkjer og kontrollsummar for historiske 3D-modellar. |
+| `photos.jsonl` og `photo_pairs.jsonl` | Kjenneteikna til museumsfotoa og lista over like motiv. |
+
+Inventarnummer er tekst. Hald på innleiande nullar, skiljeteikn og bokstavendingar. Vi brukar `id` som nøkkel i STOLAR. Ved samanstilling med eit museum kontrollerer vi òg `source_id` og `accession`. `museum` er kjeldekoden. Fleire institusjonar deler koden `FI` gjennom Finna.
+
+## Bygg modellane
+
+Dette er ei stor køyring. Du treng tilgang til kjeldene, plass til fleire titals GB, ein C++17-kompilator, Git og Node.js med npm. `katalog.fetch` kontrollerer SHA-256 for kvar fil. Eit bilete kan vere endra eller fjerna sidan vi henta det. Ved avvik må du undersøkje kjelda før du tek i bruk eit nytt foto. Vil du ha nøyaktig den publiserte geometrien, kan du hente modellarkiva direkte.
+
+```sh
+python -m pip install -r katalog/requirements-reconstruct.txt
+npm ci --prefix katalog
+c++ -O3 -std=c++17 -fPIC -shared katalog/raster.cpp -o "$W/raster.so"
+git clone https://github.com/VAST-AI-Research/TripoSR.git "$W/TripoSR"
+I="$W/model_inputs.jsonl"
+python -m katalog.fetch "$W" --input "$I" --weights --photos --originals --museum-models
+```
+
+Du kan kontrollere sjølve kjeldebileta i tillegg til dei lagra fingeravtrykka. Då må du òg hente bilete av kandidatar som fall bort ved modellkontrollen.
+
+```sh
+python -m katalog.fetch "$W" --photos --archived-photos
+python -m katalog.photo_audit "$W"
+```
+
+Originalmodellane i Git LFS er knytte til [den historiske utgåva](https://github.com/lukketsvane/stolar-db/tree/a21e4b2f4844f026f80ba475bd8d24c788970d27/STOLAR). For nye rekonstruksjonar skil IS-Net ut stolen frå bakgrunnen. Vi brukar [denne versjonen av TripoSR](https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871) på CPU. Programmet les kjeldekoden frå Git-objektet. Modellvektene er låste med kontrollsummar i [fetch.py](fetch.py).
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m katalog.foreground "$W" --input "$I" --threads 1
+python -m katalog.reconstruct "$W" --input "$I" --threads 1
+python -m katalog.meshes "$W" --input "$I" --raster "$W/raster.so"
+python -m katalog.check_assets "$W" --input "$I"
+python -m katalog.selection "$W"
+```
+
+* Bruk `--ids` på `fetch`, `foreground`, `reconstruct` og `meshes` for å prøve nokre få objekt. For å sjå eit førebels utval medan arbeidet går, bruk `--allow-pending` på `check_assets` og `selection`. Prøvefilene frå utvalet har prefikset `pilot-`.
+* Rekonstruksjonen låser eitt objekt om gongen. Du kan køyre fleire prosessar dersom du har nok minne. Opprett fila `pause` i arbeidsmappa for å stoppe etter pågåande objekt. Flytt fila og køyr kommandoen på nytt for å halde fram. Bruk ei ny arbeidsmappe dersom du endrar kjeldebilete eller innstillingar.
+* Ei visuell retting er knytt til ein bestemt stol. Ved ombygging av ein godkjend erstatningsmodell kontrollerer vi både fotoet og råmodellen. Ulike maskiner og bibliotek kan gi ulike flyttalsresultat. Kontroller geometrien på nytt ved avvik.
+* `models` inneheld ferdige GLB-filer. Vi legg stolen med Y-aksen opp og skalerer til dei registrerte måla i meter. `preview` og `side` viser to ulike vinklar. Samanlikn med fotoet i `media`, særleg bein, sprosser, armlene, lause bitar og skråstilte objekt. Sjå [kontrollane av geometrien](inspect_glb.py) og [utvalskrava](selection.py).
+* To like bilete kan vise ulike eksemplar. To ulike bilete kan vise same stol. Nærskylde motiv får ei gruppe i `photo_group_id`. Gruppa er eit hjelpemiddel for kontroll og for deling av datasett. Det finst ingen garanti for at ulike grupper viser ulike design.
+
+## Kontroller og pakk utgåva
+
+`selection.json` forklarer kva som kom med og kva som vart utelate. Den ordinære utgåva krev minst 3 001 ulike objekt og ingen uavklarte modellkontrollar. `selected.jsonl` gir eitt objekt per linje. Køyr heile kontrollen av dei valde filene på nytt før du pakkar dei.
+
+```sh
+python -m katalog.check_assets "$W" --input "$W/selected.jsonl" --force
+python -m katalog.selection "$W"
+python -m katalog.release "$W" "$W/utgaave"
+python -m katalog.publish "$W/utgaave"
+python -m katalog.lod "$W" --input "$W/selected.jsonl"
+python -m katalog.distribute "$W" "$W/utgaave" "$W/nettdata" "$W/arkiv"
+```
+
+`katalog.release` køyrer glTF-kontrollen frå Khronos og samanliknar alle felt i JSONL, CSV, SQLite og Parquet. `katalog.publish` utan ekstra val kontrollerer filene lokalt. Sjå [rettleiinga for publisering](CLIENT.md#optional-publication-to-hugging-face) for opplasting til Hugging Face.
+
+`katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub Releases. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
+
+```sh
+python -m katalog.download "$W/kopi" --index "$W/arkiv/stolar-archives.json" --from-dir "$W/arkiv"
+python -m katalog.publish "$W/kopi"
+```
+
+## Test koden
+
+```sh
+python -m unittest discover -s tests
+python -m unittest discover -s STOLAR -p 'test_*.py'
+node tests/catalogue.test.cjs
+```
+
+Når du endrar visaren i [viewer-3d.js](viewer-3d.js), køyr `npm run viewer --prefix katalog` og kontroller filene i `nett`. Nettlesartesten i [tests/browser_catalogue.py](../tests/browser_catalogue.py) brukar Chromium og Playwright. Sjå `--help` for val av rotmappe og lokal utgåve.

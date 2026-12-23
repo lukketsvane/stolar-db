@@ -92,6 +92,17 @@ COLUMNS = {
                                          accession=string("Accession label at the source of the link.", optional=True),
                                          relation=string("Relationship term, when stated.", optional=True),
                                          url=link("Related object's museum page.")))),
+    "associated_entities": array("People, institutions, places, events or cultures linked to the object "
+                                 "in the catalogue. Read the role separately from production credits.",
+                                 record(dict(name=string("Source label."),
+                                             kind=choice("Kind of association.", ("agent", "place", "event", "culture")),
+                                             role=string("Source relationship. Finnish käyttö denotes use."),
+                                             authority=string("Museum-local authority ID.", optional=True)))),
+    "bibliography": array("Short references supplied by the museum. One entry per recorded citation.",
+                          record(dict(citation=string("Reference in plain text."),
+                                      locator=string("Page, figure, lot or other source detail.", optional=True),
+                                      url=link("Publication link from the catalogue.", optional=True),
+                                      authority=string("Museum bibliography identifier.", optional=True)))),
     "keywords": array("Topics, classifications and terms from the source."),
     "term_links": array("Controlled terms as supplied by each source. One row per label and language. "
                         "A shared spelling need not indicate a shared concept.",

@@ -9,7 +9,7 @@ import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from . import vocabulary
+from . import context, vocabulary
 from .common import clean, join, unique
 from .sources import person, place_relation, qualifier
 
@@ -152,7 +152,7 @@ def enrich(row, payload):
     events.sort(key=lambda e: EVENTS.index(e["role"]))
     people.sort(key=lambda a: a["role"] not in {"suunnittelija", "muotoilija"})
     rights = values(root, ".//rightsWorkSet/rightsHolder/legalBodyName/appellationValue")
-    return dict(row, record_url=query([row["source_id"]]), makers=people,
+    return dict(row, record_url=query([row["source_id"]]), makers=people, associated_entities=context.finnish(root),
                 places=unique(p["name"] for p in places), place_relations=places,
                 place_roles=unique(p["role"] for p in places), date_events=events,
                 object_rights_holders=rights, term_links=vocabulary.finnish(root),

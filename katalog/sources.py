@@ -5,9 +5,10 @@ Dating labels, material descriptions and qualifications stay in the source langu
 """
 
 import re
+from datetime import UTC, datetime
 from urllib.parse import quote
 
-from . import vam, vocabulary
+from . import context, vam, vocabulary
 from .common import clean, join, many, unique
 from .measurements import (cma_dimensions, met_dimensions, nm_dimensions,
                            rm_dimensions, text_dimensions, va_dimensions)
@@ -312,6 +313,9 @@ def cleveland(r):
     rec.update(cma_dimensions(r))
     rec["object_rights"] = clean(r.get("copyright")) or None
     rec["collections"] = unique([r.get("department"), r.get("collection")])
+    rec["other_numbers"] = [dict(number=n, kind="Former accession number")
+                            for n in unique(r.get("former_accession_numbers")) if n != rec["accession"]]
+    rec["bibliography"] = context.references("CMA", r)
     rec["accession_year"] = year(r.get("accession_date"))
     rec["record_modified"] = modified(r.get("updated_at"))
     mobile = (r.get("models") or {}).get("mobile")
@@ -403,6 +407,15 @@ def smithsonian(obj):
     rec["geographic_terms"] = unique(labels("place"))
     rec["place_roles"] = unique(v["label"] for v in origins)
     rec["place_relations"] = [place_relation(v["content"], v["label"]) for v in origins]
+    index = obj["content"].get("indexedStructured", {})
+    rec["associated_entities"] = context.smithsonian(ft, index)
+    rec["keywords"] = unique([*rec["keywords"], *index.get("object_type", []), *index.get("topic", [])])
+    rec["other_numbers"] = [
+        dict(number=clean(entry["content"]), kind=clean(entry["label"]) or None)
+        for entry in ft.get("identifier", []) if clean(entry["content"]) not in ("", number)
+    ]
+    if type(obj.get("lastTimeUpdated")) is int:
+        rec["record_modified"] = datetime.fromtimestamp(obj["lastTimeUpdated"], UTC).date().isoformat()
     return rec
 
 

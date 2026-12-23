@@ -137,3 +137,14 @@ test('museum vocabulary links languages without merging homonyms', () => {
   assert.deepEqual(groups[0].labels.map(t=>t.language),['fi','se']);
   assert.equal(groups[1].authority,source+'p2');
 });
+
+test('usage, subjects and literature are searchable without changing the maker facet', () => {
+  const entry = item('A', 1840, {
+    associated_entities:[{kind:'place', name:'Tammisaari', role:'käyttö'}],
+    bibliography:[{citation:'Example author, Furnishings of the Baltic'}],
+  });
+  for (const q of ['tammisaari','käyttö','baltic']) {
+    assert.equal(core.filters([entry],{...core.blank(),q}).rows.length,1);
+  }
+  assert.equal(entry.makers.length,0);
+});

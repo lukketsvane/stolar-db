@@ -149,6 +149,39 @@ class Assets(unittest.TestCase):
             remove_background(xyz, faces, None, [[-.3, -.1, -.3], [.3, .2, .3]])
         self.assertNotEqual(fingerprint(self.row, None), fingerprint(self.row, None, {"remove_box_m": cut}))
 
+    def test_enclosed_shell_and_reviewed_debris(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import retain_body
+
+        def keep(outer, inner, mode="enclosed"):
+            model = trimesh.util.concatenate([outer, inner])
+            rgb = np.full((len(model.vertices), 3), 123, dtype=np.uint8)
+            return retain_body(np.asarray(model.vertices), np.asarray(model.faces), rgb, mode)
+
+        body = trimesh.creation.box([1, 1, 1])
+        inside = trimesh.creation.box([.3, .3, .3])
+        with self.assertRaisesRegex(ValueError, "inward-facing"):
+            keep(body, inside)
+        inside.invert()
+        points, triangles, colors = keep(body, inside)
+        np.testing.assert_array_equal(points, body.vertices)
+        np.testing.assert_array_equal(triangles, body.faces)
+        self.assertEqual(len(colors), len(points))
+        # A tiny shell in the corner of a sphere's box lies outside its solid.
+        ball = trimesh.creation.icosphere(subdivisions=2, radius=.5)
+        piece = trimesh.creation.box([.02, .02, .02])
+        piece.apply_translation([.45, .45, .45])
+        self.assertEqual(len(keep(ball, piece, "debris")[0]), len(ball.vertices))
+        piece.invert()
+        with self.assertRaisesRegex(ValueError, "fully enclosed"):
+            keep(ball, piece)
+        with self.assertRaisesRegex(ValueError, "exceed"):
+            keep(body, inside, "debris")
+        inside.apply_translation([0, .55, 0])
+        with self.assertRaisesRegex(ValueError, "bounds"):
+            keep(body, inside)
+
     def test_web_derivative(self):
         from katalog.inspect_glb import unpack
         from katalog.lod import prepare

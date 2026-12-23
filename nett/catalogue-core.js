@@ -123,6 +123,8 @@
       ]),
       ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
       ...(row.term_links || []).flatMap(p => [p.label, p.authority, p.aat_id, p.wikidata_id]),
+      ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
+      ...(row.bibliography || []).flatMap(p => [p.citation, p.authority]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -100,9 +101,13 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(by_id(refs), {k: dict(id=k, **ref) for k, ref in original.items()})
         for k, ref in original.items():
             self.assertRegex(ref["sha256"], "^[0-9a-f]{64}$")
-            # This LFS filename includes the image number as well as the accession.
-            stem = "OK-INV-013K_29885" if k == "OK-INV-013K" else k
-            self.assertTrue(ref["url"].endswith("/STOLAR/glb/" + stem + ".glb"), k)
+            # Some NM filenames include the IIIF image number as well as the accession.
+            stems = [k]
+            if self.chairs[k]["museum"] == "NM":
+                image = re.search(r"/tif/(\d+)\.tif/", self.chairs[k]["image_url"])
+                if image:
+                    stems.append(k + "_" + image[1])
+            self.assertTrue(any(ref["url"].endswith("/STOLAR/glb/" + s + ".glb") for s in stems), k)
             self.assertGreater(ref["bytes"], 1024)
         for file in ("foreground_review", "component_review", "model_review", "geometry_review"):
             self.assertFalse(read_json(FACTS / (file + ".json")).keys() - self.chairs.keys())

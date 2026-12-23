@@ -136,6 +136,64 @@ def trim_residue(v, f, colors):
              "removed_shell_area_fraction": round(float(weights[remove].sum() / weights.sum()), 7)})
 
 
+def retain_body(v, f, colors, mode):
+    """Apply a reviewed cleanup to shells separated during the final repair.
+
+    A sealed internal cavity is invisible in an exterior model. Test the
+    entire solid against the exterior, since matching bounding boxes alone
+    tells us nothing about the open space between legs. Detached remnants
+    use a separate, small area and volume allowance.
+    """
+    import manifold3d as ma
+
+    p = v.astype(np.float32)
+    a, b, c = f.T
+    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
+                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    if count < 2:
+        raise ValueError("No separate shells to review")
+    points = p.astype(np.float64)
+    cross = np.cross(points[b] - points[a], points[c] - points[a])
+    area = np.bincount(labels[a], weights=np.linalg.norm(cross, axis=1), minlength=count)
+    volume = np.bincount(labels[a], weights=np.einsum("ij,ij->i", points[a], cross), minlength=count)
+    main = area.argmax()
+    mask = labels == main
+    if (volume[main] <= 0 or not np.array_equal(p[mask].min(0), p.min(0))
+            or not np.array_equal(p[mask].max(0), p.max(0))):
+        raise ValueError("Review would change model bounds or orientation")
+    other = np.arange(count) != main
+    if mode == "enclosed":
+        if np.any(volume[other] >= 0):
+            raise ValueError("Expected inward-facing cavity surfaces")
+
+        def solid(index, reverse=False):
+            faces = f[labels[a] == index]
+            ids, indices = np.unique(faces.ravel(), return_inverse=True)
+            triangles = indices.reshape(-1, 3)
+            if reverse:
+                triangles = triangles[:, ::-1]
+            shape = ma.Manifold(ma.Mesh(vert_properties=p[ids],
+                                        tri_verts=np.ascontiguousarray(triangles, dtype=np.uint32)))
+            if shape.status() != ma.Error.NoError or shape.is_empty():
+                raise ValueError("Invalid closed shell")
+            return shape
+
+        exterior = solid(main)
+        for index in np.flatnonzero(other):
+            outside = solid(index, reverse=True) - exterior
+            if outside.status() != ma.Error.NoError or not outside.is_empty():
+                raise ValueError("Cavity is not fully enclosed")
+    elif mode == "debris":
+        if (area[other].sum() > .01 * area.sum()
+                or np.abs(volume[other]).sum() > .005 * volume[main]):
+            raise ValueError("Detached pieces exceed the review limit")
+    else:
+        raise ValueError("Unknown shell review")
+    indices = np.cumsum(mask, dtype=np.int32) - 1
+    return v[mask], indices[f[mask[a]]], colors[mask] if colors is not None else None
+
+
 def level(v):
     """Infer a support plane from the downward-facing hull of the lower third.
 
@@ -372,7 +430,7 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "detail", "reason"}:
+    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "detail", "shells", "reason"}:
         raise ValueError("Unsupported geometry correction")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
     if "detail" in edit:
@@ -390,6 +448,9 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         v, f, colors = remove_background(v, f, colors, edit["remove_box_m"])
     v, f, colors, cleanup = collapse_degenerate(v, f, colors)
     v, f, colors, residue = trim_residue(v, f, colors)
+    if "shells" in edit:
+        v, f, colors = retain_body(v, f, colors, edit["shells"])
+        comp.update(components=1, largest_component_fraction=1.0)
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",

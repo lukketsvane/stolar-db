@@ -53,6 +53,20 @@ class Database(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'designer'").fetchone(), (2,))
         self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Set'").fetchall(), [("CH-1",)])
 
+    def test_source_associations_and_references(self):
+        chair = sample("CH-3", "R3", "ACC 03")
+        chair["associated_entities"] = [dict(name="Tammisaari", role="käyttö", kind="place", authority=None)]
+        chair["bibliography"] = [dict(citation="Sari. Chairs of Finland.", locator="p. 20", url=None, authority=None)]
+        database.insert(self.db, [chair])
+        database.verify(self.db, self.rows + [chair])
+        self.assertEqual(self.db.execute("SELECT name, role FROM associated_entities").fetchall(),
+                         [("Tammisaari", "käyttö")])
+        self.assertEqual(self.db.execute("SELECT locator FROM bibliography").fetchall(), [("p. 20",)])
+        for term in ("Tammisaari", "Finland"):
+            self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH ?", (term,)).fetchall(),
+                             [("CH-3",)])
+        self.assertEqual(self.db.execute("SELECT * FROM places WHERE name='Tammisaari'").fetchall(), [])
+
     def test_maker_directory_is_normalized_and_searchable(self):
         first, second = sample("VA-4", "R4", "ACC 04"), sample("VA-5", "R5", "ACC 05")
         for row in (first, second):

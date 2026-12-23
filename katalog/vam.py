@@ -5,6 +5,7 @@ more part terms than numbers, and even matching lengths do not prove a pairing.
 """
 import re
 
+from . import context
 from .common import clean, join, unique
 
 # Only retain the short seating term in the opening noun phrase. A later
@@ -47,6 +48,10 @@ def enrich(record, source):
         raise ValueError("Inconsistent V&A inventory record for " + key)
 
     result = dict(record)
+    if "bibliographicReferences" in source:
+        result["bibliography"] = context.references("VA", source)
+    if any(field in source for field in ("contentPerson", "associatedPerson", "associatedPlaces", "associatedEvents")):
+        result["associated_entities"] = context.victoria(source)
     result["medium"] = short_medium(record["medium"], record["materials"])
     if year := source.get("accessionYear"):
         if type(year) is not int or not 1800 <= year <= 2026:

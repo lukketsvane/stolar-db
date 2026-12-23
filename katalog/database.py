@@ -15,6 +15,8 @@ RELATIONS = {
     "material_ids": ("material_authorities", ("name", "authority")),
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
+    "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
+    "bibliography": ("bibliography", ("citation", "locator", "url", "authority")),
     "identifiers": ("other_numbers", ("number", "kind")),
     "term_links": ("term_links", ("label", "language", "kind", "authority", "aat_id", "wikidata_id")),
 }
@@ -102,6 +104,7 @@ def create(db):
             db.execute(f"CREATE INDEX {table}_authority ON {table}(authority) WHERE authority IS NOT NULL")
     for field in ("aat_id", "wikidata_id", "language"):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
+    db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
     for table in TERMS:
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
@@ -165,6 +168,8 @@ def search_values(row):
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
               *(item["relation"] for item in row["related_objects"]),
+              *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
+              *(item[f] for item in row["bibliography"] for f in ("citation", "authority")),
               *(item["label"] for item in row["term_links"])], " "),
     )
 
