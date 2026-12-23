@@ -136,6 +136,10 @@ python -m katalog.download "$W/kopi" --index "$W/arkiv/stolar-archives.json" --f
 python -m katalog.publish "$W/kopi"
 ```
 
+`FIELDS.md` blir laga frå det same skjemaet og dei same postane som tabellane. For kvart felt viser fila kor mange postar som har ein verdi. I tabellane over felt inne i lister tel vi kvar listeoppføring. Difor kan det vere fleire namn eller foto enn stolar.
+
+Når nettdataa er på plass i `STOLAR/v2`, kan du lage ei oppdatert framside med `python -m katalog.frontpage > "$W/README.md"`. Kontroller lenkjene til utgåva og flytt fila til prosjektrota. Legg berre til `--hub` ved pakking dersom datasettet faktisk ligg ute på Hugging Face.
+
 ## Test koden
 
 ```sh

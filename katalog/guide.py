@@ -57,7 +57,7 @@ def write(web, index, rows, hub=None):
 
 Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og djupn i centimeter, datering, materiale, museum, inventarnummer, kjeldelenkjer, førehandsvising og ein eigen 3D-modell.
 
-[Alle filer i utgåva]({RELEASE}){line} · [Feltforklaringar](schema.json) · [Dekning og tal](stats.json) · [Vilkår](TERMS.md)
+[Alle filer i utgåva]({RELEASE}){line} · [Feltforklaringar og dekning](FIELDS.md) · [JSON Schema](schema.json) · [Tal](stats.json) · [Vilkår](TERMS.md)
 
 ## Bla i samlinga
 

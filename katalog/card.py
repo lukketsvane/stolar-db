@@ -19,7 +19,7 @@ def cell(text):
     return re.sub(r"[\\|\[\]_*~`]", lambda m: f"&#{ord(m[0])};", value)
 
 
-def gallery(rows):
+def gallery(rows, *, prefix="./", note="Each render links to the museum object. The photo credits link to the source terms."):
     chosen = {r["id"]: r for r in rows if r["id"] in FEATURED}
     items = [chosen[key] for key in FEATURED if key in chosen]
     if not items:
@@ -33,7 +33,7 @@ def gallery(rows):
 
     def render_item(row):
         alt = cell(f"{row['title']}, {row['accession']}")
-        return f"[![{alt}](./{row['preview_path']})]({url(row['museum_url'])})"
+        return f"[![{alt}]({prefix}{row['preview_path']})]({url(row['museum_url'])})"
 
     def caption(row):
         title = row["title"].split(", ")[0]
@@ -48,7 +48,7 @@ def gallery(rows):
         line(f"{cell(r['museum'])} · {cell(r['accession'])}" for r in items),
         line(f"[{cell(r['image_credit'])}]({url(r['image_rights'])})" for r in items),
         "",
-        "Each render links to the museum object. The photo credits link to the source terms.",
+        note,
         "",
     ])
 
@@ -110,6 +110,7 @@ The single `train` split is the whole catalogue. It has no predefined training o
 | `catalogue.jsonl` | One complete UTF-8 JSON object per line |
 | `STOLAR.csv` | Same fields with arrays encoded as JSON and blank scalar values for nulls |
 | `stolar.sqlite` | Local database with full-text search, child tables, indexes and reporting views |
+| [FIELDS.md](FIELDS.md) | Definitions, data types, counts by source and coverage of every field, including the fields inside lists |
 | `schema.json` | Field descriptions and a JSON Schema for each entry |
 | `models/<source>/<id>.glb` | Self-contained binary glTF 2.0, metres, Y up, origin at the centre of the bounding box floor |
 | `preview/<source>/<id>.webp` | 384 × 384 px transparent image rendered from the distributed mesh |

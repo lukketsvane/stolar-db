@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from . import card, database
+from . import card, database, dictionary
 from .common import by_id, dumps, hashfile, read_rows, write_rows
 from .inputs import read_json, write_json
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, verify
@@ -57,6 +57,7 @@ def write_tables(folder, rows):
 
     write_rows(folder / "catalogue.jsonl", rows)
     write_json(folder / "schema.json", json_schema())
+    (folder / "FIELDS.md").write_text(dictionary.render(rows, summary(rows)), encoding="utf-8")
     write_csv(folder / "STOLAR.csv", rows)
     database.write(folder / "stolar.sqlite", rows)
     file = folder / card.PARQUET
@@ -88,8 +89,11 @@ def check_tables(folder, rows):
     table.validate(full=True)
     if not table.schema.equals(arrow_schema()) or table.to_pylist() != rows:
         raise ValueError("Parquet round-trip failed")
-    if read_json(folder / "schema.json") != json_schema() or read_json(folder / "stats.json") != summary(rows):
+    stats = summary(rows)
+    if read_json(folder / "schema.json") != json_schema() or read_json(folder / "stats.json") != stats:
         raise ValueError("Metadata differs from the records")
+    if (folder / "FIELDS.md").read_text(encoding="utf-8") != dictionary.render(rows, stats):
+        raise ValueError("Field descriptions or coverage differ from the records")
 
 
 def manifest(folder, rows):

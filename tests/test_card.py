@@ -1,8 +1,9 @@
 """Dataset card examples must refer to genuine members of the exported subset."""
 
 import unittest
+from unittest.mock import patch
 
-from katalog import card
+from katalog import card, frontpage
 from katalog.records import summary
 from test_database import sample
 
@@ -31,6 +32,27 @@ class DatasetCard(unittest.TestCase):
     def test_showcase_order_does_not_depend_on_row_order(self):
         newest = dict(self.row, id=card.FEATURED[-1], dating="2021")
         self.assertEqual(card.gallery([self.row, newest]), card.gallery([newest, self.row]))
+
+    def test_project_overview_only_links_to_released_assets(self):
+        rows = [self.row]
+        stats = summary(rows)
+        index = dict(pilot=False, entries=1, tag=card.TAG, version=card.VERSION, sources={"RM": 1}, files={
+            "stolar.sqlite": {"kind": "sqlite", "bytes": 1024},
+            "stolar-offline.zip": {"kind": "gallery", "bytes": 1200},
+            "models-RM-01.zip": {"kind": "models", "entries": 1, "bytes": 1567},
+        })
+        with self.assertRaises(ValueError):
+            frontpage.render(rows, index, stats)
+        with patch.object(frontpage, "MINIMUM", 1):
+            page = frontpage.render(rows, index, stats)
+            self.assertIn("STOLAR/v2/preview/RM/example.webp", page)
+            self.assertIn("WHERE s.chair_id = '" + self.row["id"] + "'", page)
+            self.assertNotIn("Hugging Face", page)
+            hub = "https://huggingface.co/datasets/account/stolar-db"
+            self.assertIn(hub, frontpage.render(rows, index, stats, hub))
+            for changed in (dict(pilot=True), dict(sources={"RM": 2}), dict(tag="other")):
+                with self.assertRaises(ValueError):
+                    frontpage.render(rows, dict(index, **changed), stats)
 
     def test_pilot_card_uses_export_counts_and_example(self):
         rows = [self.row]

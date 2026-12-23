@@ -15,7 +15,7 @@ MINIMUM = 3001
 MARKER = "stolar-release.json"
 MANIFEST = "SHA256SUMS"
 ROOT_FILES = {
-    "README.md", "TERMS.md", "schema.json", "stats.json", "catalogue.jsonl",
+    "README.md", "TERMS.md", "FIELDS.md", "schema.json", "stats.json", "catalogue.jsonl",
     "STOLAR.csv", "stolar.sqlite", "validator.jsonl", "data/train-00000-of-00001.parquet",
 }
 LFS_RULES = b"".join(

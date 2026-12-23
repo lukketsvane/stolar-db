@@ -35,7 +35,7 @@ CLIENT = "stolar-tools.zip"
 INDEX = "stolar-archives.json"
 PART_SIZE = 90 * (1 << 20)
 WEB = ("catalogue-core.js", "catalogue.js", "catalogue.css", "stolar.svg")
-TABLES = ("catalogue.jsonl", "TERMS.md", "schema.json", "stats.json")
+TABLES = ("catalogue.jsonl", "TERMS.md", "FIELDS.md", "schema.json", "stats.json")
 HUB = re.compile(r"https://huggingface\.co/datasets/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*", re.ASCII)
 
 
