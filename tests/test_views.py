@@ -67,6 +67,15 @@ class MuseumPhotos(unittest.TestCase):
         self.assertTrue(views.matches(row, item))
         self.assertFalse(views.matches(dict(row, accession="X.3"), item))
         self.assertEqual(list(views.candidates(row, dict(raw, share_license_status="other"))), [])
+        primary = {"web": {"url": url.replace("_alt1", "")}}
+        first, second = views.candidates(row, dict(raw, images=primary))
+        self.assertEqual(first["source"], "CMA · images")
+        self.assertEqual(first["image_url"], primary["web"]["url"])
+        self.assertEqual(second, item)
+        ref = dict(row, image_url=url)
+        photo = dict(image_sha256="a", pixel_sha256="b", phash="0000")
+        other = dict(first, sha256="c", pixel_sha256="d", phash="ffff")
+        self.assertEqual(views.distinct(ref, photo, [other, dict(item, sha256="a", pixel_sha256="b", phash="0000")]), [other])
 
     def test_finna_uses_own_credit_and_exact_image_index(self):
         row = dict(sample(), museum="FI", id="FI-x.4", source_id="x.4", institution="Museo")

@@ -51,7 +51,7 @@ def matches(row, image):
         accession = re.escape(row["accession"])
         return (parts.netloc == "openaccess-cdn.clevelandart.org"
                 and bool(re.fullmatch(f"/{accession}/{accession}" + r"_[\w.]+\.jpg", parts.path, re.I))
-                and source == "CMA · alternate_images")
+                and source in {"CMA · images", "CMA · alternate_images"})
     return False
 
 
@@ -94,10 +94,13 @@ def candidates(row, raw):
         identity(raw["id"], raw["accession_number"])
         if raw.get("share_license_status") != "CC0" or row["image_rights"] != CC0:
             return
-        for item in raw.get("alternate_images") or []:
-            url = (item.get("web") or {}).get("url")
-            if url and url.startswith("https://openaccess-cdn.clevelandart.org/" + row["accession"] + "/"):
-                yield link(url, "alternate_images")
+        # A different view may have been a better reconstruction reference.
+        for field, images in [("images", [raw.get("images") or {}]),
+                              ("alternate_images", raw.get("alternate_images") or [])]:
+            for item in images:
+                url = (item.get("web") or {}).get("url")
+                if url and url.startswith("https://openaccess-cdn.clevelandart.org/" + row["accession"] + "/"):
+                    yield link(url, field)
     elif row["museum"] == "FI":
         identity(raw["id"], raw["rawData"]["identifier"][0])
         institution = join(i["value"] for i in raw.get("institutions", []))

@@ -266,7 +266,7 @@ COLUMNS.update({
         "image_credit": string("Credit for this particular photograph."),
         "image_rights": link("Reuse terms supplied by the museum for this photograph."),
         "source": choice("Museum and source record field.",
-                         ["MET · primaryImageSmall", "MET · additionalImages", "CMA · alternate_images",
+                         ["MET · primaryImageSmall", "MET · additionalImages", "CMA · images", "CMA · alternate_images",
                           "FI · imagesExtended", "VA · images"]),
         "sha256": checksum("SHA-256 of the linked image at verification time."),
         "pixel_sha256": checksum("SHA-256 of little-endian dimensions and EXIF-oriented RGB pixels."),
