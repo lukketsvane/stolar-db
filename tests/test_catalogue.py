@@ -21,6 +21,33 @@ def fact(key="CH-1", number=None):
 
 
 class Catalogue(unittest.TestCase):
+    def test_multilingual_terms(self):
+        for medium, groups in [
+                ("Ironwood and satinwood", ["wood"]),
+                ("Puuvillakangas, teollinen", ["textile"]),
+                ("Reikäkoristelua, puuvilla, keinonahka", ["textile", "synthetic leather"]),
+                ("Steel, faux leather", ["metal", "synthetic leather"]),
+                ("Hestetagl, lønn, rotting", ["wood", "plant fibre", "padding"]),
+                ("Cottonwood, ivory, mother-of-pearl", ["wood", "bone and ivory", "shell"]),
+                ("Woven cane, beech", ["wood", "plant fibre"]),
+                ("Painted ironwood", ["wood", "surface finish"])]:
+            self.assertEqual(normalize(dict(fact(), medium=medium))["material_groups"], groups, medium)
+
+    def test_specific_chair_types(self):
+        for title, keywords, expected in [
+                ("Stoel van beschilderd satijnhout", [], "chair"),
+                ("Child's Windsor chair", [], "child's chair"),
+                ("Windsor armchair", [], "Windsor chair"),
+                ("Tuoli", ["tuolit", "nojatuolit"], "armchair"),
+                ("Tuoli", ["tuolit", "jakkarat", "0511106 tuolit ja jakkarat"], "chair"),
+                ("Sewing chair", [], "sewing chair"),
+                ("Tuoli", ["pinnatuolit"], "spindle-back chair"),
+                ("Lepotuoli", [], "lounge chair"),
+                ("Revolving chair", [], "swivel chair"),
+                ("Chair (sgabello type)", [], "sgabello")]:
+            row = normalize(dict(fact(), title=title, keywords=keywords))
+            self.assertEqual(row["type_en"], expected, title)
+
     def test_explicit_acquisitions_only(self):
         for label in ["Kjøpt 1892", "Gave1892", "Testamentarisk gave, innkommet 1892",
                       "Kjøpt på auksjon 1892", "1892-1892, Gave", "Overført 1892"]:

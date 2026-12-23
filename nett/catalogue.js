@@ -34,6 +34,8 @@
     wood: 'Tre', metal: 'Metall', textile: 'Tekstil', leather: 'Skinn og lær',
     'plant fibre': 'Plantefiber', polymer: 'Plast og gummi', padding: 'Polstring',
     glass: 'Glas', composite: 'Kompositt', paper: 'Papir', stone: 'Stein', ceramic: 'Keramikk',
+    'synthetic leather': 'Kunstlær', 'bone and ivory': 'Bein og elfenbein', shell: 'Skjel og perlemor',
+    'surface finish': 'Overflatebehandling',
   };
   const museums = {
     VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',

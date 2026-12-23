@@ -11,45 +11,92 @@ TYPES = {
     "stacking chair": "Stablestol", "dining chair": "Spisestol", "lounge chair": "Lenestol",
     "side chair": "Sidestol", "swivel chair": "Svingstol", "chair": "Stol",
     "kneeling chair": "Knelestol", "corner chair": "Hjørnestol", "wing chair": "Øyrelappstol",
+    "spindle-back chair": "Pinnestol", "Windsor chair": "Windsorstol", "sgabello": "Sgabello",
+    "throne": "Trone", "hall chair": "Hallstol", "reading chair": "Lesestol",
+    "reclining chair": "Kvilestol", "school chair": "Skulestol", "church chair": "Kyrkjestol",
+    "sewing chair": "Systol", "slipper chair": "Låg, polstra stol",
 }
 TYPE_PATTERNS = [
-    ("child's chair", r"child|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
+    ("child's chair", r"\bchild(?:ren)?\b|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
+    ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel"),
+    ("sgabello", r"\bsgabell[oi]\b"),
     ("stool", r"stool|tabouret|taboeret|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
-    ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli"),
+    ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli|kla(?:ffi|hvi)tuoli"),
     ("stacking chair", r"stacking|stablestol|pinottava"),
-    ("swivel chair", r"swivel|svingstol|kääntötuoli"),
-    ("desk chair", r"office chair|desk chair|writing (?:arm)?chair|bureaustoel|kontorstol|työtuoli"),
+    ("swivel chair", r"swivel|revolving chair|svingstol|draaistoel|kääntötuoli"),
+    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|työtuoli|toimistotuoli"),
+    ("reclining chair", r"reclining (?:arm)?chair|recliner\b"),
+    ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel|hvilestol|lepotuoli"),
+    ("school chair", r"school chair|skolestol|skulestol|koulutuoli|pulpettituoli"),
+    ("church chair", r"church chair|kyrkjestol|kerkstoel|kirkontuoli"),
+    ("reading chair", r"reading chair|lesestol|lukutuoli"),
+    ("sewing chair", r"sewing chair|systol|ompelutuoli"),
+    ("slipper chair", r"slipper chair"),
+    ("hall chair", r"\bhall chair|hallstol"),
+    ("Windsor chair", r"windsor(?:[- ](?:arm)?chair|stol|stoel|tuoli)"),
+    ("spindle-back chair", r"spindle[- ]back (?:arm)?chair|pinnestol|pinnatuoli"),
     ("kneeling chair", r"kneeling chair|knestol|knelestol|polvituoli"),
     ("corner chair", r"corner chair|hjørnestol|hoekstoel|kulmatuoli"),
-    ("wing chair", r"wing(?:back)? chair|chair, wing|ørelappstol|korvatuoli"),
-    ("dining chair", r"dining chair|eetkamerstoel|spisest|ruokasalin tuoli|ruokapöydän tuoli"),
+    ("wing chair", r"\bwing(?:back)? chair|chair, wing|ørelappstol|korvatuoli"),
+    ("dining chair", r"dining (?:arm)?chair|eetkamerstoel|spisest|ruokasalin tuoli|ruokapöydän tuoli"),
     ("armchair", r"arm ?chair|chair, arm|armst[oø]|fauteuil|berg[eè]re|karmstol|nojatuoli|käsinojallinen|elbow chair"),
-    ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel"),
     ("side chair", r"side ?chair|chair, side|sidestol"),
 ]
+LABELS = [(group, re.compile(pattern, re.I)) for group, pattern in TYPE_PATTERNS]
+SUBJECTS = [(group, re.compile(f"(?:{pattern})(?:s|t)?", re.I)) for group, pattern in TYPE_PATTERNS]
+
+
+def seating_type(row):
+    """Use the object label first. Only narrow source terms can refine a generic chair."""
+    label = row["object_type"] + " · " + row["title"]
+    for group, pattern in LABELS:
+        if pattern.search(label):
+            return group
+    # Furniture classifications such as "tuolit ja jakkarat" (chairs and
+    # stools) describe a broader class. Match a whole term in the fallback.
+    terms = {term.casefold() for term in row["keywords"] + row["alternative_titles"]}
+    for group, pattern in SUBJECTS:
+        if group == "stool" and "tuolit" in terms:
+            continue
+        if group.casefold() in terms or any(map(pattern.fullmatch, terms)):
+            return group
+    return "chair"
 
 # Conservative, multilingual search facets. Exact museum vocabulary stays separate.
 MATERIALS = {
     "wood": r"wood|walnut|mahogan|cherry|maple|rosewood|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
             r"plywood|cedar|teak|elm\b|\boak\b|\bash\b|hickory|timber|trevirke|treverk|kryssfiner|\bfiner|"
-            r"eik|bøk|bjørk|furu|(?:^|\W)(?:ask|tre|alm|gran)(?:$|\W)|valnøtt|palisander|mahogni|"
-            r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|hout|puu|koivu|mänty|tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni",
-    "metal": r"metal|stahl|steel|iron|copper|brass|alumini?um|bronze|silver|chrome|chromium|stål|jern|"
-             r"chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer|zinc|teräs|rauta|messinki|metalli|kupari",
-    "textile": r"texti|teksti|cloth|silk|wool|velvet|cotton|tapestr|linen|fabric|damask|brocade|satin|"
-               r"plysj|wov(en|ing)|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|lin\b|kangas|vill(a|ainen)|sametti|puuvilla",
-    "leather": r"leather|hide\b|skinn|lær|leder|leer\b|nahka",
-    "plant fibre": r"rattan|cane\b|caning|wicker|rush\b|reed\b|straw|raffia|bast\b|fiber cord|plant fib|"
-                   r"rotting|rottink|siv\b|halm|bambus|olki|ruoko|punos",
+            r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind)\b|valnøtt|palisander|mahogni|"
+            r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
+            r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
+            r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk",
+    "metal": r"metal|stahl|steel|iron(?!wood)|copper|brass|alumini?um|bronze|silver|(?<!poly)chrome|chromium|"
+             r"stål|(?<!k)jern(?!yl)|chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer|zinc|teräs|"
+             r"rauta|messinki|metalli|kupari|bronse|pronssi|\bzink\b|pewter|gold leaf|gullblad",
+    "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
+               r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
+               r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
+               r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa",
+    "leather": r"(?<!faux )(?<!imitation )(?<!artificial )(?<!synthetic )leather(?!ette|-cloth)|"
+               r"hide\b|skinn|(?<!kunst)lær|leder|leer\b|(?<!teko)(?<!keino)nahka",
+    "synthetic leather": r"(?:faux|imitation|artificial|synthetic) leather|leatherette|leather-cloth|"
+                         r"(?:teko|keino)nahka|kunstlær|naugahyde",
+    "plant fibre": r"rattan|cane(?:d|work)?\b|caning|wicker|rush(?:work)?\b|reed\b|straw|raffia|bast\b|"
+                   r"fiber cord|plant fib|rotting|rottink|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
+                   r"\briet\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
     "polymer": r"polykarbonat|aramid|epoxy|\bABS\b|plastic|plast|poly(?:prop|eth|est|ure|amid|carb)|acrylic|acryl|rubber|nylon|\bpvc\b|"
-               r"resin|vinyl|fibreglass|fiberglass|gummi|muovi|kumi\b|bakeli",
-    "padding": r"upholster|padded|stuffed|foam|horsehair|polstr|stopp|skum|fyll|pehmuste|jouhi|vaahtomuovi",
+               r"resin|vinyl|fibreglass|fiberglass|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
+    "padding": r"upholster|padded|stuffed|foam|horse ?hair|hestetagl|polstr|stopp|skum|fyll|pehmuste|jouhi|vaahtomuovi",
     "glass": r"\bglass\b|\bglas\b|\blasi\b",
     "composite": r"composite|maderon|carbon core|karbonfiber",
     "paper": r"paper|papier|papir|papp\b|cardboard|pahvi",
     "stone": r"marble|granite|stone\b|marmor|\bstein\b|\bkivi\b",
     "ceramic": r"earthenware|ceramic|stoneware|pottery|porcelain|kerami|porselen|faience|fajanse",
+    "bone and ivory": r"\bbone\b|ivory(?![- ]colou?r)|elfenben|elfenbein|norsunluu",
+    "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor",
+    "surface finish": r"\bgild(?:ed|ing)\b|\bgilt\b|lacquer|gesso|\bstain(?:ed)?\b|\bpaint(?:ed|ing)?\b|"
+                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome",
 }
 TAGS = [(group, re.compile(pattern, re.I)) for group, pattern in MATERIALS.items()]
 UNKNOWN = re.compile(
@@ -180,8 +227,7 @@ def normalize(fact):
     row["institution"] = row.get("institution") or MUSEUMS.get(row["museum"], "")
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)
-    text = row["object_type"] + " · " + row["title"]
-    kind = next((k for k, pattern in TYPE_PATTERNS if re.search(pattern, text, re.I)), "chair")
+    kind = seating_type(row)
     row.update(type_en=kind, type=TYPES[kind])
     materials = unique(m for m in row["materials"] if not UNKNOWN.fullmatch(m))
     medium = row.get("medium")
