@@ -178,6 +178,28 @@ class Assets(unittest.TestCase):
             remove_background(xyz, faces, None, [[-.3, -.1, -.3], [.3, .2, .3]])
         self.assertNotEqual(fingerprint(self.row, None), fingerprint(self.row, None, {"remove_box_m": cut}))
 
+    def test_reviewed_cut_boxes_share_original_coordinates_and_a_volume_limit(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import normals, process, remove_background
+
+        mesh = trimesh.creation.box([1., 1., 1.])
+        args = (np.asarray(mesh.vertices), np.asarray(mesh.faces), None)
+        floor = [[-1, -1, -1], [1, -.48, 1]]
+        notch = [[-.2, .38, .4], [.2, .42, .6]]
+        v, f, _ = remove_background(*args, floor, notch)
+        self.assertTrue(np.allclose(np.ptp(v, axis=0), [1., 1., 1.]))
+        self.assertEqual(normals(v, f)[2]["open_edges"], 0)
+        # A point at the bottom of the notch is rescaled only once at the end.
+        self.assertTrue(np.isclose(v[:, 1], (.38 + .48) / .98 - .5).any())
+        for other in (floor, [[-1, .455, -1], [1, 1, 1]], [[0, 1], [2, 3]]):
+            with self.assertRaises(ValueError):
+                remove_background(*args, floor, other)
+        for edit in ({"remove_box_m": floor, "remove_boxes_m": [floor, notch]},
+                     {"remove_boxes_m": []}, {"remove_boxes_m": [floor, notch]}):
+            with self.assertRaises(ValueError):
+                process(self.blob, self.row, "TripoSR", correction=edit)
+
     def test_box_selects_only_one_complete_piece(self):
         import numpy as np
         import trimesh

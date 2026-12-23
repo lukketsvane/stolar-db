@@ -383,24 +383,29 @@ def isolate_fragment(v, f, box):
     }
 
 
-def remove_background(v, f, colors, box):
-    """Cut an individually reviewed label or shelf pad in fitted metre coordinates.
+def remove_background(v, f, colors, box, *others):
+    """Cut individually reviewed labels or shelf pads in fitted metre coordinates.
 
-    Solid subtraction caps the cut. Refit the remaining extent because the pad
-    or tag could have contributed to the initial height, width or depth.
+    Solid subtraction caps each cut. Refit only after all cuts so the boxes
+    refer to one coordinate system and share the same volume limit.
     """
     import manifold3d as ma
 
-    low, high = np.asarray(box, dtype=float)
-    if low.shape != (3,) or not np.isfinite(box).all() or not np.all(low < high):
-        raise ValueError("Invalid cut box")
     part = ma.Manifold(ma.Mesh(vert_properties=np.ascontiguousarray(v, dtype=np.float32),
                               tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
-    if part.is_empty():
+    if part.is_empty() or part.volume() <= 0:
         raise ValueError("Invalid input to solid cut")
-    clean = part - ma.Manifold.cube(high - low).translate(low)
-    if not .94 < clean.volume() / part.volume() < 1:
-        raise ValueError("Unexpected fraction removed by solid cut")
+    clean = part
+    for region in (box, *others):
+        bounds = np.asarray(region, dtype=float)
+        if (bounds.shape != (2, 3) or not np.isfinite(bounds).all()
+                or not np.all(bounds[0] < bounds[1])):
+            raise ValueError("Invalid cut box")
+        low, high = bounds
+        trimmed = clean - ma.Manifold.cube(high - low).translate(low)
+        if not .94 * part.volume() < trimmed.volume() < clean.volume():
+            raise ValueError("Unexpected fraction removed by solid cut")
+        clean = trimmed
     out = clean.to_mesh()
     xyz = np.array(out.vert_properties[:, :3], dtype=float)
     faces = np.array(out.tri_verts, dtype=np.int32)
@@ -595,7 +600,7 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
+    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "remove_boxes_m", "fragment_box_m",
                       "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
@@ -630,7 +635,14 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
             colors = colors[keep]
     v, spatial = fit(v, row, rotation, **options)
     if "remove_box_m" in edit:
+        if "remove_boxes_m" in edit:
+            raise ValueError("Use one set of cut coordinates")
         v, f, colors = remove_background(v, f, colors, edit["remove_box_m"])
+    elif "remove_boxes_m" in edit:
+        cuts = edit["remove_boxes_m"]
+        if not isinstance(cuts, list) or len(cuts) < 2 or not edit.get("reason"):
+            raise ValueError("Multiple cuts require reviewed boxes and a reason")
+        v, f, colors = remove_background(v, f, colors, *cuts)
     v, f, colors, cleanup = collapse_degenerate(v, f, colors)
     v, f, colors, residue = trim_residue(v, f, colors)
     if "shells" in edit:
