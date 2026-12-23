@@ -1,0 +1,103 @@
+"""Generate a source-by-source download guide from the completed GitHub release."""
+
+from collections import Counter, defaultdict
+import re
+
+from .common import MUSEUMS, hashfile
+from .schema import RELEASE, REPOSITORY, TAG, VERSION
+
+DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
+RAW = f"https://raw.githubusercontent.com/lukketsvane/stolar-db/{TAG}/STOLAR/v2/"
+
+
+def amount(n):
+    return f"{n:,}".replace(",", "\u202f")
+
+
+def size(n):
+    value, units = (n / (1 << 30), "GiB") if n >= 1 << 30 else (n / (1 << 20), "MiB")
+    return f"{value:.1f} {units}".replace(".", ",") if value >= .1 else f"{amount((n + 1023) // 1024)} KiB"
+
+
+def partition_table(index):
+    """Fail if archive counts or part numbers disagree with the museum list."""
+    parts = defaultdict(dict)
+    for name, meta in index["files"].items():
+        if meta["kind"] != "models":
+            continue
+        match = re.fullmatch(r"models-([A-Z]{2,8})-([0-9]{2,})\.zip", name)
+        if not match or name != f"models-{match[1]}-{int(match[2]):02}.zip":
+            raise ValueError("Unrecognised archive name: " + name)
+        code, part = match[1], int(match[2])
+        parts[code][part] = (name, meta["entries"], meta["bytes"])
+    if set(parts) != set(index["sources"]) or sum(index["sources"].values()) != index["entries"]:
+        raise ValueError("Inconsistent set of museums")
+    lines = ["| Kjelde | Stolar | Samla storleik | Last ned GLB-filer etter delnummer |", "|---|---:|---:|---|"]
+    for code, count in sorted(index["sources"].items(), key=lambda item: (-item[1], item[0])):
+        files = parts[code]
+        if sorted(files) != list(range(1, len(files) + 1)) or sum(v[1] for v in files.values()) != count:
+            raise ValueError("Incomplete model archives for " + code)
+        links = " · ".join(f"[{i:02}]({DOWNLOAD}{files[i][0]})" for i in sorted(files))
+        total = size(sum(v[2] for v in files.values()))
+        lines.append(f"| {MUSEUMS[code]} (`{code}`) | {amount(count)} | {total} | {links} |")
+    return "\n".join(lines)
+
+
+def write(web, index, rows, hub=None):
+    """The web tree and the attachments refer to the same, immutable tag."""
+    if (index["pilot"] or index["tag"] != TAG or index["version"] != VERSION
+            or index["sources"] != dict(Counter(r["museum"] for r in rows))
+            or index["catalogue_sha256"] != hashfile(web / "catalogue.jsonl")):
+        raise ValueError("Cannot publish a guide for a different dataset")
+    files = index["files"]
+    example = next((r for r in rows if r["id"] == "O120564"), rows[0])
+    key = example["id"]
+    line = f" · [Hugging Face]({hub})" if hub else ""
+    guide = f"""# STOLAR {VERSION}
+
+Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og djupn i centimeter, datering, materiale, museum, inventarnummer, kjeldelenkjer, førehandsvising og ein eigen 3D-modell.
+
+[Alle filer i utgåva]({RELEASE}){line} · [Feltforklaringar](schema.json) · [Dekning og tal](stats.json) · [Vilkår](TERMS.md)
+
+## Bla i samlinga
+
+[Last ned galleriet]({DOWNLOAD}stolar-offline.zip) ({size(files['stolar-offline.zip']['bytes'])}). Pakk ut heile mappa og opne `index.html`. Du kan søkje, samanlikne opptil fire stolar og snu modellane utan nettilgang. Lenkjene til musea krev nett.
+
+## Vel dataformat
+
+| Fil | Innhald |
+|---|---|
+| [SQLite]({DOWNLOAD}stolar.sqlite) ({size(files['stolar.sqlite']['bytes'])}) | Heile databasen med fritekstsøk og eigne tabellar for mellom anna materiale, opphavspersonar, kjelder, foto og formtreff. |
+| [CSV og datakatalog]({DOWNLOAD}catalogue.zip) ({size(files['catalogue.zip']['bytes'])}) | Inneheld `STOLAR.csv`, dei andre tabellformata, feltforklaringar, kontrollsummar og valideringsrapport. Les inventarnummer som tekst. Lister i CSV er JSON. |
+| [Parquet]({RAW}catalogue.parquet) | Typar, lister og strukturerte felt for analyse. |
+| [JSONL]({RAW}catalogue.jsonl) · [gzip]({RAW}catalogue.jsonl.gz) | Éin fullstendig post per linje. |
+| [JSON-API]({RAW}api.json) | Kompakt indeks med direkte lenkjer til små 3D-modellar og førehandsvisingar. |
+| [Alle førehandsvisingar]({DOWNLOAD}previews.zip) | Eitt WebP-bilete av kvar modell. |
+| [Kopling til første utgåve](v1-crosswalk.csv) | Alle dei 2 048 eldre ID-ane med status og grunngjeving for eventuelle utelatingar. |
+
+Vi skil mellom totalhøgd, setehøgd og høgd til setesargen. Når eit sete har eit eige mål, kan du lese målepunktet i feltet med endinga `_label`. Uoppgjevne mål står tomme. Dei er aldri rekna ut frå modellen.
+
+## Hent ein enkelt stol
+
+[Last ned verktøya]({DOWNLOAD}stolar-tools.zip), pakk ut filene og køyr kommandoen i mappa med `katalog/`. Du treng Python. Byt ut `{key}` med ID-en du er ute etter.
+
+```sh
+python3 -m katalog.download stolar --id {key}
+```
+
+Du finn modellen i `stolar/{example['model_path']}` og biletet i `stolar/{example['preview_path']}`. Last ned fleire ved å skrive ID-ane etter kvarandre. Sjå [rettleiinga](../../katalog/CLIENT.md) for heile samlinga og kontroll av filene.
+
+## Fullstendige 3D-modellar etter kjelde
+
+Alle delane kan pakkast ut i same mappe som `catalogue.zip`. Tala i siste kolonne er separate filer. Vel alle delane i rada dersom du vil ha alt frå den kjelda. Finna samlar fleire institusjonar under `FI`.
+
+{partition_table(index)}
+
+Feltet `model_path` viser til den fullstendige GLB-fila i modellarkivet. `glb_url` i API-et viser til ein mindre versjon med Draco-komprimering for nett. Begge brukar meter og har Y-aksen opp. Kontrollsummane gjeld kvar sin versjon.
+
+Modellane er laga med KI frå fotografi og tilpassa måla frå musea. Fargar, ornament, skøytar og delar som er skjulte på fotografiet, kan avvike frå originalen. Bruk mål frå kjelda til faglege samanlikningar. Sjå [metode og kontrollar](../../katalog/README.md).
+
+[Kontrollsummar for filene]({DOWNLOAD}SHA256SUMS) · [Maskinlesbar arkivliste](stolar-archives.json) · [Kjeldeutval](selection.json)
+"""
+    with (web / "README.md").open("x", encoding="utf-8") as handle:
+        handle.write(guide)

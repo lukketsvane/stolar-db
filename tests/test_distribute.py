@@ -10,7 +10,7 @@ import tempfile
 from unittest import TestCase, mock
 from zipfile import ZipFile
 
-from katalog import distribute, download, publish
+from katalog import distribute, download, guide, publish
 from katalog.common import by_id, digest, hashfile, read_rows
 from katalog.inputs import read_json
 from test_publish import small_release, tree
@@ -34,6 +34,22 @@ class Distribution(TestCase):
             distribute.archives(self.folder, self.out, self.rows, self.hashes,
                                 dict(distribute.split(self.rows)), self.web, {}, True)
         return read_json(self.out / distribute.INDEX)
+
+    def test_source_download_guide(self):
+        index = self.example()
+        (self.web / "catalogue.jsonl").write_bytes((self.folder / "catalogue.jsonl").read_bytes())
+        with self.assertRaisesRegex(ValueError, "different dataset"):
+            guide.write(self.web, index, self.rows)
+        index["pilot"] = False
+        guide.write(self.web, index, self.rows)
+        page = (self.web / "README.md").read_text()
+        self.assertIn("models/CH/CH-42.glb", page)
+        self.assertIn(guide.DOWNLOAD + "models-CH-01.zip", page)
+        self.assertIn(guide.DOWNLOAD + "stolar-offline.zip", page)
+        self.assertNotIn("huggingface.co", page)
+        index["files"]["models-CH-02.zip"] = index["files"].pop("models-CH-01.zip")
+        with self.assertRaisesRegex(ValueError, "Incomplete model archives"):
+            guide.partition_table(index)
 
     def test_catalogue_compression_preserves_the_checked_bytes(self):
         data = (self.folder / "catalogue.jsonl").read_bytes()
