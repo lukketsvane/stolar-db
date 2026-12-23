@@ -120,3 +120,20 @@ test('maker searches include variant names and isolate same-named people by auth
   assert.equal(core.filters(entries,{...q,maker:'RM/123'}).rows.length,0);
   assert.equal(core.makerKey(entries[0].row, {name:'A. Test'}),'');
 });
+
+test('museum vocabulary links languages without merging homonyms', () => {
+  const source = 'http://www.yso.fi/onto/koko/';
+  const term_links = [
+    {kind:'subject',label:'tuolit',language:'fi',authority:source+'p32028'},
+    {kind:'subject',label:'stuolut',language:'se',authority:source+'p32028'},
+    {kind:'subject',label:'tuolit',language:'fi',authority:source+'p2'},
+  ];
+  const entry = item('F', 1934, {term_links});
+  for (const q of ['stuolut','p32028','tuolit']) {
+    assert.deepEqual(core.filters([entry],{...core.blank(),q}).rows.map(r=>r.id),['F']);
+  }
+  const groups = core.conceptGroups(term_links);
+  assert.equal(groups.length,2);
+  assert.deepEqual(groups[0].labels.map(t=>t.language),['fi','se']);
+  assert.equal(groups[1].authority,source+'p2');
+});

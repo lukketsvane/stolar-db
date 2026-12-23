@@ -71,6 +71,21 @@ class Database(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "aliases"):
             database.verify(self.db, all_rows)
 
+    def test_indexed_concepts_retain_alternate_languages(self):
+        row = sample("FI-3", "R3", "ACC 03")
+        row["museum"] = "FI"
+        ref = "http://www.yso.fi/onto/koko/p32028"
+        row["term_links"] = [dict(label=name, language=language, kind="subject", authority=ref,
+                                  aat_id=None, wikidata_id=None)
+                             for name, language in [("tuolit", "fi"), ("stuolut", "se")]]
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute("SELECT label FROM term_links WHERE authority=? ORDER BY position",
+                                         (ref,)).fetchall(), [("tuolit",), ("stuolut",)])
+        for term in ("stuolut", "p32028"):
+            self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH ?", (term,)).fetchall(),
+                             [("FI-3",)])
+
     def test_changed_child_row_or_fulltext_document(self):
         for query, message in [
             ("UPDATE part_types SET term='Wrong term' WHERE position=1", "part_types"),

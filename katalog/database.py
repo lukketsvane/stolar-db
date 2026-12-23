@@ -16,6 +16,7 @@ RELATIONS = {
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "identifiers": ("other_numbers", ("number", "kind")),
+    "term_links": ("term_links", ("label", "language", "kind", "authority", "aat_id", "wikidata_id")),
 }
 TERMS = {
     "materials": "materials",
@@ -99,6 +100,8 @@ def create(db):
         db.execute(f"CREATE INDEX {table}_{label} ON {table}({label} COLLATE NOCASE)")
         if "authority" in attributes:
             db.execute(f"CREATE INDEX {table}_authority ON {table}(authority) WHERE authority IS NOT NULL")
+    for field in ("aat_id", "wikidata_id", "language"):
+        db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     for table in TERMS:
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
@@ -157,10 +160,12 @@ def search_values(row):
               *(p[k] for p in row["place_relations"] for k in ("qualifier", "authority"))], " "),
         join([row["medium"], *row["materials"], *row["material_groups"]], " "),
         join([row["id"], row["accession"], row["source_id"], *row["object_authorities"],
-              *row["part_numbers"], *(item["number"] for item in row["other_numbers"])], " "),
+              *row["part_numbers"], *(item["number"] for item in row["other_numbers"]),
+              *(item[f] for item in row["term_links"] for f in ("authority", "aat_id", "wikidata_id"))], " "),
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
-              *(item["relation"] for item in row["related_objects"])], " "),
+              *(item["relation"] for item in row["related_objects"]),
+              *(item["label"] for item in row["term_links"])], " "),
     )
 
 

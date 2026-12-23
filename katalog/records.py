@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
+from . import vocabulary
 from .catalogue import TYPES, reasons
 from .common import safe_id
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD
@@ -46,6 +47,7 @@ def check_row(row):
     expect(row["location_status"] == status, "Conflicting location status")
     expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
+    vocabulary.validate(row)
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
     for link in row["related_objects"]:
         expect(link["source_id"] != row["source_id"], "Object links to itself")
@@ -139,6 +141,8 @@ def summary(rows):
         "material_groups": histogram(m for r in rows for m in r["material_groups"]),
         "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
+        "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
+        "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
         "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),
         "date_notes": histogram(r["date_note"] for r in rows if r["date_note"]),
         "measured_ranges": {k: bounds(k) for k in ["height_cm", "width_cm", "depth_cm", "year_from", "year_to",

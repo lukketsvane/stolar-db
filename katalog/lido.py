@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from . import vocabulary
 from .common import clean, join, unique
 from .sources import person, place_relation, qualifier
 
@@ -154,6 +155,6 @@ def enrich(row, payload):
     return dict(row, record_url=query([row["source_id"]]), makers=people,
                 places=unique(p["name"] for p in places), place_relations=places,
                 place_roles=unique(p["role"] for p in places), date_events=events,
-                object_rights_holders=rights,
+                object_rights_holders=rights, term_links=vocabulary.finnish(root),
                 techniques=unique(techniques), styles=unique(styles), alternative_titles=unique(labels),
                 keywords=unique([*row["keywords"], *terms]))

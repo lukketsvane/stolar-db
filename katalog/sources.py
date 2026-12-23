@@ -7,7 +7,7 @@ Dating labels, material descriptions and qualifications stay in the source langu
 import re
 from urllib.parse import quote
 
-from . import vam
+from . import vam, vocabulary
 from .common import clean, join, many, unique
 from .measurements import (cma_dimensions, met_dimensions, nm_dimensions,
                            rm_dimensions, text_dimensions, va_dimensions)
@@ -167,6 +167,7 @@ def va(obj):
              qualifier=qualifier(x.get("note"))) for x in dates]
     rec["material_authorities"] = [dict(name=clean(x["text"]), authority=clean(x["id"]))
                                    for x in r.get("materials", []) if x.get("text") and x.get("id")]
+    rec["term_links"] = vocabulary.victoria(r)
     return vam.enrich(rec, r)
 
 
@@ -239,6 +240,7 @@ def rijks(r):
                                         and x.get("content") and x["content"] != title)
     if rec["places"]:
         rec["place_roles"] = ["produced_by"]
+    rec["term_links"] = vocabulary.rijks(r)
     return rec
 
 
@@ -289,6 +291,7 @@ def met(r, bulk):
     rec["accession_year"] = year(r.get("accessionYear"))
     rec["geographic_terms"] = list(place)
     rec["record_modified"] = modified(r.get("metadataDate"))
+    rec["term_links"] = vocabulary.met(r)
     rec["keywords"] = unique(rec["keywords"] + [x.get("term") for x in r.get("tags") or []]
                              + clean(bulk.get("Tags")).split("|"))
     return rec

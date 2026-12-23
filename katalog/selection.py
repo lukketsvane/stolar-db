@@ -136,13 +136,15 @@ def remove_repeats(records, reviewed, rejected):
 
 
 def select_release(cache, *, allow_pending=False, directory=FACTS):
+    from .photo_audit import validate
+
     expected, exclusions = select_snapshot(directory)
     rows = by_id(read_rows(cache / "working.jsonl"))
     if rows != expected:
         raise ValueError("The working catalogue differs from the input snapshot. Run katalog.inputs first.")
     photos = by_id(read_rows(cache / "photos.jsonl"))
-    if rows.keys() != photos.keys():
-        raise ValueError("The photo audit and catalogue cover different source IDs")
+    pairs = list(read_rows(cache / "photo_pairs.jsonl"))
+    validate(rows, photos, pairs)
     history = by_id(read_rows(directory / "met-history.jsonl"))
     maker_index = profiles(directory)
     v1 = by_id(read_json(ROOT / "STOLAR" / "api.json")["chairs"])
@@ -203,7 +205,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
         problem = sorted(pending.items())[:5]
         raise ValueError(f"Pending checks on {len(pending)} objects: {problem}")
     remove_repeats(chosen, image_reviews, rejected)
-    groups = photo_groups(chosen, read_rows(cache / "photo_pairs.jsonl"))
+    groups = photo_groups(chosen, pairs)
     ordered = []
     for key, row in sorted(chosen.items()):
         row["photo_group_id"], row["photo_group_size"] = groups[key]

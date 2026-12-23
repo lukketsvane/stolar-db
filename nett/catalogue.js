@@ -780,6 +780,39 @@
     return details(t('Opphavspersonar og verksemder','People and organisations') +
       ' · ' + count(row.maker_profiles.length),profiles);
   }
+  function termDetails(row) {
+    const kinds = {
+      subject:t('Emne','Subject'), category:t('Kategori','Category'), object_type:t('Nemning','Object type'),
+      material:t('Materiale','Material'), technique:t('Teknikk','Technique'), style:t('Stil','Style'),
+    };
+    const groups = Core.conceptGroups(row.term_links);
+    const body = div('term-list');
+    for (const term of groups) {
+      const labels = div('term-labels');
+      for (const {label, language} of term.labels) {
+        const value = el('span','',label);
+        if (language) {
+          value.lang = language;
+          value.prepend(el('small','',language.toUpperCase() + ' '));
+        }
+        labels.append(value);
+      }
+      const refs = div('term-links');
+      const id = term.authority || '';
+      if (row.museum === 'VA' && id) refs.append(el('span','','V&A ' + id));
+      if (/^https:\/\/id\.rijksmuseum\.nl\/\d+$/.test(id)) {
+        refs.append(link('Rijksmuseum',id,'authority-link'));
+      }
+      if (/^https?:\/\/www\.yso\.fi\/onto\/(koko|yso|mao)\/[\w.-]+$/.test(id)) {
+        refs.append(link('Finto',id.replace(/^http:/,'https:'),'authority-link'));
+      }
+      if (term.aat_id) refs.append(link('Getty AAT','https://vocab.getty.edu/page/aat/' + term.aat_id,'authority-link'));
+      if (term.wikidata_id) refs.append(link('Wikidata','https://www.wikidata.org/wiki/' + term.wikidata_id,'authority-link'));
+      labels.append(refs);
+      body.append(facts([[kinds[term.kind], labels]]));
+    }
+    return details(t('Museumsord og omgrep','Museum vocabulary') + ' · ' + count(groups.length), body);
+  }
   function dateNote(key) {
     const messages = {
       era_differs_from_creation_range: t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
@@ -896,6 +929,7 @@
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
+    if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],

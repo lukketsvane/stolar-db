@@ -100,7 +100,9 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(by_id(refs), {k: dict(id=k, **ref) for k, ref in original.items()})
         for k, ref in original.items():
             self.assertRegex(ref["sha256"], "^[0-9a-f]{64}$")
-            self.assertIn("/STOLAR/glb/" + k + ".glb", ref["url"])
+            # This LFS filename includes the image number as well as the accession.
+            stem = "OK-INV-013K_29885" if k == "OK-INV-013K" else k
+            self.assertTrue(ref["url"].endswith("/STOLAR/glb/" + stem + ".glb"), k)
             self.assertGreater(ref["bytes"], 1024)
         for file in ("foreground_review", "component_review", "model_review", "geometry_review"):
             self.assertFalse(read_json(FACTS / (file + ".json")).keys() - self.chairs.keys())
@@ -152,6 +154,9 @@ class Snapshot(unittest.TestCase):
         with TemporaryDirectory() as folder:
             restore(Path(folder))
             self.assertEqual(by_id(read_rows(Path(folder) / "working.jsonl")), self.chairs)
+            reviewed_out = read_json(FACTS / "model_review.json")
+            self.assertEqual(by_id(read_rows(Path(folder) / "model_inputs.jsonl")),
+                             {k: r for k, r in self.chairs.items() if k not in reviewed_out})
             self.assertEqual(read_json(Path(folder) / "legacy-manifest.json"), legacy_sources())
 
     def test_ambiguous_dates_and_origin(self):

@@ -9,6 +9,8 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
+| `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
+| `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Grupper av inventarnummer med same motiv. Berre den første godkjende modellen i kvar gruppe blir med. |
 | `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
@@ -17,7 +19,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `component_review.json` | Modellar der vi har samanlikna skilde delar med museumsfotoet og godkjent dei. |
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
-Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
 
 Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Dersom det fanst ein eldre modell, ligg LFS-referansen framleis i `originals.jsonl.gz`. Når ein post i den eldre CSV-fila fekk sin første modell, har vi kontrollert og registrert museumsfotoet og råmodellen i `reconstruction_review.json`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
 
@@ -28,6 +30,16 @@ Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom
 Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseum, The Met og Cleveland Museum of Art til namna i samlingsregistra. Nøkkelen er kombinasjonen av museum og lokal identifikator (`authority`). Vi slår aldri to personar saman berre fordi dei har same namn. Nokre museum viser òg til Wikidata eller Gettys Union List of Artist Names. Ein slik referanse kan hjelpe deg å finne den same formgjevaren i fleire samlingar.
 
 `maker_profiles` inneheld berre profilar som er knytte til stolen. I SQLite ligg namneformene i `maker_aliases`. Visninga `credits` koplar profilane til rollene og tek òg med dei som manglar profil. Årstal i ein profil gjeld personen eller verksemda. Sjå `dating` for alderen på stolen. For nokre V&A-gjenstandar har vi henta modellnamn og søkjeord frå museumsomtalen.
+
+## Museumsord og omgrep
+
+I `term_links` finn du ord slik dei står hos museet, med ein post for kvar språkform av eit omgrep. Kvar rad har eit bruksområde i `kind`. Eit emneord kan vise til noko stolen er dekorert med, og fortel ikkje nødvendigvis kva han er laga av.
+
+* Finna gir emneord frå dei finske omgrepsbasane KOKO, MAO og YSO. Til dømes er *tuolit*, *chairs*, *stolar* og *stuolut* kopla til same omgrep i KOKO. Språkkodane er `fi` (finsk), `en` (engelsk), `sv` (svensk) og `se` (nordsamisk).
+* Rijksmuseum gir mellom anna nederlandske og engelske namn på materiale og gjenstandstypar. Vi har teke med dei oppgjevne koplingane til Getty AAT og Wikidata. Det same gjeld emne hos The Met.
+* V&A har eigne kodar for materiale, teknikkar, stilartar og kategoriar. Vi held desse åtskilde frå Getty-ID-ar, sjølv når museumskoden byrjar med `AAT`.
+
+Bruk `COUNT(DISTINCT chair_id)` når du tel stolar i SQLite-tabellen `term_links`. Eitt objekt kan ha fleire språklege variantar og fleire emne.
 
 ## Rijksmuseum
 

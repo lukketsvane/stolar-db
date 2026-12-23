@@ -23,6 +23,14 @@
 
   const uncertainty = new Map([
     ['possibly', 'Kanskje'], ['probably', 'Truleg'], ['possibly by', 'Kanskje av'],
+    ['probably by', 'Truleg av'], ['designed by', 'Formgitt av'], ['or', 'eller'], ['and', 'og'],
+    ['or attributed to', 'eller tilskriven'], ['or possibly by', 'eller kanskje av'],
+    ['after a design by', 'Etter ei teikning av'], ['after designs by', 'Etter teikningar av'],
+    ['in the manner of', 'I stilen til'], ['manner of', 'I stilen til'],
+    ['attributed to the workshop of', 'Tilskriven verkstaden til'],
+    ['possibly from the workshop of', 'Kanskje frå verkstaden til'],
+    ['commissioned for', 'Tinga til'], ['frame by', 'Ramme av'],
+    ['tapestry woven at', 'Biletvev frå'], ['tapestry upholstery by', 'Vove trekk frå'],
     ['after', 'Etter'], ['attributed to', 'Tilskriven'], ['circle of', 'Krinsen rundt'],
     ['workshop of', 'Verkstaden til'], ['attributed to workshop of', 'Tilskriven verkstaden til'],
     ['antatt', 'Truleg'], ['antatt sikker', 'Rekna som sikker'],
@@ -94,6 +102,16 @@
     return directory;
   }
 
+  function conceptGroups(terms) {
+    const groups = new Map();
+    for (const {label, language, kind, authority, aat_id, wikidata_id} of terms) {
+      const key = JSON.stringify([kind, authority, aat_id, wikidata_id]);
+      if (!groups.has(key)) groups.set(key, {kind, authority, aat_id, wikidata_id, labels:[]});
+      groups.get(key).labels.push({label, language});
+    }
+    return [...groups.values()];
+  }
+
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
@@ -104,6 +122,7 @@
         p.name, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, ...p.aliases,
       ]),
       ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
+      ...(row.term_links || []).flatMap(p => [p.label, p.authority, p.aat_id, p.wikidata_id]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,
@@ -270,7 +289,7 @@
   }
 
   const api = { LIMIT, MULTIPLE, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, unpackTable };
+    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

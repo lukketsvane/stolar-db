@@ -88,6 +88,8 @@ def restore(cache, directory=FACTS):
     rows, withheld = select_snapshot(directory)
     cache.mkdir(parents=True, exist_ok=True)
     write_rows(cache / "working.jsonl", rows.values())
+    excluded = read_json(directory / "model_review.json")
+    write_rows(cache / "model_inputs.jsonl", (r for k, r in rows.items() if k not in excluded))
     write_json(cache / "legacy-manifest.json", legacy_sources(directory))
     write_json(cache / "current_exclusions.json", withheld)
     missing = {r["Objekt-ID"] for r in csv_rows(ROOT / "STOLAR" / "STOLAR.csv")} - rows.keys() - withheld.keys()

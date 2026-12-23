@@ -241,7 +241,7 @@ def normalize(fact):
     row["institution"] = row.get("institution") or MUSEUMS.get(row["museum"], "")
     for key in ("record_created", "production_type"):
         row[key] = row.get(key) or None
-    for key in ("part_numbers", "part_types", "other_numbers", "related_objects"):
+    for key in ("part_numbers", "part_types", "other_numbers", "related_objects", "term_links"):
         row[key] = row.get(key) or []
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)

@@ -159,12 +159,28 @@
     "source_mesh_sha256": "7359a867b87ce5c43795f34af04d81a2907e15515aa50cabf3d579abedcd4b76",
     "threshold": 25
   },
+  "O1525530": {
+    "image_sha256": "fc1cddf65aab408fd68278cd03cd66207411698347037737f9afef4ef4c288e3",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "abf0b4fab353aa996cd092875d054a58fcd653d6b7042a17d63813d79b3f4bcf",
+    "threshold": 25
+  },
   "O158241": {
     "image_sha256": "df8f3c94fb99b33098c0eae1de8700da138b9abfea9090a8de4094cd70041c0c",
     "method": "TripoSR",
     "reason": "Use an oblique museum photograph to recover the turned frame and exclude the line beside it",
     "reference": "museum",
     "source_mesh_sha256": "c2255e031542ef8d9788dc8c5b08629ea7e99c6a53983c7dbc6cc6a78a1c5ed4",
+    "threshold": 25
+  },
+  "O171525": {
+    "image_sha256": "ade0f7b815a7672c69506ac50252e288efdf96c9ca8ef159795697406e5eca0c",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "ece2ca84929fac6c4ab85cfbaa56e06c713e2054bca568855ef9ba9afbddee6c",
     "threshold": 25
   },
   "O21544": {
@@ -223,6 +239,22 @@
     "source_mesh_sha256": "ce4db0b50fb7813e746c2063ebae2c7c77b01438471b01462c0b55f3160d74ed",
     "threshold": 25
   },
+  "O61977": {
+    "image_sha256": "e8188d6391b7882bdd2d9e375db3480ddef247cd481fce20b66939cd5d1668b5",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph and retain the narrow legs and rails",
+    "reference": "museum",
+    "source_mesh_sha256": "fed5eee5ec8f734d3a6f77b20520eb85c6b3d68d80d57c9f4331745877e6c5b4",
+    "threshold": 11
+  },
+  "O62985": {
+    "image_sha256": "a49b3fd4c7da7803548aa3bd18116a5469ffefddb585ce976d7f4daff68905cd",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph and retain the narrow legs and rails",
+    "reference": "museum",
+    "source_mesh_sha256": "fb62c531fc3eda8b1513f7116968fc4c376b48b6b3344b2a9304f879f4bf2cef",
+    "threshold": 11
+  },
   "O71057": {
     "image_sha256": "70089bfca20b2e1b7f259508a8794235f3d94939d9d544b1614fb21b844a121a",
     "method": "TripoSR",
@@ -230,6 +262,14 @@
     "reference": "museum",
     "source_mesh_sha256": "94023a8948d355503df8654dd8c9bb16085259e523ae2fca5079c32fc3929653",
     "threshold": 25
+  },
+  "O80345": {
+    "image_sha256": "ea732535abd35f67703a098734e8a37f3297eac0316f466bd7026ff0c9d3016f",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph and retain the narrow legs and rails",
+    "reference": "museum",
+    "source_mesh_sha256": "ba0ede30e29163bd59bafcff785d69ae11404b219795be48c7cb709cdb62afea",
+    "threshold": 11
   },
   "OK-07456": {
     "image_sha256": "e7d294cac6aa06c0366a1839a8a0e0651fb6903184e05fb8f12175e2075f6caf",
@@ -253,6 +293,30 @@
     "reason": "Recover the rounded back and continuous arms from the archive photograph",
     "reference": "archive",
     "source_mesh_sha256": "81741e07c6a206694ef251c19158877afa5d5539d4aadb89617648ee7ccfb68b",
+    "threshold": 25
+  },
+  "OK-INV-013K": {
+    "image_sha256": "fa195ad201e39c9dbbd0f47f20a5d3f4b3738931cd6a7f34b22f1f0460102f46",
+    "method": "TripoSR",
+    "reason": "Use a current museum photograph because no matching source image was retained with the old mesh",
+    "reference": "museum",
+    "source_mesh_sha256": "ba268a8e2263a6297e6b92d45a356cc97dddcf83afd5ca7b97badaf3ce530a09",
+    "threshold": 25
+  },
+  "OK-dep-00039A": {
+    "image_sha256": "2b67c8e482430f046f894dc57dbe8a425b4c21d6be04a9cf7969017eafbe40b2",
+    "method": "TripoSR",
+    "reason": "Use a current museum photograph because no matching source image was retained with the old mesh",
+    "reference": "museum",
+    "source_mesh_sha256": "e0e914cccf29a6aef16908265272373efbd18498b1f127c388ef37c8610055c4",
+    "threshold": 25
+  },
+  "OK-dep-00039B": {
+    "image_sha256": "fa485c5f748c2513f2d68885bbdf7142a356774f61daee12406bf3dc660faa34",
+    "method": "TripoSR",
+    "reason": "Create the first model for this archive record from the identified museum photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "4ce6af18833ba42c7b1b76f971ca391a5be38bff1efa564cea6de7823850441f",
     "threshold": 25
   },
   "RM-20062992": {
