@@ -48,9 +48,34 @@ class Catalogue(unittest.TestCase):
                 ("Tuoli", ["pinnatuolit"], "spindle-back chair"),
                 ("Lepotuoli", [], "lounge chair"),
                 ("Revolving chair", [], "swivel chair"),
+                ("Armstoel", [], "armchair"),
+                ("Spisestuestol", [], "dining chair"),
+                ("Tuoli · wieniläistuoli", [], "Viennese chair"),
+                ("Tuoli", ["neuvottelutuoli"], "conference chair"),
+                ("Tuoli", ["lapsen tuoli"], "child's chair"),
+                ("Tuoli", ["kirjoituspöydäntuoli"], "desk chair"),
+                ("Tuoli", ["morsiustuolit"], "bridal chair"),
+                ("Tuoli", ["säleselkäinen tuoli"], "slat-back chair"),
+                ("Perniön kirkon ns. piispantuoli", [], "bishop's chair"),
+                ("Tuoli", ["elokuvateatterin tuoli"], "cinema chair"),
+                ("Chair", ["Children & Childhood", "Office furniture"], "chair"),
                 ("Chair (sgabello type)", [], "sgabello")]:
             row = normalize(dict(fact(), title=title, keywords=keywords))
             self.assertEqual(row["type_en"], expected, title)
+
+    def test_seating_terms_are_supported_and_unique(self):
+        row = normalize(dict(fact(), object_type="Armchair", title="Folding armchair",
+                             keywords=["armchairs", "FOLDING CHAIR"]))
+        self.assertEqual(row["type_terms"], [
+            dict(label_en="folding chair", label_nn="Klappstol", source_field="title",
+                 matched_text="Folding armchair"),
+            dict(label_en="armchair", label_nn="Armstol", source_field="object_type", matched_text="Armchair"),
+        ])
+        self.assertEqual(row["type"], "Klappstol")
+        stool = normalize(dict(fact(), title="Folding stool (pliant)"))
+        self.assertEqual([t["label_en"] for t in stool["type_terms"]], ["stool", "folding stool"])
+        self.assertEqual(normalize(dict(fact(), title="Chair", keywords=["tuolit", "jakkarat"]))["type_terms"], [])
+        self.assertEqual(normalize(dict(fact(), title="Chair", keywords=["backstool"]))["type_en"], "backstool")
 
     def test_explicit_acquisitions_only(self):
         for label in ["Kjøpt 1892", "Gave1892", "Testamentarisk gave, innkommet 1892",

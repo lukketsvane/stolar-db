@@ -85,7 +85,15 @@ COLUMNS = {
     "alternative_titles": array("Other catalogue titles and language variants from the museum."),
     "object_type": string("Source object term or object designation."),
     "type": choice("Normalized seating type in Nynorsk.", TYPES.values()),
-    "type_en": choice("English equivalent of the normalized type.", TYPES),
+    "type_en": choice("English equivalent of the primary type. Defaults to chair without a more specific term.", TYPES),
+    "type_terms": array(
+        "Specific types evidenced by the museum record. First entry determines the primary type. "
+        "Includes secondary types, such as armchair for a folding armchair. Empty for a generic chair.",
+        record(dict(label_en=choice("English seating term.", [name for name in TYPES if name != "chair"]),
+                    label_nn=choice("Nynorsk seating term.", [name for key, name in TYPES.items() if key != "chair"]),
+                    source_field=choice("Field containing the source phrase.",
+                                        ["title", "object_type", "part_types", "alternative_titles", "keywords"]),
+                    matched_text=string("Exact field value supporting this label, including the original case.")))),
     "collections": array("Names or source codes of departmental or collection affiliations."),
     "production_type": string("Source production category, such as prototype or limited edition.", optional=True),
     "part_numbers": array("Additional part numbers supplied by the museum. Keep punctuation and case."),

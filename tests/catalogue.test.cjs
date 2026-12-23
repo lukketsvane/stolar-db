@@ -128,6 +128,22 @@ test('no imputation of seat measurements during filtering', () => {
   assert.deepEqual(ids({sort:'short'}), ['D','B','C','A']);
 });
 
+test('one folding armchair matches both types in either language and is counted once', () => {
+  const both = item('FA', 1900, {type_en:'folding chair', type:'Klappstol',
+    type_terms:[{label_en:'folding chair',label_nn:'Klappstol'},{label_en:'armchair',label_nn:'Armstol'}]});
+  const entries = [both, item('G', 1901)];
+  const find = options => core.filters(entries, {...core.blank(), ...options});
+  for (const type of [['folding chair'], ['armchair'], ['folding chair','armchair']]) {
+    const {rows, counts} = find({type});
+    assert.deepEqual(rows.map(r => r.id), ['FA']);
+    assert.equal(counts.type.get('folding chair'), 1);
+    assert.equal(counts.type.get('armchair'), 1);
+    assert.equal(counts.type.get('chair'), 1);
+  }
+  assert.deepEqual(find({q:'armstol'}).rows.map(r => r.id), ['FA']);
+  assert.deepEqual(find({type:['chair']}).rows.map(r => r.id), ['G']);
+});
+
 test('multiple selections per facet and disjunctive counts', () => {
   const result = query({material:['wood','textile'], type:['chair']});
   assert.deepEqual(result.rows.map(r => r.id), ['C','A']);

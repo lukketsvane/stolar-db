@@ -43,6 +43,19 @@ Feltet `reasons` skil grunnane med teiknet `|`. Ein kode som `same_photo_variant
 
 Ved bygging treng du `STOLAR/pages/`, `STOLAR/api.json` og `STOLAR/STOLAR.csv`. Vi kontrollerer alle tre mot kvarandre og finn riktig side med objekt-ID og museumslenkje. Fleire stolar kan ha heilt lik tittel.
 
+## Finn stolar med fleire nemningar
+
+Ein samanleggbar armstol kan stå under både «Klappstol» og «Armstol». Vel «Vis alle» i typefilteret og søk på norsk, engelsk eller ei nemning i museumsposten. Du får éin post per gjenstand sjølv om du vel begge typane.
+
+Felta `type` og `type_en` viser hovudtypen. I `type_terms` står kvar særskild nemning saman med kjeldefeltet og den opphavlege ordlyden. Vi ser først etter ord i nemninga og tittelen, deretter i delnemningar, andre titlar og emneord. Utan nærare nemning brukar vi «Stol» og ei tom liste. Desse typane kjem frå teksten. Vi brukar ikkje forma på 3D-modellen til å avgjere kva stolen heiter.
+
+```sql
+SELECT c.id, c.title, t.label_nn, t.source_field, t.matched_text
+FROM chairs AS c JOIN type_terms AS t ON t.chair_id = c.id
+WHERE t.label_en = 'armchair' AND c.type_en = 'folding chair'
+ORDER BY c.id
+```
+
 ## Søk etter personar, firma og byggjemåte
 
 Under «Opphavspersonar og firma» i galleriet kan du søkje på ulike namneformer. Vel til dømes Verner Panton for å sjå stolar frå fleire museum. Talet ved kvart namn viser kor mange stolar du får med dei andre filtra du har valt. Trykk på namnet ein gong til for å ta bort filteret.

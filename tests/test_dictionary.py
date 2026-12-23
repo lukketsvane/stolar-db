@@ -16,6 +16,7 @@ def example():
         dict(name="A", role="Designer", authority="123", qualifier=None),
         dict(name="B", role="Manufacturer", authority=None, qualifier=None),
     ]
+    result[0]["type_terms"] = [dict(label_en="stool", label_nn="Krakk", source_field="title", matched_text="Jakkara")]
     result[0]["seat_rail_height_cm"] = 36.5
     result[1]["seat_height_cm"] = 41
     counts = {k: sum(v[k] is not None and v[k] != [] for v in result) for k in COLUMNS}
@@ -26,9 +27,11 @@ class FieldGuide(TestCase):
     def test_coverage_and_nested_types(self):
         rows, stats = example()
         text = dictionary.render(rows, stats)
-        self.assertIn("| FI | 1 | 1 | 0 | 0 |", text)
-        self.assertIn("| VA | 1 | 0 | 0 | 1 |", text)
-        self.assertIn("| Total | 2 | 1 | 0 | 1 |", text)
+        self.assertIn("| Source | Objects | Specific type | Maker | Place | Seat height |", text)
+        self.assertIn("| FI | 1 | 1 | 1 | 0 | 0 |", text)
+        self.assertIn("| VA | 1 | 0 | 0 | 0 | 1 |", text)
+        self.assertIn("| Total | 2 | 1 | 1 | 0 | 1 |", text)
+        self.assertIn("### `type_terms` · 1 entries", text)
         self.assertIn("| `year_from` | integer? | 2 |", text)
         self.assertIn("| `separate_parts_reviewed` | boolean | 2 |", text)
         self.assertIn("| `makers` | list of records | 1 |", text)

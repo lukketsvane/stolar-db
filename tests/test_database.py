@@ -44,6 +44,21 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_secondary_types_are_searchable_and_bound_to_one_object(self):
+        row = sample("CH-3", "R3", "ACC 03")
+        row["title"] = "Folding armchair"
+        from katalog.seating import type_terms
+        row["type_terms"] = type_terms(row)
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        terms = self.db.execute("""SELECT label_en, source_field FROM type_terms
+                                   WHERE chair_id = 'CH-3' ORDER BY position""").fetchall()
+        self.assertEqual(terms, [("folding chair", "title"), ("armchair", "title")])
+        self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Armstol'").fetchall(),
+                         [("CH-3",)])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE type_terms SET label_en='armchair' WHERE chair_id='CH-3'")
+
     def test_marks_round_trip_in_source_order_and_are_searchable(self):
         from katalog.marks import entry
         row = sample("CH-3", "R3", "ACC 03")

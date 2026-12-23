@@ -22,6 +22,23 @@ class Snapshot(unittest.TestCase):
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
 
+    def test_all_seating_labels_have_explicit_evidence(self):
+        from katalog.seating import TYPES
+        for row in self.chairs.values():
+            terms = row["type_terms"]
+            labels = [item["label_en"] for item in terms]
+            self.assertEqual(len(labels), len(set(labels)))
+            self.assertEqual(row["type_en"], labels[0] if labels else "chair")
+            for term in terms:
+                field = row[term["source_field"]]
+                self.assertIn(term["matched_text"], [field] if isinstance(field, str) else field)
+                self.assertEqual(term["label_nn"], TYPES[term["label_en"]])
+        self.assertEqual(self.chairs["NMK.2018.0423"]["type_en"], "stacking chair")
+        self.assertEqual(self.chairs["O1273522"]["type_en"], "dining chair")
+        self.assertEqual(self.chairs["O144157"]["type_en"], "lounge chair")
+        self.assertEqual(self.chairs["O1156226"]["type_en"], "child's chair")
+        self.assertEqual(self.chairs["RM-200143800"]["type_en"], "armchair")
+
     def test_all_concordance_links_match_the_recorded_credits(self):
         from katalog import concordance, kanto, makers
 

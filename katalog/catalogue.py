@@ -4,78 +4,13 @@ import re
 from urllib.parse import urlsplit
 
 from .common import BRIEF_DATE, MUSEUMS, clean, join, safe_id, unique
-
-TYPES = {
-    "armchair": "Armstol", "stool": "Krakk", "child's chair": "Barnestol",
-    "rocking chair": "Gyngestol", "folding chair": "Klappstol", "desk chair": "Kontorstol",
-    "stacking chair": "Stablestol", "dining chair": "Spisestol", "lounge chair": "Lenestol",
-    "side chair": "Sidestol", "swivel chair": "Svingstol", "chair": "Stol",
-    "kneeling chair": "Knelestol", "corner chair": "Hjørnestol", "wing chair": "Øyrelappstol",
-    "spindle-back chair": "Pinnestol", "Windsor chair": "Windsorstol", "sgabello": "Sgabello",
-    "throne": "Trone", "hall chair": "Hallstol", "reading chair": "Lesestol",
-    "reclining chair": "Kvilestol", "school chair": "Skulestol", "church chair": "Kyrkjestol",
-    "sewing chair": "Systol", "slipper chair": "Låg, polstra stol",
-    "library chair": "Bibliotekstol", "cantilever chair": "Frisvingar",
-}
-TYPE_PATTERNS = [
-    ("child's chair", r"\bchild(?:ren)?\b|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
-    ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel|fauteuil de trône"),
-    ("sgabello", r"\bsgabell[oi]\b"),
-    ("stool", r"stool|tabouret|taboeret|taburetti|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
-    ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
-    ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli|kla(?:ffi|hvi)tuoli|\bpliante?\b"),
-    ("stacking chair", r"stacking|stablestol|pinottava"),
-    ("swivel chair", r"swivel|revolving chair|svingstol|draaistoel|kääntötuoli"),
-    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|työtuoli|toimistotuoli|"
-                   r"fauteuil de bureau"),
-    ("reclining chair", r"reclining (?:arm)?chair|recliner\b"),
-    ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel|hvilestol|lepotuoli"),
-    ("school chair", r"school chair|skolestol|skulestol|koulutuoli|pulpettituoli"),
-    ("church chair", r"church chair|kyrkjestol|kerkstoel|kirkontuoli"),
-    ("library chair", r"library chair|bibliotekstol|kirjastotuoli"),
-    ("cantilever chair", r"cantilever(?:ed)? (?:arm)?chair|frisvingar|frisvinger"),
-    ("reading chair", r"reading chair|lesestol|lukutuoli"),
-    ("sewing chair", r"sewing chair|systol|ompelutuoli"),
-    ("slipper chair", r"slipper chair"),
-    ("hall chair", r"\bhall chair|hallstol"),
-    ("Windsor chair", r"windsor(?:[- ](?:arm)?chair|stol|stoel|tuoli)"),
-    ("spindle-back chair", r"spindle[- ]back (?:arm)?chair|pinnestol|pinnatuoli"),
-    ("kneeling chair", r"kneeling chair|knestol|knelestol|polvituoli"),
-    ("corner chair", r"corner chair|hjørnestol|hoekstoel|kulmatuoli"),
-    ("wing chair", r"\bwing(?:back)? chair|chair, wing|ørelappstol|korvatuoli"),
-    ("dining chair", r"dining (?:arm)?chair|eetkamerstoel|spisest|ruokasalin tuoli|ruokapöydän tuoli"),
-    ("armchair", r"arm ?chair|chair, arm|armst[oø]|fauteuil|berg[eè]re|karmstol|armlehnstuhl|nojatuoli|käsinojallinen|elbow chair"),
-    ("side chair", r"side ?chair|chair, side|sidestol"),
-]
-LABELS = [(group, re.compile(pattern, re.I)) for group, pattern in TYPE_PATTERNS]
-SUBJECTS = [(group, re.compile(f"(?:{pattern})(?:s|t)?", re.I)) for group, pattern in TYPE_PATTERNS]
+from .seating import TYPES, primary_type, type_terms
 
 
 def seating_type(row):
-    """Use the object label first. Only narrow source terms can refine a generic chair."""
-    label = row["object_type"] + " · " + row["title"]
-    for group, pattern in LABELS:
-        if pattern.search(label):
-            return group
-    # Furniture classifications such as "tuolit ja jakkarat" (chairs and
-    # stools) describe a broader class. Match a whole term in the fallback.
-    terms = {term.casefold() for term in row["keywords"] + row["alternative_titles"] + row["part_types"]}
-    if row["museum"] == "VA":
-        # Specific terms from the opening designation or the part list, never
-        # a broad department name such as Children & Childhood.
-        explicit = " · ".join(term for term in sorted(terms)
-                              if re.fullmatch(r"[\w '’-]{0,32}chairs?(?: for (?:a )?(?:young )?child(?:ren)?)?", term))
-        if any("sgabello" in term for term in terms):
-            return "sgabello"
-        for group, pattern in LABELS:
-            if pattern.search(explicit):
-                return group
-    for group, pattern in SUBJECTS:
-        if group == "stool" and "tuolit" in terms:
-            continue
-        if group.casefold() in terms or any(map(pattern.fullmatch, terms)):
-            return group
-    return "chair"
+    """The first explicit term or the generic catalogue class."""
+    return primary_type(type_terms(row))
+
 
 # Conservative, multilingual search facets. Exact museum vocabulary stays separate.
 MATERIALS = {
@@ -255,7 +190,8 @@ def normalize(fact):
         row[key] = row.get(key) or []
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)
-    kind = seating_type(row)
+    row["type_terms"] = type_terms(row)
+    kind = primary_type(row["type_terms"])
     row.update(type_en=kind, type=TYPES[kind])
     materials = unique(m for m in row["materials"] if not UNKNOWN.fullmatch(m))
     medium = row.get("medium")

@@ -30,6 +30,7 @@ RELATIONS = {
     "marks": ("marks", ("source_field", "source_position", "text", "kind", "location", "method", "language", "note")),
     "identifiers": ("other_numbers", ("number", "kind")),
     "term_links": ("term_links", ("label", "language", "kind", "authority", "aat_id", "wikidata_id")),
+    "type_terms": ("type_terms", ("label_en", "label_nn", "source_field", "matched_text")),
     "search_terms": ("search_terms", ("label_en", "label_nn", "kind", "source_field", "matched_text")),
 }
 TERMS = {
@@ -139,6 +140,8 @@ def create(db):
     db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")
     db.execute("CREATE INDEX shared_images ON other_images(sha256)")
     db.execute("CREATE INDEX exhibition_ids ON history_events(source, source_id) WHERE source_id IS NOT NULL")
+    db.execute("CREATE INDEX type_terms_label_nn ON type_terms(label_nn COLLATE NOCASE)")
+    db.execute("CREATE UNIQUE INDEX type_terms_object ON type_terms(label_en, chair_id)")
     db.execute("CREATE INDEX search_terms_label_nn ON search_terms(label_nn COLLATE NOCASE)")
     db.execute("CREATE UNIQUE INDEX search_terms_object ON search_terms(kind, label_en, chair_id)")
     for table in TERMS:
@@ -197,7 +200,8 @@ def create(db):
 def search_values(row):
     return (
         row["id"], join([row["title"], row["object_type"], row["type"], row["type_en"],
-                         *row["alternative_titles"]], " "),
+                         *row["alternative_titles"], *(item[f] for item in row["type_terms"]
+                                                       for f in ("label_nn", "label_en"))], " "),
         join([*(m[k] for m in row["makers"] for k in ("name", "role", "qualifier", "authority")),
               *(m["display_name"] for m in row["maker_matches"]),
               *(p[k] for p in row["maker_profiles"]

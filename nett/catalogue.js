@@ -389,7 +389,8 @@
       if (Core.MULTIPLE.includes(key)) {
         const limit = key === 'type' ? 6 : 5;
         const terms = facets.values[key];
-        const list = Core.INDEXED.includes(key) && terms.length > 12 ? searchableOptions(key, group, options) : options;
+        const searchable = (key === 'type' || Core.INDEXED.includes(key)) && terms.length > 12;
+        const list = searchable ? searchableOptions(key, group, options) : options;
         terms.forEach((v,i) => {
           const option = control(key, v, term(key, v), true);
           if (i >= limit) option.classList.add('extra');
@@ -1057,9 +1058,10 @@
       techniques:t('Teknikkar','Techniques'), styles:t('Stilar','Styles'), places:t('Stader','Places'),
       object_type:t('Gjenstandstype','Object type'), title:t('Tittel','Title'),
       alternative_titles:t('Andre titlar','Alternative titles'), part_types:t('Delar','Parts'),
+      keywords:t('Emne','Subjects'),
     };
-    for (const item of row.search_terms) {
-      const key = item.kind, value = item.label_en;
+    for (const item of [...(row.type_terms || []), ...(row.search_terms || [])]) {
+      const key = item.kind || 'type', value = item.label_en;
       const n = count(facets.totals[key].get(value));
       const name = term(key, value);
       const title = t('Vis stolar med søkjeordet ', 'Show chairs indexed under ') + name;
@@ -1332,7 +1334,8 @@
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
     title.id = 'panel-heading';
-    infoSide.append(div('eyebrow', type(row) + ' / ' + readDate(row)),
+    const types = row.type_terms?.length ? row.type_terms.map(s => term('type', s.label_en)).join(' · ') : type(row);
+    infoSide.append(div('eyebrow', types + ' / ' + readDate(row)),
       title, byline(row), link(t('Sjå posten hos ', 'View record at ') + museum(row), row.museum_url, 'source-link'));
     const actions = div('inline-actions');
     const copy = iconButton('share', location.protocol === 'file:' ? t('Kopier ID','Copy ID') :
@@ -1387,7 +1390,7 @@
     if (row.other_images?.length) infoSide.append(otherPhotos(row));
     if (row.catalogue_groups?.length) infoSide.append(catalogueGroups(row));
     if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
-    if (row.search_terms?.length) infoSide.append(indexDetails(row));
+    if (row.type_terms?.length || row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length || row.maker_matches?.length) infoSide.append(makerDetails(row));
     if (row.marks?.length) infoSide.append(marksDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
@@ -1814,6 +1817,13 @@
     facets.makers = Core.makerChoices(rows, makerIndex);
     facets.translations = new Map();
     const spellings = new Map();
+    for (const [key, value] of facets.typeNames) spellings.set('type/' + key, new Set([key, value]));
+    for (const row of rows) for (const s of row.type_terms || []) {
+      const key = 'type/' + s.label_en;
+      facets.typeNames.set(s.label_en, s.label_nn);
+      if (!spellings.has(key)) spellings.set(key, new Set([s.label_en, s.label_nn]));
+      spellings.get(key).add(s.matched_text);
+    }
     for (const row of rows) for (const s of row.search_terms || []) {
       const key = s.kind + '/' + s.label_en;
       facets.translations.set(key, s.label_nn);

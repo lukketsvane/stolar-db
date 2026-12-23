@@ -11,6 +11,7 @@ from .contact import seat_plan, weight_label
 from .index_terms import search_terms
 from .inputs import read_json
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews, frame_repairs
+from .seating import primary_type, type_terms
 from .schema import COLUMNS, SEARCH_KINDS, SEATS, VERSION, json_schema
 
 
@@ -34,7 +35,9 @@ def check_row(row, *, parts=None, corrections=None):
         raise ValueError(f"{key}: {list(error.absolute_path)} {error.message[:200]}")
     for issue in reasons(row):
         raise ValueError(f"{key}: {issue}")
-    expect(row["type"] == TYPES[row["type_en"]], "Inconsistent type labels")
+    expect(row["type_terms"] == type_terms(row), "Incorrect seating type evidence")
+    expect(row["type_en"] == primary_type(row["type_terms"]) and row["type"] == TYPES[row["type_en"]],
+           "Inconsistent type labels")
     expect((row["maker_status"] == "named") == bool(row["makers"]), "Conflicting maker status")
     expect(row["maker_matches"] == concordance.for_chair(row), "Incorrect maker match")
     linked = [p["authority"] for p in row["maker_profiles"]]
@@ -190,6 +193,8 @@ def summary(rows):
         "version": VERSION, "entries": len(rows), "fields": len(COLUMNS),
         "institutions": distribution("institution"), "sources": distribution("museum"),
         "seating_types": distribution("type_en"), "method": distribution("model_method"),
+        "type_terms": histogram(t["label_en"] for row in rows for t in row["type_terms"]),
+        "multiple_types": sum(len(row["type_terms"]) > 1 for row in rows),
         "material_groups": histogram(m for r in rows for m in r["material_groups"]),
         "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),

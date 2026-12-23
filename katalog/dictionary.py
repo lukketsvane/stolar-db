@@ -21,6 +21,7 @@ SECTIONS = {
     "met_history_dating": "Historical comparison",
 }
 FACETS = {
+    "type_terms": "Specific type",
     "makers": "Maker",
     "places": "Place",
     "seat_height_cm": "Seat height",
