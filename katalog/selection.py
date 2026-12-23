@@ -11,7 +11,8 @@ from .contact import seat_plan
 from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
-from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, threshold, validate_review
+from .provenance import (ARCHIVE_METHOD, NEW_METHOD, archived_mesh, component_note, component_reviews,
+                         reviews, threshold, validate_review)
 from .schema import COLUMNS
 
 
@@ -88,6 +89,7 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
         "model_path": f"models/{museum}/{key}.glb", "model_sha256": checked["sha256"],
         "model_bytes": checked["bytes"], "source_mesh_sha256": metric["source_mesh_sha256"],
         "source_mesh_url": metric["source_mesh_url"], "separate_parts_reviewed": bool(parts),
+        "component_note": component_note(parts, checked["components"], checked["sha256"]),
         "preview_path": f"preview/{museum}/{key}.webp",
         "scale_ratio": metric["scale_ratio"],
         **{k: checked[k] for k in ("shape_sha256", "vertices", "triangles", "vertex_colors",
@@ -153,7 +155,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     v1 = originals()
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
-    components = read_json(directory / "component_review.json")
+    components = component_reviews(directory)
     corrections = read_json(directory / "geometry_review.json")
     reconstructions = reviews(directory)
     reviewed = set(model_reviews) | set(components) | set(corrections) | {k for group in image_reviews for k in group}
@@ -174,8 +176,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             pending[key] = "missing_model"
             continue
         metric = read_json(path)
-        parts = components.get(key) == "separate_parts"
-        issues = list(model_issues(metric, parts))
+        parts = components.get(key)
+        assembly = bool(parts and parts["kind"] == "assembly")
+        issues = list(model_issues(metric, assembly))
         if issues:
             rejected[key] = issues
             continue
@@ -193,9 +196,12 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             continue
         # A repair may split coincident edges into independent shells. Apply
         # the same limits to the delivered geometry as to the input mesh.
-        issues = list(model_issues({**metric, **checks}, parts))
+        issues = list(model_issues({**metric, **checks}, assembly))
         if issues:
             rejected[key] = issues
+            continue
+        if checks["components"] > 1 and not parts:
+            pending[key] = "component_review"
             continue
         if row["museum_model_url"]:
             museum_path = cache / "museum-glb" / (key + ".glb")

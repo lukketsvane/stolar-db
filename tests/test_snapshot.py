@@ -9,7 +9,7 @@ import unittest
 from katalog.catalogue import normalize, reasons
 from katalog.common import FACTS, ROOT, by_id, clean, read_rows
 from katalog.inputs import archive_references, legacy_sources, read_json, restore, select_snapshot
-from katalog.provenance import archived_mesh, reviews, validate_review
+from katalog.provenance import archived_mesh, component_note, component_reviews, reviews, validate_review
 from katalog.selection import history_fields, model_issues, photo_groups, remove_repeats
 from katalog.schema import SEATS, json_schema
 
@@ -236,6 +236,28 @@ class Snapshot(unittest.TestCase):
 
 
 class Review(unittest.TestCase):
+    def test_parts_review_binds_to_the_delivered_mesh(self):
+        reviews = component_reviews()
+        self.assertEqual(reviews["O144065"]["kind"], "assembly")
+        self.assertEqual(reviews["O59273"]["kind"], "detail")
+        self.assertIsNone(component_note(None, 1, "a" * 64))
+        with self.assertRaisesRegex(ValueError, "need review"):
+            component_note(None, 2, "a" * 64)
+        part = reviews["O144065"]
+        self.assertEqual(component_note(part, 2, part["model_sha256"]), part["note"])
+        for components, sha in ((1, part["model_sha256"]), (2, "0" * 64)):
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                component_note(part, components, sha)
+
+    def test_malformed_component_decisions(self):
+        review = dict(kind="detail", note="A separate length of wire", model_sha256="b" * 64)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "component_review.json"
+            for change in (dict(kind="other"), dict(note=" "), dict(model_sha256=""), dict(extra=True)):
+                path.write_text(json.dumps({"sample": {**review, **change}}))
+                with self.assertRaisesRegex(ValueError, "Invalid component review"):
+                    component_reviews(path.parent)
+
     def test_shape_and_fragment_limits(self):
         m = dict(scale_ratio=1.01, largest_component_fraction=.88, solid_fraction=.12, triangles=18000,
                  open_edges=0, nonmanifold_edges=0)

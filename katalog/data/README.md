@@ -16,7 +16,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
 | `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
 | `geometry_review.json` | Endringar i orientering og detaljnivå, eller fjerning av lause restar. Kvar endring har ei grunngjeving. |
-| `component_review.json` | Modellar der vi har samanlikna skilde delar med museumsfotoet og godkjent dei. |
+| `component_review.json` | Merknader om skilde delar som vi har samanlikna med museumsfotoet. Kontrollsummen bind kvar vurdering til éi utgåve av modellen. |
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.

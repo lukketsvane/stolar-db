@@ -257,6 +257,8 @@ COLUMNS.update({
     "largest_component_fraction": numeric("Fraction of delivered mesh surface area in its largest component.",
                                           maximum=1),
     "separate_parts_reviewed": flag("Distinct components were individually accepted during review."),
+    "component_note": string("Description of separate parts in the full GLB and any visible gaps. "
+                             "Absent for models with one connected surface.", optional=True),
     "scale_ratio": numeric("Largest divided by smallest per-axis fit factor, before export.",
                            minimum=1, maximum=1.75),
     "surface_area_m2": numeric("Surface area of the reconstruction in square metres. Model-derived."),

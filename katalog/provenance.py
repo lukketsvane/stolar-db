@@ -19,6 +19,30 @@ def reviews(directory=FACTS):
     return read_json(directory / "reconstruction_review.json")
 
 
+def component_reviews(directory=FACTS):
+    """A parts review applies to one exact exported mesh, independent of the source."""
+    decisions = read_json(directory / "component_review.json")
+    for key, item in decisions.items():
+        if (not isinstance(item, dict) or set(item) != {"kind", "model_sha256", "note"}
+                or item["kind"] not in ("assembly", "detail")
+                or not isinstance(item["model_sha256"], str)
+                or not re.fullmatch("[0-9a-f]{64}", item["model_sha256"])
+                or not isinstance(item["note"], str) or not clean(item["note"])):
+            raise ValueError("Invalid component review for " + key)
+    return decisions
+
+
+def component_note(review, components, model_sha256):
+    """A reviewed multipart model can change even when the object ID stays the same."""
+    if not review:
+        if components != 1:
+            raise ValueError("Separate components need review")
+        return None
+    if components <= 1 or review["model_sha256"] != model_sha256:
+        raise ValueError("Stale component review")
+    return review["note"]
+
+
 def archived_mesh(row, review):
     return row["museum"] in ("VA", "NM") and review is None
 

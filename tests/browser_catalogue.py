@@ -141,6 +141,17 @@ def execute(browser, url, screenshots, available, mobile=False):
         expect(cards.first).to_be_visible()
         element("#home").click()
         expect(element("#chips button")).to_have_count(0)
+        if mobile:
+            element("#open-filter").click()
+        element("[data-group=more] summary").click()
+        element("input[name=connected]").check()
+        if mobile:
+            element("#apply-filter").click()
+        expect(page).to_have_url(re.compile(r"\bconnected=1\b"))
+        expect(element("#chips")).to_contain_text("Single connected mesh")
+        expect(cards.first).to_be_visible()
+        element("#home").click()
+        expect(element("#chips button")).to_have_count(0)
         if "NMK.2018.0423" in available:
             if mobile:
                 element("#open-filter").click()
@@ -273,6 +284,13 @@ def execute(browser, url, screenshots, available, mobile=False):
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
             print(name, "linked objects passed", flush=True)
+        if "O144065" in available:
+            page.goto(url + "#lang=en&id=O144065")
+            three()
+            element("summary").filter(has_text="Model and files").click()
+            expect(panel).to_contain_text("There is a gap between the seat and frame")
+            fit()
+            print(name, "multipart model notes passed", flush=True)
         if {"O144553", "O120564", "O120670"} <= available:
             page.goto(url + "#lang=en&id=O144553")
             three()

@@ -1,12 +1,157 @@
 {
-  "O115893": "separate_parts",
-  "O1191356": "separate_parts",
-  "O121005": "separate_parts",
-  "O1273522": "separate_parts",
-  "O144056": "separate_parts",
-  "O144065": "separate_parts",
-  "O144157": "separate_parts",
-  "O371732": "separate_parts",
-  "O59261": "separate_parts",
-  "O8939": "separate_parts"
+  "MET-1568": {
+    "kind": "detail",
+    "model_sha256": "72e35a57415af580863a2ec5ab5b03297909699be659744afd306daffe0d8d62",
+    "note": "A tiny surface at the top of the back touches the larger mesh but has separate vertices."
+  },
+  "NMK.2006.0076": {
+    "kind": "detail",
+    "model_sha256": "e7e1aee470011d1c8d852568156131a597acd07fed007291564533003ffa2c34",
+    "note": "A few wire segments in the seat and back are separate. The wire spacing and joints are approximate."
+  },
+  "O115748": {
+    "kind": "detail",
+    "model_sha256": "4da18714ef554b33a0542d2da63d1048eab8a45442bbaf7379bde0f87eacd5af",
+    "note": "The model includes two separate lengths of the open lattice under the seat."
+  },
+  "O115893": {
+    "kind": "detail",
+    "model_sha256": "e8e65dbc5f77c922f4435d4ababe72f0c186684e19f120ad88931dd8b5e6b0ea",
+    "note": "Parts of the geometric fretwork in the centre of the back are separate. The photographed seat frame is open."
+  },
+  "O1176652": {
+    "kind": "detail",
+    "model_sha256": "274046070ceefb26723ffadd40a811a03af78f2647a6981977244b6338bb3e27",
+    "note": "The seat includes a separate segment of the bent wire near its front edge."
+  },
+  "O118472": {
+    "kind": "detail",
+    "model_sha256": "f827802b8e5cbb74304208d88fb6c1315bc1ca8c9602a3df6211d79a0597a29e",
+    "note": "Two small turned ornaments under the seat are separate from the frame."
+  },
+  "O1191356": {
+    "kind": "assembly",
+    "model_sha256": "5ca26fc8e992eb419856d546dbcdb7f84f80e77493fd134f917f78fef5366407",
+    "note": "The central base and some fringe details are separate from the upholstered body. The swivel joint is unresolved."
+  },
+  "O121005": {
+    "kind": "assembly",
+    "model_sha256": "ab16f2849025f078d9259fe37a1912ce53083003e8dd2427d624ea6c98eae784",
+    "note": "The curved back and its support form a separate piece. There is a small gap where it meets the seat."
+  },
+  "O121019": {
+    "kind": "detail",
+    "model_sha256": "57370d1f538135908b3e72a20dd51a33f41b4d113efb0f9aabe6f5a3d554ad7e",
+    "note": "Two short wire sections in the curved basket are separate. The model only approximates the weave."
+  },
+  "O1273522": {
+    "kind": "assembly",
+    "model_sha256": "212ee45630eb85874d4fdea8b104e83d8e72cbb5b4cdfcadac4e7a1952b3fdde",
+    "note": "The two front legs form one separate frame with a gap below the seat. The model omits mounting details."
+  },
+  "O129269": {
+    "kind": "detail",
+    "model_sha256": "5822e47d5ee872721b971eed64d05c316d361361b16e3fc1bdd63a100dbec5c2",
+    "note": "Two sections of the horizontal bands across the back are separate."
+  },
+  "O144056": {
+    "kind": "detail",
+    "model_sha256": "fff5eb892acfdfd090c86abae14f88282ca8e5f42ed5b4b4f70d2406f6874f2b",
+    "note": "Two short rods beneath the seat are separate. The model does not resolve the adjustment mechanism."
+  },
+  "O144065": {
+    "kind": "assembly",
+    "model_sha256": "0e0f9eeb0e93770342124981ed1e3985b70cc1831cad474abe3dd163646f1a57",
+    "note": "The back, central support and front legs form a separate assembly. There is a gap between the seat and frame."
+  },
+  "O144157": {
+    "kind": "assembly",
+    "model_sha256": "2497abea649ed703f267457f9e1c38cec9566165c705e0d5c51770cb0bd67894",
+    "note": "The curved front leg frame is separate from the seat. The model omits the mounting details."
+  },
+  "O1554551": {
+    "kind": "detail",
+    "model_sha256": "badbbba60e631c0e518d76530e752f6b4e29eaf64f093159de9bf597d4af435d",
+    "note": "The textured covering contains small separate tufts of material."
+  },
+  "O184495": {
+    "kind": "detail",
+    "model_sha256": "962c3aea0c480036507bb51c9bc1e028d2d98c8f41899f5cb17ce6abdc2abc09",
+    "note": "A short section of the woven back is separate from the surrounding strands."
+  },
+  "O371732": {
+    "kind": "assembly",
+    "model_sha256": "ebbcf94169ef2ce830c92189141c9939259d11b80cd39d16c3bb87fbefe0c523",
+    "note": "The continuous bent base is separate from the perforated seat and back. The fasteners are unresolved."
+  },
+  "O372322": {
+    "kind": "detail",
+    "model_sha256": "c10024dc0045c7115a882e7a235e862efe835c08e36b9d27581aa631a56f8711",
+    "note": "A short section of the open seat weave is separate."
+  },
+  "O58638": {
+    "kind": "detail",
+    "model_sha256": "78141cd162b2568a448b10099fa2ed84c649cb5e2213c74221bfb5f578b6077a",
+    "note": "The thin vertical strings inside the lyre-shaped back are separate from its frame."
+  },
+  "O59261": {
+    "kind": "assembly",
+    "model_sha256": "c4d48f6e97855413dbe5751b0e999e430971a8bce99990229798d23827ccfb29",
+    "note": "Each arched leg pair is separate from the seat. The model leaves small gaps at the mounting points."
+  },
+  "O59273": {
+    "kind": "detail",
+    "model_sha256": "9e2a226fffd11b3218b04619a8a60f313a80fc0edf0527edd4c1b6085d8a1178",
+    "note": "Individual lengths of the hanging fringe are separate from the crossed frame and cushion."
+  },
+  "O63805": {
+    "kind": "detail",
+    "model_sha256": "c6d6c2a6ca7edb21a729fe4decf7c07b4b3de320316be1e14a24cf7c06beae1c",
+    "note": "Parts of the fine projecting detail above the cushion are separate."
+  },
+  "O77299": {
+    "kind": "detail",
+    "model_sha256": "884286be3033c18d5df40c46f2618705e9b871bc1badd481519b766334019706",
+    "note": "The chair is made from overlapping lengths of wood. Some of the rods are separate pieces in the model."
+  },
+  "O77701": {
+    "kind": "detail",
+    "model_sha256": "27c354affd126337f67f1937203e95da4ba7154e17a1709d6c658ddfde49d2e9",
+    "note": "The open weave within the seat contains small separate strands."
+  },
+  "O78983": {
+    "kind": "detail",
+    "model_sha256": "8c79754f50dd56247f9de4b2c754eac0c1dc3ff6593f38ff5b05005286919fda",
+    "note": "Several turned ornaments and spindle details are separate from the frame."
+  },
+  "O8939": {
+    "kind": "detail",
+    "model_sha256": "d6b5ccf27ce8d06c51de903af3d8eaaabcafbbe14081c72986b1f26e9d9e1336",
+    "note": "The pierced geometric panels in the centre of the back are separate from its uprights."
+  },
+  "O94091": {
+    "kind": "detail",
+    "model_sha256": "21dcad3d0cd001114cfca6b4ab4d4eb1a7ce915449b15acbda2e3acd024185d3",
+    "note": "The fringe below the cushion contains numerous separate strands."
+  },
+  "OK-07254": {
+    "kind": "detail",
+    "model_sha256": "7f859b4a0742c11d35f422a75787b42a502354e115ec5a61ad03e195b673ca69",
+    "note": "A small central ornament in the carved back is separate from the surrounding openwork."
+  },
+  "OK-11528A": {
+    "kind": "detail",
+    "model_sha256": "acf14220c512e02deb10be8561691503476ecac086e10146bad07124e17a2ecf",
+    "note": "A small carved detail near the centre of the low stretcher is separate."
+  },
+  "OK-1995-0114": {
+    "kind": "detail",
+    "model_sha256": "bf83b90588437aad221bab244bbccd4d4c72e3d67996aa0e14a5b1062f9c6b59",
+    "note": "The woven back includes a short separate strip near the upper edge."
+  },
+  "RM-20042001": {
+    "kind": "detail",
+    "model_sha256": "7c6643a6e6538f18733d9d15fe0c6e233ccecaea2ce172b3681fbc827883edf7",
+    "note": "A turned section of the rear leg touches the surrounding mesh but has separate vertices."
+  }
 }

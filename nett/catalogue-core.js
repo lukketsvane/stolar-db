@@ -5,7 +5,7 @@
   const LIMIT = 48;
   const INDEXED = ['wood', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
-  const FLAGS = ['seat', 'named', 'colours', 'official', 'saved'];
+  const FLAGS = ['seat', 'named', 'colours', 'connected', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -139,7 +139,7 @@
           (row.search_terms || []).filter(p => p.kind === kind).map(p => p.label_en)])),
         source: [row.museum], rights: [rights(row)]},
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
-        colours: row.vertex_colors, official: !!row.museum_model_url},
+        colours: row.vertex_colors, connected: row.components === 1, official: !!row.museum_model_url},
     };
   }
 

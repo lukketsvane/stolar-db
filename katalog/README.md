@@ -43,6 +43,12 @@ Feltet `reasons` skil grunnane med teiknet `|`. Ein kode som `same_photo_variant
 
 Ved bygging treng du `STOLAR/pages/`, `STOLAR/api.json` og `STOLAR/STOLAR.csv`. Vi kontrollerer alle tre mot kvarandre og finn riktig side med objekt-ID og museumslenkje. Fleire stolar kan ha heilt lik tittel.
 
+## Vel modellar etter korleis dei heng saman
+
+I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane». I SQLite, Parquet eller CSV brukar du `components = 1`. Talet gjeld den fullstendige GLB-fila før komprimering for nettvising.
+
+For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar for seg. Det kan vere ein stolrygg, eit understell, ein utskoren detalj eller einskilde trådar i ein fletta setevev. Ein del kan røre ved ein annan utan at dei deler punkt i modellen. Talet på delar i modellen seier difor lite om korleis stolen er bygd. Ein samanhengande modell kan òg ha feil i skøytar og ornament.
+
 ## Bygg modellane
 
 Dette er ei stor køyring. Du treng tilgang til kjeldene, plass til fleire titals GB, ein C++17-kompilator, Git og Node.js med npm. `katalog.fetch` kontrollerer SHA-256 for kvar fil. Eit bilete kan vere endra eller fjerna sidan vi henta det. Ved avvik må du undersøkje kjelda før du tek i bruk eit nytt foto. Vil du ha nøyaktig den publiserte geometrien, kan du hente modellarkiva direkte.

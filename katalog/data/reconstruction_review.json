@@ -239,6 +239,38 @@
     "source_mesh_sha256": "d7510344556c428d2fb20772660181eaed66c6f49f097b39d027c11a0d4c1b22",
     "threshold": 3
   },
+  "MET-1896": {
+    "image_sha256": "d4632a54f847f61f3c236692e15857bc448bd8252374cbc0104f18b065929bcc",
+    "method": "TripoSR",
+    "reason": "Connect the curved splat and stretcher to the side frames",
+    "reference": "museum",
+    "source_mesh_sha256": "0a347634e90a3adc81654e34ffd2ceba631167cf37bdd00b4f7298f2c6236a22",
+    "threshold": 5
+  },
+  "MET-1899": {
+    "image_sha256": "4bd6089743db10c83cdc8c369d6e8aad7db8be5f98535544334438648d43f4fd",
+    "method": "TripoSR",
+    "reason": "Connect the arched back rails to the uprights and span the lower stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "12222d11335a457506b5ec013647d8ef75f6fad226eb442ff48fb992654c91ef",
+    "threshold": 3
+  },
+  "MET-191516": {
+    "image_sha256": "ad0c76b50c460ce2d6349393c6180cf507c503bbffde173af00b5628a09e9785",
+    "method": "TripoSR",
+    "reason": "Reconnect the side rails of the lower rectangular frame to the legs",
+    "reference": "museum",
+    "source_mesh_sha256": "5d4ccd77f09ad9007ad9298493ab6be54c23f6548c45de54863a2b8761258ab1",
+    "threshold": 7
+  },
+  "MET-192765": {
+    "image_sha256": "10c623ab3c339b5be594a0c00b54a1a6b68b4b4c313adb91369ecdc09808654d",
+    "method": "TripoSR",
+    "reason": "Restore the fine transverse support between the folding side frames",
+    "reference": "museum",
+    "source_mesh_sha256": "bf9a071b12a00991507db17beb3d53c1b0e9dea940f346c1f529089c4d6f2e6f",
+    "threshold": 5
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",

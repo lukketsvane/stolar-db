@@ -208,5 +208,7 @@ The TripoSR count includes {stats["rebuilt_archive_models"]:,} records from the 
 
 The full files were checked for valid bounds and normals, closed oriented edges, positive enclosed volume, zero-area faces, duplicate geometry, valid previews and agreement with the record. Each passed Khronos glTF validation without errors or warnings. This does not verify historical accuracy, manufacturability, strength, hidden joints or fine ornament.
 
+{n - filled["component_note"]:,} full models have a single connected mesh. The other {filled["component_note"]:,} have separate pieces such as a wire base, a backrest, a carved insert or individual strands of fringe. Read `component_note` for the reviewed details and any gaps. For a single connected surface, filter on `components = 1`. This count describes the digital mesh. It does not count the physical parts of the chair.
+
 See [TERMS.md](TERMS.md) for attribution, limitations and individual source terms. Retain the object link, image credit, rights reference and the notice of AI reconstruction. The distribution does not contain the source photos.
 """

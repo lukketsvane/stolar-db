@@ -58,6 +58,7 @@
     width: ['Breidd', 'Width'], depth: ['Djupn', 'Depth'], seatHeight: ['Setehøgd', 'Seat height'],
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
+    connected: ['Éi samanhengande overflate', 'Single connected mesh'],
     more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
     collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
     name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
@@ -341,7 +342,9 @@
       } else if (key === 'dimensions') {
         for (const k of Core.RANGES.slice(1)) options.append(span('range-title', label(k)), rangeFields(k));
       } else {
-        for (const k of ['seat', 'named', 'colours', 'official']) options.append(control(k, 'yes', label(k)));
+        for (const k of Core.FLAGS) {
+          if (k !== 'saved') options.append(control(k, 'yes', label(k)));
+        }
       }
       $('groups').append(group);
     }
@@ -1057,6 +1060,8 @@
       [t('Terskel for overflate', 'Surface threshold'), row.reconstruction_threshold],
       [t('Ny rekonstruksjon', 'Replacement model'), row.reconstruction_note],
       [t('Tilpassing av modellen', 'Mesh adjustment'), row.geometry_note],
+      [t('Skilde delar i heile fila','Connected components in full file'), count(row.components)],
+      [t('Meir om delane','Separate parts'), row.component_note],
       [t('Trekantar','Triangles'), count(row.triangles)], [t('Punkt','Vertices'), count(row.vertices)],
       [t('Farge', 'Colour'), row.vertex_colors ? t('Farge per punkt','Vertex colours') :
         t('Nøytral modellfarge','Neutral display material')],

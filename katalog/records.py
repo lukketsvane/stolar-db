@@ -8,7 +8,7 @@ from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
 from .index_terms import search_terms
-from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD
+from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews
 from .schema import COLUMNS, SEATS, VERSION, json_schema
 
 
@@ -20,7 +20,7 @@ def validator():
     return Draft202012Validator(schema)
 
 
-def check_row(row):
+def check_row(row, *, parts=None):
     key = safe_id(row["id"])
 
     def expect(ok, why):
@@ -97,7 +97,11 @@ def check_row(row):
     elif legacy or row["reconstruction_threshold"] != DEFAULT_THRESHOLD:
         expect(row["reconstruction_note"], "Missing reconstruction review")
     expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
-    limit = .5 if row["separate_parts_reviewed"] else .85
+    review = (component_reviews() if parts is None else parts).get(key)
+    expect(row["separate_parts_reviewed"] == (row["components"] > 1), "Incorrect component review flag")
+    expect(row["component_note"] == component_note(review, row["components"], row["model_sha256"]),
+           "Incorrect description of separate parts")
+    limit = .5 if review and review["kind"] == "assembly" else .85
     expect(row["largest_component_fraction"] >= limit, "Unreviewed fragments")
     expect(row["model_path"] == f"models/{row['museum']}/{key}.glb", "Wrong GLB path")
     expect(row["preview_path"] == f"preview/{row['museum']}/{key}.webp", "Wrong preview path")
@@ -108,8 +112,9 @@ def validate(rows):
     if not rows:
         raise ValueError("The catalogue is empty")
     seen, groups, profiles = {}, defaultdict(list), {}
+    parts = component_reviews()
     for row in rows:
-        check_row(row)
+        check_row(row, parts=parts)
         key = row["id"]
         for profile in row["maker_profiles"]:
             identity = row["museum"], profile["authority"]

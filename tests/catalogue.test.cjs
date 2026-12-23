@@ -31,6 +31,16 @@ test('search retains museum inventory and finds accents', () => {
   assert.deepEqual(ids({q: 'a.00 metal'}), ['C','B']);
 });
 
+test('filter by full mesh connectivity independently of colour and model source', () => {
+  const rows = [item('A', 1900, {components: 2, vertex_colors: true}),
+    item('B', 1950, {components: 1, vertex_colors: false}),
+    item('C', 2005, {components: 1, vertex_colors: true}), item('D', 2006)];
+  const params = core.fromQuery('connected=1&sort=old');
+  assert.deepEqual(core.filters(rows, params).rows.map(r => r.id), ['B','C']);
+  assert.deepEqual(core.filters(rows, {...params, colours:true}).rows.map(r => r.id), ['C']);
+  assert.equal(core.toQuery(params).get('connected'), '1');
+});
+
 test('condensed labels preserve qualified maker and place attributions', () => {
   const person = {name: 'Jan Ermans', qualifier: 'attributed to'};
   assert.equal(core.qualified(person, true), 'Attributed to Jan Ermans');
