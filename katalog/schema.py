@@ -10,6 +10,9 @@ DATASET = "STOLAR"
 RELEASE = REPOSITORY + "/releases/tag/" + TAG
 SHA256 = r"^[0-9a-f]{64}$"
 IDENTIFIER = r"^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
+SEATING = ("pair", "set", "ensemble")
+CATALOGUE_KINDS = (*SEATING, "parent", "inventory")
+CATALOGUE_BASES = ("museum_link", "title", "shared_parent", "accession")
 MATCH_BASES = ("identifier", "name_dates", "name_context", "date_variants")
 SEARCH_KINDS = ("wood", "substance", "technique", "style", "place", "feature")
 GROUP_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
@@ -96,6 +99,18 @@ COLUMNS = {
                                          accession=string("Accession label at the source of the link.", optional=True),
                                          relation=string("Relationship term, when stated.", optional=True),
                                          url=link("Related object's museum page.")))),
+    "catalogue_groups": array(
+        "Groups with at least two objects in this release. A common parent or accession stem alone "
+        "makes no claim that objects were designed together.",
+        record(dict(
+            group_id=string("Release-local key made from the kind and the lowest included object ID.",
+                            pattern=IDENTIFIER),
+            kind=choice("Pair, set or ensemble, shared parent record, or inventory series.", CATALOGUE_KINDS),
+            basis=choice("Direct catalogue links, reviewed titles and accessions, a shared Part of "
+                         "target or a literal accession prefix.", CATALOGUE_BASES),
+            members=numeric("Objects represented here. The museum may hold more.", integer=True, minimum=2),
+            reference=string("Museum relationship term, member's title, parent source ID or shared number stem."),
+        ))),
     "associated_entities": array("People, institutions, places, events or cultures linked to the object "
                                  "in the catalogue. Read the role separately from production credits.",
                                  record(dict(name=string("Source label."),

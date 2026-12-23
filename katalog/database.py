@@ -18,6 +18,7 @@ RELATIONS = {
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
     "history_events": ("history_events", ("kind", "title", "source", "source_id", "date_label", "date_kind",
                                           "year_from", "year_to", "start_date", "end_date")),
+    "catalogue_groups": ("catalogue_groups", ("group_id", "kind", "basis", "members", "reference")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
     "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
@@ -105,6 +106,9 @@ def create(db):
     for table, (field, attributes) in RELATIONS.items():
         fields = COLUMNS[field]["items"]["properties"]
         definition = ", ".join(f"{key} {TEXT_TYPES[types(fields[key])[0]]}" for key in attributes)
+        if table == "catalogue_groups":
+            definition += """, CHECK(members >= 2 AND (kind != 'pair' OR members = 2)),
+                UNIQUE(group_id, chair_id)"""
         if table == "shape_neighbors":
             definition = """target_id TEXT NOT NULL REFERENCES chairs(id) CHECK(target_id != chair_id),
                 distance REAL NOT NULL CHECK(distance >= 0), UNIQUE(chair_id, target_id)"""
@@ -121,6 +125,7 @@ def create(db):
             db.execute(f"CREATE INDEX {table}_authority ON {table}(authority) WHERE authority IS NOT NULL")
     for field in ("aat_id", "wikidata_id", "language"):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
+    db.execute("CREATE INDEX seating_types ON catalogue_groups(kind, group_id)")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
     db.execute("CREATE UNIQUE INDEX dimension_checks_object ON dimension_checks(chair_id, axis)")
@@ -202,6 +207,7 @@ def search_values(row):
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
               *(item["relation"] for item in row["related_objects"]),
+              *(item[f] for item in row["catalogue_groups"] for f in ("group_id", "kind", "reference")),
               row["image_credit"], *(item["image_credit"] for item in row["other_images"]),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
               *(item[f] for item in row["history_events"] for f in ("kind", "title", "source", "date_label")),

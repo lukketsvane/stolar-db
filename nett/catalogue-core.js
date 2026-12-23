@@ -6,7 +6,7 @@
   const INDEXED = ['feature', 'wood', 'substance', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
-  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -186,6 +186,19 @@
     return books;
   }
 
+  function groupDirectory(rows) {
+    const directory = new Map();
+    for (const row of rows) for (const entry of row.catalogue_groups || []) {
+      const key = entry.group_id;
+      if (!directory.has(key)) directory.set(key, {kind:entry.kind, rows:[]});
+      directory.get(key).rows.push(row);
+    }
+    for (const item of directory.values()) {
+      item.rows.sort((a,b) => a.accession.localeCompare(b.accession, 'en', {numeric:true}));
+    }
+    return directory;
+  }
+
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
@@ -204,6 +217,7 @@
       row.image_credit, ...(row.other_images || []).map(p => p.image_credit),
       ...(row.bibliography || []).flatMap(p => [p.citation, p.locator, p.authority]),
       ...(row.related_objects || []).map(r => r.relation),
+      ...(row.catalogue_groups || []).flatMap(g => [g.kind, g.reference]),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,
       ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
@@ -211,6 +225,7 @@
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
       makers: [...new Set([...row.makers.map(m => makerKey(row, m)).filter(Boolean),
         ...(row.maker_matches || []).map(m => 'stolar/' + m.group_id)])],
+      groups: (row.catalogue_groups || []).map(g => g.group_id),
       publications: (row.bibliography || []).map(p => publicationKey(row, p)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
@@ -220,6 +235,7 @@
         useDates: !!row.history_events?.some(e => e.kind === 'use'),
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
         photos: !!row.other_images?.length,
+        seating: !!row.catalogue_groups?.some(g => ['pair', 'set', 'ensemble'].includes(g.kind)),
         pairedUnits: !!row.dimension_checks?.length,
         dimensionNotes: !!row.dimension_checks?.some(c => c.status !== 'consistent'),
         colours: row.vertex_colors, connected: row.components === 1,
@@ -230,7 +246,7 @@
 
   function blank() {
     return {
-      q: '', maker: '', publication: '', sort: 'collection', page: 1, view: 'grid',
+      q: '', maker: '', publication: '', group: '', sort: 'collection', page: 1, view: 'grid',
       ...Object.fromEntries(MULTIPLE.map(name => [name, []])),
       ...Object.fromEntries(FLAGS.map(name => [name, false])),
       ...Object.fromEntries(RANGES.flatMap(name => [[name+'Min', null], [name+'Max', null]])),
@@ -248,6 +264,7 @@
     state.q = (p.get('q') || '').slice(0, 250);
     state.maker = (p.get('maker') || '').slice(0, 512);
     state.publication = (p.get('publication') || '').slice(0, 512);
+    state.group = (p.get('group') || '').slice(0, 128);
     for (const name of MULTIPLE) {
       state[name] = [...new Set(p.getAll(name).filter(x => x && x.length <= 256))].slice(0, 75);
     }
@@ -302,6 +319,7 @@
     for (const item of entries) {
       const row = item.row;
       if (state.publication && !item.publications.includes(state.publication)) continue;
+      if (state.group && !item.groups.includes(state.group)) continue;
       if (tokens.some(token => !item.text.includes(token))) continue;
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
       if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
@@ -385,7 +403,7 @@
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
-    publicationDirectory, conceptGroups, unpackTable };
+    publicationDirectory, groupDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

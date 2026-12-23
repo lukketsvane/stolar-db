@@ -66,6 +66,7 @@
     dimensionNotes: ['Merknad om mål', 'Measurements with notes'],
     repaired: ['Modell med utfylte mellomrom i ramma', 'Model with repaired frame gaps'],
     cited: ['Med litteraturtilvisingar', 'With references'],
+    seating: ['Del av par, sett eller møblement', 'In a pair, set or suite'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
     photos: ['Fleire museumsfoto', 'Other museum photos'],
@@ -74,6 +75,10 @@
     name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
     narrow: ['Smalaste først', 'Narrowest first'], wide: ['Breiaste først', 'Widest first'],
   };
+  const groupKind = kind => ({
+    pair: t('Par','Pair'), set: t('Sett','Set'), ensemble: t('Møblement','Suite'),
+    parent: t('Felles hovudpost','Shared parent record'), inventory: t('Nummerserie','Inventory series'),
+  })[kind];
   function storage(key) {
     try { return JSON.parse(localStorage.getItem('stolar-v2-' + key)); } catch { return null; }
   }
@@ -104,7 +109,7 @@
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
-  let bySource = new Map(), makerIndex = new Map(), publications = new Map();
+  let bySource = new Map(), makerIndex = new Map(), publications = new Map(), byGroup = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, panelController;
   let toastTimer, import3D, importZip, lastFocus, updating = false, seq = 0;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
@@ -454,6 +459,11 @@
       chip(term(key, v), () => { state[key] = state[key].filter(x => x !== v); });
     }
     if (state.maker) chip(makerIndex.get(state.maker)?.name || state.maker, () => { state.maker = ''; });
+    if (state.group) {
+      const g = byGroup.get(state.group);
+      chip(g ? groupKind(g.kind) + ' · ' + abbr(g.rows[0]) + ' ' + g.rows[0].accession : state.group,
+        () => { state.group = ''; });
+    }
     if (state.publication) {
       const citation = publications.get(state.publication)?.citation || state.publication;
       chip(citation.length > 45 ? citation.slice(0, 44) + '…' : citation, () => { state.publication = ''; });
@@ -1168,6 +1178,46 @@
     if (outside.childElementCount) body.append(el('p','',t('Fleire postar hos museet','More museum records')),outside);
     return details(t('Tilknytte gjenstandar','Related objects') + ' · ' + count(row.related_objects.length),body);
   }
+  function catalogueGroups(row) {
+    const body = div('catalogue-groups');
+    const heading = row.catalogue_groups.map(entry => groupKind(entry.kind)).join(' · ');
+    const panel = details(heading, body);
+    panel.className = 'group-panel';
+    panel.addEventListener('toggle', () => {
+      if (!panel.open || body.childElementCount) return;
+      for (const {group_id: group, kind, basis, reference} of row.catalogue_groups) {
+        const members = byGroup.get(group).rows;
+        const section = div('group-members');
+        const evidence = {
+          title: t('Museumstittel og inventarnummer', 'Museum title and accession'),
+          museum_link: t('Kopling i museumskatalogen', 'Museum relationship'),
+          shared_parent: t('Del av museumspost', 'Part of museum record'),
+          accession: t('Felles start på inventarnummeret', 'Shared accession prefix'),
+        }[basis];
+        section.append(el('strong','',groupKind(kind) + ' · ' + count(members.length) +
+          t(' i STOLAR', ' in STOLAR')), el('p','',evidence + ' · ' + reference));
+        if (kind === 'inventory') section.append(el('p','',t(
+          'Ein nummerserie kan innehalde møblar frå ulike sett.',
+          'An inventory series can contain pieces from different sets.')));
+        for (const target of members.filter(r => r.id !== row.id).slice(0, 5)) {
+          const line = div('shape-row');
+          const item = button('related-item group-hit', '', () => openSheet('chair', target.id));
+          item.dataset.id = target.id;
+          const caption = span();
+          const size = [target.height_cm, target.width_cm, target.depth_cm].map(format).join(' × ') + ' cm';
+          caption.append(span('', type(target) + ' · ' + target.accession), el('small', '', readDate(target)),
+            el('small', '', size));
+          item.append(preview(target), caption, icon('right'));
+          line.append(item, markButton(target, 'compare'));
+          section.append(line);
+        }
+        const all = t('Sjå alle ', 'View all ') + count(members.length) + t(' saman', ' together');
+        section.append(filterLink({group}, all, group, 'group-link'));
+        body.append(section);
+      }
+    });
+    return panel;
+  }
   function shapeNeighbors(row) {
     const list = div('shape-list');
     const intro = el('p','',t(
@@ -1300,6 +1350,7 @@
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     if (row.other_images?.length) infoSide.append(otherPhotos(row));
+    if (row.catalogue_groups?.length) infoSide.append(catalogueGroups(row));
     if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length || row.maker_matches?.length) infoSide.append(makerDetails(row));
@@ -1713,6 +1764,7 @@
     bySource = new Map(rows.map(row => [row.museum + '/' + row.source_id, row]));
     makerIndex = Core.makerDirectory(rows);
     publications = Core.publicationDirectory(rows);
+    byGroup = Core.groupDirectory(rows);
     restoreSaved();
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;

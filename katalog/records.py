@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, history, kanto, mobilier, unit_pairs, views, vocabulary
+from . import concordance, context, getty, groups, history, kanto, mobilier, unit_pairs, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -132,13 +132,16 @@ def validate(rows):
 
     if not rows:
         raise ValueError("The catalogue is empty")
-    seen, groups, profiles = {}, defaultdict(list), {}
+    seen, photo_groups, profiles = {}, defaultdict(list), {}
     exhibitions = {}
+    memberships = groups.memberships(rows)
     parts = component_reviews()
     corrections = read_json(FACTS / "geometry_review.json")
     for row in rows:
         check_row(row, parts=parts, corrections=corrections)
         key = row["id"]
+        if row["catalogue_groups"] != memberships[key]:
+            raise ValueError(f"Inconsistent catalogue group at {key}")
         for item in row["history_events"]:
             if item["source_id"]:
                 identifier = item["source"], item["source_id"]
@@ -157,8 +160,8 @@ def validate(rows):
             if handle in seen:
                 raise ValueError(f"Duplicate {handle[0]}: {seen[handle]} and {key}")
             seen[handle] = key
-        groups[row["photo_group_id"]].append(row)
-    for key, group in groups.items():
+        photo_groups[row["photo_group_id"]].append(row)
+    for key, group in photo_groups.items():
         if key != min(row["id"] for row in group) or any(row["photo_group_size"] != len(group) for row in group):
             raise ValueError("Inconsistent photo grouping: " + key)
     similarity.validate(rows)
@@ -209,6 +212,8 @@ def summary(rows):
         "rebuilt_archive_models": sum(r["museum"] in ("VA", "NM") and r["model_method"] != ARCHIVE_METHOD
                                       for r in rows),
         "historical_comparisons": count("met_history_dating"),
+        "catalogue_groups": groups.counts(rows),
+        "seating_group_members": sum(map(groups.in_suite, rows)),
         "photo_groups": len({row["photo_group_id"] for row in rows}),
         "other_images": sum(len(row["other_images"]) for row in rows),
         "other_image_files": len({p["sha256"] for row in rows for p in row["other_images"]}),

@@ -181,7 +181,7 @@ def api(rows, info):
             "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
             "source_id", "record_url", "archived_image_url", "legacy_page_url",
             "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "seat_height_label",
-            "measurement_source", "dimension_checks", "weight_kg", "weight_label",
+            "measurement_source", "dimension_checks", "catalogue_groups", "weight_kg", "weight_label",
             "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",
         )}

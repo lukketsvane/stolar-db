@@ -44,6 +44,24 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_catalogue_groups_keep_each_object_and_each_basis(self):
+        pair = [sample("CH-3", "R3", "ACC 03"), sample("CH-4", "R4", "ACC 04")]
+        for row in pair:
+            row["catalogue_groups"] = [dict(group_id="pair-CH-3", kind="pair", basis="title",
+                                             reference="Chair from a pair", members=2)]
+        database.insert(self.db, pair)
+        database.verify(self.db, self.rows + pair)
+        self.assertEqual(self.db.execute(
+            "SELECT c.accession FROM catalogue_groups g JOIN chairs c ON g.chair_id=c.id "
+            "WHERE group_id='pair-CH-3' ORDER BY c.accession"
+        ).fetchall(), [("ACC 03",), ("ACC 04",)])
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'pair'").fetchone(), (2,))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE catalogue_groups SET members=3")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO catalogue_groups SELECT chair_id, 1, group_id, kind, basis, members, "
+                            "reference FROM catalogue_groups")
+
     def test_paired_dimensions_keep_fractions_and_unique_axes(self):
         row = sample("MET-4", "R4", "ACC 04")
         row["dimension_checks"] = [

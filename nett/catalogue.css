@@ -323,6 +323,11 @@ dialog[open] { display: flex; flex-direction: column; }
 .related-item span { overflow-wrap: anywhere; }
 .related-item small { margin-top: 3px; display: block; color: var(--muted); font-size: 12px; }
 .related-item svg { width: 15px; height: 15px; }
+.group-members { font-size: 14px; overflow-wrap: anywhere; }
+.group-members + .group-members { margin-top: 14px; padding-top: 15px; border-top: 1px solid var(--line); }
+.info details .group-members p { margin: 4px 0 10px; }
+.group-hit:hover > span > span { text-decoration: underline; }
+.group-link { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--accent); }
 .shape-list { margin-top: 12px; }
 .shape-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
 .shape-row + .shape-row { border-top: 1px solid var(--line); }

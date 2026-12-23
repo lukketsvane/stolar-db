@@ -202,6 +202,16 @@ WHERE d.status <> 'consistent'
 ORDER BY c.id, d.position;
 ```
 
+To compare members of a museum pair, set or suite, use the group table. Each chair keeps its own accession number, measurements and model.
+
+```sql
+SELECT g.group_id, g.members, c.id, c.accession, c.width_cm, c.height_cm, c.depth_cm,
+       g.basis, g.reference, c.museum_url
+FROM catalogue_groups AS g JOIN chairs AS c ON c.id = g.chair_id
+WHERE g.kind IN ('pair', 'set', 'ensemble')
+ORDER BY g.group_id, c.accession;
+```
+
 ## Coverage and provenance
 
 | Code | Collection or service | Objects |
@@ -219,6 +229,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * {filled["search_terms"]:,} records have search labels in English and Norwegian Nynorsk. Each includes the original phrase and the name of its source field. Place labels may describe a designer's location. See `place_relations` for the role and any uncertainty. The style index uses only explicit museum labels.
 * The material index groups {sum(stats["substance_mentions"].values()):,} mentions under {len(stats["substance_mentions"]):,} names. Use `kind = 'substance'` to find terms such as brass, velvet and plywood across languages. A material list and a description can disagree. Each match retains the wording from its own source field.
 * The [furniture index]({REPOSITORY}/blob/{TAG}/katalog/features.py) contains {sum(stats["feature_mentions"].values()):,} mentions of {len(stats["feature_mentions"]):,} features. In `search_terms`, filter on `kind = 'feature'` and `label_en = 'H-stretcher'` to compare chairs described with phrases such as *H-tuki* and *H-vormig kruis*. A term may describe a later alteration. Check the museum record for context. A missing term does not establish that the feature is absent.
+* {stats["seating_group_members"]:,} objects belong to {stats["catalogue_groups"]["pair"]:,} pairs, {stats["catalogue_groups"]["set"]:,} sets and {stats["catalogue_groups"]["ensemble"]:,} suites. A chair can belong to both a pair and a larger set. `catalogue_groups` records the museum link or [reviewed title and accession evidence]({REPOSITORY}/blob/{TAG}/katalog/data/seating_groups.json). Group IDs and counts refer to members present in this version. Shared parent records (`parent`) and inventory prefixes (`inventory`) are separate ways to browse. Neither establishes a common design.
 * {filled["associated_entities"]:,} have historical or subject associations. Read `role` to distinguish former owners, users, clients, subjects and places of use. The Finnish term `käyttö` denotes use. These entries are separate from the production credits.
 * {filled["history_events"]:,} have documented use or exhibitions. The `history_events` table links chairs to {stats["history_events"].get("use", 0):,} periods of use and {stats["history_events"].get("exhibition", 0):,} exhibitions, counting one link per recorded event and object. Only explicit dates supply the year bounds. An exhibition opening leaves the closing date unknown.
 * {filled["bibliography"]:,} have one or more museum-supplied references. The bibliography contains {stats["citations"]:,} object-to-reference links. A page or figure number refers to a publication, and dates in a citation need not describe the chair.

@@ -337,7 +337,7 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         self.assertIn("assets/fflate-LICENSE.txt", assets)
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
                    seat_height_cm=None, seat_height_label=None, weight_kg=None, weight_label=None,
-                   measurement_source="Met · dimensions", dimension_checks=[], model_method="TripoSR", makers=[], places=[], culture=None,
+                   measurement_source="Met · dimensions", dimension_checks=[], catalogue_groups=[], model_method="TripoSR", makers=[], places=[], culture=None,
                    source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
                    place_relations=[],
                    materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],

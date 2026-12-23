@@ -9,6 +9,7 @@ from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
 from .contact import seat_plan, weight_label
+from .groups import memberships
 from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
@@ -236,10 +237,12 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     groups = photo_groups(chosen, pairs)
     for key, row in chosen.items():
         row["photo_group_id"], row["photo_group_size"] = groups[key]
+    seating = memberships(chosen.values())
     neighbors = similarity.compute(chosen.values(), cache, pilot=allow_pending)
     ordered = []
     for key, row in sorted(chosen.items()):
         row["shape_neighbors"] = neighbors[key]
+        row["catalogue_groups"] = seating[key]
         if row.keys() != COLUMNS.keys():
             raise ValueError(f"Schema mismatch for {key}: {row.keys() ^ COLUMNS.keys()}")
         ordered.append({field: row[field] for field in COLUMNS})

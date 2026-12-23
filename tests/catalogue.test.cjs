@@ -326,3 +326,26 @@ test('wood and technique filters combine, count and share a bilingual index', ()
   assert.deepEqual(core.filters(chairs,{...core.blank(),q:'eik forgylling'}).rows.map(r=>r.id),['X']);
   assert.deepEqual(core.filters(chairs,{...core.blank(),q:'oak'}).rows.map(r=>r.id).sort(),['X','Y']);
 });
+
+test('catalogue groups retain explicit sets, distinguish number series and compare exact keys', () => {
+  const pair = {kind:'pair', group_id:'pair-A', reference:'Pair', members:2};
+  const set = {kind:'set', group_id:'set-A', reference:'Set', members:3};
+  const inventory = {kind:'inventory', group_id:'inventory-C', reference:'M456', members:2};
+  const a = item('A', 1901, {accession:'M10', catalogue_groups:[pair,set]});
+  const b = item('B', 1901, {accession:'M2', catalogue_groups:[pair,set]});
+  const c = item('C', 1901, {accession:'M3', catalogue_groups:[set,inventory]});
+  const d = item('D', 1900, {accession:'M4', catalogue_groups:[inventory]});
+  const items = [a, b, c, d, item('E', 1900)];
+  const directory = core.groupDirectory(items.map(o => o.row));
+  assert.deepEqual(directory.get('set-A').rows.map(r => r.id), ['B', 'C', 'A']);
+  const ids = query => {
+    const state = {...core.blank(), ...query};
+    assert.deepEqual(core.fromQuery(core.toQuery(state)), state);
+    return core.filters(items, state).rows.map(r => r.id).sort();
+  };
+  assert.deepEqual(ids({seating:true}), ['A','B','C']);
+  assert.deepEqual(ids({group:'pair-A'}), ['A','B']);
+  assert.deepEqual(ids({group:'inventory-C', seating:true}), ['C']);
+  assert.deepEqual(ids({group:'pair-'}), []);
+  assert.deepEqual(ids({q:'M456'}), ['C','D']);
+});

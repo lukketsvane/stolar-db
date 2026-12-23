@@ -29,6 +29,7 @@ FACETS = {
     "weight_kg": "Weight",
     "other_images": "Extra photos",
     "bibliography": "References",
+    "catalogue_groups": "Grouped objects",
 }
 
 

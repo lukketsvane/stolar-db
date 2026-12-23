@@ -71,6 +71,19 @@ FROM frame_repairs
 ORDER BY chair_id, position;
 ```
 
+## Samanlikn stolar frå same sett
+
+Vel «Del av par, sett eller møblement» under «Meir om postane». I detaljane for ein stol kan du sjå dei andre medlemmene, velje stolar til samanlikning eller opne heile gruppa. Eit par kan òg inngå i eit større sett. Talet viser kor mange som er med i denne utgåva av STOLAR.
+
+I `catalogue_groups` ser du om koplinga kjem frå ei lenkje i katalogen eller frå museumstitlar og inventarnummer vi har kontrollert. Felles hovudpost og felles nummerserie er eigne grupper for oppslag. [Les om kjeldegrunnlaget](data/README.md#par-sett-og-møblement).
+
+```sql
+SELECT g.kind, g.basis, g.reference, c.id, c.accession, c.title, c.height_cm
+FROM catalogue_groups AS g JOIN chairs AS c ON c.id = g.chair_id
+WHERE g.group_id IN (SELECT group_id FROM catalogue_groups WHERE chair_id = 'MET-453233')
+ORDER BY g.group_id, c.accession;
+```
+
 ## Finn liknande former
 
 Opne «Næraste 3D-former» i galleriet for å samanlikne ein stol med opptil seks andre. Feltet `shape_neighbors` og SQLite-tabellen med same namn brukar dei store GLB-filene. Du kan finne dei næraste formene til ein bestemt stol slik i SQLite.

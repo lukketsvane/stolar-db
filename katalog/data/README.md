@@ -9,6 +9,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
+| `seating_groups.json` | Par, sett og møblement der vi har kontrollert titlar, inventarnummer og foto frå same museum. |
 | `maker_matches.json` | Kontrollerte koplingar mellom samlingar. Kvar kreditering har ei liste over gjenstandane ho gjeld. |
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
@@ -24,6 +25,12 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+
+## Par, sett og møblement
+
+`katalog.groups` tek med minst to godkjende postar frå same museum og institusjon. Ved V&A følgjer vi lenkjer merkte «Pair», «Set» og «Ensemble». Ved Rijksmuseum følgjer vi «pendant». Lenkja kan gå berre éin veg. Vi følgjer lenkjer av same slag vidare i utvalet. Eit par må ha nøyaktig to medlemmer. For oppføringane i `seating_groups.json` kontrollerer vi at inventarnummeret framleis stemmer og at museet framleis omtalar paret, settet eller møblementet i tittelen. Vi tek vare på tittelen til kvar gjenstand som belegg.
+
+Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då får gruppa typen `parent`, og `reference` viser til nummeret på hovudposten. Gruppetypen `inventory` byggjer berre på inventarnummer. Etter siste felles siffer skil vi ut éin stor bokstav ved Nasjonalmuseet, bindestrek og éin stor bokstav ved Rijksmuseum, skråstrek og tre siffer ved Mobilier national eller kolon og siffer ved Finna. Ein slik serie kan romme ulike typar og design. Vi slår aldri saman sjølve gjenstandane på dette grunnlaget.
 
 ## Fleire foto av ein gjenstand
 
