@@ -227,6 +227,22 @@ def execute(browser, url, screenshots, mobile=False):
         three()
         page.keyboard.press("Escape")
         expect(panel).to_be_hidden()
+        if "O120564" in keys:
+            page.goto(url + "#lang=en&id=O120564")
+            three()
+            expect(element("#panel-breadcrumb")).to_contain_text("O120564")
+            element("summary").filter(has_text="Related objects").click()
+            target = element(".related-item").filter(has_text="CIRC.73-1969")
+            expect(target).to_be_visible()
+            fit()
+            capture("relations")
+            target.click()
+            expect(element("#panel-breadcrumb")).to_contain_text("O120670")
+            three()
+            assert "id=O120670" in page.url
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            print(name, "linked objects passed", flush=True)
         for width in ([320, 360, 412, 600, 768] if mobile else [810, 955, 1024, 1280, 1680]):
             page.set_viewport_size({"width": width, "height": 840})
             fit()

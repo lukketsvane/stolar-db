@@ -41,7 +41,8 @@
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
-      row.attribution, row.model_method, row.source_dating, row.image_credit,
+      row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
+      ...(row.part_numbers || []), ...(row.part_types || []), ...(row.other_numbers || []).map(item => item.number),
       ...row.makers.flatMap(m => [m.name, m.role, m.authority]), ...row.places,
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,

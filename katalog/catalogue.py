@@ -15,6 +15,7 @@ TYPES = {
     "throne": "Trone", "hall chair": "Hallstol", "reading chair": "Lesestol",
     "reclining chair": "Kvilestol", "school chair": "Skulestol", "church chair": "Kyrkjestol",
     "sewing chair": "Systol", "slipper chair": "Låg, polstra stol",
+    "library chair": "Bibliotekstol", "cantilever chair": "Frisvingar",
 }
 TYPE_PATTERNS = [
     ("child's chair", r"\bchild(?:ren)?\b|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
@@ -30,6 +31,8 @@ TYPE_PATTERNS = [
     ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel|hvilestol|lepotuoli"),
     ("school chair", r"school chair|skolestol|skulestol|koulutuoli|pulpettituoli"),
     ("church chair", r"church chair|kyrkjestol|kerkstoel|kirkontuoli"),
+    ("library chair", r"library chair|bibliotekstol|kirjastotuoli"),
+    ("cantilever chair", r"cantilever(?:ed)? (?:arm)?chair|frisvingar|frisvinger"),
     ("reading chair", r"reading chair|lesestol|lukutuoli"),
     ("sewing chair", r"sewing chair|systol|ompelutuoli"),
     ("slipper chair", r"slipper chair"),
@@ -55,7 +58,17 @@ def seating_type(row):
             return group
     # Furniture classifications such as "tuolit ja jakkarat" (chairs and
     # stools) describe a broader class. Match a whole term in the fallback.
-    terms = {term.casefold() for term in row["keywords"] + row["alternative_titles"]}
+    terms = {term.casefold() for term in row["keywords"] + row["alternative_titles"] + row["part_types"]}
+    if row["museum"] == "VA":
+        # Specific terms from the opening designation or the part list, never
+        # a broad department name such as Children & Childhood.
+        explicit = " · ".join(term for term in sorted(terms)
+                              if re.fullmatch(r"[\w '’-]{0,32}chairs?(?: for (?:a )?(?:young )?child(?:ren)?)?", term))
+        if any("sgabello" in term for term in terms):
+            return "sgabello"
+        for group, pattern in LABELS:
+            if pattern.search(explicit):
+                return group
     for group, pattern in SUBJECTS:
         if group == "stool" and "tuolit" in terms:
             continue
@@ -225,6 +238,10 @@ def normalize(fact):
         if row.get(field):
             row[field] = row[field].replace(" ", "%20")
     row["institution"] = row.get("institution") or MUSEUMS.get(row["museum"], "")
+    for key in ("record_created", "production_type"):
+        row[key] = row.get(key) or None
+    for key in ("part_numbers", "part_types", "other_numbers", "related_objects"):
+        row[key] = row.get(key) or []
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)
     kind = seating_type(row)

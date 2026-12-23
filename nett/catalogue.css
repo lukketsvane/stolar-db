@@ -267,6 +267,14 @@ dialog[open] { display: flex; flex-direction: column; }
 .facts dt { color: var(--muted); }
 .facts dd { overflow-wrap: anywhere; white-space: pre-line; }
 .authorities > div+div { margin-top: 5px; }
+.related-items { display: grid; gap: 5px; }
+.related-item { width: 100%; display: grid; grid-template-columns: 54px minmax(0, 1fr) 18px; align-items: center; gap: 11px; padding: 6px 0; text-align: left; font-size: 14px; line-height: 1.35; }
+.related-item img { width: 54px; height: 54px; background: var(--tile); border-radius: 3px; object-fit: contain; }
+.related-item span { overflow-wrap: anywhere; }
+.related-item small { margin-top: 3px; display: block; color: var(--muted); font-size: 12px; }
+.related-item svg { width: 15px; height: 15px; }
+.related-links { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-block: 8px 2px; }
+.related-links a { overflow-wrap: anywhere; }
 .authority-link { color: var(--accent); }
 .authority-link svg { width: 13px; height: 13px; vertical-align: middle; }
 .info > .facts { margin-bottom: 17px; }

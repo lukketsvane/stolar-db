@@ -2,6 +2,7 @@
 
 import sqlite3
 from contextlib import closing
+from itertools import zip_longest
 
 from .common import dumps, join
 from .schema import COLUMNS, types
@@ -13,6 +14,8 @@ RELATIONS = {
     "places": ("place_relations", ("name", "role", "authority", "qualifier")),
     "material_ids": ("material_authorities", ("name", "authority")),
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
+    "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
+    "identifiers": ("other_numbers", ("number", "kind")),
 }
 TERMS = {
     "materials": "materials",
@@ -22,10 +25,12 @@ TERMS = {
     "keywords": "keywords",
     "collections": "collections",
     "work_rights_holders": "object_rights_holders",
+    "part_numbers": "part_numbers",
+    "part_types": "part_types",
 }
 TEXT_TYPES = {"array": "TEXT", "integer": "INTEGER", "boolean": "INTEGER", "number": "REAL", "string": "TEXT"}
 UNIQUE = {"model_sha256", "shape_sha256", "image_sha256", "pixel_sha256", "preview_sha256",
-          "source_mesh_sha256", "model_path", "preview_path"}
+          "source_mesh_sha256", "image_url", "model_path", "preview_path"}
 
 
 def sql_value(value):
@@ -58,6 +63,7 @@ def create(db):
     db.execute("PRAGMA user_version=20000")
     db.execute("CREATE TABLE chairs (" + ",".join(sql_columns()) + """,
         UNIQUE(institution, accession COLLATE NOCASE),
+        UNIQUE(museum, source_id),
         CHECK(year_from IS NOT NULL OR year_to IS NOT NULL),
         CHECK(year_from <= year_to),
         CHECK(seat_height_cm < height_cm),
@@ -92,6 +98,11 @@ def create(db):
         SELECT id, title, type, type_en, institution, accession, dating, year_from, year_to,
                height_cm, width_cm, depth_cm, seat_height_cm, medium,
                museum_url, model_path, preview_path FROM chairs""")
+    db.execute("""CREATE VIEW linked_chairs AS
+        SELECT DISTINCT a.chair_id AS id, target.id AS related_id, a.relation
+        FROM associations a
+        JOIN chairs origin ON origin.id = a.chair_id
+        JOIN chairs target ON target.museum = origin.museum AND target.source_id = a.source_id""")
     db.execute("""CREATE VIEW source_summary AS
         SELECT museum, institution, COUNT(*) AS objects, COUNT(seat_height_cm) AS seat_heights,
                SUM(maker_status='named') AS named_makers, MIN(year_from) AS first_year,
@@ -106,9 +117,10 @@ def search_values(row):
         join([m["name"] for m in row["makers"]] + [row["attribution"]], " "),
         join(row["places"] + [row["culture"]] + row["geographic_terms"], " "),
         join([row["medium"], *row["materials"], *row["material_groups"]], " "),
-        join([row["id"], row["accession"], row["source_id"]], " "),
-        join([row["institution"], row["museum"], row["dating"], row["legacy_style"],
-              *row["collections"], *row["keywords"], *row["styles"], *row["techniques"]], " "),
+        join([row["id"], row["accession"], row["source_id"], *row["object_authorities"],
+              *row["part_numbers"], *(item["number"] for item in row["other_numbers"])], " "),
+        join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
+              *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"]], " "),
     )
 
 
@@ -134,16 +146,29 @@ def verify(db, rows):
         raise ValueError("SQLite integrity error")
     if db.execute("PRAGMA foreign_key_check").fetchall():
         raise ValueError("SQLite orphan data")
+    ordered = sorted(rows, key=lambda r: r["id"])
     for table, field in {**TERMS, **{t: v[0] for t, v in RELATIONS.items()}}.items():
-        count, = db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
-        if count != sum(len(r[field]) for r in rows):
-            raise ValueError("Lost references in " + table)
-    if {r[0] for r in db.execute("SELECT id FROM search")} != {r["id"] for r in rows}:
-        raise ValueError("Missing search entries")
+        if table in RELATIONS:
+            columns = RELATIONS[table][1]
+            expected = ((row["id"], i, *(value[c] for c in columns)) for row in ordered
+                        for i, value in enumerate(row[field]))
+        else:
+            expected = ((row["id"], i, value) for row in ordered for i, value in enumerate(row[field]))
+        stored = db.execute(f"SELECT * FROM {table} ORDER BY chair_id, position")
+        if any(left != right for left, right in zip_longest(stored, expected)):
+            raise ValueError("Changed references in " + table)
+    search = db.execute("SELECT * FROM search ORDER BY id")
+    if any(a != b for a, b in zip_longest(search, map(search_values, ordered))):
+        raise ValueError("Incorrect full-text search entries")
+    source_ids = {(row["museum"], row["source_id"]): row["id"] for row in rows}
+    links = {(row["id"], source_ids[row["museum"], item["source_id"]], item["relation"])
+             for row in rows for item in row["related_objects"] if (row["museum"], item["source_id"]) in source_ids}
+    if set(db.execute("SELECT * FROM linked_chairs")) != links:
+        raise ValueError("Inconsistent catalogue links")
     cursor = db.execute("SELECT * FROM chairs ORDER BY id")
     if list(COLUMNS) != [c[0] for c in cursor.description]:
         raise ValueError("Database field order mismatch")
-    for actual, row in zip(cursor, sorted(rows, key=lambda r: r["id"]), strict=True):
+    for actual, row in zip(cursor, ordered, strict=True):
         if tuple(sql_value(row[k]) for k in COLUMNS) != actual:
             raise ValueError("SQLite conversion changed " + row["id"])
 

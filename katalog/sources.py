@@ -7,6 +7,7 @@ Dating labels, material descriptions and qualifications stay in the source langu
 import re
 from urllib.parse import quote
 
+from . import vam
 from .common import clean, join, many, unique
 from .measurements import (cma_dimensions, met_dimensions, nm_dimensions,
                            rm_dimensions, text_dimensions, va_dimensions)
@@ -166,7 +167,7 @@ def va(obj):
              qualifier=qualifier(x.get("note"))) for x in dates]
     rec["material_authorities"] = [dict(name=clean(x["text"]), authority=clean(x["id"]))
                                    for x in r.get("materials", []) if x.get("text") and x.get("id")]
-    return rec
+    return vam.enrich(rec, r)
 
 
 def notation(x):

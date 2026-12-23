@@ -89,6 +89,7 @@
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
+  let bySource = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, abortModel;
   let toastTimer, import3D, lastFocus, updating = false, seq = 0;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
@@ -763,6 +764,25 @@
     url.hash = q.toString();
     copyText(url.href, t('Lenkje kopiert', 'Link copied'));
   }
+  function associations(row) {
+    const body = div('relations'), inside = div('related-items'), outside = div('related-links');
+    for (const entry of row.related_objects) {
+      const target = bySource.get(row.museum + '/' + entry.source_id);
+      if (target) {
+        const item = button('related-item', '', () => openSheet('chair', target.id));
+        const label = span();
+        label.append(span('', rowName(target)), el('small', '', [entry.relation, target.accession]
+          .filter(Boolean).join(' · ')));
+        item.append(preview(target), label, icon('right'));
+        inside.append(item);
+      } else {
+        outside.append(link([entry.relation, entry.accession || entry.source_id].filter(Boolean).join(' · '),entry.url));
+      }
+    }
+    if (inside.childElementCount) body.append(inside);
+    if (outside.childElementCount) body.append(el('p','',t('Fleire postar hos museet','More museum records')),outside);
+    return details(t('Tilknytte gjenstandar','Related objects') + ' · ' + count(row.related_objects.length),body);
+  }
   function objectSheet(row) {
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
@@ -801,6 +821,10 @@
       [t('Opphavspersonar','Makers'),roles], [t('Tilskriving','Attribution'),row.attribution],
       [t('Stader','Places'),identifiers(row.place_relations)],
       [t('Kultur','Culture'),row.culture], [t('Samling','Collection'),row.collections],
+      [t('Produksjon','Production'),row.production_type],
+      [t('Delar','Parts'),row.part_types], [t('Delnummer','Part numbers'),row.part_numbers],
+      [t('Andre nummer','Other numbers'),row.other_numbers?.map(item =>
+        [item.kind,item.number].filter(Boolean).join(' · '))],
       [t('Emne','Subjects'),row.keywords], [t('Materialord','Material terms'),row.materials],
       [t('Datert av kjelda','Source date'),row.source_dating],
       [t('Datofelt','Date source'),row.date_source],
@@ -808,10 +832,12 @@
       [t('Årsintervall','Year interval'), (row.year_from ?? '…') + ' – ' + (row.year_to ?? '…')],
       [t('År for innkomst','Accession year'),row.accession_year],
       [t('Kreditering','Credit'),row.credit_line],
+      [t('Post oppretta','Record created'), row.record_created],
       [t('Endra hos kjelda','Source updated'), row.record_modified],
     ];
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    if (row.related_objects?.length) infoSide.append(associations(row));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
       ['seat_width',t('Setebreidd','Seat width')], ['seat_depth',t('Setedjupn','Seat depth')],
@@ -1184,6 +1210,7 @@
     info = data;
     records = rows;
     byID = new Map(rows.map(row => [row.id, row]));
+    bySource = new Map(rows.map(row => [row.museum + '/' + row.source_id, row]));
     restoreSaved();
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;

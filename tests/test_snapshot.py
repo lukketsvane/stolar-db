@@ -101,6 +101,23 @@ class Snapshot(unittest.TestCase):
         with self.assertRaises(ValueError):
             history_fields(dict(self.chairs[min(common)], accession="mismatch"), self.history)
 
+    def test_museum_relationships(self):
+        # These Panton chairs are separate accessions in different colours.
+        # Preserve the source's own "Duplicate" relation and both identifiers.
+        red, white = self.chairs["O120564"], self.chairs["O120670"]
+        self.assertNotEqual(red["accession"], white["accession"])
+        self.assertNotEqual(red["image_sha256"], white["image_sha256"])
+        self.assertIn(("O120670", "Duplicate"), [(item["source_id"], item["relation"])
+                                                 for item in red["related_objects"]])
+        self.assertEqual((red["production_type"], red["accession_year"]), ("Mass produced", 1969))
+        self.assertEqual(self.chairs["O184212"]["type_en"], "child's chair")
+        self.assertEqual(self.chairs["O101947"]["record_created"], "2004-07-26")
+        for row in self.chairs.values():
+            self.assertTrue(all(item["source_id"] != row["source_id"] for item in row["related_objects"]))
+            self.assertNotIn(row["accession"], row["part_numbers"])
+            if row["museum"] == "VA":
+                self.assertLessEqual(len(row["medium"]), 200)
+
     def test_event_scope_and_credits(self):
         fi = self.chairs["FI-kerava_mui.mui-103590"]
         self.assertEqual({(r["role"], r["year_from"]) for r in fi["date_events"]},

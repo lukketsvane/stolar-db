@@ -34,6 +34,12 @@ def check_row(row):
     expect(row["location_status"] == status, "Conflicting location status")
     expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
+    expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
+    for link in row["related_objects"]:
+        expect(link["source_id"] != row["source_id"], "Object links to itself")
+        if row["museum"] == "VA":
+            expect(link["url"] == f"https://collections.vam.ac.uk/item/{link['source_id']}/",
+                   "Wrong related museum object")
     for name, value in row.items():
         if isinstance(value, str):
             expect(value == value.strip() and "\x00" not in value, "Unclean text in " + name)
