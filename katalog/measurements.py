@@ -386,22 +386,24 @@ def finna_dimensions(lines):
     """
     values, seats = {}, {}
     axes = {"korkeus": "height", "leveys": "width", "syvyys": "depth", "pituus": "length",
-            "takakorkeus": "rear_height", "etukorkeus": "front_height"}
+            "takakorkeus": "rear_height", "etukorkeus": "front_height",
+            "takaleveys": "rear_width", "etuleveys": "front_width"}
     # Some institutions put several named dimensions on one line. Only
     # split at an axis name. Decimal commas must remain part of the number.
     parts = [part for line in lines for part in re.split(
-        r"[,;]\s*(?=(?:(?:etu|taka)?korkeus|leveys|syvyys|pituus|istuin(?:korkeus|leveys|syvyys)|"
+        r"(?:[,;]\s*|(?<=cm)\s+|(?<=mm)\s+)(?=(?:(?:etu|taka)?(?:korkeus|leveys)|syvyys|pituus|"
+        r"istuin(?:korkeus|leveys|syvyys)|"
         r"istuimen korkeus|paino)\b)",
         clean(line), flags=re.I)]
     for item in parts:
         text = clean(item).lower()
         match = re.fullmatch(
-            rf"(korkeus|leveys|syvyys|pituus|takakorkeus|etukorkeus)"
-            rf"(?:(?:,\s*|\s+)(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä|tuoli|etu|taka))?"
-            rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?", text)
+            rf"((?:etu|taka)?(?:korkeus|leveys)|syvyys|pituus)"
+            rf"(?:(?:,\s*|\s+)(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä|tuoli|palli|etu|taka|\(kokonais\)))?"
+            rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?\.?", text)
         seat_match = re.fullmatch(
             rf"(?:istuinkorkeus|istuimen korkeus|(?:etu)?korkeus,?\s*"
-            rf"\(?istu(?:in|inosa|inkorkeus|imen etureuna|imen keskeltä)\)?)"
+            rf"\(?istu(?:in|inosa|inkorkeus|imen|imen etureuna|imen keskeltä)\)?)"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)", text)
         weight = re.fullmatch(rf"paino\s*:?\s*({NUM})\s*(kg|g)", text)
         if match:
@@ -419,6 +421,9 @@ def finna_dimensions(lines):
     if "height" not in values and values.get("rear_height", 0) > values.get("front_height", 0):
         values["height"] = values["rear_height"]
         basis += " · takakorkeus (rear height)"
+    if "width" not in values and {"front_width", "rear_width"} <= values.keys():
+        values["width"] = max(values["front_width"], values["rear_width"])
+        basis += " · etuleveys and takaleveys (larger of front and rear widths)"
     # A few museums name the whole third axis length, particularly on
     # rockers. Require both of the other axes to be stated separately.
     if "depth" not in values and {"width", "height", "length"} <= values.keys():

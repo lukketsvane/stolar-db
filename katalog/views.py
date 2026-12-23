@@ -9,6 +9,7 @@ from functools import lru_cache
 import re
 from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
 
+from . import walters
 from .common import FACTS, by_id, clean, join, read_rows, unique
 from .sources import CC0, PDM, smithsonian_number
 
@@ -56,6 +57,9 @@ def matches(row, image):
         return (source == row["museum"] + " · online_media"
                 and rights == row["image_rights"] == CC0 and credit == row["image_credit"]
                 and bool(re.fullmatch(re.escape(SI_IMAGES + prefix) + r"-[A-Za-z0-9_-]{1,100}&max=950", url)))
+    if row["museum"] == "WAM":
+        return (source == "WAM · media.csv" and rights == row["image_rights"] == CC0
+                and credit == row["image_credit"] and walters.image_matches(row["accession"], url))
     if row["museum"] == "MKG":
         return (source == "MKG · resourceSet" and rights == row["image_rights"] == CC0
                 and credit == row["image_credit"] and not parts.query
@@ -107,6 +111,11 @@ def candidates(row, raw):
                 continue
             yield link(f"https://framemark.vam.ac.uk/collections/{asset}/full/!800,800/0/default.jpg",
                        "images", VA_TERMS, credit)
+    elif row["museum"] == "WAM":
+        art, photos = raw
+        identity(art["ObjectID"], art["AccessionNumber"])
+        for url in walters.media(art, photos).values():
+            yield link(url, "media.csv")
     elif row["museum"] == "MKG":
         from . import hamburg
         # The LIDO export lists the thumbnail under the same resource.

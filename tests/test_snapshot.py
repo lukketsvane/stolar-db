@@ -22,6 +22,14 @@ class Snapshot(unittest.TestCase):
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
 
+    def test_photo_origins_can_be_fetched_for_all_selected_sources(self):
+        from urllib.parse import urlsplit
+        from katalog.fetch import MEDIA_HOSTS
+        for row in self.chairs.values():
+            url = urlsplit(row["archived_image_url"] or row["image_url"])
+            self.assertEqual(url.scheme, "https", row["id"])
+            self.assertIn(url.hostname, MEDIA_HOSTS, row["id"])
+
     def test_all_seating_labels_have_explicit_evidence(self):
         from katalog.seating import TYPES
         for row in self.chairs.values():

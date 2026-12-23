@@ -8,13 +8,13 @@ import re
 
 from .measurements import AXES, NUM, converted, va_value
 
-PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA"}
+PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA", "WAM"}
 # Allow rounding to the nearest quarter inch plus the last displayed metric decimal.
 TOLERANCE_CM = .37
 INCH = r"\d+(?:\.\d+|[ -]\d+\s*/\s*\d+|[¼½¾⅛⅜⅝⅞])?"
 UNIT = r'(?:in(?:ches)?\b\.?|["″])'
 SEP = r"\s*[×x]\s*"
-IMPERIAL = rf"({INCH})\s*(?:{UNIT})?{SEP}(?:W\.\s*)?({INCH})\s*(?:{UNIT})?{SEP}(?:D\.\s*)?({INCH})\s*{UNIT}"
+IMPERIAL = rf"({INCH})\s*(?:{UNIT})?{SEP}(?:W[.:]\s*)?({INCH})\s*(?:{UNIT})?{SEP}(?:D[.:]\s*)?({INCH})\s*{UNIT}"
 METRIC = rf"({NUM})\s*(?:cm)?{SEP}({NUM})\s*(?:cm)?{SEP}({NUM})\s*cm\b"
 WEIGHT = rf"(?:,\s*{NUM}\s*lbs?\.?)?"
 DUAL = re.compile(rf"(?<![\d.,/])(?:{IMPERIAL}{WEIGHT}\s*[;(]\s*{METRIC}|{METRIC}\s*\(\s*{IMPERIAL})", re.I)

@@ -15,37 +15,56 @@
         "objects": [
           "FI-lahdenmuseo.lkm-1089",
           "FI-lahdenmuseo.lkm-1090",
+          "FI-lahdenmuseo.lkm-1120",
+          "FI-lahdenmuseo.lkm-1148",
+          "FI-lahdenmuseo.lkm-1152",
           "FI-lahdenmuseo.lkm-194",
+          "FI-lahdenmuseo.lkm-20040",
           "FI-lahdenmuseo.lkm-202",
           "FI-lahdenmuseo.lkm-220",
           "FI-lahdenmuseo.lkm-264",
           "FI-lahdenmuseo.lkm-282",
+          "FI-lahdenmuseo.lkm-287",
+          "FI-lahdenmuseo.lkm-29235",
           "FI-lahdenmuseo.lkm-293",
           "FI-lahdenmuseo.lkm-314",
           "FI-lahdenmuseo.lkm-31544",
           "FI-lahdenmuseo.lkm-31770",
+          "FI-lahdenmuseo.lkm-31831",
           "FI-lahdenmuseo.lkm-321",
           "FI-lahdenmuseo.lkm-322",
           "FI-lahdenmuseo.lkm-32242",
           "FI-lahdenmuseo.lkm-32762",
           "FI-lahdenmuseo.lkm-331",
+          "FI-lahdenmuseo.lkm-349766",
+          "FI-lahdenmuseo.lkm-349767",
+          "FI-lahdenmuseo.lkm-431",
           "FI-lahdenmuseo.lkm-460185",
           "FI-lahdenmuseo.lkm-466",
           "FI-lahdenmuseo.lkm-467490",
           "FI-lahdenmuseo.lkm-467637",
           "FI-lahdenmuseo.lkm-480",
+          "FI-lahdenmuseo.lkm-502",
           "FI-lahdenmuseo.lkm-57410",
+          "FI-lahdenmuseo.lkm-59325",
+          "FI-lahdenmuseo.lkm-59327",
+          "FI-lahdenmuseo.lkm-750",
+          "FI-lahdenmuseo.lkm-754",
           "FI-lahdenmuseo.lkm-758",
           "FI-lahdenmuseo.lkm-810",
           "FI-lahdenmuseo.lkm-811",
           "FI-lahdenmuseo.lkm-815",
           "FI-lahdenmuseo.lkm-821",
+          "FI-lahdenmuseo.lkm-824",
           "FI-lahdenmuseo.lkm-83457",
           "FI-lahdenmuseo.lkm-864",
+          "FI-lahdenmuseo.lkm-865",
           "FI-lahdenmuseo.lkm-92423",
           "FI-lahdenmuseo.lkm-92818",
+          "FI-lahdenmuseo.lkm-939",
           "FI-lahdenmuseo.lkm-94561",
           "FI-lahdenmuseo.lkm-94562",
+          "FI-lahdenmuseo.lkm-95432",
           "FI-tmk.161001598386400",
           "FI-tmk.161001598783200",
           "FI-tmk.161001599188400",
@@ -592,6 +611,7 @@
           "FI-lahdenmuseo.lkm-31770",
           "FI-lahdenmuseo.lkm-467637",
           "FI-lahdenmuseo.lkm-471100",
+          "FI-lahdenmuseo.lkm-754",
           "FI-lahdenmuseo.lkm-821",
           "FI-lahdenmuseo.lkm-83457",
           "FI-lahdenmuseo.lkm-864"
@@ -690,6 +710,7 @@
           "FI-kerava_mui.mui-50954",
           "FI-kerava_mui.mui-51029",
           "FI-kerava_mui.mui-51049",
+          "FI-kerava_mui.mui-51072",
           "FI-kerava_mui.mui-51123",
           "FI-kerava_mui.mui-51153",
           "FI-kerava_mui.mui-51165"
@@ -714,11 +735,15 @@
         "authority": null,
         "objects": [
           "FI-lahdenmuseo.lkm-1084",
+          "FI-lahdenmuseo.lkm-287",
           "FI-lahdenmuseo.lkm-314",
           "FI-lahdenmuseo.lkm-32242",
           "FI-lahdenmuseo.lkm-467490",
           "FI-lahdenmuseo.lkm-811",
-          "FI-lahdenmuseo.lkm-92423"
+          "FI-lahdenmuseo.lkm-824",
+          "FI-lahdenmuseo.lkm-865",
+          "FI-lahdenmuseo.lkm-92423",
+          "FI-lahdenmuseo.lkm-939"
         ]
       },
       {
@@ -772,7 +797,10 @@
         "authority": null,
         "objects": [
           "FI-lahdenmuseo.lkm-293",
-          "FI-lahdenmuseo.lkm-480"
+          "FI-lahdenmuseo.lkm-431",
+          "FI-lahdenmuseo.lkm-480",
+          "FI-lahdenmuseo.lkm-59325",
+          "FI-lahdenmuseo.lkm-59327"
         ]
       }
     ]
@@ -796,6 +824,7 @@
           "FI-lahdenmuseo.lkm-220",
           "FI-lahdenmuseo.lkm-322",
           "FI-lahdenmuseo.lkm-466",
+          "FI-lahdenmuseo.lkm-502",
           "FI-lahdenmuseo.lkm-758",
           "FI-lahdenmuseo.lkm-815"
         ]

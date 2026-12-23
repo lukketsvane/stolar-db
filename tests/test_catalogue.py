@@ -305,6 +305,18 @@ class Dimensions(unittest.TestCase):
         self.assertIsNone(d["width_cm"])
         self.assertIsNone(d["depth_cm"])
         self.assertIsNone(finna_dimensions(["95.5 x 48 x 45 cm"])["height_cm"])
+        d = finna_dimensions(["Leveys: 60cm Korkeus: 82,5cm Syvyys: 55cm."])
+        self.assertEqual((d["height_cm"], d["width_cm"], d["depth_cm"]), (82.5, 60, 55))
+        d = finna_dimensions(["takakorkeus 81 cm", "etuleveys 45 cm", "takaleveys 40 cm",
+                              "syvyys (kokonais) 54 cm"])
+        self.assertEqual((d["height_cm"], d["width_cm"], d["depth_cm"]), (81, 45, 54))
+        self.assertIn("larger of front and rear", d["measurement_source"])
+        self.assertIsNone(finna_dimensions(["etuleveys 45 cm"])["width_cm"])
+        d = finna_dimensions(["Pituus 36,00 cm", "Leveys 31,00 cm", "Korkeus 45,00 cm", "Syvyys 27 cm."])
+        self.assertEqual(d["depth_cm"], 27)
+        d = finna_dimensions(["korkeus (istuimen) 46 cm", "korkeus (kokonais) 83 cm"])
+        self.assertEqual(d["seat_height_cm"], 46)
+        self.assertIsNone(finna_dimensions(["syvyys (istuin) 50 cm."])["depth_cm"])
         d = finna_dimensions(["korkeus 90 cm", "korkeus, istuin: 42 cm", "istuinkorkeus 43 cm"])
         self.assertIsNone(d["seat_height_cm"])
 

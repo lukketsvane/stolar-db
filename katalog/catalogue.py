@@ -38,7 +38,7 @@ MATERIALS = {
                    r"fiber cord|plant fib|rotting|rottink|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
                    r"\b(?:riet|binsen)\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
     "polymer": r"polykarbonat|aramid|epoxy|\bABS\b|plastic|plast|poly(?:prop|eth|est|ure|amid|carb)|acrylic|acryl|rubber|nylon|\bpvc\b|"
-               r"resin|vinyl|fibreglass|fiberglass|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
+               r"resin|vinyl|fibreglass|fiberglass|lasikuitu|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
     "padding": r"upholster|padded|stuffed|foam|horse ?hair|hestetagl|polstr|stopp|skum|fyll|pehmuste|jouhi|vaahtomuovi",
     "glass": r"\bglass\b|\bglas\b|\blasi\b",
     "composite": r"composite|maderon|carbon core|karbonfiber",

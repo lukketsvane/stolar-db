@@ -10,7 +10,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from .common import by_id, digest, hashfile, read_rows, safe_id
+from .common import FACTS, by_id, digest, hashfile, read_rows, safe_id
 from .inputs import legacy_sources
 from .provenance import archived_mesh, reviews, validate_review
 
@@ -36,7 +36,8 @@ WEIGHTS = {
 MEDIA_HOSTS = {
     "media.githubusercontent.com", "images.metmuseum.org", "iiif.micr.io", "openaccess-cdn.clevelandart.org",
     "ids.si.edu", "www.finna.fi", "museo.disec.fi", "framemark.vam.ac.uk", "ms01.nasjonalmuseet.no",
-    "collection.mobilier-national.fr",
+    "collection.mobilier-national.fr", "media.getty.edu", "resources.digicult-museen.net",
+    "art.thewalters.org",
     *(f"{n}.api.artsmia.org" for n in range(7)),
 }
 
@@ -77,6 +78,28 @@ def download(session, url, path, expected, *, photo=False):
         tmp.write_bytes(data.getvalue())
     tmp.replace(path)
     return True
+
+
+def museum_photo(session, cache, item, url):
+    key, expected = safe_id(item["id"]), item["image_sha256"]
+    path = cache / "media" / (key + ".jpg")
+    if item["museum"] == "WAM":
+        # The museum CDN can recompress these public-domain JPEGs on repeat
+        # requests, even with no-transform. Use the original CC0 input.
+        from . import walters
+        walters.validate(item)
+        source = FACTS / "walters" / path.name
+        if url != item["image_url"] or hashfile(source) != expected:
+            raise ValueError("Walters photo differs from the reviewed source")
+        if path.exists():
+            if hashfile(path) != expected:
+                raise ValueError("Different file already exists for " + key)
+            return False
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as copy:
+            copy.write(source.read_bytes())
+        return False
+    return download(session, url, path, expected, photo=True)
 
 
 def original_glb(session, cache, key, source):
@@ -152,7 +175,7 @@ def main():
                 parts = urlsplit(url)
                 if parts.scheme != "https" or parts.hostname not in MEDIA_HOSTS:
                     raise ValueError("Unexpected source host")
-                if download(session, url, cache / "media" / (key + ".jpg"), item["image_sha256"], photo=True):
+                if museum_photo(session, cache, item, url):
                     time.sleep(.6)
         except (ValueError, OSError, requests.RequestException) as err:
             failures.append(key)

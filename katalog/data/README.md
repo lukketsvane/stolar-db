@@ -2,6 +2,16 @@
 
 Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga utgåve av katalogen. Ein post blir berre med i den publiserte utgåva når både metadata og 3D-modellen er kontrollerte.
 
+## Walters Art Museum
+
+Vi brukar den [faste utgåva av dei opne tabellane](https://github.com/WaltersArtMuseum/api-thewalters-org/tree/90459e68ea079ec6e95d0bbf120475ee55151eeb) frå Baltimore. Museet gjev ut både foto og data under [CC0](https://api.thewalters.org/). Kvar rad viser til objektet gjennom den permanente lenkja i `ResourceURL`.
+
+* `art.csv` gjev oss inventarnummer, tittel, datering, mål, materiale, stil og kreditering. Høgd, breidd og djupn i centimeter må stemme med dei tre måla i tommar.
+* `media.csv` må ha same objekt-ID og inventarnummer, og filnamna må vere dei som står i kunstverkposten. Vi valde eit foto på skrå for stolen 65.13, der vi kan sjå både fronten og sida. Detaljfotoa har eigne kontrollsummar.
+* `collections.csv` gjev namna på samlingane. For desse tre stolane viser `creators.csv` til kulturar, så vi tek vare på ordlyden i `attribution` og lèt lista over namngjevne skaparar stå tom.
+
+Nett-tenesta kan komprimere det same fotoet ulikt ved neste nedlasting. I [walters/](walters/) ligg dei tre originale JPEG-filene som vart brukte til rekonstruksjonane. `katalog.fetch` sjekkar dei mot `image_sha256` før kopiering. Museet, krediteringa, lenkja til originalen og CC0-vilkåra står på kvar post. Desse kjeldefilene følgjer berre med koden.
+
 ## Slik les du filene
 
 | Fil | Innhald |
