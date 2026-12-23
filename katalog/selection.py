@@ -7,6 +7,7 @@ from pathlib import Path
 from .catalogue import reasons
 from .common import FACTS, ROOT, by_id, clean, csv_rows, fingerprint, hashfile, read_rows, write_rows
 from .contact import seat_plan
+from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
 from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, threshold, validate_review
@@ -100,7 +101,7 @@ def merge(row, photo, model, history, v1, maker_index=None):
     old = v1.get(row["id"], {})
     result = {
         **row, **seat_plan(row), **photo, **model, **history_fields(row, history),
-        "maker_profiles": for_chair(row, maker_index),
+        "maker_profiles": for_chair(row, maker_index), "search_terms": search_terms(row),
         "legacy_type": clean(old.get("type")) or None,
         "legacy_style": clean(old.get("style")) or None,
     }

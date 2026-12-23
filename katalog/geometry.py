@@ -302,6 +302,42 @@ def fit(v, row, rotation=None, *, keep_up=False, reverse=False):
     }
 
 
+def isolate_fragment(v, f, box):
+    """Find one disconnected object in a curator-reviewed box, without cutting any triangles.
+
+    The box uses the initial fit in metres. Return indices so the remaining
+    model can be levelled, aligned and scaled again in native coordinates.
+    """
+    low, high = np.asarray(box, dtype=float)
+    if low.shape != (3,) or not np.isfinite(box).all() or not np.all(low < high):
+        raise ValueError("Invalid fragment box")
+    inside = ((v >= low) & (v <= high)).all(axis=1)
+    if not inside.any() or np.any(inside[f] != inside[f[:, :1]]):
+        raise ValueError("Box must isolate a complete fragment")
+    a, b, c = f.T
+    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
+                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    targets = np.unique(labels[inside])
+    if count < 2 or len(targets) != 1:
+        raise ValueError("Expected one detached fragment")
+    target = targets[0]
+    cross = np.cross(v[b] - v[a], v[c] - v[a])
+    areas = np.bincount(labels[a], weights=np.linalg.norm(cross, axis=1), minlength=count)
+    volumes = np.bincount(labels[a], weights=np.einsum("ij,ij->i", v[a], cross), minlength=count)
+    share = areas[target] / areas.sum()
+    if (share > .18 or target == areas.argmax() or volumes[target] <= 0
+            or volumes[target] > .10 * volumes.sum()
+            or np.any(np.ptp(v[~inside], axis=0) < .80 * np.ptp(v, axis=0))):
+        raise ValueError("Detached fragment exceeds the review limit")
+    indices = np.cumsum(~inside, dtype=np.int32) - 1
+    return ~inside, indices[f[~inside[a]]], {
+        "components": count - 1,
+        "largest_component_fraction": round(float(areas.max() / (areas.sum() - areas[target])), 5),
+        "removed_fragment_area_fraction": round(float(share), 6),
+    }
+
+
 def remove_background(v, f, colors, box):
     """Cut an individually reviewed label or shelf pad in fitted metre coordinates.
 
@@ -430,7 +466,8 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "detail", "shells", "reason"}:
+    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "fragment_box_m",
+                      "detail", "shells", "reason"}:
         raise ValueError("Unsupported geometry correction")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
     if "detail" in edit:
@@ -443,7 +480,15 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
             raise ValueError("Unknown level of detail")
     v, f, colors, comp = reduce_mesh(v, f, colors, target=target, main_only=edit.get("main_only", False))
     v, f, colors = repair(v, f, colors)
-    v, spatial = fit(v, row, rotation, keep_up=edit.get("keep_up", False), reverse=edit.get("reverse", False))
+    options = {"keep_up": edit.get("keep_up", False), "reverse": edit.get("reverse", False)}
+    if "fragment_box_m" in edit:
+        fitted, _ = fit(v, row, rotation, **options)
+        keep, f, cleaned = isolate_fragment(fitted, f, edit["fragment_box_m"])
+        comp.update(cleaned)
+        v = v[keep]
+        if colors is not None:
+            colors = colors[keep]
+    v, spatial = fit(v, row, rotation, **options)
     if "remove_box_m" in edit:
         v, f, colors = remove_background(v, f, colors, edit["remove_box_m"])
     v, f, colors, cleanup = collapse_degenerate(v, f, colors)

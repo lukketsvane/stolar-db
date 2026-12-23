@@ -149,6 +149,33 @@ class Assets(unittest.TestCase):
             remove_background(xyz, faces, None, [[-.3, -.1, -.3], [.3, .2, .3]])
         self.assertNotEqual(fingerprint(self.row, None), fingerprint(self.row, None, {"remove_box_m": cut}))
 
+    def test_box_selects_only_one_complete_piece(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import isolate_fragment
+
+        main = trimesh.creation.box([1., 1., 1.])
+        piece = trimesh.creation.box([.06, .25, .1])
+        piece.apply_translation([.6, 0, 0])
+        relief = piece.copy()
+        relief.apply_translation([0, .35, 0])
+        model = trimesh.util.concatenate([main, piece, relief])
+        v, f = np.asarray(model.vertices), np.asarray(model.faces)
+        keep, faces, report = isolate_fragment(v, f, [[.55, -.2, -.2], [.65, .2, .2]])
+        expected = trimesh.util.concatenate([main, relief])
+        np.testing.assert_array_equal(v[keep], expected.vertices)
+        np.testing.assert_array_equal(faces, expected.faces)
+        self.assertEqual(report["components"], 2)
+        self.assertGreater(report["largest_component_fraction"], .95)
+        for box, reason in [
+            ([[.55, -.2, -.2], [.65, 0, .2]], "complete fragment"),
+            ([[.55, -.2, -.2], [.65, .55, .2]], "one detached"),
+            ([[-.55, -.55, -.55], [.55, .55, .55]], "exceeds"),
+            ([[1., 1., 1.], [0., 0., 0.]], "Invalid"),
+        ]:
+            with self.assertRaisesRegex(ValueError, reason):
+                isolate_fragment(v, f, box)
+
     def test_enclosed_shell_and_reviewed_debris(self):
         import numpy as np
         import trimesh

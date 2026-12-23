@@ -187,6 +187,14 @@ COLUMNS = {
     "material_groups": array("Search facets derived from source terms. One chair can have several groups.",
                              choice("Material group.", MATERIALS), required=True),
     "techniques": array("Techniques explicitly indexed by the source."),
+    "search_terms": array(
+        "Bilingual index of wood and technique mentions, derived by STOLAR. A mention may refer to a part, "
+        "a repair or an uncertain material. Consult the original field for context.",
+        record(dict(kind=choice("Index category.", ["wood", "technique"]),
+                    label_en=string("English search label."),
+                    label_nn=string("Norwegian Nynorsk search label."),
+                    source_field=choice("Field containing the match.", ["materials", "techniques", "medium"]),
+                    matched_text=string("One exact phrase in that field, preserving case.")))),
     "styles": array("Style, period or dynasty terms supplied by the source."),
     "legacy_style": string("STOLAR v1 classification for continuity. This is a project label.", optional=True),
     "legacy_type": string("STOLAR v1 type retained for cross-reference.", optional=True),

@@ -41,6 +41,12 @@ I `term_links` finn du ord slik dei står hos museet, med ein post for kvar spr�
 
 Bruk `COUNT(DISTINCT chair_id)` når du tel stolar i SQLite-tabellen `term_links`. Eitt objekt kan ha fleire språklege variantar og fleire emne.
 
+## Treslag og teknikkar
+
+STOLAR har laga eit eige søkjeregister på nynorsk og engelsk. Søk etter *bjørk* eller *birch* for å finne att både *koivu*, *bjørk* og *birch*. I `search_terms` er `matched_text` eit ordrett døme frå feltet som står i `source_field`. Vi vel éi tilvising per stol og søkjeord og prioriterer eigne material- og teknikkfelt. Heile ord og uttrykk gir treff. Til dømes får *tulip poplar* oppslaget tulipantre.
+
+Sjå alltid på samanhengen. Det nemnde treverket kan høyre til ein liten del av stolen, og trekket kan ha kome til seinare. Eit museum kan òg oppgje fleire moglege materiale. Når kjelda berre oppgjev «tre», får stolen plass i materialgruppa for tre utan at vi vel eit treslag. [Ordlista og reglane](../index_terms.py) viser kva nemningar vi kjenner att.
+
 ## Brukshistorie og litteratur
 
 I `associated_entities` finn du namn og stader som museet knyter til stolen. Sjå alltid på `role`. Ein stol i stil med Duncan Phyfe er til dømes registrert med «Style of». Då kjem ikkje Phyfe inn som opphavsperson på grunnlag av denne tilknytinga. Ein tidlegare eigar får rolla «Owned by». Ordet «käyttö» i finske postar viser til bruk. Frå slike hendingar har vi valt ut kommune, by eller land. Vi tek ikkje med gateadresser eller namna på private brukarar frå desse felta.

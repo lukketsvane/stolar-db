@@ -262,7 +262,7 @@ dialog[open] { display: flex; flex-direction: column; }
 .maker-profile .facts { margin-top: 10px; gap: 6px 14px; }
 .maker-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
 .maker-results { flex-basis: 100%; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.term-list .facts + .facts { padding-top: 10px; border-top: 1px solid var(--line); }
+.term-list .facts + .facts, .index-terms .facts + .facts { padding-top: 10px; border-top: 1px solid var(--line); }
 .term-labels > span { display: block; }
 .term-labels small { display: inline-block; width: 2.1em; font-size: 11px; color: var(--muted); }
 .term-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; font-size: 13px; color: var(--muted); }

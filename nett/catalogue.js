@@ -50,6 +50,7 @@
   };
   const labels = {
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
+    wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
     rights: ['Fotorettar', 'Image terms'], year: ['Datering', 'Date'],
     dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
@@ -253,6 +254,7 @@
   }
   function term(key, value) {
     if (key === 'material') return en ? capital(value) : (materialNN[value] || value);
+    if (key === 'wood' || key === 'technique') return capital(en ? value : facets.translations.get(value) || value);
     if (key === 'type') return en ? capital(value) : facets.typeNames.get(value) || value;
     if (key === 'rights') return rights(value);
     if (key === 'source') return museums[value] || value;
@@ -272,7 +274,8 @@
   }
   function setupFilters() {
     $('groups').replaceChildren();
-    for (const key of ['type', 'material', 'year', 'dimensions', 'institution', 'source', 'more', 'rights']) {
+    for (const key of ['type', 'material', 'year', 'dimensions', 'wood', 'technique', 'institution', 'source', 'more', 'rights']) {
+      if (Core.MULTIPLE.includes(key) && !facets.values[key].length) continue;
       const group = el('details');
       group.open = opened.has(key);
       group.addEventListener('toggle', () => {
@@ -724,15 +727,11 @@
     }
     return group;
   }
-  function makerLink(row, maker, text) {
-    const key = Core.makerKey(row, maker);
-    const total = makerIndex.get(key)?.total;
-    if (!total || total < 2) return null;
-    const query = Core.toQuery({...Core.blank(), maker:key, view:state.view});
+  function filterLink(filters, text, title, className) {
+    const query = Core.toQuery({...Core.blank(), ...filters, view:state.view});
     if (en) query.set('lang','en');
-    const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs');
-    const a = link(text || label, '#' + query.toString(), text ? 'maker-name' : 'maker-results', false);
-    a.title = label;
+    const a = link(text, '#' + query.toString(), className, false);
+    a.title = title;
     a.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -742,6 +741,13 @@
       $('results').scrollIntoView({block:'start'});
     });
     return a;
+  }
+  function makerLink(row, maker, text) {
+    const key = Core.makerKey(row, maker);
+    const total = makerIndex.get(key)?.total;
+    if (!total || total < 2) return null;
+    const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs');
+    return filterLink({maker:key}, text || label, label, text ? 'maker-name' : 'maker-results');
   }
   function byline(row) {
     const line = el('p','byline');
@@ -813,6 +819,26 @@
       body.append(facts([[kinds[term.kind], labels]]));
     }
     return details(t('Museumsord og omgrep','Museum vocabulary') + ' · ' + count(groups.length), body);
+  }
+  function indexDetails(row) {
+    const body = div('index-terms');
+    const source = {
+      medium:t('Materialomtale','Medium'), materials:t('Materialord','Material terms'),
+      techniques:t('Teknikkar','Techniques'),
+    };
+    for (const item of row.search_terms) {
+      const key = item.kind, value = item.label_en;
+      const n = count(facets.totals[key].get(value));
+      const name = term(key, value);
+      const title = t('Vis stolar med søkjeordet ', 'Show chairs indexed under ') + name;
+      const a = filterLink({[key]:[value]}, name + ' (' + n + ')', title, 'authority-link');
+      const detail = div('term-labels');
+      detail.append(a, div('term-links', source[item.source_field] + ' · “' + item.matched_text + '”'));
+      body.append(facts([[label(key), detail]]));
+    }
+    return details(t('Treslag og teknikkar','Woods and techniques'), body,
+      el('p','maker-description',t('Søkjeorda byggjer på ord i museumsposten. Dei kan gjelde ein del eller ei seinare endring.',
+      'The index uses words in the museum record. They may describe a part or a later alteration.')));
   }
   function historyDetails(row) {
     const roles = {
@@ -959,6 +985,7 @@
     ];
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
     if (row.associated_entities?.length) infoSide.append(historyDetails(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
@@ -1350,6 +1377,7 @@
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;
     facets = {typeNames:new Map(rows.map(r => [r.type_en,r.type])), totals, values:{}};
+    facets.translations = new Map(rows.flatMap(r => (r.search_terms || []).map(s => [s.label_en, s.label_nn])));
     for (const key of Core.MULTIPLE) {
       facets.values[key] = [...totals[key].keys()].sort((a,b) => totals[key].get(b)-totals[key].get(a) || a.localeCompare(b));
     }

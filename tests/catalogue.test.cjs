@@ -148,3 +148,19 @@ test('usage, subjects and literature are searchable without changing the maker f
   }
   assert.equal(entry.makers.length,0);
 });
+
+test('wood and technique filters combine, count and share a bilingual index', () => {
+  const terms = [
+    {kind:'wood',label_en:'oak',label_nn:'eik'},
+    {kind:'technique',label_en:'gilding',label_nn:'forgylling'},
+  ];
+  const chairs = [item('X',1800,{search_terms:terms}),item('Y',1900,{search_terms:terms.slice(0,1)}),
+    item('Z',1950)];
+  const state = {...core.blank(),wood:['oak'],technique:['gilding']};
+  const result = core.filters(chairs,state);
+  assert.deepEqual(result.rows.map(r => r.id),['X']);
+  assert.equal(result.counts.wood.get('oak'),1);
+  assert.deepEqual(core.fromQuery(core.toQuery(state).toString()),state);
+  assert.deepEqual(core.filters(chairs,{...core.blank(),q:'eik forgylling'}).rows.map(r=>r.id),['X']);
+  assert.deepEqual(core.filters(chairs,{...core.blank(),q:'oak'}).rows.map(r=>r.id).sort(),['X','Y']);
+});

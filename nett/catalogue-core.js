@@ -3,7 +3,7 @@
   'use strict';
 
   const LIMIT = 48;
-  const MULTIPLE = ['type', 'material', 'institution', 'source', 'rights'];
+  const MULTIPLE = ['type', 'material', 'wood', 'technique', 'institution', 'source', 'rights'];
   const FLAGS = ['seat', 'named', 'colours', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
@@ -123,6 +123,7 @@
       ]),
       ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
       ...(row.term_links || []).flatMap(p => [p.label, p.authority, p.aat_id, p.wikidata_id]),
+      ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn]),
       ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
       ...(row.bibliography || []).flatMap(p => [p.citation, p.authority]),
       ...(row.related_objects || []).map(r => r.relation),
@@ -133,6 +134,8 @@
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
       makers: row.makers.map(m => makerKey(row, m)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
+        wood: (row.search_terms || []).filter(p => p.kind === 'wood').map(p => p.label_en),
+        technique: (row.search_terms || []).filter(p => p.kind === 'technique').map(p => p.label_en),
         source: [row.museum], rights: [rights(row)]},
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
         colours: row.vertex_colors, official: !!row.museum_model_url},

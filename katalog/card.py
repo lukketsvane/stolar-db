@@ -169,6 +169,15 @@ WHERE authority = 'http://www.yso.fi/onto/koko/p32028'
 GROUP BY language, label ORDER BY language;
 ```
 
+To compare wood names across languages, use the bilingual index. This example shows how different museums describe birch. Each result includes the original phrase and a link back to the object.
+
+```sql
+SELECT c.id, c.title, s.label_nn, s.matched_text, s.source_field, c.medium, c.museum_url
+FROM search_terms AS s JOIN chairs AS c ON c.id = s.chair_id
+WHERE s.kind = 'wood' AND s.label_en = 'birch'
+ORDER BY c.museum, c.id;
+```
+
 ## Coverage and provenance
 
 | Code | Collection or service | Objects |
@@ -181,6 +190,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * {filled["makers"]:,} have named contributors. `maker_status` distinguishes anonymous, unidentified and unrecorded authorship. Consult attribution qualifiers before assigning credit.
 * {filled["maker_profiles"]:,} records link to {stats["maker_authorities"]:,} museum authority records. The pair `museum` and `authority` identifies a profile. Profile dates describe the person or organization. Alternate names are searchable. Different institutions can have their own records for the same maker.
 * {filled["term_links"]:,} records have linked museum terms. The labels and translations come from the source records. V&A keys are local, including those beginning with `AAT`. Only `aat_id` contains Getty Art & Architecture Thesaurus identifiers supplied by a source.
+* {filled["search_terms"]:,} records have wood or technique terms indexed by STOLAR in English and Norwegian Nynorsk. Each label points to a word or phrase in `techniques`, `materials` or `medium`. Check the full statement for qualifications, secondary materials and later repairs.
 * {filled["associated_entities"]:,} have historical or subject associations. Read `role` to distinguish former owners, users, clients, subjects and places of use. The Finnish term `käyttö` denotes use. These entries are separate from the production credits.
 * {filled["bibliography"]:,} have one or more museum-supplied references. The bibliography contains {stats["citations"]:,} object-to-reference links. A page or figure number refers to a publication, and dates in a citation need not describe the chair.
 * {filled["places"]:,} records have production places. Another {stats["location_status"].get("culture_only", 0):,} have a cultural attribution alone. A holding institution's address is never used to fill a missing place of production.

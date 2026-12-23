@@ -7,6 +7,14 @@
     "source_mesh_sha256": "7308daa545142e49ca58b01e9b50b2dcc35a82c0a6824fa33fd1af65e698e59b",
     "threshold": 7
   },
+  "MET-14321": {
+    "image_sha256": "8e893a444e2f263c78f328c424c3c23cc45a25be57d04a54b7703ecc27c121d1",
+    "method": "TripoSR",
+    "reason": "Join the thin vertical supports beneath the armrests",
+    "reference": "museum",
+    "source_mesh_sha256": "ff82922724d00c1ff78ab60af340ce823895dfb0b451f7674239f21c50c1fd5d",
+    "threshold": 17
+  },
   "MET-145": {
     "image_sha256": "e0e8db72219fdd0b1eea0b7b1131674ab89e96e7b4853e1865c67da7cdd1ce99",
     "method": "TripoSR",
@@ -23,12 +31,44 @@
     "source_mesh_sha256": "8a902d63c55518575f18b891288da52daf9d93d84b35ac6ad0d85a006b43c1af",
     "threshold": 11
   },
+  "MET-14842": {
+    "image_sha256": "3f41cf32810ee4752253ed3d1d302f541f316ab1e26bbe15ee5ef76e85739fda",
+    "method": "TripoSR",
+    "reason": "Join the thin crossing slats in the chair back",
+    "reference": "museum",
+    "source_mesh_sha256": "b4b9addbc28e75aef0a372db51892c2456fbc159b0e5e6864998ac75e55f60e4",
+    "threshold": 5
+  },
+  "MET-14919": {
+    "image_sha256": "b5de716f4d87b9feec5f01041b6219eab7ccca6d0e3b02427e94dfc0967f3fc5",
+    "method": "TripoSR",
+    "reason": "Rejoin the crossed stretchers beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "5d87c5271714f1ba3d8adb59f9b785d56b62e461aed9c2f8bdf628cacf8745e7",
+    "threshold": 11
+  },
   "MET-15297": {
     "image_sha256": "71bf6f6887cbc51795fde59a84d908e641a48c9500dfe7ad7a858fdb9ddca27c",
     "method": "TripoSR",
     "reason": "Strengthen the front legs and continue the rear legs towards the floor",
     "reference": "museum",
     "source_mesh_sha256": "ec54469bda4af63f0526cf2a0d6be7caff5206920903d41582dd24b9f8c7fb39",
+    "threshold": 17
+  },
+  "MET-1544": {
+    "image_sha256": "bde1ce00ff7b1edf232fa23c244f9d4f6aa5e7cdff90f7dd98d02506f6039363",
+    "method": "TripoSR",
+    "reason": "Remove a gap in the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "91423d38f84ed9d113f9d6d93d1a5401201a488927d39fbebf6582a641da86d9",
+    "threshold": 17
+  },
+  "MET-1545": {
+    "image_sha256": "848c6aa318bf148febc1f7aedf1762fac40b94b193c4137bf4bed760360c9ee2",
+    "method": "TripoSR",
+    "reason": "Connect the detached lower stretcher between the chair legs",
+    "reference": "museum",
+    "source_mesh_sha256": "72d91336f6407923a0822ef014922d743448511723d242f0c6cb051485364715",
     "threshold": 17
   },
   "MET-1552": {
@@ -38,6 +78,38 @@
     "reference": "museum",
     "source_mesh_sha256": "a9807c795188be537b78d440c3d10fe1cd439a84270cf877212f6b896ceeb9d5",
     "threshold": 7
+  },
+  "MET-15593": {
+    "image_sha256": "4eb9760c73dba31fe04a74a3a66d518a339d0381561727cc05795664ce97fa02",
+    "method": "TripoSR",
+    "reason": "Reconnect part of the carved rail above the upholstered back",
+    "reference": "museum",
+    "source_mesh_sha256": "bbd52a19e41f4209029f960c37a726aca006548b45d81094bf8c13559f099895",
+    "threshold": 17
+  },
+  "MET-1568": {
+    "image_sha256": "6dfb625b40d663ccd4b6e5e983b1a8b841bc00e5cd156fc3e22d49475b70d636",
+    "method": "TripoSR",
+    "reason": "Rejoin the thin upper spindles",
+    "reference": "museum",
+    "source_mesh_sha256": "bc8fcd5e757dfdc7caa57fa515d42af80a5dab0037d28e675fe804d7bdaead16",
+    "threshold": 17
+  },
+  "MET-1609": {
+    "image_sha256": "dfb91501a5c6ed633e68a915541ef33258d7e30c14179785221257294ab3150f",
+    "method": "TripoSR",
+    "reason": "Recover the connection along the rear stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "e1f6b11e0f6682f4fb7c39083bf1fcfb7f5895cc0f9f00a2244f72b4c3348a24",
+    "threshold": 11
+  },
+  "MET-1610": {
+    "image_sha256": "3d34c2935feecfadc638c328f63d5a7b0b17de2c40ebaf312b038b42b9cf36a2",
+    "method": "TripoSR",
+    "reason": "Rejoin the narrow rail under the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "70e6db76d3c44ebdbfc49c766d73bc67f4760f2b003586d86a1343adf9dcf553",
+    "threshold": 11
   },
   "MET-1616": {
     "image_sha256": "c052c55463c51cd03d3cff5e7a10b8e628ae6ee7b1f72ef505ef979e0387ed41",
@@ -63,6 +135,14 @@
     "source_mesh_sha256": "a8c446cfca85375b6981a556d5d66f3250637b16a7c677fcfb50cfd9960aedc3",
     "threshold": 17
   },
+  "MET-1653": {
+    "image_sha256": "70e2c7608569ec62ae5649449211667d119e15645024a224056f5daa91954e38",
+    "method": "TripoSR",
+    "reason": "Reconnect the back spindle and the lower cross rail",
+    "reference": "museum",
+    "source_mesh_sha256": "5d1911fcff71d0b2200f3b919b7a903df1e82adedb0bbeb35ead9dd44f73009a",
+    "threshold": 17
+  },
   "MET-1675": {
     "image_sha256": "9e595874266a35a27d795064220931d4aa6bb893f08b92bab5d239bb6a561e07",
     "method": "TripoSR",
@@ -70,6 +150,54 @@
     "reference": "museum",
     "source_mesh_sha256": "949acfd6d3155ef8c31f941fad8da35c90a1ac266e12ef54ef3c0a510450f298",
     "threshold": 11
+  },
+  "MET-1682": {
+    "image_sha256": "f4d31d3656a0b69b9b2e87cc4efabdcd0fb1c8047924c0d70f46954341825a65",
+    "method": "TripoSR",
+    "reason": "Reconnect the crossed bars between the back posts",
+    "reference": "museum",
+    "source_mesh_sha256": "c468bae9d53ed004a607bbd298392f25dd1ef6efb721dde91387315741f85535",
+    "threshold": 3
+  },
+  "MET-1713": {
+    "image_sha256": "3e57e464ea2b4c6bcbb7526126a52fe013e87c449f1322a976dcedcd229d34f2",
+    "method": "TripoSR",
+    "reason": "Reconnect the separate spindle to the back frame",
+    "reference": "museum",
+    "source_mesh_sha256": "939bcd5d7194b4c4c0216d5c4211d9b5d631700325a03c2328d69ad728e43b77",
+    "threshold": 5
+  },
+  "MET-1751": {
+    "image_sha256": "ddea4307208463e81145953ff2019ac9c7257b29e7cd87903ea14188fab9c7e0",
+    "method": "TripoSR",
+    "reason": "Rejoin the lower part of the back leg",
+    "reference": "museum",
+    "source_mesh_sha256": "9419f73602195c01ceae8548b0bc8a39b641907c2141813064e5835882741065",
+    "threshold": 11
+  },
+  "MET-1752": {
+    "image_sha256": "654ad21778cd9299e8366eb6959c3253fef65cb039ad47dce955562d9cea5a71",
+    "method": "TripoSR",
+    "reason": "Recover the missing section above the rear foot",
+    "reference": "museum",
+    "source_mesh_sha256": "8e60d9876b8fd848d14a4cbffd1dfa9256f60ae4bb8f1575b654e2d0a7b5c2c0",
+    "threshold": 5
+  },
+  "MET-1766": {
+    "image_sha256": "b4fda12ada37aa3d66ee5a783a95c7d48f0cb613af8ce2614de52e512d315350",
+    "method": "TripoSR",
+    "reason": "Join the stretcher between the rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "121bb59f0a1ca68ba791e962652800185916ec1df9730cd30d8da97da36fbf0e",
+    "threshold": 11
+  },
+  "MET-1769": {
+    "image_sha256": "b3a21311a86b1359d14c0043fe52b9a4b092a3940291a7f132f831666cbc8d6a",
+    "method": "TripoSR",
+    "reason": "Reconnect the narrow stretchers below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "abbd0be1f50e49e1fdbd8062c3b9ca720608367d01c0d00a271dd15677abb4dd",
+    "threshold": 7
   },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",

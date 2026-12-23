@@ -55,7 +55,7 @@ def address(root, offline, file=False):
             worker.join()
 
 
-def execute(browser, url, screenshots, mobile=False):
+def execute(browser, url, screenshots, available, mobile=False):
     name = "mobile" if mobile else "desktop"
     page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
                             reduced_motion="reduce", color_scheme="light", has_touch=mobile)
@@ -228,7 +228,7 @@ def execute(browser, url, screenshots, mobile=False):
         three()
         page.keyboard.press("Escape")
         expect(panel).to_be_hidden()
-        if "O120564" in keys:
+        if "O120564" in available:
             page.goto(url + "#lang=en&id=O120564")
             three()
             expect(element("#panel-breadcrumb")).to_contain_text("O120564")
@@ -244,7 +244,7 @@ def execute(browser, url, screenshots, mobile=False):
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
             print(name, "linked objects passed", flush=True)
-        if "O144553" in keys and "O120564" in keys:
+        if {"O144553", "O120564", "O120670"} <= available:
             page.goto(url + "#lang=en&id=O144553")
             three()
             element("summary").filter(has_text="People and organisations").click()
@@ -277,7 +277,7 @@ def execute(browser, url, screenshots, mobile=False):
             element("#query").fill("")
             expect(cards).to_have_count(48)
             print(name, "maker profiles, aliases and links passed", flush=True)
-        if "RM-200107102" in keys:
+        if "RM-200107102" in available:
             page.goto(url + "#lang=en&id=RM-200107102")
             expect(element("#panel-breadcrumb")).to_contain_text("RM-200107102")
             element("summary").filter(has_text="Museum vocabulary").click()
@@ -289,16 +289,24 @@ def execute(browser, url, screenshots, mobile=False):
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
             print(name, "museum vocabulary and language labels passed", flush=True)
-        if "RM-200318392" in keys:
+        if "RM-200318392" in available:
             page.goto(url + "#lang=en&id=RM-200318392")
             expect(element("#panel-breadcrumb")).to_contain_text("RM-200318392")
             element("summary").filter(has_text="Museum vocabulary").click()
             expect(element(".term-list")).to_contain_text("Maker role")
             expect(element(".term-list")).to_contain_text("meubelmaker")
             expect(element(".term-list")).to_contain_text("vergulden")
-            page.keyboard.press("Escape")
+            element("summary").filter(has_text="Woods and techniques").click()
+            expect(element(".index-terms")).to_contain_text("Walnut")
+            expect(element(".index-terms")).to_contain_text('“gild”')
+            fit()
+            capture("index")
+            element(".index-terms a").filter(has_text="Gilding").click()
             expect(panel).to_be_hidden()
-        if "O1359610" in keys:
+            expect(element("#chips")).to_contain_text("Gilding")
+            assert "technique=gilding" in page.url
+            print(name, "linked wood and technique terms passed", flush=True)
+        if "O1359610" in available:
             page.goto(url + "#lang=en&id=O1359610")
             expect(element("#panel-breadcrumb")).to_contain_text("O1359610")
             element("summary").filter(has_text="History and associations").click()
@@ -358,14 +366,17 @@ def main():
     parser.add_argument("--screenshots", type=Path)
     parser.add_argument("--chromium")
     args = parser.parse_args()
+    catalogue = args.offline.parent if args.offline else args.root / "STOLAR" / "v2"
+    with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
+        available = {json.loads(row)["id"] for row in handle}
     expect.set_options(timeout=30000)
     with address(args.root, args.offline, args.file) as url, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chromium, timeout=120000,
                                     args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                                           "--disable-background-networking", "--disable-dev-shm-usage"])
         try:
-            execute(browser, url, args.screenshots)
-            execute(browser, url, args.screenshots, mobile=True)
+            execute(browser, url, args.screenshots, available)
+            execute(browser, url, args.screenshots, available, mobile=True)
             if not args.offline:
                 fallbacks(browser, url)
         finally:

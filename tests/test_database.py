@@ -85,6 +85,20 @@ class Database(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "aliases"):
             database.verify(self.db, all_rows)
 
+    def test_wood_index_is_bilingual_and_unique_per_object(self):
+        row = sample("FI-7", "R7", "ACC 07")
+        row["search_terms"] = [dict(kind="wood", label_en="birch", label_nn="bjørk",
+                                    source_field="medium", matched_text="Koivu")]
+        row["medium"] = "Koivu"
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        for name in ["birch", "bjørk", "Koivu"]:
+            self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH ?", (name,)).fetchall(),
+                             [("FI-7",)])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("INSERT INTO search_terms SELECT chair_id, 1, label_en, label_nn, kind, "
+                            "source_field, matched_text FROM search_terms")
+
     def test_indexed_concepts_retain_alternate_languages(self):
         row = sample("FI-3", "R3", "ACC 03")
         row["museum"] = "FI"

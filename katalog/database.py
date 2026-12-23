@@ -19,6 +19,7 @@ RELATIONS = {
     "bibliography": ("bibliography", ("citation", "locator", "url", "authority")),
     "identifiers": ("other_numbers", ("number", "kind")),
     "term_links": ("term_links", ("label", "language", "kind", "authority", "aat_id", "wikidata_id")),
+    "search_terms": ("search_terms", ("label_en", "label_nn", "kind", "source_field", "matched_text")),
 }
 TERMS = {
     "materials": "materials",
@@ -105,6 +106,8 @@ def create(db):
     for field in ("aat_id", "wikidata_id", "language"):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
+    db.execute("CREATE INDEX search_terms_label_nn ON search_terms(label_nn COLLATE NOCASE)")
+    db.execute("CREATE UNIQUE INDEX search_terms_object ON search_terms(kind, label_en, chair_id)")
     for table in TERMS:
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
@@ -161,7 +164,8 @@ def search_values(row):
               row["attribution"]], " "),
         join([*row["places"], row["culture"], *row["geographic_terms"],
               *(p[k] for p in row["place_relations"] for k in ("qualifier", "authority"))], " "),
-        join([row["medium"], *row["materials"], *row["material_groups"]], " "),
+        join([row["medium"], *row["materials"], *row["material_groups"],
+              *(item[f] for item in row["search_terms"] for f in ("label_nn", "label_en"))], " "),
         join([row["id"], row["accession"], row["source_id"], *row["object_authorities"],
               *row["part_numbers"], *(item["number"] for item in row["other_numbers"]),
               *(item[f] for item in row["term_links"] for f in ("authority", "aat_id", "wikidata_id"))], " "),

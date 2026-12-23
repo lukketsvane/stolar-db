@@ -6,6 +6,7 @@ from functools import lru_cache
 from . import context, vocabulary
 from .catalogue import TYPES, reasons
 from .common import safe_id
+from .index_terms import search_terms
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD
 from .schema import COLUMNS, SEATS, VERSION, json_schema
 
@@ -49,6 +50,7 @@ def check_row(row):
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
     vocabulary.validate(row)
     context.validate(row)
+    expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
     for link in row["related_objects"]:
         expect(link["source_id"] != row["source_id"], "Object links to itself")
@@ -144,6 +146,9 @@ def summary(rows):
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
+        "wood_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"] if t["kind"] == "wood"),
+        "technique_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
+                                        if t["kind"] == "technique"),
         "associations_by_role": histogram(t["role"] for r in rows for t in r["associated_entities"]),
         "citations": sum(len(r["bibliography"]) for r in rows),
         "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),
