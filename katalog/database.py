@@ -17,6 +17,7 @@ RELATIONS = {
     "history_events": ("history_events", ("kind", "title", "source", "source_id", "date_label", "date_kind",
                                           "year_from", "year_to", "start_date", "end_date")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
+    "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
                                       "pixel_sha256", "phash", "width_px", "height_px")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
@@ -100,6 +101,9 @@ def create(db):
     for table, (field, attributes) in RELATIONS.items():
         fields = COLUMNS[field]["items"]["properties"]
         definition = ", ".join(f"{key} {TEXT_TYPES[types(fields[key])[0]]}" for key in attributes)
+        if table == "shape_neighbors":
+            definition = """target_id TEXT NOT NULL REFERENCES chairs(id) CHECK(target_id != chair_id),
+                distance REAL NOT NULL CHECK(distance >= 0), UNIQUE(chair_id, target_id)"""
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
             {definition}, PRIMARY KEY(chair_id, position)

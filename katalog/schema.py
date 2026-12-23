@@ -280,6 +280,13 @@ COLUMNS.update({
     "source_mesh_sha256": checksum("Digest of the raw AI reconstruction before cleanup."),
     "source_mesh_url": link("Pinned STOLAR v1 model only when used as the mesh input.", optional=True),
     "shape_sha256": checksum("Fingerprint of sorted, rounded vertices in normalized bounds."),
+    "shape_neighbors": dict(array(
+        "Nearest released 3D forms in increasing distance order, one per other photo group. "
+        "Computed from mesh geometry and dimensions. No historical relationship is implied.",
+        record({
+            "target_id": string("Another STOLAR ID in this release.", pattern=IDENTIFIER),
+            "distance": numeric("Euclidean distance between shape descriptors, rounded to six decimals."),
+        })), maxItems=6),
     "vertices": numeric("Full mesh vertex count.", integer=True, minimum=1),
     "triangles": numeric("Full mesh triangle count.", integer=True, minimum=1000),
     "vertex_colors": flag("Whether RGB values are present. Other models use a neutral display material."),

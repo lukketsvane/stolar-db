@@ -49,6 +49,34 @@ I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane
 
 For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar for seg. Det kan vere ein stolrygg, eit understell, ein utskoren detalj eller einskilde trådar i ein fletta setevev. Ein del kan røre ved ein annan utan at dei deler punkt i modellen. Talet på delar i modellen seier difor lite om korleis stolen er bygd. Ein samanhengande modell kan òg ha feil i skøytar og ornament.
 
+## Finn liknande former
+
+Opne «Næraste 3D-former» i galleriet for å samanlikne ein stol med opptil seks andre. Feltet `shape_neighbors` og SQLite-tabellen med same namn brukar dei store GLB-filene. Du kan finne dei næraste formene til ein bestemt stol slik i SQLite.
+
+```sql
+SELECT c.id, c.title, c.institution, c.dating, s.distance
+FROM shape_neighbors AS s JOIN chairs AS c ON c.id = s.target_id
+WHERE s.chair_id = 'O120564'
+ORDER BY s.position;
+```
+
+Lågare avstand tyder likare form etter denne metoden. Avstanden har inga måleining. Han seier ingenting om slektskap mellom formgjevarar. Sjølv det næraste treffet kan skilje seg mykje frå ein uvanleg stol. For koplingar frå musea kan du slå opp i `related_objects` eller i SQLite-visinga `linked_chairs`.
+
+Vi deler høgda i 16 lag. Tyngdepunktet i kvar trekant avgjer kva lag han høyrer til. Vi fordeler arealet på åtte intervall for kvart av fire mål i laget.
+
+| Mål | Vekt |
+|---|---:|
+| Avstand frå midtplanet i breidda som del av halve breidda | 0,2 |
+| Avstand frå midtplanet i djupna som del av halve djupna | 0,2 |
+| Avstand frå den loddrette midtaksen som del av halve diagonalen i grunnflata | 0,4 |
+| Absoluttverdi av den loddrette komponenten til einingsnormalen | 0,2 |
+
+Vi deler på samla overflateareal og jamnar ut kvart rutenett i begge retningar med vektene ¼, ½, ¼. Vi tek kvadratrota av dei vekta verdiane. Vi legg til dei naturlege logaritmane av breidd/høgd og djupn/høgd med faktor 0,35 og av høgd i meter med faktor 0,2. Vi måler euklidsk avstand mellom dei 515 tala for kvar stol, rundar av til seks desimalar og sorterer like avstandar etter ID.
+
+Vi hoppar over fotogruppa til sjølve stolen og tek med høgst eitt treff frå kvar anna fotogruppe. To stolar kan ha same innbyrdes avstand utan å kome med på begge trefflistene. Fotogruppene og utvalet kan endre seg mellom utgåver.
+
+Har du henta heile utgåva med alle modellane, kan du rekne ut og kontrollere alle treffa på nytt med `python -m katalog.similarity MAPPE`. Bruk mappa som inneheld `catalogue.jsonl` og `models/`.
+
 ## Bygg modellane
 
 Dette er ei stor køyring. Du treng tilgang til kjeldene, plass til fleire titals GB, ein C++17-kompilator, Git og Node.js med npm. `katalog.fetch` kontrollerer SHA-256 for kvar fil. Eit bilete kan vere endra eller fjerna sidan vi henta det. Ved avvik må du undersøkje kjelda før du tek i bruk eit nytt foto. Vil du ha nøyaktig den publiserte geometrien, kan du hente modellarkiva direkte.

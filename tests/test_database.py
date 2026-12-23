@@ -53,6 +53,20 @@ class Database(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'designer'").fetchone(), (2,))
         self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Set'").fetchall(), [("CH-1",)])
 
+    def test_shape_matches_are_separate_from_museum_associations(self):
+        chair = sample("CH-3", "R3", "ACC 03")
+        chair["shape_neighbors"] = [dict(target_id="CH-2", distance=.18), dict(target_id="CH-1", distance=.245)]
+        database.insert(self.db, [chair])
+        database.verify(self.db, self.rows + [chair])
+        matches = self.db.execute("""
+            SELECT c.accession, s.distance FROM shape_neighbors s
+            JOIN chairs c ON s.target_id=c.id WHERE s.chair_id='CH-3' ORDER BY s.position
+        """).fetchall()
+        self.assertEqual(matches, [("ACC 02", .18), ("ACC 01", .245)])
+        for target in ("CH-3", "absent", "CH-2"):
+            with self.assertRaises(sqlite3.IntegrityError):
+                self.db.execute("INSERT INTO shape_neighbors VALUES ('CH-3', 2, ?, .3)", (target,))
+
     def test_source_associations_and_references(self):
         chair = sample("CH-3", "R3", "ACC 03")
         chair["associated_entities"] = [dict(name="Tammisaari", role="käyttö", kind="place", authority=None)]

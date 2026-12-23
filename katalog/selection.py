@@ -143,6 +143,7 @@ def remove_repeats(records, reviewed, rejected):
 
 
 def select_release(cache, *, allow_pending=False, directory=FACTS):
+    from . import similarity
     from .photo_audit import validate
 
     expected, exclusions = select_snapshot(directory)
@@ -220,9 +221,12 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
         raise ValueError(f"Pending checks on {len(pending)} objects: {problem}")
     remove_repeats(chosen, image_reviews, rejected)
     groups = photo_groups(chosen, pairs)
+    for key, row in chosen.items():
+        row["photo_group_id"], row["photo_group_size"] = groups[key]
+    neighbors = similarity.compute(chosen.values(), cache, pilot=allow_pending)
     ordered = []
     for key, row in sorted(chosen.items()):
-        row["photo_group_id"], row["photo_group_size"] = groups[key]
+        row["shape_neighbors"] = neighbors[key]
         if row.keys() != COLUMNS.keys():
             raise ValueError(f"Schema mismatch for {key}: {row.keys() ^ COLUMNS.keys()}")
         ordered.append({field: row[field] for field in COLUMNS})

@@ -300,6 +300,13 @@ dialog[open] { display: flex; flex-direction: column; }
 .related-item span { overflow-wrap: anywhere; }
 .related-item small { margin-top: 3px; display: block; color: var(--muted); font-size: 12px; }
 .related-item svg { width: 15px; height: 15px; }
+.shape-list { margin-top: 12px; }
+.shape-row { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 10px; align-items: center; }
+.shape-row + .shape-row { border-top: 1px solid var(--line); }
+.shape-hit { padding-block: 10px; grid-template-columns: 66px minmax(0, 1fr) 16px; gap: 9px; }
+.shape-hit img { width: 66px; height: 66px; }
+.shape-hit small:last-child { font-variant-numeric: tabular-nums; color: var(--accent); }
+.shape-hit:hover > span > span { text-decoration: underline; }
 .related-links { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-block: 8px 2px; }
 .related-links a { overflow-wrap: anywhere; }
 .authority-link { color: var(--accent); }

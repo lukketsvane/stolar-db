@@ -1000,6 +1000,34 @@
     if (outside.childElementCount) body.append(el('p','',t('Fleire postar hos museet','More museum records')),outside);
     return details(t('Tilknytte gjenstandar','Related objects') + ' · ' + count(row.related_objects.length),body);
   }
+  function shapeNeighbors(row) {
+    const list = div('shape-list');
+    const intro = el('p','',t(
+      'Vi samanliknar overflate og mål i 3D. Lågare avstand tyder likare form. Stolar som liknar, kan ha ulikt opphav.',
+      'Based on 3D surface and dimensions. A smaller distance means a closer match. Similar shapes can have different origins.'));
+    const group = details(t('Næraste 3D-former','Nearest 3D forms') + ' · ' + count(row.shape_neighbors.length),
+      intro, list);
+    // Leave even the preview images unloaded until the reader asks to compare forms.
+    group.addEventListener('toggle', () => {
+      if (!group.open || list.childElementCount) return;
+      for (const {target_id: key, distance} of row.shape_neighbors) {
+        const target = byID.get(key);
+        if (!target) continue;
+        const line = div('shape-row');
+        const item = button('related-item shape-hit', '', () => openSheet('chair', key));
+        item.dataset.id = key;
+        const caption = span();
+        const size = [target.height_cm, target.width_cm, target.depth_cm].map(format).join(' × ') + ' cm';
+        caption.append(span('', type(target) + ' · ' + abbr(target)),
+          el('small', '', readDate(target) + ' · ' + size),
+          el('small', '', t('Avstand ', 'Distance ') + format(distance.toFixed(3))));
+        item.append(preview(target), caption, icon('right'));
+        line.append(item, markButton(target, 'compare'));
+        list.append(line);
+      }
+    });
+    return group;
+  }
   function otherPhotos(row) {
     const list = el('ul', 'other-photos');
     row.other_images.forEach((photo, i) => {
@@ -1076,6 +1104,7 @@
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
     if (row.other_images?.length) infoSide.append(otherPhotos(row));
+    if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));

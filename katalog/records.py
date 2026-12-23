@@ -117,6 +117,8 @@ def check_row(row, *, parts=None):
 
 def validate(rows):
     """Validate all records together, including hashes and photo grouping."""
+    from . import similarity
+
     if not rows:
         raise ValueError("The catalogue is empty")
     seen, groups, profiles = {}, defaultdict(list), {}
@@ -147,6 +149,7 @@ def validate(rows):
     for key, group in groups.items():
         if key != min(row["id"] for row in group) or any(row["photo_group_size"] != len(group) for row in group):
             raise ValueError("Inconsistent photo grouping: " + key)
+    similarity.validate(rows)
 
 
 def summary(rows):

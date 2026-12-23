@@ -205,6 +205,8 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 
 ## Geometry and quality
 
+`shape_neighbors` lists up to six other objects ranked by 3D geometry and dimensions. A lower distance means a closer match. A rare shape may have no close match. The method compares surface area by height, distance from the centre, surface orientation, proportions and size. It skips the object's own photo group and takes at most one result per other group. The ranking can change between releases. Use `related_objects` for relationships recorded by museums. [Recompute the distances]({REPOSITORY}/blob/{TAG}/katalog/similarity.py) with `python -m katalog.similarity DATASET_FOLDER` after downloading all models.
+
 {stats["method"].get("Hunyuan3D-2", 0):,} models use geometry from the earlier Hunyuan3D-2 archive. {stats["method"].get("TripoSR", 0):,} were reconstructed with TripoSR. The processing removes minute disconnected islands, reduces the mesh, estimates its orientation, fits all three measured extents and embeds provenance. Models with vertex colours retain an approximate colour interpretation. The other objects use a neutral display material. When an official museum model was available, its separate link and SHA-256 are included.
 
 The TripoSR count includes {stats["rebuilt_archive_models"]:,} records from the earlier catalogue given a new model from an identified photograph. Their museum IDs and accessions are unchanged. `reconstruction_note` explains why we created a new model, `reconstruction_threshold` identifies the density level used for surface extraction, and `geometry_note` documents individual changes to the mesh. The photograph digest refers to `archived_image_url` when present and otherwise to `image_url`.
