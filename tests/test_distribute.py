@@ -229,7 +229,8 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         self.assertIn("assets/viewer.min.js", assets)
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
                    seat_height_cm=None, weight_kg=None, model_method="TripoSR", makers=[], places=[], culture=None,
-                   source_id="42", record_url="https://example.org/42", archived_image_url=None, place_relations=[],
+                   source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
+                   place_relations=[],
                    materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],
                    object_rights="CC0", object_rights_holders=[], image_url="https://example.org/image")
         for hub in (None, "https://huggingface.co/datasets/sample/stolar-db"):

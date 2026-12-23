@@ -1046,6 +1046,7 @@
       [t('Oppløysing','Resolution'), row.image_width_px + ' × ' + row.image_height_px + ' px'],
     ]), link(t('Kjeldebilete','Reference photo'),row.archived_image_url || row.image_url),
       link(t('Kjeldepost','Source record'),row.record_url),
+      ...(row.legacy_page_url ? [link(t('Opphavleg STOLAR-post','Original STOLAR record'),row.legacy_page_url)] : []),
       link(t('Bruksvilkår','Terms of use'),base + 'TERMS.md'),
       el('p','credit',t('Ta med krediteringa, lenkjene og endringane ved gjenbruk. Sjekk vilkåra for kvar gjenstand.',
         'Keep the credit, links and description of changes with the work. Check the terms for each object.')),
@@ -1393,7 +1394,8 @@
       r.preview_path === 'preview/' + r.museum + '/' + r.id + '.webp' &&
       r.model_path === 'models/' + r.museum + '/' + r.id + '.glb' &&
       data.models[r.id]?.bytes > 0 &&
-      [r.museum_url,r.record_url,r.image_url,r.archived_image_url,r.image_rights,r.source_mesh_url,r.museum_model_url]
+      [r.museum_url,r.record_url,r.image_url,r.archived_image_url,r.image_rights,r.source_mesh_url,r.museum_model_url,
+        r.legacy_page_url]
         .every(url => url == null || /^https:\/\/\S+$/.test(url));
     if (!rows.length || rows.length !== data.entries || !rows.every(usable) ||
         new Set(rows.map(r => r.id)).size !== rows.length ||

@@ -199,6 +199,8 @@ COLUMNS = {
     "styles": array("Style, period or dynasty terms supplied by the source."),
     "legacy_style": string("STOLAR v1 classification for continuity. This is a project label.", optional=True),
     "legacy_type": string("STOLAR v1 type retained for cross-reference.", optional=True),
+    "legacy_page_url": link("Original STOLAR record at the pinned v1 revision, matched by ID and museum link.",
+                            optional=True),
     "height_cm": numeric("Catalogued overall height in centimetres.", minimum=20, maximum=210),
     "width_cm": numeric("Catalogued overall width in centimetres.", minimum=20, maximum=210),
     "depth_cm": numeric("Catalogued overall depth in centimetres.", minimum=20, maximum=210),

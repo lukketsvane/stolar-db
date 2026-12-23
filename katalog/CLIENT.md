@@ -35,6 +35,10 @@ python3 -m katalog.publish chairs
 
 The verifier checks the manifest, identities, GLB validation reports and hashes. A complete directory with no extra files is required. Read `chairs/TERMS.md` before reusing any object.
 
+## Look up an earlier STOLAR ID
+
+The [v1 lookup table](https://github.com/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/v1-crosswalk.csv) also comes with the offline gallery. Search `id` for the earlier `Objekt-ID`. Rows marked `included` use that same ID in the new catalogue. Other rows list the reasons for exclusion. A reference to a shared photograph does not establish that two objects are identical. Use `legacy_page_url` to read the original record at its archived revision.
+
 ## Optional publication to Hugging Face
 
 The two commands above do not upload anything. The following steps are for the maintainer of the collection. Use a virtual environment, a write-enabled Hub account and the complete verified directory. Sign in using the CLI prompt. Keep credentials out of scripts and command-line arguments.

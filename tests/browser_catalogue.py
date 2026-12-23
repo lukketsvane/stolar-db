@@ -276,6 +276,11 @@ def execute(browser, url, screenshots, available, mobile=False):
         if {"O144553", "O120564", "O120670"} <= available:
             page.goto(url + "#lang=en&id=O144553")
             three()
+            element("summary").filter(has_text="Sources and rights").click()
+            archive = panel.get_by_role("link", name="Original STOLAR record")
+            expect(archive).to_have_attribute("href", re.compile(
+                r"^https://github\.com/lukketsvane/stolar-db/blob/[a-f0-9]{40}/STOLAR/pages/[^ ]+\.md$"))
+            element("summary").filter(has_text="Sources and rights").click()
             element("summary").filter(has_text="People and organisations").click()
             expect(element(".maker-list")).to_contain_text("Arne Jacobsen")
             expect(element(".maker-list")).to_contain_text("1902–1971")

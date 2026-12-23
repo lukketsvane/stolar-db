@@ -4,8 +4,9 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from .archive import originals
 from .catalogue import reasons
-from .common import FACTS, ROOT, by_id, clean, csv_rows, fingerprint, hashfile, read_rows, write_rows
+from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
 from .contact import seat_plan
 from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
@@ -104,6 +105,7 @@ def merge(row, photo, model, history, v1, maker_index=None):
         "maker_profiles": for_chair(row, maker_index), "search_terms": search_terms(row),
         "legacy_type": clean(old.get("type")) or None,
         "legacy_style": clean(old.get("style")) or None,
+        "legacy_page_url": old.get("legacy_page_url"),
     }
     result["seat_rail_height_label"] = result.pop("seat_rail_label")
     return result
@@ -148,7 +150,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     validate(rows, photos, pairs)
     history = by_id(read_rows(directory / "met-history.jsonl"))
     maker_index = profiles(directory)
-    v1 = by_id(read_json(ROOT / "STOLAR" / "api.json")["chairs"])
+    v1 = originals()
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
     components = read_json(directory / "component_review.json")
@@ -214,7 +216,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             raise ValueError(f"Schema mismatch for {key}: {row.keys() ^ COLUMNS.keys()}")
         ordered.append({field: row[field] for field in COLUMNS})
 
-    missing = {r["Objekt-ID"] for r in csv_rows(ROOT / "STOLAR" / "STOLAR.csv")} - rows.keys() - exclusions.keys()
+    missing = v1.keys() - rows.keys() - exclusions.keys()
     for key in missing:
         exclusions[key] = ["unavailable_source_record"]
     report = {

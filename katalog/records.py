@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 from . import context, vocabulary
+from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
 from .index_terms import search_terms
@@ -79,6 +80,12 @@ def check_row(row):
     expect(row["weight_kg"] is None or row["weight_kg"] > 0, "Invalid weight")
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
     legacy = row["museum"] in ("NM", "VA")
+    if legacy:
+        old = originals().get(key)
+        expect(old and old["legacy_page_url"] == row["legacy_page_url"] and
+               old["museum_url"].rstrip("/") == row["museum_url"].rstrip("/"), "Wrong legacy page")
+    else:
+        expect(row["legacy_page_url"] is None, "Unexpected legacy page")
     original = row["model_method"] == ARCHIVE_METHOD
     expect(not original or legacy, "Unexpected reconstruction source")
     expect(bool(row["source_mesh_url"]) == original, "Incorrect original mesh link")

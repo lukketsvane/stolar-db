@@ -18,6 +18,7 @@ import struct
 import subprocess
 import zipfile
 
+from .archive import CROSSWALK, write_crosswalk
 from .card import PARQUET
 from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
 from .download import range_payload
@@ -176,7 +177,7 @@ def api(rows, info):
         web = info["models"][key]
         chair = {k: row[k] for k in (
             "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
-            "source_id", "record_url", "archived_image_url",
+            "source_id", "record_url", "archived_image_url", "legacy_page_url",
             "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "weight_kg",
             "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",
@@ -257,6 +258,8 @@ def offline_files(web, rows, info):
         yield "assets/" + path.name, path
     for name in (*TABLES, "catalogue.parquet"):
         yield name, web / name
+    if (web / CROSSWALK).is_file():
+        yield CROSSWALK, web / CROSSWALK
     data = dumps({"rows": rows, "info": info}).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     yield "data.js", ("window.STOLAR_DATA=" + data + ";\n").encode()
     for row in rows:
@@ -328,6 +331,8 @@ def assemble(cache, folder, web, output, *, hub=None, pilot=False):
     parts = dict(split(rows))
     print(f"Verifying {count} web models", flush=True)
     info = web_tree(cache, folder, web, rows, parts, report, hub)
+    if not pilot:
+        write_crosswalk(web, rows, report)
     archives(folder, output, rows, hashes, parts, web, info, pilot)
     print(f"Built {count} objects, {len(parts)} model archives and a local gallery", flush=True)
 

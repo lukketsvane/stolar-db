@@ -29,6 +29,20 @@ python -m katalog.photo_audit "$W" --restore
 
 Inventarnummer er tekst. Hald på innleiande nullar, skiljeteikn og bokstavendingar. Vi brukar `id` som nøkkel i STOLAR. Ved samanstilling med eit museum kontrollerer vi òg `source_id` og `accession`. `museum` er kjeldekoden. Fleire institusjonar deler koden `FI` gjennom Finna.
 
+## Finn att ein stol frå den første utgåva
+
+[Koplingstabellen](../STOLAR/v2/v1-crosswalk.csv) har éi rad for kvar av dei 2 048 opphavlege ID-ane. Søk etter `Objekt-ID` frå den gamle CSV-fila i kolonnen `id`. Opne `legacy_page_url` for å sjå originalposten slik han stod i den første utgåva. Den same lenkja ligg under «Kjelder og rettar» i galleriet for stolane som er med vidare.
+
+| `status` | Kva skjedde med posten? |
+|---|---|
+| `included` | Stolen har same ID i den nye utgåva. `model_path` viser til den nye fila, og `model_method` fortel kva modell som ligg til grunn. |
+| `source_exclusion` | Kjelda oppfylte ikkje alle krava. Til dømes kan det mangle mål eller eit eigna bilete av éin stol. |
+| `model_or_photo_exclusion` | Modellen eller fotografiet fall bort i kontrollen. Det kan mellom anna skje når fleire inventarnummer deler fotografi. |
+
+Feltet `reasons` skil grunnane med teiknet `|`. Ein kode som `same_photo_variant:O123` viser kva post vi brukte fotografiet til. Det seier ingenting om dei to inventarnummera gjeld same fysiske stol. Der den nye utgåva manglar ein modell, står modellfelta tomme.
+
+Ved bygging treng du `STOLAR/pages/`, `STOLAR/api.json` og `STOLAR/STOLAR.csv`. Vi kontrollerer alle tre mot kvarandre og finn riktig side med objekt-ID og museumslenkje. Fleire stolar kan ha heilt lik tittel.
+
 ## Bygg modellane
 
 Dette er ei stor køyring. Du treng tilgang til kjeldene, plass til fleire titals GB, ein C++17-kompilator, Git og Node.js med npm. `katalog.fetch` kontrollerer SHA-256 for kvar fil. Eit bilete kan vere endra eller fjerna sidan vi henta det. Ved avvik må du undersøkje kjelda før du tek i bruk eit nytt foto. Vil du ha nøyaktig den publiserte geometrien, kan du hente modellarkiva direkte.
