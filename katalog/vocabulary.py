@@ -112,7 +112,10 @@ def validate(row):
             pattern = LOCAL.get(row["museum"])
             if not pattern or not pattern.fullmatch(authority):
                 raise ValueError("Unexpected vocabulary ID on " + row["id"])
-        if row["museum"] not in {"MET", "RM"} and (term["aat_id"] or term["wikidata_id"]):
+        if row["museum"] == "JPGM" and (term["label"] not in row["keywords"] or not term["aat_id"]
+                                        or term["kind"] != "object_type" or term["wikidata_id"]):
+            raise ValueError("Unlinked Getty classification on " + row["id"])
+        if row["museum"] not in {"MET", "RM", "JPGM"} and (term["aat_id"] or term["wikidata_id"]):
             raise ValueError("Unconfirmed external vocabulary ID on " + row["id"])
         if (term["kind"] == "maker_role") != (authority in RIJKS_ROLES):
             raise ValueError("Unmatched maker role on " + row["id"])

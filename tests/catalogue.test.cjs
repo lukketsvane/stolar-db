@@ -54,6 +54,17 @@ test('filter by full mesh connectivity independently of colour and model source'
   assert.equal(core.toQuery(params).get('connected'), '1');
 });
 
+test('supplementary photographs retain credits and filter by object', () => {
+  const image = {image_credit:'Kuvaaja', image_rights:'https://creativecommons.org/licenses/by/4.0/'};
+  const rows = [item('A', 1900, {other_images:[image, image]}), item('B', 1912, {other_images:[]}),
+    item('C', 1942, {image_credit:'Kuvaaja'})];
+  const query = core.fromQuery('photos=1&q=Kuvaaja');
+  assert.deepEqual(core.filters(rows, query).rows.map(row => row.id), ['A']);
+  assert.equal(core.toQuery(query).get('photos'), '1');
+  assert.equal(core.filters(rows, {...query, photos:false}).rows.length, 2);
+  assert.equal(core.rights(image), 'CC BY 4.0');
+});
+
 test('exhibitions and use periods stay distinct from production date filters', () => {
   const show = {kind:'exhibition', title:'The Nordic Chair', date_label:'1998-05-01'};
   const use = {kind:'use', date_label:'käyttöaika 1950-1970'};

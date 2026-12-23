@@ -1,0 +1,92 @@
+"""Provenance, image eligibility and the distinction between photos and objects."""
+
+import unittest
+
+from katalog import views
+from katalog.common import FACTS, by_id, read_rows
+from katalog.inputs import select_snapshot
+
+
+def sample():
+    return dict(id="MET-42", museum="MET", source_id="42", accession="X.2", image_credit="The Met",
+                image_url="https://images.metmuseum.org/CRDImages/ad/web-large/a.jpg",
+                image_rights=views.CC0, image_sha256="a" * 64, pixel_sha256="b" * 64, phash="0" * 16)
+
+
+def met():
+    raw = dict(objectID=42, accessionNumber="X.2", isPublicDomain=True,
+               additionalImages=["https://images.metmuseum.org/CRDImages/ad/original/figure 1.jpg"])
+    link, = views.candidates(sample(), raw)
+    return dict(link, sha256="d" * 64, pixel_sha256="e" * 64, phash="f" * 16, width_px=500, height_px=600)
+
+
+class MuseumPhotos(unittest.TestCase):
+    def test_met_link_is_source_bound(self):
+        row = sample()
+        extra = met()
+        self.assertEqual(extra["image_url"], "https://images.metmuseum.org/CRDImages/ad/web-large/figure%201.jpg")
+        self.assertEqual(extra["source"], "MET · additionalImages")
+        raw = dict(objectID=42, accessionNumber="X.2", isPublicDomain=False, primaryImageSmall=row["image_url"])
+        self.assertEqual(list(views.candidates(row, raw)), [])
+        for change in [dict(objectID=41), dict(accessionNumber="X.3")]:
+            with self.assertRaises(ValueError):
+                list(views.candidates(row, {**raw, **change}))
+        for change in (dict(image_url=extra["image_url"] + "#foo"), dict(image_rights=views.BY),
+                       dict(image_url=extra["image_url"].replace("org/", "org.example/")),
+                       dict(image_url=extra["image_url"].replace("web-large", "%2e%2e")),
+                       dict(image_credit="Someone else"), dict(source="CMA · alternate_images")):
+            self.assertFalse(views.matches(row, {**extra, **change}))
+
+    def test_cleveland_requires_cc0_and_accession_path(self):
+        row = dict(sample(), museum="CMA", id="CMA-42", image_credit="Cleveland Museum of Art")
+        url = "https://openaccess-cdn.clevelandart.org/X.2/X.2_alt1_web.jpg"
+        raw = dict(id=42, accession_number="X.2", share_license_status="CC0", alternate_images=[
+            {"web": {"url": url}}, {"web": {"url": url.replace("X.2", "X.3")}}, {"web": None}])
+        item, = views.candidates(row, raw)
+        self.assertTrue(views.matches(row, item))
+        self.assertFalse(views.matches(dict(row, accession="X.3"), item))
+        self.assertEqual(list(views.candidates(row, dict(raw, share_license_status="other"))), [])
+
+    def test_finna_uses_own_credit_and_exact_image_index(self):
+        row = dict(sample(), museum="FI", id="FI-x.4", source_id="x.4", institution="Museo")
+        url = "https://www.finna.fi/Cover/Show?source=Solr&id=x.4&index=1&size=large"
+        image = dict(url=url, rights={"copyright": "CC BY 4.0", "rightsHolders": [{"name": "Kuvaaja"}]})
+        raw = dict(id="x.4", rawData={"identifier": ["X.2"]}, institutions=[{"value": "Museo"}],
+                   collections=["Esineet"], imagesExtended=[{}, image, image,
+                       dict(image, url=url.replace("index=1", "index=3"), rights={"copyright": "CC BY-NC"})])
+        item, = views.candidates(row, raw)
+        self.assertEqual(item["image_credit"], "Kuvaaja · Museo · Esineet")
+        self.assertEqual(item["image_rights"], views.BY)
+        for wrong in (url + "&index=1", url.replace("x.4", "x.5"), url.replace("index=1", "index=0"),
+                      url.replace("/Cover/Show", "/Cover/ShowMore"), url.replace("large", "small")):
+            self.assertFalse(views.matches(row, dict(item, image_url=wrong)))
+
+    def test_deduplication_tracks_replacement_photos(self):
+        row, extra = sample(), met()
+        for change in (dict(image_url=row["image_url"]), dict(sha256=row["image_sha256"]),
+                       dict(pixel_sha256=row["pixel_sha256"]), dict(phash="000000000000001f")):
+            image = {**extra, **change}
+            self.assertEqual(views.distinct(row, row, [image]), [])
+            with self.assertRaisesRegex(ValueError, "Repeated"):
+                views.distinct(row, row, [image], strict=True)
+        record = dict(id=row["id"], accession=row["accession"], source_id=row["source_id"], images=[extra, extra])
+        lookup = {row["id"]: record}
+        self.assertEqual(views.for_chair(row, row, lookup), [extra])
+        self.assertEqual(views.for_chair(dict(row, image_url=extra["image_url"]), row, lookup), [])
+        with self.assertRaisesRegex(ValueError, "Unmatched"):
+            views.for_chair(dict(row, accession="X.3"), row, lookup)
+
+    def test_all_frozen_links_match_catalogue_and_photo(self):
+        rows, _ = select_snapshot()
+        photos = by_id(read_rows(FACTS / "photos.jsonl.gz"))
+        index = views.index()
+        self.assertGreater(len(index), 0)
+        self.assertTrue(index.keys() <= rows.keys())
+        for key, record in index.items():
+            self.assertTrue(record["images"])
+            output = views.for_chair(rows[key], photos[key], index)
+            self.assertEqual(output, views.distinct(rows[key], photos[key], output, strict=True))
+            self.assertEqual(record["accession"], rows[key]["accession"])
+            for image in output:
+                self.assertTrue(views.matches(rows[key], image))
+                self.assertGreaterEqual(min(image["width_px"], image["height_px"]), 125)

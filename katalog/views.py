@@ -1,0 +1,135 @@
+"""Additional museum photographs, kept separate from the reconstruction image.
+
+These are links in an object record. A photograph can depict a set or a detail.
+Match both the record identifier and the accession number, then remove repeat
+images within the object, even when the reconstruction reference has changed.
+"""
+
+from functools import lru_cache
+import re
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from .common import FACTS, by_id, clean, join, read_rows, unique
+from .sources import CC0, PDM
+
+BY = "https://creativecommons.org/licenses/by/4.0/"
+TERMS = {"CC BY 4.0": BY, "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}
+MEASURED = ("sha256", "pixel_sha256", "phash", "width_px", "height_px")
+
+
+def matches(row, image):
+    """Check the exact image service, source field and available reuse terms."""
+    url = image["image_url"]
+    credit = image["image_credit"]
+    if not credit or clean(credit) != credit or re.search(r"[\s\\<>#\x00-\x1f]", url):
+        return False
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.fragment or ".." in unquote(parts.path).split("/"):
+        return False
+    source, rights = image["source"], image["image_rights"]
+    if row["museum"] == "FI":
+        query = parse_qs(parts.query, keep_blank_values=True)
+        indexes = query.pop("index", [])
+        return (parts.netloc == "www.finna.fi" and parts.path == "/Cover/Show"
+                and query == {"source": ["Solr"], "id": [row["source_id"]], "size": ["large"]}
+                and len(indexes) == 1 and bool(re.fullmatch("[1-9][0-9]*", indexes[0]))
+                and source == "FI · imagesExtended" and rights in TERMS.values())
+    if parts.query or rights != CC0 or credit != row["image_credit"]:
+        return False
+    if row["museum"] == "MET":
+        return (parts.netloc == "images.metmuseum.org"
+                and bool(re.fullmatch(r"/CRDImages/[A-Za-z0-9]+/web-large/[\w(). -]+\.jpg",
+                                      unquote(parts.path), re.I))
+                and source in {"MET · primaryImageSmall", "MET · additionalImages"})
+    if row["museum"] == "CMA":
+        accession = re.escape(row["accession"])
+        return (parts.netloc == "openaccess-cdn.clevelandart.org"
+                and bool(re.fullmatch(f"/{accession}/{accession}" + r"_[\w.]+\.jpg", parts.path, re.I))
+                and source == "CMA · alternate_images")
+    return False
+
+
+def candidates(row, raw):
+    """Read the fields of a single public museum response, before checking bytes."""
+    def link(url, field, rights=CC0, credit=None):
+        image = dict(image_url=url, source=row["museum"] + " · " + field,
+                     image_rights=rights, image_credit=credit or row["image_credit"])
+        if not matches(row, image):
+            raise ValueError("Invalid museum image link for " + row["id"])
+        return image
+
+    def identity(number, accession):
+        if str(number) != row["source_id"] or clean(accession) != row["accession"]:
+            raise ValueError("Wrong source record for " + row["id"])
+
+    if row["museum"] == "MET":
+        identity(raw["objectID"], raw["accessionNumber"])
+        if raw.get("isPublicDomain") is not True or row["image_rights"] != CC0:
+            return
+        for field, urls in [("primaryImageSmall", [raw.get("primaryImageSmall")]),
+                            ("additionalImages", raw.get("additionalImages") or [])]:
+            for url in urls:
+                if url:
+                    yield link(url.replace("/original/", "/web-large/").replace(" ", "%20"), field)
+    elif row["museum"] == "CMA":
+        identity(raw["id"], raw["accession_number"])
+        if raw.get("share_license_status") != "CC0" or row["image_rights"] != CC0:
+            return
+        for item in raw.get("alternate_images") or []:
+            url = (item.get("web") or {}).get("url")
+            if url and url.startswith("https://openaccess-cdn.clevelandart.org/" + row["accession"] + "/"):
+                yield link(url, "alternate_images")
+    elif row["museum"] == "FI":
+        identity(raw["id"], raw["rawData"]["identifier"][0])
+        institution = join(i["value"] for i in raw.get("institutions", []))
+        if institution != row["institution"]:
+            raise ValueError("Wrong Finna institution for " + row["id"])
+        for index, item in enumerate(raw.get("imagesExtended") or []):
+            rights = item.get("rights") or {}
+            terms = TERMS.get(rights.get("copyright"))
+            url = item.get("url", "")
+            if not index or not terms or not url.startswith("https://www.finna.fi/Cover/Show?"):
+                continue
+            if parse_qs(urlsplit(url).query).get("index") != [str(index)]:
+                continue
+            holders = unique(h.get("name") for h in rights.get("rightsHolders", []))
+            credit = join(holders + [institution] + raw.get("collections", []), " · ")
+            yield link(url, "imagesExtended", terms, credit)
+
+
+@lru_cache(maxsize=1)
+def index(directory=FACTS):
+    return by_id(read_rows(directory / "other_images.jsonl.gz"))
+
+
+def distinct(row, photo, images, *, strict=False):
+    urls = {unquote(row["image_url"])}
+    files = {photo["image_sha256"]}
+    pixels = {photo["pixel_sha256"]}
+    hashes = [int(photo["phash"], 16)]
+    result = []
+    for image in images:
+        if not matches(row, image):
+            raise ValueError("Invalid museum image on " + row["id"])
+        url = unquote(image["image_url"])
+        value = int(image["phash"], 16)
+        if (url in urls or image["sha256"] in files or image["pixel_sha256"] in pixels
+                or any((value ^ prev).bit_count() <= 5 for prev in hashes)):
+            if strict:
+                raise ValueError("Repeated museum photograph on " + row["id"])
+            continue
+        result.append(image)
+        urls.add(url)
+        files.add(image["sha256"])
+        pixels.add(image["pixel_sha256"])
+        hashes.append(value)
+    return result
+
+
+def for_chair(row, photo, lookup=None):
+    record = (index() if lookup is None else lookup).get(row["id"])
+    if not record:
+        return []
+    if any(row[field] != record[field] for field in ("id", "source_id", "accession")):
+        raise ValueError("Unmatched photograph record for " + row["id"])
+    return distinct(row, photo, record["images"])

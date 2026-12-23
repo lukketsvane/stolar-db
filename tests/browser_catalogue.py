@@ -55,7 +55,7 @@ def address(root, offline, file=False):
             worker.join()
 
 
-def execute(browser, url, screenshots, available, mobile=False):
+def execute(browser, url, screenshots, available, photo_record, mobile=False):
     name = "mobile" if mobile else "desktop"
     page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
                             reduced_motion="reduce", color_scheme="light", has_touch=mobile)
@@ -378,6 +378,25 @@ def execute(browser, url, screenshots, available, mobile=False):
             expect(element("#chips")).not_to_contain_text("Catalogus van meubelen")
             element("#query").fill("")
             print(name, "shared library references passed", flush=True)
+        if photo_record:
+            page.goto(url + "#lang=en&photos=1&id=" + photo_record["id"])
+            expect(element("#panel-breadcrumb")).to_contain_text(photo_record["id"])
+            element("summary").filter(has_text="Other museum photos").click()
+            links = element(".other-photos li")
+            expect(links).to_have_count(len(photo_record["other_images"]))
+            first = photo_record["other_images"][0]
+            expect(links.first).to_contain_text(first["image_credit"])
+            expect(links.first.locator("a").first).to_have_attribute("href", first["image_url"])
+            expect(links.first.locator(".photo-terms a")).to_have_attribute("href", first["image_rights"])
+            links.first.scroll_into_view_if_needed()
+            fit()
+            capture("photos")
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Other museum photos")
+            element("#chips button").first.click()
+            expect(element("#chips")).not_to_contain_text("Other museum photos")
+            print(name, "museum photo credits, terms and filter passed", flush=True)
         if "O1359610" in available:
             page.goto(url + "#lang=en&id=O1359610")
             expect(element("#panel-breadcrumb")).to_contain_text("O1359610")
@@ -440,15 +459,19 @@ def main():
     args = parser.parse_args()
     catalogue = args.offline.parent if args.offline else args.root / "STOLAR" / "v2"
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
-        available = {json.loads(row)["id"] for row in handle}
+        available, photo_record = set(), None
+        for record in map(json.loads, handle):
+            available.add(record["id"])
+            if record.get("other_images") and not photo_record:
+                photo_record = record
     expect.set_options(timeout=30000)
     with address(args.root, args.offline, args.file) as url, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chromium, timeout=120000,
                                     args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                                           "--disable-background-networking", "--disable-dev-shm-usage"])
         try:
-            execute(browser, url, args.screenshots, available)
-            execute(browser, url, args.screenshots, available, mobile=True)
+            execute(browser, url, args.screenshots, available, photo_record)
+            execute(browser, url, args.screenshots, available, photo_record, mobile=True)
             if not args.offline:
                 fallbacks(browser, url)
         finally:

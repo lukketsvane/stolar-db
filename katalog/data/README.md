@@ -10,6 +10,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
+| `other_images.jsonl.gz` | Fleire museumsfoto med lenkje, kreditering, rettar, biletstorleik og kontrollsummar for kvart foto. |
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
@@ -20,6 +21,19 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+
+## Fleire foto av ein gjenstand
+
+`katalog.views` knyter foto til gjenstanden med både post-ID og inventarnummer. Met gjev oss `primaryImageSmall` og `additionalImages`, Cleveland `alternate_images` og Finna `imagesExtended`. For Finna sjekkar vi biletnummer og rettar for kvart einskilt foto. Ved Met brukar vi storleiken `web-large`. Vi har kontrollert at bileta kan lesast, og lagra storleiken og SHA-256 for den versjonen vi fekk. Musea kan seinare byte ut filene.
+
+Innanfor kvar post tek vi bort gjentekne lenkjer, identiske filer og like pikseldata. Vi tek òg bort bilete som skil seg frå eit tidlegare bilete med høgst fem bit i det visuelle fingeravtrykket. Denne regelen kan òg fjerne svært like motiv. Kjeldebiletet til modellen kjem alltid først i samanlikninga. Det står i `image_url`. Dei andre bileta kan vise detaljar og heile møbelsett. Vi tel dei aldri som eigne stolar.
+
+```sql
+SELECT c.id, c.title, i.image_url, i.image_credit, i.image_rights, i.width_px, i.height_px
+FROM chairs AS c JOIN other_images AS i ON i.chair_id = c.id
+WHERE c.museum = 'FI'
+ORDER BY c.id, i.position;
+```
 
 Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Dersom det fanst ein eldre modell, ligg LFS-referansen framleis i `originals.jsonl.gz`. Når ein post i den eldre CSV-fila fekk sin første modell, har vi kontrollert og registrert museumsfotoet og råmodellen i `reconstruction_review.json`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
 
@@ -34,6 +48,14 @@ V&A oppgir enkelte mål i fot og tommar. Til dømes svarar 1 fot og 11½ tommar 
 Vi vel ei komplett, datert måling av sjølve gjenstanden når denne kan skiljast frå eldre katalogmål. For `O70723` viser `measurement_source` til målinga 5. april 2017. `O70726` har berre fått kontrollmålt høgda, så modellen følgjer dei samla måla frå inventarboka. Merknader om felles mål og mål som museet ikkje har kontrollert, står i same felt.
 
 Eit særskilt mål i `dimensionsNote` frå V&A må ha både målepunkt og eining. For `O80448` er setehøgda 46 cm, medan toppen av sargen er 39,5 cm over golvet. Dersom det finst fleire høgder utan opplysning om målepunktet, brukar vi den største for heile gjenstanden. Feltet `weight_label` viser kva tal, eining og eventuelle atterhald som høyrer til vekta i `weight_kg`.
+
+## J. Paul Getty Museum
+
+Vi henta sitjemøblar frå [den opne samlinga til Getty](https://data.getty.edu/museum/collection/). For kvar post med kjeldekoden `JPGM` er `source_id` koden i nettadressa til museet. `record_url` peikar på den maskinlesbare posten. `other_numbers` inneheld lenkja til den eigne biletposten.
+
+Vi kontrollerte CC0 for både data og foto og såg etter nedlastingsløyve på biletposten. Fotoet må vise til same gjenstand, biletnummer og IIIF-teneste som hovudbiletet på gjenstandsposten. To foto av tomme rammer er haldne utanfor.
+
+Vi samanlikna høgd, breidd og djupn med målteksten frå museet, avrunda til éin desimal i centimeter. Vi tok vare på atterhald om opphav, til dømes «Attributed to» og «possibly London». Opplysningar om personar er knytte til identifikatoren i produksjonshendinga. Eldre attribusjonar står i kjeldeposten.
 
 ## Mobilier national
 

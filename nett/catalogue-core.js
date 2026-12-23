@@ -5,7 +5,7 @@
   const LIMIT = 48;
   const INDEXED = ['wood', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
-  const FLAGS = ['seat', 'named', 'colours', 'connected', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const FLAGS = ['seat', 'named', 'colours', 'connected', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -154,6 +154,7 @@
       ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn]),
       ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
       ...(row.history_events || []).flatMap(e => [e.title, e.source, e.date_label]),
+      row.image_credit, ...(row.other_images || []).map(p => p.image_credit),
       ...(row.bibliography || []).flatMap(p => [p.citation, p.locator, p.authority]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
@@ -170,6 +171,7 @@
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
         useDates: !!row.history_events?.some(e => e.kind === 'use'),
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
+        photos: !!row.other_images?.length,
         colours: row.vertex_colors, connected: row.components === 1,
         cited: !!row.bibliography?.length, official: !!row.museum_model_url},
     };

@@ -265,6 +265,11 @@ dialog[open] { display: flex; flex-direction: column; }
 .maker-description { color: var(--muted); margin-top: 2px; }
 .maker-profile .facts { margin-top: 10px; gap: 6px 14px; }
 .maker-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
+.other-photos { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.other-photos li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.photo-credit { color: var(--muted); margin-block: 3px; }
+.photo-terms { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 13px; }
+.photo-terms .link { font-size: inherit; margin: 0; }
 .maker-results { flex-basis: 100%; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .term-list .facts + .facts, .index-terms .facts + .facts { padding-top: 10px; border-top: 1px solid var(--line); }
 .term-labels > span { display: block; }

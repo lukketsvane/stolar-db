@@ -67,6 +67,20 @@ class Database(unittest.TestCase):
                              [("CH-3",)])
         self.assertEqual(self.db.execute("SELECT * FROM places WHERE name='Tammisaari'").fetchall(), [])
 
+    def test_supplementary_photo_sizes_credits_and_terms(self):
+        chair = sample("FI-3", "R3", "ACC 03")
+        chair["other_images"] = [dict(image_url="https://www.finna.fi/Cover/Show?index=1",
+                                      image_rights="https://creativecommons.org/licenses/by/4.0/",
+                                      image_credit="Kuvaaja", source="FI · imagesExtended", sha256="c" * 64,
+                                      phash="a" * 16, pixel_sha256="d" * 64, width_px=600, height_px=900)]
+        database.insert(self.db, [chair])
+        database.verify(self.db, self.rows + [chair])
+        self.assertEqual(self.db.execute(
+            "SELECT chair_id, image_credit, width_px, height_px FROM other_images"
+        ).fetchall(), [("FI-3", "Kuvaaja", 600, 900)])
+        self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Kuvaaja'").fetchall(),
+                         [("FI-3",)])
+
     def test_search_history_independently_of_production(self):
         chair = sample("FI-3", "R3", "ACC 03")
         chair["history_events"] = [

@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from . import views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -98,13 +99,14 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
     }
 
 
-def merge(row, photo, model, history, v1, maker_index=None):
+def merge(row, photo, model, history, v1, maker_index=None, image_index=None):
     if photo["id"] != row["id"] or photo["image_sha256"] != row["image_sha256"]:
         raise ValueError("Source photograph mismatch: " + row["id"])
     old = v1.get(row["id"], {})
     result = {
         **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model, **history_fields(row, history),
         "maker_profiles": for_chair(row, maker_index), "search_terms": search_terms(row),
+        "other_images": views.for_chair(row, photo, image_index),
         "legacy_type": clean(old.get("type")) or None,
         "legacy_style": clean(old.get("style")) or None,
         "legacy_page_url": old.get("legacy_page_url"),
@@ -152,6 +154,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     validate(rows, photos, pairs)
     history = by_id(read_rows(directory / "met-history.jsonl"))
     maker_index = profiles(directory)
+    image_index = views.index(directory)
+    if image_index.keys() - rows.keys():
+        raise ValueError("Supplementary photographs refer to unknown objects")
     v1 = originals()
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
@@ -208,7 +213,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             if hashfile(museum_path) != row["museum_model_sha256"]:
                 raise ValueError("Official museum model digest mismatch: " + key)
         model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
-        chosen[key] = merge(row, photos[key], model, history, v1, maker_index)
+        chosen[key] = merge(row, photos[key], model, history, v1, maker_index, image_index)
 
     if pending and not allow_pending:
         problem = sorted(pending.items())[:5]

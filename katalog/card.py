@@ -200,6 +200,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection.
 * {filled["legacy_page_url"]:,} entries link to an earlier STOLAR record through `legacy_page_url`. The [v1 lookup table]({REPOSITORY}/blob/{TAG}/STOLAR/v2/v1-crosswalk.csv) covers all original IDs, including the reasons for exclusions. Use the new catalogue for current measurements and model files.
 * {stats["historical_comparisons"]:,} records are linked to an earlier Met catalogue by object ID and accession. Values from a more recent source take priority.
+* {filled["other_images"]:,} objects have {stats["other_images"]:,} additional museum photo links covering {stats["other_image_files"]:,} distinct files. The `other_images` array and SQLite table give the credit, reuse terms, pixel dimensions and checksum of each one. A picture may show a detail or a complete set. Follow the top-level `image_url` or `archived_image_url` for the reconstruction reference.
 * Records with shared accession numbers at the same institution, identical reference files, identical decoded pixels or repeated mesh fingerprints are excluded. Reviewed image variants are consolidated. `photo_group_id` connects visually similar photos by perceptual hash and thumbnail difference. It can help avoid leakage across data splits. It does not establish identity of design or ownership.
 
 ## Geometry and quality

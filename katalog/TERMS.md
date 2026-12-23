@@ -8,6 +8,8 @@ Every entry identifies the holding institution, object page, inventory number, i
 
 Use `object_rights` and `object_rights_holders` for the museum's notices about the work. Use `image_credit` and `image_rights` for the source photograph. An empty field means no notice was recorded for that field. It gives no assurance that rights have expired. A named artist, design, model or trademark can have separate protections.
 
+Each item in `other_images` carries its own credit, original link and reuse terms. Keep those details with the particular image you use. Some museum photographs show an entire set or a close-up. Several objects can therefore refer to the same photograph. The model and preview use the single reference recorded at the top level.
+
 | Code | Collection | Source information |
 |---|---|---|
 | NM | Nasjonalmuseet | [Collection and item credits](https://www.nasjonalmuseet.no/samlingen/). Check terms and the credited photographer on the object page. |
@@ -15,6 +17,7 @@ Use `object_rights` and `object_rights_holders` for the museum's notices about t
 | RM | Rijksmuseum | See the [collection data service](https://data.rijksmuseum.nl/) and the individual CC0 or Public Domain Mark link. |
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
+| JPGM | J. Paul Getty Museum | [Getty Collection](https://data.getty.edu/museum/collection/). Both the object metadata and the linked photo records carry CC0. The media records in `other_numbers` also confirm download clearance. |
 | MIA | Minneapolis Institute of Art | The [collection data](https://github.com/artsmia/collection) is CC0. Only photographs of objects marked Public Domain with full public image access were used. See [Mia's image policy](https://new.artsmia.org/copyright-and-image-access). |
 | MNF | Mobilier national | Only individually credited photographs identified for public reuse under [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) were selected. Keep the source, photographer, update year when given, and links to the object and [collection terms](https://collection.mobilier-national.fr/info). Other views of the same object may be restricted to personal use. |
 | CH, NMAH, NMAAHC | Smithsonian Institution | [Smithsonian Open Access](https://www.si.edu/openaccess). Selected reference images are marked CC0. |

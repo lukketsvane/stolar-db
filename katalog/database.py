@@ -17,6 +17,8 @@ RELATIONS = {
     "history_events": ("history_events", ("kind", "title", "source", "source_id", "date_label", "date_kind",
                                           "year_from", "year_to", "start_date", "end_date")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
+    "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
+                                      "pixel_sha256", "phash", "width_px", "height_px")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
     "bibliography": ("bibliography", ("citation", "locator", "url", "authority")),
     "identifiers": ("other_numbers", ("number", "kind")),
@@ -95,8 +97,9 @@ def create(db):
     for key in ["museum", "type_en", "institution", "accession", "year_from", "year_to", "height_cm",
                 "width_cm", "depth_cm", "seat_height_cm", "photo_group_id", "maker_status", "model_method"]:
         db.execute(f"CREATE INDEX chairs_{key} ON chairs({key})")
-    for table, (_, attributes) in RELATIONS.items():
-        definition = ", ".join(f"{key} " + ("INTEGER" if key.startswith("year_") else "TEXT") for key in attributes)
+    for table, (field, attributes) in RELATIONS.items():
+        fields = COLUMNS[field]["items"]["properties"]
+        definition = ", ".join(f"{key} {TEXT_TYPES[types(fields[key])[0]]}" for key in attributes)
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
             {definition}, PRIMARY KEY(chair_id, position)
@@ -109,6 +112,8 @@ def create(db):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
+    db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")
+    db.execute("CREATE INDEX shared_images ON other_images(sha256)")
     db.execute("CREATE INDEX exhibition_ids ON history_events(source, source_id) WHERE source_id IS NOT NULL")
     db.execute("CREATE INDEX search_terms_label_nn ON search_terms(label_nn COLLATE NOCASE)")
     db.execute("CREATE UNIQUE INDEX search_terms_object ON search_terms(kind, label_en, chair_id)")
@@ -176,6 +181,7 @@ def search_values(row):
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
               *(item["relation"] for item in row["related_objects"]),
+              row["image_credit"], *(item["image_credit"] for item in row["other_images"]),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
               *(item[f] for item in row["history_events"] for f in ("kind", "title", "source", "date_label")),
               *(item[f] for item in row["bibliography"] for f in ("citation", "locator", "authority")),

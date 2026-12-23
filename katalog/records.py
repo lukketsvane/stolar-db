@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import context, history, mobilier, vocabulary
+from . import context, getty, history, mobilier, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
@@ -53,8 +53,11 @@ def check_row(row, *, parts=None):
     vocabulary.validate(row)
     if row["museum"] == "MNF":
         mobilier.validate(row)
+    if row["museum"] == "JPGM":
+        getty.validate(row)
     context.validate(row)
     history.validate(row)
+    views.distinct(row, row, row["other_images"], strict=True)
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
     for link in row["related_objects"]:
@@ -188,5 +191,8 @@ def summary(rows):
                                       for r in rows),
         "historical_comparisons": count("met_history_dating"),
         "photo_groups": len({row["photo_group_id"] for row in rows}),
+        "other_images": sum(len(row["other_images"]) for row in rows),
+        "other_image_files": len({p["sha256"] for row in rows for p in row["other_images"]}),
+        "other_image_rights": histogram(p["image_rights"] for row in rows for p in row["other_images"]),
         "multi_object_photo_groups": len({row["photo_group_id"] for row in rows if row["photo_group_size"] > 1}),
     }

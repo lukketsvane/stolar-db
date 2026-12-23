@@ -41,7 +41,7 @@
   const museums = {
     VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',
     CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
-    MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national',
+    MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national', JPGM: 'J. Paul Getty Museum',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {
@@ -53,7 +53,7 @@
     wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
     style: ['Stil', 'Style'], place: ['Stad', 'Place'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
-    rights: ['Fotorettar', 'Image terms'], year: ['Datering', 'Date'],
+    rights: ['Rettar til kjeldebiletet', 'Reference photo terms'], year: ['Datering', 'Date'],
     dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
     width: ['Breidd', 'Width'], depth: ['Djupn', 'Depth'], seatHeight: ['Setehøgd', 'Seat height'],
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
@@ -62,6 +62,7 @@
     cited: ['Med litteraturtilvisingar', 'With references'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
+    photos: ['Fleire museumsfoto', 'Other museum photos'],
     more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
     collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
     name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
@@ -999,6 +1000,25 @@
     if (outside.childElementCount) body.append(el('p','',t('Fleire postar hos museet','More museum records')),outside);
     return details(t('Tilknytte gjenstandar','Related objects') + ' · ' + count(row.related_objects.length),body);
   }
+  function otherPhotos(row) {
+    const list = el('ul', 'other-photos');
+    row.other_images.forEach((photo, i) => {
+      const entry = el('li'), terms = div('photo-terms');
+      const caption = t('Foto ', 'Photo ') + (i + 1);
+      const text = [row.title, row.institution, row.accession, row.museum_url,
+        photo.image_credit, photo.image_url, photo.image_rights].join('\n');
+      const copy = button('link', t('Kopier kreditering', 'Copy attribution'),
+        () => copyText(text, t('Kreditering kopiert', 'Attribution copied')));
+      accessible(copy, t('Kopier kreditering for foto ', 'Copy attribution for photo ') + (i + 1));
+      terms.append(link(rights(Core.rights(photo)), photo.image_rights), copy);
+      entry.append(link(caption + ' · ' + photo.width_px + ' × ' + photo.height_px + ' px', photo.image_url),
+        div('photo-credit', photo.image_credit), terms);
+      list.append(entry);
+    });
+    return details(label('photos') + ' · ' + count(row.other_images.length),
+      el('p', '', t('Museet kan òg vise detaljar eller fleire gjenstandar i same bilete.',
+        'The museum may also show details or several objects together.')), list);
+  }
   function objectSheet(row) {
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
@@ -1055,6 +1075,7 @@
     ];
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    if (row.other_images?.length) infoSide.append(otherPhotos(row));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
