@@ -39,11 +39,6 @@
     "model_sha256": "ab16f2849025f078d9259fe37a1912ce53083003e8dd2427d624ea6c98eae784",
     "note": "The curved back and its support form a separate piece. There is a small gap where it meets the seat."
   },
-  "O121019": {
-    "kind": "detail",
-    "model_sha256": "57370d1f538135908b3e72a20dd51a33f41b4d113efb0f9aabe6f5a3d554ad7e",
-    "note": "Two short wire sections in the curved basket are separate. The model only approximates the weave."
-  },
   "O1273522": {
     "kind": "assembly",
     "model_sha256": "212ee45630eb85874d4fdea8b104e83d8e72cbb5b4cdfcadac4e7a1952b3fdde",
@@ -143,11 +138,6 @@
     "kind": "detail",
     "model_sha256": "7f859b4a0742c11d35f422a75787b42a502354e115ec5a61ad03e195b673ca69",
     "note": "A small central ornament in the carved back is separate from the surrounding openwork."
-  },
-  "OK-11528A": {
-    "kind": "detail",
-    "model_sha256": "acf14220c512e02deb10be8561691503476ecac086e10146bad07124e17a2ecf",
-    "note": "A small carved detail near the centre of the low stretcher is separate."
   },
   "OK-1995-0114": {
     "kind": "detail",
