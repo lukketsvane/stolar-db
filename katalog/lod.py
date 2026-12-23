@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from .common import by_id, digest, dumps, hashfile, read_rows, safe_id
-from .geometry import collapse_degenerate, encode, normals, reduce_mesh, repair
+from .geometry import collapse_degenerate, encode, normals, reduce_mesh, repair, trim_residue
 from .inspect_glb import inspect, require, unpack
 from .meshes import atomic
 
@@ -36,6 +36,7 @@ def simplify(doc, v, f, color, target, full):
     require(drift < .008, "Extent loss")
     xyz = (xyz - xyz.min(0)) * (span / np.ptp(xyz, axis=0)) + low
     xyz, faces, rgb, _ = collapse_degenerate(xyz, faces, rgb)
+    xyz, faces, rgb, _ = trim_residue(xyz, faces, rgb)
     n, faces, stat = normals(xyz, faces)
     for field, tolerance in [("surface_area_m2", .035), ("solid_fraction", .055)]:
         require(abs(stat[field] - full[field]) <= full[field] * tolerance, "Excessive change in " + field)
@@ -59,6 +60,8 @@ def prepare(model, row, full, target=11000):
             data = simplify(doc, v, f, color, k, full)
             result = inspect(data, row)
             require(result["zero_area_triangles"] == 0, "Degenerate preview")
+            require(result["largest_component_fraction"] >= full["largest_component_fraction"] - .03,
+                    "Too many disconnected preview surfaces")
             return data, result, str(k)
         except (ValueError, RuntimeError):
             continue
@@ -73,7 +76,8 @@ def generate(cache, row, target, *, force=False):
     path = cache / "lod" / (key + ".glb")
     if not force and meta.exists() and path.exists():
         earlier = json.loads(meta.read_bytes())
-        if (earlier["archival_sha256"] == full["sha256"] and earlier["target"] == target
+        if ("largest_component_fraction" in earlier and earlier["archival_sha256"] == full["sha256"]
+                and earlier["target"] == target
                 and earlier["sha256"] == hashfile(path)):
             return "present"
     model = (cache / "models" / (key + ".glb")).read_bytes()

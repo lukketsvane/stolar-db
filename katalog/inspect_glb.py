@@ -8,6 +8,8 @@ import json
 import struct
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 
 def require(condition, message):
@@ -82,6 +84,22 @@ def shape_hash(vertices):
     return hashlib.sha256(points[np.lexsort(points.T)].tobytes()).hexdigest()
 
 
+def surface_parts(n_vertices, faces, areas):
+    """Measure connected shells after all repairs and float32 conversion.
+
+    Two of a triangle's edges suffice to connect all three vertices. Each
+    surface is weighted by its measured area, independent of mesh density.
+    """
+    a, b, c = faces.T
+    graph = coo_matrix((np.ones(len(faces) * 2, dtype=np.uint8),
+                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(n_vertices,) * 2)
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    weights = np.bincount(labels[a], weights=areas, minlength=count)
+    require(weights.sum() > 0, "Empty mesh")
+    return {"components": int(count),
+            "largest_component_fraction": round(float(weights.max() / weights.sum()), 6)}
+
+
 def inspect(blob, row):
     doc, v, _, faces, color = unpack(blob)
     extras = doc["asset"]["extras"]
@@ -121,6 +139,7 @@ def inspect(blob, row):
         "vertex_colors": color is not None,
         "solid_fraction": round(volume / np.prod(target), 6),
         "surface_area_m2": round(float(areas.sum()), 6),
+        **surface_parts(len(v), faces, areas),
         "zero_area_triangles": int((areas == 0).sum()),
         "open_edges": 0,
         "nonmanifold_edges": 0,

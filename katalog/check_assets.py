@@ -48,7 +48,8 @@ def check_one(row, cache, *, force=False):
     dest = cache / "checks" / (key + ".json")
     if not force and dest.exists():
         old = json.loads(dest.read_bytes())
-        if (metric["signature"] == old["signature"] and hashfile(glb) == old["sha256"] == metric["sha256"]
+        if ({"components", "largest_component_fraction"} <= old.keys()
+                and metric["signature"] == old["signature"] and hashfile(glb) == old["sha256"] == metric["sha256"]
                 and hashfile(img) == old["preview_sha256"] == metric["preview_sha256"]):
             return "checked"
     result = verify(row, metric, glb.read_bytes(), img.read_bytes())

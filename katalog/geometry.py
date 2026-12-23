@@ -90,6 +90,52 @@ def repair(v, f, colors):
     return coords, np.array(fixed.tri_verts, dtype=np.int32), colors
 
 
+def preserve_wires(v, f, colors):
+    """Preserve narrow connections in reviewed wire meshes before decimation."""
+    import manifold3d as ma
+
+    source = ma.Manifold(ma.Mesh(vert_properties=np.ascontiguousarray(v, dtype=np.float32),
+                                 tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
+    if source.is_empty():
+        raise ValueError("Wire-preserving simplification needs a closed input")
+    mesh = source.simplify(.0012).to_mesh()
+    points = np.array(mesh.vert_properties[:, :3], dtype=np.float64)
+    rgb = colors[cKDTree(v).query(points)[1]] if colors is not None else None
+    return points, np.array(mesh.tri_verts, dtype=np.int32), rgb
+
+
+def trim_residue(v, f, colors):
+    """Discard minute isolated shells created by splitting coincident edges.
+
+    Do this only when all six bounds are identical, no removed shell accounts
+    for 0.1% of surface area and the combined loss stays below 0.3% of area
+    and 0.1% of volume. A larger change warrants an individual review.
+    """
+    a, b, c = f.T
+    graph = coo_matrix((np.ones(len(f) * 2, dtype=np.uint8),
+                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    if count == 1:
+        return v, f, colors, {}
+    # Evaluate the coordinates the reader will see, including float32 rounding.
+    p = v.astype(np.float32).astype(np.float64)
+    cross = np.cross(p[b] - p[a], p[c] - p[a])
+    weights = np.bincount(labels[a], weights=np.linalg.norm(cross, axis=1), minlength=count)
+    remove = weights < .001 * weights.sum()
+    if not remove.any() or weights[remove].sum() >= .003 * weights.sum():
+        return v, f, colors, {}
+    volume = np.bincount(labels[a], weights=np.einsum("ij,ij->i", p[a], cross), minlength=count)
+    if np.abs(volume[remove]).sum() >= .001 * abs(volume.sum()):
+        return v, f, colors, {}
+    keep = ~remove[labels]
+    if not (np.array_equal(p[keep].min(0), p.min(0)) and np.array_equal(p[keep].max(0), p.max(0))):
+        return v, f, colors, {}
+    indices = np.cumsum(keep, dtype=np.int32) - 1
+    return (v[keep], indices[f[keep[a]]], colors[keep] if colors is not None else None,
+            {"removed_small_shells": int(remove.sum()),
+             "removed_shell_area_fraction": round(float(weights[remove].sum() / weights.sum()), 7)})
+
+
 def level(v):
     """Infer a support plane from the downward-facing hull of the lower third.
 
@@ -326,15 +372,24 @@ def encode(v, f, n, rgb, extras):
 def process(blob, row, method, *, target=32000, rotation=None, correction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
-    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "reason"}:
+    if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "detail", "reason"}:
         raise ValueError("Unsupported geometry correction")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
+    if "detail" in edit:
+        if edit["detail"] == "wire":
+            v, f, colors = preserve_wires(v, f, colors)
+            target = 110000
+        elif edit["detail"] == "fine":
+            target = 96000
+        else:
+            raise ValueError("Unknown level of detail")
     v, f, colors, comp = reduce_mesh(v, f, colors, target=target, main_only=edit.get("main_only", False))
     v, f, colors = repair(v, f, colors)
     v, spatial = fit(v, row, rotation, keep_up=edit.get("keep_up", False), reverse=edit.get("reverse", False))
     if "remove_box_m" in edit:
         v, f, colors = remove_background(v, f, colors, edit["remove_box_m"])
     v, f, colors, cleanup = collapse_degenerate(v, f, colors)
+    v, f, colors, residue = trim_residue(v, f, colors)
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",
@@ -344,5 +399,5 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None):
         source["geometry_review"] = edit["reason"]
     data = encode(v, f, n, colors, source)
     metrics = dict(method=method, sha256=digest(data), bytes=len(data), vertex_colors=colors is not None,
-                   **counts, **comp, **spatial, **stats, **cleanup)
+                   **counts, **comp, **spatial, **stats, **cleanup, **residue)
     return data, metrics, (v, f, n, colors)

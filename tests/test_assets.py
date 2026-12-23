@@ -45,6 +45,8 @@ class Assets(unittest.TestCase):
         self.assertEqual(self.inspected["open_edges"], 0)
         self.assertEqual(self.inspected["nonmanifold_edges"], 0)
         self.assertEqual(self.inspected["zero_area_triangles"], 0)
+        self.assertEqual(self.inspected["components"], 1)
+        self.assertEqual(self.inspected["largest_component_fraction"], 1)
         self.assertLessEqual(len(f), 4000)
         self.assertTrue(np.allclose(np.ptp(v, axis=0), [.413, .81, .48]))
         for key, value in [("id", "CH-8"), ("title", "A different object"), ("image_credit", "Other"),
@@ -68,6 +70,45 @@ class Assets(unittest.TestCase):
         changed = orig.copy()
         changed[10] += .1
         self.assertNotEqual(shape_hash(orig), shape_hash(changed))
+
+    def test_final_shells_weighted_by_area(self):
+        import numpy as np
+        from katalog.inspect_glb import surface_parts
+        # A large, coarsely triangulated part and a smaller, denser part.
+        faces = np.array([[0, 1, 2], [3, 4, 5], [6, 4, 3], [0, 7, 1], [6, 8, 4]])
+        parts = surface_parts(9, faces, np.array([5., 1., 1., 4., 1.]))
+        self.assertEqual(parts, {"components": 2, "largest_component_fraction": .75})
+
+    def test_remove_only_insignificant_shells(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import trim_residue
+
+        def clean(small, shift):
+            big = trimesh.creation.box(extents=[1., 1., 1.])
+            other = trimesh.creation.box(extents=[small] * 3)
+            other.apply_translation([shift, 0., 0.])
+            obj = trimesh.util.concatenate([big, other])
+            rgb = np.r_[np.zeros((8, 3)), np.ones((8, 3))]
+            return trim_residue(np.asarray(obj.vertices), np.asarray(obj.faces), rgb)
+
+        v, f, c, stats = clean(.01, .1)
+        self.assertEqual((len(v), len(f), len(c)), (8, 12, 8))
+        self.assertFalse(c.any())
+        self.assertEqual(stats["removed_small_shells"], 1)
+        # Keep extent-defining details as well as substantial interior parts.
+        self.assertEqual(clean(.01, .6)[3], {})
+        self.assertEqual(clean(.1, .2)[3], {})
+
+    def test_detail_options(self):
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+        for method in ("fine", "wire"):
+            data, _, _ = process(self.blob, self.row, "TripoSR",
+                                 correction={"detail": method, "reason": "Test thin structures"})
+            self.assertEqual(inspect(data, self.row)["components"], 1)
+        with self.assertRaises(ValueError):
+            process(self.blob, self.row, "TripoSR", correction={"detail": "invalid"})
 
     def test_reviewed_trimming_and_removal(self):
         import numpy as np

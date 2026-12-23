@@ -78,9 +78,10 @@ def assets(row, metric, checked, parts):
         "model_bytes": checked["bytes"], "source_mesh_sha256": metric["source_mesh_sha256"],
         "source_mesh_url": metric["source_mesh_url"], "separate_parts_reviewed": bool(parts),
         "preview_path": f"preview/{museum}/{key}.webp",
+        "scale_ratio": metric["scale_ratio"],
         **{k: checked[k] for k in ("shape_sha256", "vertices", "triangles", "vertex_colors",
+                                   "components", "largest_component_fraction",
                                    "surface_area_m2", "solid_fraction", "preview_sha256", "preview_bytes")},
-        **{k: metric[k] for k in ("components", "largest_component_fraction", "scale_ratio")},
     }
 
 
@@ -167,6 +168,15 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
         signature = fingerprint(row, rotations.get(key), corrections.get(key))
         if metric["signature"] != signature or checks["sha256"] != metric["sha256"]:
             pending[key] = "stale"
+            continue
+        if not {"components", "largest_component_fraction"} <= checks.keys():
+            pending[key] = "unchecked_components"
+            continue
+        # A repair may split coincident edges into independent shells. Apply
+        # the same limits to the delivered geometry as to the input mesh.
+        issues = list(model_issues({**metric, **checks}, parts))
+        if issues:
+            rejected[key] = issues
             continue
         if row["museum_model_url"]:
             museum_path = cache / "museum-glb" / (key + ".glb")
