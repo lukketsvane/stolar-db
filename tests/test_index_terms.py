@@ -49,3 +49,27 @@ class BilingualSearch(unittest.TestCase):
                 if item["kind"] == "wood":
                     self.assertIn("wood", row["material_groups"], row["id"])
         self.assertIn("gilding", {p["label_en"] for p in search_terms(rows["RM-200318392"])})
+
+    def test_link_only_explicit_styles(self):
+        from katalog.names import named_terms
+        item = dict(styles=["Rokokko", "uusrokokoo", "Regence", "Regency", "19th century"],
+                    legacy_style="Bauhaus", attribution="in the style of Chippendale")
+        labels = {terms[0]: raw for kind, terms, field, raw in named_terms(item)}
+        self.assertEqual(labels, {"Rococo": "Rokokko", "Rococo Revival": "uusrokokoo",
+                                  "Régence": "Regence", "Regency": "Regency"})
+
+    def test_qualified_locations_and_literal_hierarchy(self):
+        from katalog.names import named_terms
+        item = dict(places=["Wien, Itävalta", "possibly Germany", "London", "Suomi?", "Nord",
+                            "Normandy or England", "New England", "Tukholma"], culture="Swedish")
+        labels = {terms[0]: raw for kind, terms, field, raw in named_terms(item)}
+        self.assertEqual(labels, {"Austria": "Wien, Itävalta", "Vienna": "Wien, Itävalta",
+                                  "Germany": "possibly Germany", "London": "London", "Finland": "Suomi?",
+                                  "New England": "New England", "Stockholm": "Tukholma"})
+        self.assertEqual(len(list(named_terms(dict(places=["England", "United Kingdom", "Great Britain"])))), 3)
+
+    def test_same_term_once_across_source_spellings(self):
+        row = dict(medium="wood", materials=[], materials_source="medium", techniques=[],
+                   styles=["Art Nouveau", "Jugend"], places=["Norge", "Norway"])
+        labels = [(t["kind"], t["label_en"], t["matched_text"]) for t in search_terms(row)]
+        self.assertEqual(labels, [("style", "Art Nouveau", "Art Nouveau"), ("place", "Norway", "Norge")])

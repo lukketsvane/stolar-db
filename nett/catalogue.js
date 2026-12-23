@@ -51,6 +51,7 @@
   const labels = {
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
     wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
+    style: ['Stil', 'Style'], place: ['Stad', 'Place'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
     rights: ['Fotorettar', 'Image terms'], year: ['Datering', 'Date'],
     dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
@@ -254,7 +255,7 @@
   }
   function term(key, value) {
     if (key === 'material') return en ? capital(value) : (materialNN[value] || value);
-    if (key === 'wood' || key === 'technique') return capital(en ? value : facets.translations.get(value) || value);
+    if (Core.INDEXED.includes(key)) return capital(en ? value : facets.translations.get(key + '/' + value) || value);
     if (key === 'type') return en ? capital(value) : facets.typeNames.get(value) || value;
     if (key === 'rights') return rights(value);
     if (key === 'source') return museums[value] || value;
@@ -272,9 +273,34 @@
     if (counted) box.append(span('num'));
     return box;
   }
+  function searchableOptions(key, group, options) {
+    const field = el('input', 'facet-search');
+    field.type = 'search';
+    field.autocomplete = 'off';
+    field.placeholder = t('Søk i lista', 'Search this list');
+    field.setAttribute('aria-label', field.placeholder + ' · ' + label(key));
+    const list = div('facet-window');
+    const empty = span('facet-empty', t('Ingen treff i lista', 'No matches in this list'));
+    empty.setAttribute('role', 'status');
+    empty.hidden = true;
+    field.addEventListener('input', () => {
+      const q = Core.fold(field.value).trim();
+      group.classList.toggle('matching', !!q);
+      let found = false;
+      for (const option of list.children) {
+        const aliases = facets.spellings.get(key + '/' + option.firstChild.value);
+        option.hidden = !!q && !aliases.some(text => text.includes(q));
+        if (!option.hidden) found = true;
+      }
+      empty.hidden = found;
+      list.scrollTop = 0;
+    });
+    options.append(field, list, empty);
+    return list;
+  }
   function setupFilters() {
     $('groups').replaceChildren();
-    for (const key of ['type', 'material', 'year', 'dimensions', 'wood', 'technique', 'institution', 'source', 'more', 'rights']) {
+    for (const key of ['type', 'material', 'year', 'dimensions', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
       if (Core.MULTIPLE.includes(key) && !facets.values[key].length) continue;
       const group = el('details');
       group.open = opened.has(key);
@@ -289,10 +315,11 @@
       if (Core.MULTIPLE.includes(key)) {
         const limit = key === 'type' ? 6 : 5;
         const terms = facets.values[key];
+        const list = Core.INDEXED.includes(key) && terms.length > 12 ? searchableOptions(key, group, options) : options;
         terms.forEach((v,i) => {
           const option = control(key, v, term(key, v), true);
           if (i >= limit) option.classList.add('extra');
-          options.append(option);
+          list.append(option);
         });
         if (terms.length > limit) {
           const toggle = button('show-more', '', () => {
@@ -322,7 +349,7 @@
   function syncControls() {
     $('order').value = state.sort;
     $('query').value = state.q;
-    for (const input of $('groups').querySelectorAll('input')) {
+    for (const input of $('groups').querySelectorAll('input[name]')) {
       const v = state[input.name];
       if (input.type === 'checkbox') input.checked = Array.isArray(v) ? v.includes(input.value) : v;
       else input.value = v ?? '';
@@ -547,6 +574,11 @@
   function refresh() { state.page = 1; draw(); }
   function reset() {
     state = {...Core.blank(), view: state.view};
+    for (const field of $('groups').querySelectorAll('.facet-search')) {
+      if (!field.value) continue;
+      field.value = '';
+      field.dispatchEvent(new Event('input'));
+    }
     syncControls(); draw();
   }
   function showFilters() {
@@ -824,7 +856,7 @@
     const body = div('index-terms');
     const source = {
       medium:t('Materialomtale','Medium'), materials:t('Materialord','Material terms'),
-      techniques:t('Teknikkar','Techniques'),
+      techniques:t('Teknikkar','Techniques'), styles:t('Stilar','Styles'), places:t('Stader','Places'),
     };
     for (const item of row.search_terms) {
       const key = item.kind, value = item.label_en;
@@ -836,9 +868,9 @@
       detail.append(a, div('term-links', source[item.source_field] + ' · “' + item.matched_text + '”'));
       body.append(facts([[label(key), detail]]));
     }
-    return details(t('Treslag og teknikkar','Woods and techniques'), body,
-      el('p','maker-description',t('Søkjeorda byggjer på ord i museumsposten. Dei kan gjelde ein del eller ei seinare endring.',
-      'The index uses words in the museum record. They may describe a part or a later alteration.')));
+    return details(t('Søkjeord frå museumsposten','Search terms from the museum record'), body,
+      el('p','maker-description',t('Orda kan gjelde ein del eller ei seinare endring. Ein stad kan gjelde design eller produksjon. Sjå atterhalda i museumsposten.',
+      'A term may describe one part or a later alteration. Places can refer to design or production. Check the museum record for qualifications.')));
   }
   function historyDetails(row) {
     const roles = {
@@ -1377,7 +1409,16 @@
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;
     facets = {typeNames:new Map(rows.map(r => [r.type_en,r.type])), totals, values:{}};
-    facets.translations = new Map(rows.flatMap(r => (r.search_terms || []).map(s => [s.label_en, s.label_nn])));
+    facets.translations = new Map();
+    const spellings = new Map();
+    for (const row of rows) for (const s of row.search_terms || []) {
+      const key = s.kind + '/' + s.label_en;
+      facets.translations.set(key, s.label_nn);
+      if (!spellings.has(key)) spellings.set(key, new Set([s.label_nn, s.label_en]));
+      // A compound place label can contain several independent names.
+      if (s.kind !== 'place' || !/[,;:]/.test(s.matched_text)) spellings.get(key).add(s.matched_text);
+    }
+    facets.spellings = new Map([...spellings].map(([key, values]) => [key, [...values].map(Core.fold)]));
     for (const key of Core.MULTIPLE) {
       facets.values[key] = [...totals[key].keys()].sort((a,b) => totals[key].get(b)-totals[key].get(a) || a.localeCompare(b));
     }

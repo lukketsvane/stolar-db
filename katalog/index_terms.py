@@ -7,6 +7,8 @@ It never modifies an institutional term, a production role or a measurement.
 
 import re
 
+from .names import named_terms
+
 # The labels are catalogue translations. Match only complete source words
 # or phrases. Prefer a specific compound to a word nested inside it.
 WOODS = (
@@ -119,4 +121,7 @@ def search_terms(row):
                     en, nn = lookup[match[0].casefold()]
                     result.setdefault((kind, en), dict(kind=kind, label_en=en, label_nn=nn,
                                                        source_field=field, matched_text=match[0]))
+    for kind, (en, nn), field, wording in named_terms(row):
+        result.setdefault((kind, en), dict(kind=kind, label_en=en, label_nn=nn,
+                                          source_field=field, matched_text=wording))
     return list(result.values())

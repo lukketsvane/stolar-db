@@ -151,6 +151,14 @@
     "source_mesh_sha256": "949acfd6d3155ef8c31f941fad8da35c90a1ac266e12ef54ef3c0a510450f298",
     "threshold": 11
   },
+  "MET-1676": {
+    "image_sha256": "bed64e206ddf4ad8f16626876df54fbf3f555a06aecfeb4ad2d3338f020acf4e",
+    "method": "TripoSR",
+    "reason": "Restore the diagonal lattice between the uprights of the back",
+    "reference": "museum",
+    "source_mesh_sha256": "72e34b3c9e4789dd554ee2050945a196eefbfd455d1cf4081c907ba1033aaf39",
+    "threshold": 4
+  },
   "MET-1682": {
     "image_sha256": "f4d31d3656a0b69b9b2e87cc4efabdcd0fb1c8047924c0d70f46954341825a65",
     "method": "TripoSR",
@@ -198,6 +206,38 @@
     "reference": "museum",
     "source_mesh_sha256": "abbd0be1f50e49e1fdbd8062c3b9ca720608367d01c0d00a271dd15677abb4dd",
     "threshold": 7
+  },
+  "MET-1792": {
+    "image_sha256": "ed69a64e870ce8decb2b160e68ed6a41a42361f96c09862ea755e53bd06f03a6",
+    "method": "TripoSR",
+    "reason": "Join the carved stretcher across the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "76d1eab963665d44a8762521ffdcb2fc554718d6b50ca9307426667406444fab",
+    "threshold": 5
+  },
+  "MET-1826": {
+    "image_sha256": "540ab1442beee4aef3fadb5fe22c4237e679f4d2dc3b906c1aa64fcdd4b8ae9d",
+    "method": "TripoSR",
+    "reason": "Attach the loose centre of the lower stretcher to its side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "4222be6a7bddda28bee29d0be69351fcd47ea4b7526af99a20e8dba32de00ba5",
+    "threshold": 11
+  },
+  "MET-186": {
+    "image_sha256": "dc5e873c8693471383c9703803cbd322e5deaaa9004a9b0dc448a57f6e24429c",
+    "method": "TripoSR",
+    "reason": "Join the carved centre to both ends of the front stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "cc948bbce6b260acaa3836b1a24d007d0beb2769669d12699f58c58a82b729ce",
+    "threshold": 3
+  },
+  "MET-187": {
+    "image_sha256": "a5994a14c2f886d7c2fe93515117905143e2c427d34885a544ec88cd59814f97",
+    "method": "TripoSR",
+    "reason": "Join the carving above the bowed front stretcher to the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "d7510344556c428d2fb20772660181eaed66c6f49f097b39d027c11a0d4c1b22",
+    "threshold": 3
   },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
@@ -494,6 +534,30 @@
     "reference": "museum",
     "source_mesh_sha256": "8db64fb15ef38dc41c18f3339c58e2a3f3efc8a3aff963b9ae0604fe0cc11119",
     "threshold": 3
+  },
+  "RM-200318707": {
+    "image_sha256": "6390c951de5508742fe2ad720d4e002baaf0534e88950a7462f54047ce801187",
+    "method": "TripoSR",
+    "reason": "Reattach the back leg to the underside of the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "e26ac4209171848b03b9ec0470b6da2b078c9e4fdfb87acce7afee8ed6d102e8",
+    "threshold": 17
+  },
+  "RM-200320936": {
+    "image_sha256": "dd72f9dd75af3b65f35333ca3ca0b083ab64b4c04e7876e0652aff093c1a813e",
+    "method": "TripoSR",
+    "reason": "Join the detached rear leg to the upholstered frame",
+    "reference": "museum",
+    "source_mesh_sha256": "9e1c329758a24b20cf7dd5bb95fd64a99715dd151b73bfd061c579fae4eeccb0",
+    "threshold": 11
+  },
+  "RM-20042227": {
+    "image_sha256": "338df32bab2505f2e01c0b7c39d33e871adf4238eb481b38824b65e879a60b6d",
+    "method": "TripoSR",
+    "reason": "Reconnect the spiral leg and its curved stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "8ca289ea21c49d5ba038030b14c633aebe3e9534a7c13faf3737f8169428b303",
+    "threshold": 7
   },
   "RM-20062992": {
     "image_sha256": "920f172605e0fc6d7c40fa033172e33242c886be805eaf2b7218cbdbc724876d",

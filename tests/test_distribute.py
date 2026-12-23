@@ -108,6 +108,53 @@ class Distribution(TestCase):
             download.recover(index, self.dest, source=self.out, pilot=True)
             self.assertEqual([call.args[0] for call in fetch.call_args_list], ["models-CH-01.zip"])
 
+    def test_single_file_ranges_and_whole_file_fallback(self):
+        for kind, suffix in [("previews", "webp"), ("models", "glb")]:
+            name = "previews.zip" if kind == "previews" else "models-CH-01.zip"
+            members = {f"CH-{i}.{suffix}": bytes([i]) * 2300 for i in range(4)}
+            archive = self.root / name
+            hashes = distribute.zip_files(archive, members.items())
+            offsets = distribute.member_ranges(archive, kind, hashes)
+            binary = archive.read_bytes()
+            files = {name: dict(kind=kind, ranges=offsets, bytes=len(binary), sha256=digest(binary))}
+            sizes = {k: len(v) for k, v in members.items()}
+            selected = f"CH-2.{suffix}"
+            lo, hi = offsets[2]
+
+            def reply(data, status=206, low=lo):
+                result = BytesIO(data)
+                result.status = status
+                result.geturl = lambda: "https://example.org/files/download"
+                result.headers = {"Content-Range": f"bytes {low}-{hi - 1}/{len(binary)}"}
+                return result
+
+            def get(dest, replies):
+                dest.mkdir(exist_ok=True)
+                with mock.patch.object(download, "urlopen", side_effect=replies) as request:
+                    download.assets(name, files, None, dest, set(members), hashes, {selected}, sizes)
+                self.assertEqual([p.name for p in dest.iterdir()], [selected])
+                self.assertEqual((dest / selected).read_bytes(), members[selected])
+                self.assertEqual(request.call_args_list[0].args[0].get_header("Range"), f"bytes={lo}-{hi - 1}")
+                self.assertEqual(len(replies), request.call_count)
+
+            get(self.root / kind, [reply(binary[lo:hi])])
+            get(self.root / (kind + "-fallback"), [reply(b"", 200), reply(binary, 200)])
+            for bad in [reply(binary[lo:hi], low=lo + 1), reply(binary[lo:hi - 1]),
+                        reply(bytes(hi - lo)), reply(binary[lo:hi + 1])]:
+                with self.assertRaises(ValueError):
+                    get(self.dest, [bad])
+                self.assertEqual(list(self.dest.iterdir()), [])
+            with self.assertRaises(ValueError):
+                download.range_payload(binary[lo:hi], kind, sizes[selected] - 1)
+
+    def test_invalid_zip_ranges(self):
+        index = self.example()
+        info = index["files"]["previews.zip"]
+        for ranges in ([], [[True, 2]], [[0, 1]], [[1, 1]], [[1, info["bytes"] + 1]], [[1.0, 2]]):
+            info["ranges"] = ranges
+            with self.assertRaisesRegex(ValueError, "range"):
+                download.index_files(index, pilot=True)
+
     def test_standalone_source_kit(self):
         index = self.example()
         client = self.root / "kit"

@@ -123,6 +123,10 @@ details summary::after { content: ""; width: 8px; height: 8px; border-bottom: 1.
 details[open] > summary::after { transform: translate(-3px, 2px) rotate(-135deg); }
 summary:hover, label.option:hover { color: var(--accent); }
 .options { padding-bottom: 16px; display: grid; gap: 4px; }
+.facet-search { width: 100%; min-width: 0; color: var(--ink); border: 1px solid var(--line); padding: 8px; border-radius: 3px; margin-bottom: 6px; background: transparent; font-size: 14px; }
+.facet-window { display: grid; gap: 4px; max-height: 18rem; overflow-y: auto; }
+.facet-empty { color: var(--muted); font-size: 14px; }
+.matching .show-more { display: none; }
 .option { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.28; min-height: 28px; padding-block: 2px; }
 .option input { margin: 0; width: 16px; height: 16px; flex-shrink: 0; appearance: none; border: 1px solid #afafa5; border-radius: 3px; display: grid; place-items: center; }
 .option input:checked { background: var(--accent); border-color: var(--accent); }
@@ -353,6 +357,10 @@ body.comparing #notice { bottom: 105px; }
 @media (min-width: 1580px) {
   :root { --cols: 5; }
 }
+@media (min-width: 1001px) {
+  /* Keep a short result set in view alongside the lower filter groups. */
+  .results { position: sticky; top: 12px; }
+}
 @media (max-width: 1220px) {
   :root { --cols: 3; --edge: 3.3vw; }
   .search-actions { width: 56%; }
@@ -374,7 +382,7 @@ body.comparing #notice { bottom: 105px; }
   .filter-title #reset { margin-left: auto; }
   .option { min-height: 36px; font-size: 15px; }
   .option input { width: 19px; height: 19px; }
-  .range input { font-size: 16px; }
+  .range input, .facet-search { font-size: 16px; }
   #apply-filter { margin: 14px 20px max(16px, env(safe-area-inset-bottom)); flex: none; }
   .intro { align-items: flex-start; flex-direction: column; padding: 29px 0; }
   .search-actions { width: 100%; }
@@ -474,7 +482,7 @@ body.comparing #notice { bottom: 105px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .option input { appearance: auto; } }
-#groups details:not(.expanded) .option.extra:not(:has(input:checked)) { display: none; }
+#groups details:not(.expanded, .matching) .option.extra:not(:has(input:checked)) { display: none; }
 #panel #notice { position: absolute; bottom: 20px; }
 #compare-now { color: var(--accent); }
 #compare-stack img { max-height: 43px; }

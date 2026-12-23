@@ -146,9 +146,9 @@ def summary(rows):
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
-        "wood_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"] if t["kind"] == "wood"),
-        "technique_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
-                                        if t["kind"] == "technique"),
+        **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
+                                         if t["kind"] == kind)
+           for kind in ("wood", "technique", "style", "place")},
         "associations_by_role": histogram(t["role"] for r in rows for t in r["associated_entities"]),
         "citations": sum(len(r["bibliography"]) for r in rows),
         "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),

@@ -149,6 +149,21 @@ test('usage, subjects and literature are searchable without changing the maker f
   assert.equal(entry.makers.length,0);
 });
 
+test('share place and style labels without inferring them from legacy fields', () => {
+  const terms = [
+    {kind:'place',label_en:'Finland',label_nn:'Finland'},
+    {kind:'style',label_en:'Rococo Revival',label_nn:'nyrokokko'},
+  ];
+  const rows = [item('A',1799,{search_terms:terms}),item('B',1900,{search_terms:terms.slice(0,1)}),
+    item('C',1800,{legacy_style:'Rococo Revival',culture:'Finnish'})];
+  const state = {...core.blank(),place:['Finland'],style:['Rococo Revival']};
+  const result = core.filters(rows, state);
+  assert.deepEqual(result.rows.map(r=>r.id),['A']);
+  assert.equal(result.counts.style.get('Rococo Revival'),1);
+  assert.deepEqual(core.fromQuery(core.toQuery(state).toString()),state);
+  assert.deepEqual(core.filters(rows,{...core.blank(),q:'nyrokokko'}).rows,result.rows);
+});
+
 test('wood and technique filters combine, count and share a bilingual index', () => {
   const terms = [
     {kind:'wood',label_en:'oak',label_nn:'eik'},

@@ -41,11 +41,15 @@ I `term_links` finn du ord slik dei står hos museet, med ein post for kvar spr�
 
 Bruk `COUNT(DISTINCT chair_id)` når du tel stolar i SQLite-tabellen `term_links`. Eitt objekt kan ha fleire språklege variantar og fleire emne.
 
-## Treslag og teknikkar
+## Søkjeord på nynorsk og engelsk
 
 STOLAR har laga eit eige søkjeregister på nynorsk og engelsk. Søk etter *bjørk* eller *birch* for å finne att både *koivu*, *bjørk* og *birch*. I `search_terms` er `matched_text` eit ordrett døme frå feltet som står i `source_field`. Vi vel éi tilvising per stol og søkjeord og prioriterer eigne material- og teknikkfelt. Heile ord og uttrykk gir treff. Til dømes får *tulip poplar* oppslaget tulipantre.
 
 Sjå alltid på samanhengen. Det nemnde treverket kan høyre til ein liten del av stolen, og trekket kan ha kome til seinare. Eit museum kan òg oppgje fleire moglege materiale. Når kjelda berre oppgjev «tre», får stolen plass i materialgruppa for tre utan at vi vel eit treslag. [Ordlista og reglane](../index_terms.py) viser kva nemningar vi kjenner att.
+
+[Stil- og stadnamna](../names.py) kjem frå `styles` og `places`. Vi samlar til dømes *rokokoo*, *Rokokko* og *Rococo* under rokokko. Stilperioden i det gamle STOLAR-registeret står for seg i `legacy_style`. Registeret brukar ikkje alder, nasjonalitet eller utsjånad til å fastsetje ein stil.
+
+Søk på *Wien* gir òg treff på *Vienna*. Ein post med «Wien, Itävalta» gir treff på både Wien og Austerrike. Når berre byen er oppgjeven, legg vi ikkje til land. England, Storbritannia og Det sameinte kongeriket har kvart sitt oppslag. Sjå `place_relations` for å skilje staden der ein stol vart teikna frå staden han vart laga. Hald på atterhalda når du brukar slike opplysningar vidare.
 
 ## Brukshistorie og litteratur
 

@@ -141,6 +141,35 @@ def execute(browser, url, screenshots, available, mobile=False):
         expect(cards.first).to_be_visible()
         element("#home").click()
         expect(element("#chips button")).to_have_count(0)
+        if "NMK.2018.0423" in available:
+            if mobile:
+                element("#open-filter").click()
+            for field, query, value in [("style", "skandinavisk design", "Scandinavian Design"),
+                                        ("place", "stordal", "Stordal")]:
+                group = element(f"[data-group={field}]")
+                group.locator("summary").click()
+                search = group.locator(".facet-search")
+                if search.count():
+                    search.fill("no-such-place-or-style-239")
+                    expect(group.locator(".facet-empty")).to_be_visible()
+                    search.fill(query)
+                    expect(group.locator(".facet-empty")).to_be_hidden()
+                elif not group.locator(f'input[value="{value}"]').is_visible():
+                    group.locator(".show-more").click()
+                group.locator(f'input[value="{value}"]').check()
+            capture("place-filter")
+            if mobile:
+                element("#apply-filter").click()
+            else:
+                expect(element('article > a[data-id="NMK.2018.0423"]')).to_be_in_viewport()
+            expect(element("#chips")).to_contain_text("Scandinavian Design")
+            expect(element("#chips")).to_contain_text("Stordal")
+            expect(element('article > a[data-id="NMK.2018.0423"]')).to_have_count(1)
+            page.reload(wait_until="domcontentloaded")
+            expect(element('article > a[data-id="NMK.2018.0423"]')).to_have_count(1)
+            element("#home").click()
+            expect(element("#chips button")).to_have_count(0)
+            print(name, "style and place search passed", flush=True)
         element("#query").fill("ThisWillNeverMatchAChair24736")
         expect(element("#empty")).to_be_visible()
         expect(cards).to_have_count(0)
@@ -296,7 +325,7 @@ def execute(browser, url, screenshots, available, mobile=False):
             expect(element(".term-list")).to_contain_text("Maker role")
             expect(element(".term-list")).to_contain_text("meubelmaker")
             expect(element(".term-list")).to_contain_text("vergulden")
-            element("summary").filter(has_text="Woods and techniques").click()
+            element("summary").filter(has_text="Search terms from the museum record").click()
             expect(element(".index-terms")).to_contain_text("Walnut")
             expect(element(".index-terms")).to_contain_text('“gild”')
             fit()

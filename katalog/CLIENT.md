@@ -19,7 +19,7 @@ python3 -m katalog.download chairs --museum NM VA
 python3 -m katalog.download chairs --id O120564 O120670
 ```
 
-All modes keep the entire catalogue, terms and manifest. Filters apply to the preview and model files. Individual items are delivered in museum archives, so even one request may transfer an archive containing other items. Only your selected models are extracted.
+All modes keep the entire catalogue, terms and manifest. Filters apply to the preview and model files. For small selections the downloader requests only the relevant bytes of each archive and checks each file against the release manifest. It falls back to downloading a complete archive when the server ignores range requests. Only your selected models are extracted.
 
 If you already downloaded the ZIP files from GitHub Releases, place them together in a folder. For instance, with the archives in `downloads`, run the following.
 

@@ -20,6 +20,7 @@ import zipfile
 
 from .card import PARQUET
 from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
+from .download import range_payload
 from .inputs import read_json, write_json
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
 from .release import hardlink
@@ -77,6 +78,26 @@ def zip_files(path, files):
         for name, sha in expected.items():
             check(digest(archive.read(name)) == sha, "Damaged archive member: " + name)
     return expected
+
+
+def member_ranges(path, kind, hashes):
+    """Return half-open payload offsets in path order, checked against the dataset."""
+    spans = []
+    compression = {"models": zipfile.ZIP_DEFLATED, "previews": zipfile.ZIP_STORED}[kind]
+    with zipfile.ZipFile(path) as archive, path.open("rb") as raw:
+        check(archive.namelist() == sorted(hashes), "ZIP entries are not in path order")
+        for entry in archive.infolist():
+            check(entry.compress_type == compression and entry.flag_bits == 0, "Unexpected ZIP encoding")
+            raw.seek(entry.header_offset)
+            header = raw.read(30)
+            check(header[:4] == b"PK\x03\x04" and len(header) == 30, "Missing ZIP local header")
+            name_bytes, extra_bytes = struct.unpack_from("<HH", header, 26)
+            check(raw.read(name_bytes) == entry.filename.encode("ascii"), "Wrong ZIP entry name")
+            start = raw.seek(extra_bytes, 1)
+            data = range_payload(raw.read(entry.compress_size), kind, entry.file_size)
+            check(digest(data) == hashes[entry.filename], "Invalid member range: " + entry.filename)
+            spans.append([start, start + entry.compress_size])
+    return spans
 
 
 def web_report(cache, web, rows):
@@ -271,11 +292,13 @@ def archives(folder, output, rows, hashes, parts, web, info, pilot):
         check(not covered.keys() & found.keys(), "Repeated archive members")
         covered.update(found)
         register(name, kind, entries)
+        if kind in ("models", "previews"):
+            files[name]["ranges"] = member_ranges(output / name, kind, found)
 
     pack(CATALOGUE, "metadata", sorted(ROOT_FILES | {MANIFEST}), len(rows))
     pack(PREVIEWS, "previews", sorted(row["preview_path"] for row in rows), len(rows))
     for name, batch in parts.items():
-        pack(name, "models", [r["model_path"] for r in batch], len(batch))
+        pack(name, "models", sorted(r["model_path"] for r in batch), len(batch))
     check(covered == hashes, "Archive coverage or checksums do not match the verified dataset")
     hardlink(folder / "stolar.sqlite", output / "stolar.sqlite")
     register("stolar.sqlite", "sqlite", len(rows))

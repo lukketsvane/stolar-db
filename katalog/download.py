@@ -9,12 +9,15 @@ a path outside the expected catalogue layout.
 import argparse
 from contextlib import contextmanager
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import re
 import tempfile
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
+import zlib
 
 from .common import DATA, by_id, hashfile, read_rows, safe_id
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
@@ -39,6 +42,15 @@ def index_files(index, *, pilot=False):
               (name in EXPECTED and info["kind"] == EXPECTED[name]), "Unexpected attachment: " + name)
         check(0 < info["bytes"] < 2**31 and 0 < info["entries"] <= index["entries"] and
               re.fullmatch("[a-f0-9]{64}", info["sha256"]), "Invalid attachment metadata: " + name)
+        if "ranges" in info:
+            spans = info["ranges"]
+            check(info["kind"] in ("models", "previews") and isinstance(spans, list)
+                  and len(spans) == info["entries"], "Wrong range count: " + name)
+            previous = 0
+            for span in spans:
+                check(isinstance(span, list) and len(span) == 2 and all(type(n) is int for n in span)
+                      and previous < span[0] < span[1] <= info["bytes"], "Invalid ZIP range: " + name)
+                previous = span[1]
         if m:
             sources[m[1]] = sources.get(m[1], 0) + info["entries"]
         else:
@@ -126,6 +138,70 @@ def install(archive, target, expected, hashes, wanted, sizes):
             copy_stream(stream, path, limit=size, size=size, expected_sha256=hashes[name])
 
 
+def range_payload(raw, kind, size):
+    """Decode one stored WebP or raw DEFLATE stream with a strict output bound."""
+    if kind == "models":
+        decoder = zlib.decompressobj(-zlib.MAX_WBITS)
+        try:
+            raw = decoder.decompress(raw, size + 1)
+        except zlib.error as exc:
+            raise ValueError("Invalid compressed GLB") from exc
+        check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail,
+              "Incomplete or oversized compressed GLB")
+    else:
+        check(kind == "previews", "Unexpected range type")
+    check(len(raw) == size, "Unexpected asset size")
+    return raw
+
+
+def download_member(archive, info, span, target, name, sha, size):
+    """Fetch a single entry. Return False when the host only supports whole files."""
+    start, end = span
+    request = Request(DOWNLOAD + archive, headers={"User-Agent": "stolar-db/" + VERSION,
+                      "Range": f"bytes={start}-{end - 1}", "Accept-Encoding": "identity"})
+    try:
+        response = urlopen(request, timeout=120)
+    except HTTPError as exc:
+        if exc.code not in (400, 405, 416, 501):
+            raise
+        exc.close()
+        return False
+    with response:
+        check(response.geturl().startswith("https://"), "Expected an HTTPS release asset")
+        if response.status == 200:
+            return False
+        check(response.status == 206 and response.headers.get("Content-Range") ==
+              f"bytes {start}-{end - 1}/{info['bytes']}", "Unexpected byte range: " + name)
+        raw = response.read(end - start + 1)
+        check(len(raw) == end - start, "Wrong byte count: " + name)
+    data = range_payload(raw, info["kind"], size)
+    path = target / name
+    if not available(target, name, sha, size):
+        path.parent.mkdir(exist_ok=True, parents=True)
+        copy_stream(BytesIO(data), path, limit=size, size=size, expected_sha256=sha)
+    return True
+
+
+def assets(archive, files, source, target, members, hashes, pending, sizes):
+    subset = members & pending
+    if not subset:
+        return
+    info = files[archive]
+    # A few range requests can save tens of megabytes. Keep bulk transfers
+    # sequential and use the normal ZIP checksum path for local copies.
+    if (source is None and "ranges" in info and len(subset) <= 8 and 2 * len(subset) <= len(members)
+            and all(0 < sizes[name] <= 16 << 20 for name in subset)):
+        print(f"{archive} · {len(subset)} selected", flush=True)
+        for name, span in zip(sorted(members), info["ranges"], strict=True):
+            if name in subset and (span[1] - span[0] > 16 << 20 or not download_member(
+                    archive, info, span, target, name, hashes[name], sizes[name])):
+                break
+        else:
+            return
+    with attachment(archive, files, source) as file, ZipFile(file) as full:
+        install(full, target, members, hashes, pending, sizes)
+
+
 def catalogue(target, files, source, index):
     names = ROOT_FILES | {MANIFEST}
     if available(target, MANIFEST, index["manifest_sha256"]):
@@ -175,9 +251,7 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
     if metadata:
         return len(rows)
     pending = {name for name in wanted if not available(target, name, hashes[name], sizes[name])}
-    if pending & all_previews:
-        with attachment("previews.zip", files, source) as file, ZipFile(file) as archive:
-            install(archive, target, all_previews, hashes, pending, sizes)
+    assets("previews.zip", files, source, target, all_previews, hashes, pending, sizes)
     # The ordered catalogue and the per-archive counts identify every part,
     # even if the transport size limit changes between releases.
     ordered = [r["model_path"] for r in sorted(rows.values(), key=lambda r: (r["museum"], r["id"]))]
@@ -191,10 +265,7 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
         cursor = end
         check(members and all(path.startswith("models/" + part[1] + "/") for path in members),
               "Archive ordering mismatch")
-        if not members & pending:
-            continue
-        with attachment(name, files, source) as file, ZipFile(file) as archive:
-            install(archive, target, members, hashes, pending, sizes)
+        assets(name, files, source, target, members, hashes, pending, sizes)
     check(cursor == len(rows), "Missing model archive")
     if wanted == all_previews | all_models:
         verify(target, minimum=1 if pilot else MINIMUM)
