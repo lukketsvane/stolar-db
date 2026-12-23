@@ -44,6 +44,21 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_marks_round_trip_in_source_order_and_are_searchable(self):
+        from katalog.marks import entry
+        row = sample("CH-3", "R3", "ACC 03")
+        row["marks"] = [entry("notes.Markings", 1, "VI", location="Underneath"),
+                        entry("notes.Markings", 4, "Bambino", note="Gold lettering")]
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute("SELECT text, source_position FROM marks ORDER BY position").fetchall(),
+                         [("VI", 1), ("Bambino", 4)])
+        for word in ("lettering", "Underneath", "Bambino"):
+            self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH ?", (word,)).fetchall(),
+                             [("CH-3",)])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE marks SET source_position=1")
+
     def test_catalogue_groups_keep_each_object_and_each_basis(self):
         pair = [sample("CH-3", "R3", "ACC 03"), sample("CH-4", "R4", "ACC 04")]
         for row in pair:

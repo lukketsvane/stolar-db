@@ -9,6 +9,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
+| `mark_evidence.jsonl.gz` | Korte merkeopplysningar og tidlegare nummer, med inventarnummer, post-ID, kjeldefelt og plass i kjelda. |
 | `seating_groups.json` | Par, sett og møblement der vi har kontrollert titlar, inventarnummer og foto frå same museum. |
 | `maker_matches.json` | Kontrollerte koplingar mellom samlingar. Kvar kreditering har ei liste over gjenstandane ho gjeld. |
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
@@ -18,13 +19,29 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
-| `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. `include` og `exclude` er polygon i pikselkoordinatane til det kontrollerte kjeldefotoet. `fill` er relative punkt inne i lukka felt, til dømes eit lyst ryggtrekk. |
+| `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. `include` og `exclude` er polygon i pikselkoordinatane til det kontrollerte kjeldefotoet. `fill` er relative punkt inne i lukka felt, til dømes eit lyst ryggtrekk. `panel` tek vare på flater som fall ut av maska. `shadow` fjernar skugge på golvet mellom beina. For desse to kontrollerer vi òg biletmåla og det nøyaktige talet på pikslar i området. |
 | `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
+| `rotations.json` | Første dreiing i grader rundt x-, y- og z-aksen for høgt fotograferte stolar. Deretter brukar vi kontaktpunkta på stolbeina til å finne golvplanet. Grunnen står i `geometry_review.json`. |
 | `geometry_review.json` | Endringar i orientering, detaljnivå og utval av delar. Kvar endring har ei grunngjeving. |
 | `component_review.json` | Merknader om skilde delar som vi har samanlikna med museumsfotoet. Kontrollsummen bind kvar vurdering til éi utgåve av modellen. |
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+
+## Merke og innskrifter
+
+I `marks` ligg korte opplysningar om skrift, signaturar, stempel, etikettar og eldre inventarnummer. Nokre museum skriv av teksten, andre skildrar merket. Vi held museumsteksten, plasseringa og teknikken saman. Vi brukar aldri desse opplysningane til å setje namn på ein opphavsperson. Lik ordlyd kan gjelde heilt ulike gjenstandar.
+
+| Samling | Kjelde | Kva tel `source_position` frå null? |
+|---|---|---|
+| V&A | `marksAndInscriptions` | Oppføring i lista. Vi les `content` med eventuelle korte tilleggsfelt frå same oppføring. |
+| Finna | LIDO `inscriptionDescription` | Elementet `inscriptions` i kjelderekkjefølgja. Vi les mellom anna `merkintä`, `merkinnän sijainti` og `merkintätekniikka`. |
+| Mobilier national | `legacy_inventory_number` | Linje i feltet, òg når ei tidlegare linje er tom. Nokre linjer inneheld fleire nummer. |
+| Cleveland | `inscriptions.inscription` | Oppføring i lista til museet. |
+| Cooper Hewitt | `notes.Inscribed` eller `notes.Markings` | Plass i heile notatlista, også når andre emne står først. |
+| Minneapolis | `inscription`, `markings`, `signed` | Enkeltfelt med plass null. Ei kort overskrift som «Stamp» kan følgje den tilhøyrande teksten som type. |
+
+Dette er eit utval. Vi knyter utdraget til post, samling, kjelde-ID, inventarnummer og registrert endringsdato når han finst. Vi gjer mellomrom einsarta og tek vekk punktmerke fremst på franske nummerlinjer. Vi hoppar over nettadresser, felt med HTML og lange oppføringar i staden for å kutte teksten. Grensa er 112 teikn for V&A, Finna og Mobilier national og 180 for dei andre kjeldene. Tom liste kan òg tyde at eit museum har meir informasjon på eigne sider. Sjå [merkeuttrekket](../marks.py) for feltval og kontroll.
 
 ## Par, sett og møblement
 

@@ -66,6 +66,7 @@
     dimensionNotes: ['Merknad om mål', 'Measurements with notes'],
     repaired: ['Modell med utfylte mellomrom i ramma', 'Model with repaired frame gaps'],
     cited: ['Med litteraturtilvisingar', 'With references'],
+    marks: ['Merke og innskrifter', 'Marks and inscriptions'],
     seating: ['Del av par, sett eller møblement', 'In a pair, set or suite'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
@@ -109,6 +110,7 @@
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
+  let markCounts = new Map();
   let bySource = new Map(), makerIndex = new Map(), publications = new Map(), byGroup = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, panelController;
   let toastTimer, import3D, importZip, lastFocus, updating = false, seq = 0;
@@ -459,6 +461,11 @@
       chip(term(key, v), () => { state[key] = state[key].filter(x => x !== v); });
     }
     if (state.maker) chip(makerIndex.get(state.maker)?.name || state.maker, () => { state.maker = ''; });
+    if (state.inscription) {
+      const text = state.inscription;
+      chip(t('Merke · ', 'Mark · ') + (text.length > 42 ? text.slice(0, 40) + '…' : text),
+        () => { state.inscription = ''; });
+    }
     if (state.group) {
       const g = byGroup.get(state.group);
       chip(g ? groupKind(g.kind) + ' · ' + abbr(g.rows[0]) + ' ' + g.rows[0].accession : state.group,
@@ -1091,6 +1098,29 @@
     });
     return details(t('Historie og tilknyting','History and associations'), facts([...events, ...grouped]));
   }
+  function marksDetails(row) {
+    const list = el('ul', 'marks-list'), linked = new Set();
+    for (const mark of row.marks) {
+      const line = el('li');
+      const meta = [mark.kind, mark.method, mark.location, mark.language].filter(Boolean);
+      line.append(el('strong', '', mark.text));
+      if (meta.length) line.append(div('', meta.join(' · ')));
+      if (mark.note) line.append(div('', mark.note));
+      const source = mark.source_field + ' · ' + t('oppføring ', 'entry ') + (mark.source_position + 1);
+      line.append(el('small', '', source));
+      const total = markCounts.get(mark.text);
+      if (total > 1 && !linked.has(mark.text)) {
+        const all = t('Sjå ', 'View ') + count(total) + t(' postar med same tekst', ' records with this text');
+        line.append(filterLink({inscription:mark.text}, all, mark.text, 'mark-link'));
+        linked.add(mark.text);
+      }
+      list.append(line);
+    }
+    const info = t('Museet kan ha skildra merket eller skrive av teksten. Eit namn treng ikkje vere namnet på den som laga stolen.',
+      'The museum may describe a mark or transcribe it. A name can refer to someone other than the maker.');
+    return details(label('marks') + ' · ' + count(row.marks.length),
+      el('p','', info), list, link(t('Sjå museumsposten', 'See museum record'), row.museum_url, 'authority-link'));
+  }
   function bibliography(row) {
     const list = el('ol','bibliography');
     const linked = new Set();
@@ -1354,6 +1384,7 @@
     if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
     if (row.maker_profiles?.length || row.maker_matches?.length) infoSide.append(makerDetails(row));
+    if (row.marks?.length) infoSide.append(marksDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
@@ -1765,6 +1796,7 @@
     makerIndex = Core.makerDirectory(rows);
     publications = Core.publicationDirectory(rows);
     byGroup = Core.groupDirectory(rows);
+    markCounts = Core.markDirectory(rows);
     restoreSaved();
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;

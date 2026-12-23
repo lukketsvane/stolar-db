@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, groups, history, kanto, mobilier, unit_pairs, views, vocabulary
+from . import concordance, context, getty, groups, history, kanto, marks, mobilier, unit_pairs, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -59,6 +59,7 @@ def check_row(row, *, parts=None, corrections=None):
         getty.validate(row)
     if row["museum"] == "FI":
         kanto.validate(row)
+    expect(row["marks"] == marks.for_chair(row), "Mark differs from its museum entry")
     context.validate(row)
     history.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)
@@ -191,6 +192,7 @@ def summary(rows):
         "maker_groups": len({m["group_id"] for r in rows for m in r["maker_matches"]}),
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
+        "marks": histogram(item["source_field"] for row in rows for item in row["marks"]),
         "dimension_checks": histogram(c["status"] for r in rows for c in r["dimension_checks"]),
         "dimension_notes": sum(any(c["status"] != "consistent" for c in r["dimension_checks"]) for r in rows),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]

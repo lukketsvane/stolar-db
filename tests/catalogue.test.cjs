@@ -349,3 +349,21 @@ test('catalogue groups retain explicit sets, distinguish number series and compa
   assert.deepEqual(ids({group:'pair-'}), []);
   assert.deepEqual(ids({q:'M456'}), ['C','D']);
 });
+
+test('inscriptions have exact links and free text search covers the attached evidence', () => {
+  const text = 'CARL & CO. / 08';
+  const a = {text, location:'Seat rail', method:'Stamping'};
+  const b = {text, location:'Back', method:'Painting'};
+  const records = [item('A', 1890, {marks:[a, b]}), item('B', 1891, {marks:[a]}),
+    item('C', 1892, {marks:[{...a, text:text + '1'}]}), item('D', 1892)];
+  assert.equal(core.markDirectory(records.map(r => r.row)).get(text), 2);
+  const find = filters => {
+    const state = {...core.blank(),...filters};
+    assert.deepEqual(core.fromQuery(core.toQuery(state)), state);
+    return core.filters(records, state).rows.map(r => r.id).sort();
+  };
+  assert.deepEqual(find({q:'Painting "seat rail"'}), ['A']);
+  assert.deepEqual(find({inscription:text}), ['A','B']);
+  assert.deepEqual(find({marks:true}), ['A','B','C']);
+  assert.deepEqual(find({inscription:'CARL'}), []);
+});

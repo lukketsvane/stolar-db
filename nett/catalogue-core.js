@@ -6,7 +6,7 @@
   const INDEXED = ['feature', 'wood', 'substance', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
-  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -186,6 +186,16 @@
     return books;
   }
 
+  function markDirectory(rows) {
+    const counts = new Map();
+    for (const row of rows) {
+      for (const text of new Set((row.marks || []).map(mark => mark.text))) {
+        counts.set(text, (counts.get(text) || 0) + 1);
+      }
+    }
+    return counts;
+  }
+
   function groupDirectory(rows) {
     const directory = new Map();
     for (const row of rows) for (const entry of row.catalogue_groups || []) {
@@ -216,6 +226,7 @@
       ...(row.history_events || []).flatMap(e => [e.title, e.source, e.date_label]),
       row.image_credit, ...(row.other_images || []).map(p => p.image_credit),
       ...(row.bibliography || []).flatMap(p => [p.citation, p.locator, p.authority]),
+      ...(row.marks || []).flatMap(m => [m.text, m.kind, m.location, m.method, m.language, m.note]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.catalogue_groups || []).flatMap(g => [g.kind, g.reference]),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
@@ -236,6 +247,7 @@
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
         photos: !!row.other_images?.length,
         seating: !!row.catalogue_groups?.some(g => ['pair', 'set', 'ensemble'].includes(g.kind)),
+        marks: !!row.marks?.length,
         pairedUnits: !!row.dimension_checks?.length,
         dimensionNotes: !!row.dimension_checks?.some(c => c.status !== 'consistent'),
         colours: row.vertex_colors, connected: row.components === 1,
@@ -246,7 +258,7 @@
 
   function blank() {
     return {
-      q: '', maker: '', publication: '', group: '', sort: 'collection', page: 1, view: 'grid',
+      q: '', maker: '', publication: '', group: '', inscription: '', sort: 'collection', page: 1, view: 'grid',
       ...Object.fromEntries(MULTIPLE.map(name => [name, []])),
       ...Object.fromEntries(FLAGS.map(name => [name, false])),
       ...Object.fromEntries(RANGES.flatMap(name => [[name+'Min', null], [name+'Max', null]])),
@@ -265,6 +277,7 @@
     state.maker = (p.get('maker') || '').slice(0, 512);
     state.publication = (p.get('publication') || '').slice(0, 512);
     state.group = (p.get('group') || '').slice(0, 128);
+    state.inscription = (p.get('inscription') || '').slice(0, 360);
     for (const name of MULTIPLE) {
       state[name] = [...new Set(p.getAll(name).filter(x => x && x.length <= 256))].slice(0, 75);
     }
@@ -320,6 +333,7 @@
       const row = item.row;
       if (state.publication && !item.publications.includes(state.publication)) continue;
       if (state.group && !item.groups.includes(state.group)) continue;
+      if (state.inscription && !row.marks?.some(m => m.text === state.inscription)) continue;
       if (tokens.some(token => !item.text.includes(token))) continue;
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
       if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
@@ -403,7 +417,7 @@
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
-    publicationDirectory, groupDirectory, conceptGroups, unpackTable };
+    publicationDirectory, groupDirectory, markDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

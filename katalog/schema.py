@@ -93,6 +93,20 @@ COLUMNS = {
     "other_numbers": array("Other recorded identifiers, including superseded numbers. Consult kind.",
                            record(dict(number=string("Original identifier."),
                                        kind=string("Identifier type.", optional=True)))),
+    "marks": array(
+        "Selected short museum entries for inscriptions, labels, stamps, signatures or former inventory "
+        "numbers. A museum entry can describe a mark or transcribe it. It does not establish authorship.",
+        record(dict(
+            source_field=string("Source field in the museum record."),
+            source_position=numeric("Zero-based source item, note or line number. Zero for a single field.",
+                                    integer=True),
+            text=string("Short catalogue reading or description. Original language and uncertainty retained."),
+            kind=string("Museum term for the mark.", optional=True),
+            location=string("Reported position on the object.", optional=True),
+            method=string("Technique recorded for this mark.", optional=True),
+            language=string("Language term supplied by the museum.", optional=True),
+            note=string("Short descriptive detail associated with the same mark.", optional=True),
+        ))),
     "related_objects": array("Other museum objects explicitly linked by the source, including objects outside "
                              "this release. A relationship need not be reciprocal.",
                              record(dict(source_id=string("Related object's source ID."),

@@ -27,6 +27,7 @@ RELATIONS = {
                                       "pixel_sha256", "phash", "width_px", "height_px")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
     "bibliography": ("bibliography", ("citation", "locator", "url", "authority")),
+    "marks": ("marks", ("source_field", "source_position", "text", "kind", "location", "method", "language", "note")),
     "identifiers": ("other_numbers", ("number", "kind")),
     "term_links": ("term_links", ("label", "language", "kind", "authority", "aat_id", "wikidata_id")),
     "search_terms": ("search_terms", ("label_en", "label_nn", "kind", "source_field", "matched_text")),
@@ -128,6 +129,8 @@ def create(db):
     db.execute("CREATE INDEX seating_types ON catalogue_groups(kind, group_id)")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
+    db.execute("CREATE UNIQUE INDEX mark_entries ON marks(chair_id, source_field, source_position)")
+    db.execute("CREATE INDEX mark_text ON marks(text COLLATE NOCASE)")
     db.execute("CREATE UNIQUE INDEX dimension_checks_object ON dimension_checks(chair_id, axis)")
     db.execute("CREATE INDEX dimension_checks_status ON dimension_checks(status)")
     db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")
@@ -206,6 +209,7 @@ def search_values(row):
               *(item[f] for item in row["term_links"] for f in ("authority", "aat_id", "wikidata_id"))], " "),
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
+              *(item[f] for item in row["marks"] for f in ("text", "kind", "location", "method", "language", "note")),
               *(item["relation"] for item in row["related_objects"]),
               *(item[f] for item in row["catalogue_groups"] for f in ("group_id", "kind", "reference")),
               row["image_credit"], *(item["image_credit"] for item in row["other_images"]),

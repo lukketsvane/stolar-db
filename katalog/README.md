@@ -71,6 +71,19 @@ FROM frame_repairs
 ORDER BY chair_id, position;
 ```
 
+## Slå opp merke og innskrifter
+
+Vel «Merke og innskrifter» i filteret for å sjå stolar med slike opplysningar. Søk etter til dømes `FINMAR`. Når fleire gjenstandar har same tekst, kan du opne alle treffa frå oppføringa. Postane viser òg plassering og teknikk når museet har registrert det.
+
+```sql
+SELECT c.id, c.accession, m.text, m.location, m.method, m.note, c.museum_url
+FROM marks AS m JOIN chairs AS c ON c.id = m.chair_id
+WHERE m.text LIKE '%FINMAR%'
+ORDER BY c.id, m.position;
+```
+
+[Les om kjeldeutval og nummerering](data/README.md#merke-og-innskrifter).
+
 ## Samanlikn stolar frå same sett
 
 Vel «Del av par, sett eller møblement» under «Meir om postane». I detaljane for ein stol kan du sjå dei andre medlemmene, velje stolar til samanlikning eller opne heile gruppa. Eit par kan òg inngå i eit større sett. Talet viser kor mange som er med i denne utgåva av STOLAR.

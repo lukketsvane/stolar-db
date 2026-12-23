@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from . import concordance, kanto, unit_pairs, views
+from . import concordance, kanto, marks, unit_pairs, views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -169,6 +169,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     matches = concordance.index(directory)
     if matches.keys() - rows.keys():
         raise ValueError("Maker match refers to an unknown object")
+    mark_index = marks.index(directory)
+    if mark_index.keys() - rows.keys():
+        raise ValueError("Marks refer to unknown objects")
     image_index = views.index(directory)
     if image_index.keys() - rows.keys():
         raise ValueError("Supplementary photographs refer to unknown objects")
@@ -229,6 +232,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
                 raise ValueError("Official museum model digest mismatch: " + key)
         model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
         chosen[key] = merge(row, photos[key], model, history, v1, maker_index, image_index, kanto_index, matches)
+        chosen[key]["marks"] = marks.for_chair(row, mark_index)
 
     if pending and not allow_pending:
         problem = sorted(pending.items())[:5]
@@ -237,7 +241,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     groups = photo_groups(chosen, pairs)
     for key, row in chosen.items():
         row["photo_group_id"], row["photo_group_size"] = groups[key]
-    seating = memberships(chosen.values())
+    seating = memberships(chosen.values(), read_json(directory / "seating_groups.json"))
     neighbors = similarity.compute(chosen.values(), cache, pilot=allow_pending)
     ordered = []
     for key, row in sorted(chosen.items()):

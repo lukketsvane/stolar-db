@@ -30,6 +30,7 @@ FACETS = {
     "other_images": "Extra photos",
     "bibliography": "References",
     "catalogue_groups": "Grouped objects",
+    "marks": "Marks",
 }
 
 

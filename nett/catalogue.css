@@ -294,11 +294,15 @@ dialog[open] { display: flex; flex-direction: column; }
 .term-labels > span { display: block; }
 .term-labels small { display: inline-block; width: 2.1em; font-size: 11px; color: var(--muted); }
 .term-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.marks-list { margin: 12px 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.marks-list li { border-left: 2px solid var(--line); padding-left: 12px; }
+.marks-list li + li { margin-top: 15px; }
+.marks-list small { display: block; font-size: 12px; margin-top: 4px; color: var(--muted); }
 .bibliography { margin: 0; padding-left: 1.5em; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
 .bibliography li { padding-left: .2em; }
 .bibliography li + li { margin-top: .85em; }
 .bibliography li::marker, .ref-number { color: var(--muted); }
-.publication-link { display: block; width: fit-content; margin-top: .25em; color: var(--accent); font-weight: 600; }
+.mark-link, .publication-link { display: block; width: fit-content; margin-top: .25em; color: var(--accent); font-weight: 600; }
 .source-link, .plain-link { display: inline-flex; gap: 5px; align-items: center; color: var(--accent); font-weight: 470; text-decoration-thickness: 1px; font-size: 14px; }
 .source-link svg, .plain-link svg { width: 15px; height: 15px; }
 .inline-actions { gap: 9px; margin-top: 24px; flex-wrap: wrap; }
