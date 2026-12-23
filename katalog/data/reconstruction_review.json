@@ -1,4 +1,52 @@
 {
+  "CH-1898-8-11-a_b": {
+    "image_sha256": "1a8b04f6ac1114a5982bc6adc1a5b7b47c33d02790573c31d32865d819cd3892",
+    "method": "TripoSR",
+    "reason": "Restore the joint between the side stretcher and the rear leg beneath the shield back",
+    "reference": "museum",
+    "source_mesh_sha256": "e00f83b33c5e2fd1cd6ae24b8e538abc081f32bf11d4140f9804d79fd806d94d",
+    "threshold": 11
+  },
+  "CH-1927-20-3": {
+    "image_sha256": "83d2ba1ae6b50c228ff788a372a2579f96b4570d7833281d0fd6371b31c74514",
+    "method": "TripoSR",
+    "reason": "Reconnect both diagonal rails in the armchair back, preserving the four openings around their intersection",
+    "reference": "museum",
+    "source_mesh_sha256": "2a6b014ae36eaac62d40b754763ff9ae36d54ea0d584f4e9ed612bb17f30f7c1",
+    "threshold": 11
+  },
+  "CH-1927-20-5-a": {
+    "image_sha256": "dcf2be682476901ed987fe9494f1877afa0a8d2392b63b8e2909a9dcd28eb3cf",
+    "method": "TripoSR",
+    "reason": "Reconnect the end of the diagonal rail to the frame without filling in the open cross back",
+    "reference": "museum",
+    "source_mesh_sha256": "350d975bcfdc0c14cba3a39b5bc942d284bd7011ba878290421edc827fc9733c",
+    "threshold": 6
+  },
+  "CH-1927-20-5-b": {
+    "image_sha256": "834e5adc2b621d245b86947e677cb349a92657dc0756344194882adb9c8184e0",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower branches of the X in the chair back to the surrounding frame",
+    "reference": "museum",
+    "source_mesh_sha256": "c9b9d19a29778964ac9a7a2a172fd291616d59de9419a51dd20ffb9fa07a7eb7",
+    "threshold": 6
+  },
+  "CH-1927-20-9-a_g": {
+    "image_sha256": "bf82898198d6770ad34ec345d58a53ca4f451333a2d1a7302d0dc44894321d72",
+    "method": "TripoSR",
+    "reason": "Close the interruption in the upper diagonal of the cross back while keeping all four openings",
+    "reference": "museum",
+    "source_mesh_sha256": "e15a08add6791985c9ecdb30b440be49c4bea68d87de0a9fca848e609b5a3f29",
+    "threshold": 11
+  },
+  "CH-1962-75-1": {
+    "image_sha256": "d4157a7b7a7be196b053f4da0c90e32e351d5dba016098590fda984a9891c189",
+    "method": "TripoSR",
+    "reason": "Join the side stretchers to the upright legs beneath the latticework. The fine pierced decoration remains simplified",
+    "reference": "museum",
+    "source_mesh_sha256": "7976d66bddfd61daec254e5f929e98fa03e1e045efa6ae021b851f22dd556a04",
+    "threshold": 6
+  },
   "CMA-104571": {
     "image_sha256": "caec2dc7a38235a1648bb476b25dea3d75cf446a733c008daf3a8e030c85b25c",
     "method": "TripoSR",
@@ -879,6 +927,22 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "NMAAHC-2012.2.3": {
+    "image_sha256": "d5c6cce79f629b5ab9859abfe4c75f52be0cd795f4b33da5dee3829933b99a61",
+    "method": "TripoSR",
+    "reason": "Connect the narrow wicker sides and the feet beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "d7d537b847ffbcc6c5cca21e8e3eff2a6a8820b059a73cd924b914a4c13d5e08",
+    "threshold": 6
+  },
+  "NMAAHC-2013.71.13": {
+    "image_sha256": "129b25e4efebbfc2096d5d591f85010bd75347edfa49f57998063fa4347b41ec",
+    "method": "TripoSR",
+    "reason": "Join the small carved finial to the side of the tall crest",
+    "reference": "museum",
+    "source_mesh_sha256": "fe91a59ab80a129799a6ca278cb14075653276793dbc26dfe8e200d4e0390ed2",
+    "threshold": 11
+  },
   "NMAH-303725": {
     "image_sha256": "654a156ba5c593b92064a25dcdf38cb067b3ae2df68d9188100eb2a09569fe7a",
     "method": "TripoSR",
@@ -1342,6 +1406,14 @@
     "reference": "museum",
     "source_mesh_sha256": "c8ade64bf54d706a6daf22f7882b7934a1cd5243f4a2aaf7436465c93881983d",
     "threshold": 7
+  },
+  "RM-20066968": {
+    "image_sha256": "fae920245073cf764fb5b3bfcfc389e4d179b3e65b097885812fb00ffde5eea7",
+    "method": "TripoSR",
+    "reason": "Reconnect the low side stretchers to the carved legs and the central crosspiece",
+    "reference": "museum",
+    "source_mesh_sha256": "a8fc76ff58577549d893a3e0b1fe9783d53a46749d1bbb550abdab9307fa9cfb",
+    "threshold": 6
   },
   "RM-20075585": {
     "image_sha256": "d9384168516f615fdb41040b6427d200e687d83da9862c965aef88672f2ff731",

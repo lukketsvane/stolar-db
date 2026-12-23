@@ -1,4 +1,6 @@
 {
+  "CH-1926-22-60-a_b": {"reason": "Join the cross stretcher to the side rail on the ladder-back chair", "stretchers_mm": [[-63.9, 109.5, 39.3, -147.5, 109.5, 35.7, 7]]},
+  "CH-1931-88-65": {"reason": "Restore the short gap where the central stretcher meets the side rail", "stretchers_mm": [[-111.9, 159, 26.8, -176.5, 155, 24.4, 7]]},
   "CMA-151452": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "CMA-153242": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-145": {"reason": "Reconnect the two side stretchers to the back legs and close the small break in one back spindle", "stretchers_mm": [[-217.4, 295.1, -82.1, -221.2, 301.1, -152.7, 7.6], [208.5, 298.1, -80.9, 218.4, 304.5, -155.5, 7.7]], "uprights_mm": [[34.2, 556.7, -169.1, 37.4, 630.1, -170.9, 6.5]]},
@@ -13,6 +15,7 @@
   "MET-1574": {"main_only": true, "reason": "Remove an extra dangling leg fragment under the seat"},
   "MET-1594": {"reason": "Restore the end of the lower crossbar beside the left leg", "stretchers_mm": [[-103.7, 94.7, 126.7, -175, 94.7, 130.6, 7]]},
   "MET-1608": {"reason": "Join the thin side rail to the rear leg", "stretchers_mm": [[-194.1, 125.1, -109.7, -201.5, 128.9, -195.6, 4.8]]},
+  "MET-1609": {"reason": "Close short breaks in the cross and side stretchers below the carved seat frame", "stretchers_mm": [[42.6, 154.6, -31.2, 101, 157.2, -15.7, 9.2], [146.9, 127.8, 68.8, 160.4, 127.8, 138.1, 6.8]]},
   "MET-1612": {"reason": "Reconnect the two horizontal rails between the turned supports", "stretchers_mm": [[-75.5, 155.2, 49.4, -141, 146.4, 91.4, 9.6], [42.2, 317, -116.3, 115, 317, -120.9, 7.5]]},
   "MET-1613": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-1616": {"main_only": true, "reason": "Remove a floating duplicate crest above the seat"},
@@ -323,6 +326,7 @@
   "RM-20065067": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20065093": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20066226": {"reason": "Join the side stretcher to the end of the centre crossbar on the right", "stretchers_mm": [[170, 91, 68, 174, 84, -44, 14]]},
+  "RM-20066968": {"reason": "Join the separated ends of the rear stretcher between the turned legs", "stretchers_mm": [[-121.1, 258.5, -171.6, -73.1, 258.5, -174, 9.5]]},
   "RM-20075582": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-103, 204, 9, 160, 191, 7, 7.2], [-183, 215, -73, -193, 217, -121, 8]]},
   "RM-20075583": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-105, 203, 3, 165, 191, 3, 7.5], [-187, 213, -67, -197, 213, -137, 8]]},
   "RM-20075584": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-98, 204, 7, 166, 191, 6, 7.8], [-190, 214, -68, -200, 214, -132, 8]]},
