@@ -33,26 +33,53 @@ def mask(session, image):
     return np.uint8(np.clip(255. * (output - output.min()) / (np.ptp(output) + 1e-8), 0, 255))
 
 
-def adjust_mask(alpha, polygons, value):
-    """Select visible original pixels in a reviewed, source-specific region."""
+def paint(alpha, polygons, value):
     h, w = alpha.shape
-    original = alpha.sum()
     for polygon in polygons:
         points = np.asarray(polygon)
         if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 3
                 or points.dtype.kind not in "iu" or np.any(points < 0) or np.any(points >= [w, h])):
             raise ValueError("Invalid mask polygon")
         cv2.fillPoly(alpha, [points.astype(np.int32)], value)
+
+
+def adjust_mask(alpha, polygons, value):
+    """Select visible original pixels in a reviewed, source-specific region."""
+    original = alpha.sum()
+    paint(alpha, polygons, value)
     if abs(float(alpha.sum()) - float(original)) > .1 * original:
         raise ValueError("Mask adjustment changes too much foreground")
 
 
-def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False, exclude=(), include=(), fill_threshold=60):
+def traced_region(alpha, region):
+    """Rasterise a reviewed region in the coordinate system of the exact museum photo."""
+    h, w = alpha.shape
+    if set(region) != {"size", "polygons", "pixels"} or region["size"] != [w, h]:
+        raise ValueError("Tracing does not match the source image size")
+    traced = np.zeros_like(alpha)
+    paint(traced, region["polygons"], 255)
+    area = cv2.countNonZero(traced)
+    if not area or area != region["pixels"] or area > alpha.size // 3:
+        raise ValueError("Unverified tracing area")
+    return traced
+
+
+def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False, exclude=(), include=(), fill_threshold=60,
+            panel=None, shadow=None):
     if not 0.5 <= ratio <= .98:
         raise ValueError("Unexpected foreground ratio")
     h, w = image.shape[:2]
     alpha = cv2.resize(alpha, (w, h), interpolation=cv2.INTER_LINEAR)
     # Pixel coordinates refer to the exact source file checked in main().
+    if panel is not None:
+        # Preserve the photograph, including grain or ornament mistaken for the background.
+        alpha = cv2.max(alpha, traced_region(alpha, panel))
+    if shadow is not None:
+        # A floor shadow seen between the legs can become a solid slab in the mesh.
+        clipped = cv2.min(alpha, cv2.bitwise_not(traced_region(alpha, shadow)))
+        if clipped.sum() < .75 * alpha.sum():
+            raise ValueError("Shadow tracing removes too much foreground")
+        alpha = clipped
     if exclude:
         adjust_mask(alpha, exclude, 0)
     if include:

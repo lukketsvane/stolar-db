@@ -1079,6 +1079,14 @@
     "source_mesh_sha256": "c217f87703ec2e3e838dfd65a1eaa1bf101a77ceca6a310f1fa4f1abf5253cbc",
     "threshold": 11
   },
+  "MIA-4649": {
+    "image_sha256": "e17dc919af85646f66d0d48ee84da41327fb5876a31220dfe0e8095022591cdf",
+    "method": "TripoSR",
+    "reason": "Retain the patterned wooden back between the two uprights, including the narrow openings on either side",
+    "reference": "museum",
+    "source_mesh_sha256": "9e66aa6709046e79160d57ff2f43b6d8642dcd5b0e9cf2cbef80b0d321f33ecf",
+    "threshold": 25
+  },
   "MNF-GME-1676-005": {
     "image_sha256": "f02c46cfc690a2d6d543980404d9784d3c508b66417b6a6f1a6e23b511d278c4",
     "method": "TripoSR",

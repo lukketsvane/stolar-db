@@ -442,6 +442,38 @@ class Segmentation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare(picture, mask, **options)
 
+    def test_traced_panel_is_bound_to_the_checked_coordinates_and_area(self):
+        import numpy as np
+        from katalog.foreground import prepare
+        image = np.full((100, 120, 3), 33, np.uint8)
+        mask = np.zeros((100, 120), np.uint8)
+        mask[68:89, 21:98] = 255
+        panel = dict(size=[120, 100], pixels=2000, polygons=[[[32, 19], [71, 19], [71, 68], [32, 68]]])
+        view, alpha = prepare(image, mask, panel=panel)
+        self.assertEqual(alpha[30, 50], 255)
+        self.assertEqual(alpha[74, 92], 255)
+        self.assertEqual(alpha[30, 75], 0)
+        self.assertEqual(mask[30, 50], 0)
+        self.assertTrue((view[256, 256] == 33).all())
+        full = [[[0, 0], [119, 0], [119, 99], [0, 99]]]
+        for bad in (dict(size=[100, 120]), dict(pixels=1999), dict(pixels=12000, polygons=full),
+                    dict(polygons=[[[2, 12], [120, 2], [19, 22]]])):
+            with self.assertRaises(ValueError):
+                prepare(image, mask, panel={**panel, **bad})
+
+    def test_shadow_tracing_preserves_foreground_and_is_bounded(self):
+        import numpy as np
+        from katalog.foreground import prepare
+        image = np.zeros((100, 120, 3), np.uint8)
+        mask = np.zeros((100, 120), np.uint8)
+        mask[5:95, 10:110] = 255
+        shadow = dict(size=[120, 100], pixels=1600, polygons=[[[40, 55], [79, 55], [79, 94], [40, 94]]])
+        _, alpha = prepare(image, mask, shadow=shadow)
+        self.assertEqual((alpha[77, 49], alpha[77, 80], mask[77, 49]), (0, 255, 255))
+        mask[5:55, :] = 0
+        with self.assertRaisesRegex(ValueError, "too much foreground"):
+            prepare(image, mask, shadow=shadow)
+
     def test_protected_fill(self):
         import numpy as np
         from katalog.foreground import prepare
