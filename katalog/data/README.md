@@ -15,13 +15,15 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
 | `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
 | `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
-| `geometry_review.json` | Endringar i orientering og detaljnivå, eller fjerning av lause restar. Kvar endring har ei grunngjeving. |
+| `geometry_review.json` | Endringar i orientering, detaljnivå og utval av delar. Kvar endring har ei grunngjeving. |
 | `component_review.json` | Merknader om skilde delar som vi har samanlikna med museumsfotoet. Kontrollsummen bind kvar vurdering til éi utgåve av modellen. |
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. I `model_inputs.jsonl` har vi òg teke ut modellar som ikkje kom gjennom den visuelle kontrollen. Køyr `python -m katalog.photo_audit arbeidsmappe --restore` for å kontrollere og hente fram biletsamanlikninga. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
 
 Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Dersom det fanst ein eldre modell, ligg LFS-referansen framleis i `originals.jsonl.gz`. Når ein post i den eldre CSV-fila fekk sin første modell, har vi kontrollert og registrert museumsfotoet og råmodellen i `reconstruction_review.json`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
+
+Nokre arkivmodellar syner to møblar i same fotografi. Der vi kan kjenne att den katalogførte gjenstanden, vel `keep_object` den eine av to skilde former. Vi kontrollerer SHA-256 for råmodellen og at det er eit tomrom mellom formene. Den valde forma får måla til gjenstanden. Når museet har registrert eit par med mål for éin stol, viser vi éin representant og opplyser om dette i `geometry_note`. Paret tel som éin post.
 
 ## Slik les du måla
 

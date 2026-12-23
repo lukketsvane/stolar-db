@@ -205,6 +205,62 @@ class Assets(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, reason):
                 isolate_fragment(v, f, box)
 
+    def test_separate_catalogued_object_preserves_whole_surface(self):
+        import numpy as np
+        import trimesh
+        from katalog.geometry import single_object
+
+        left = trimesh.creation.box([.5, .8, .48])
+        right = trimesh.creation.box([.45, .44, .45])
+        right.apply_translation([.9, -.18, 0])
+        model = trimesh.util.concatenate([left, right])
+        v, f = np.asarray(model.vertices), np.asarray(model.faces)
+        choice = dict(axis="x", plane_m=.5, side="high", source_sha256="a" * 64)
+        for side, source in (("low", left), ("high", right)):
+            keep, faces, report = single_object(v, f, dict(choice, side=side), "a" * 64)
+            np.testing.assert_array_equal(v[keep], source.vertices)
+            np.testing.assert_array_equal(faces, source.faces)
+            self.assertEqual(report["components"], 1)
+        for invalid in [dict(axis="X"), dict(side="any"), dict(plane_m=float("nan")),
+                        dict(plane_m=0), dict(plane_m=-2), dict(plane_m=.25), dict(source_sha256="b" * 64)]:
+            with self.assertRaises(ValueError):
+                single_object(v, f, {**choice, **invalid}, "a" * 64)
+        debris = trimesh.creation.box([.01] * 3)
+        debris.apply_translation([.7, 0, 0])
+        for extra, message in [([left, debris], "substantial"), ([left, right, debris], "exactly two")]:
+            invalid = trimesh.util.concatenate(extra)
+            with self.assertRaisesRegex(ValueError, message):
+                single_object(invalid.vertices, invalid.faces, choice, "a" * 64)
+        right.invert()
+        mixed = trimesh.util.concatenate([left, right])
+        with self.assertRaisesRegex(ValueError, "winding"):
+            single_object(mixed.vertices, mixed.faces, choice, "a" * 64)
+
+    def test_object_selection_refits_only_the_chosen_object(self):
+        import numpy as np
+        import trimesh
+        from katalog.common import digest
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+
+        first = trimesh.creation.box([.48, .9, .48])
+        second = first.copy()
+        second.apply_translation([0, 1.3, 0])
+        first.visual.vertex_colors = [210, 45, 10, 255]
+        second.visual.vertex_colors = [20, 60, 150, 255]
+        blob = trimesh.util.concatenate([first, second]).export(file_type="glb")
+        choice = dict(axis="y", plane_m=self.row["height_cm"] / 200, side="high", source_sha256=digest(blob))
+        review = dict(keep_object=choice, reason="Retain the upper of two separate objects")
+        data, metrics, (v, _, _, rgb) = process(blob, self.row, "TripoSR", correction=review)
+        np.testing.assert_allclose(np.ptp(v, axis=0),
+                                   [self.row[k + "_cm"] / 100 for k in ("width", "height", "depth")])
+        self.assertTrue(np.all(rgb[:, 2] > rgb[:, 0]))
+        self.assertEqual(metrics["selected_object_area_fraction"], .5)
+        self.assertEqual(inspect(data, {**self.row, "geometry_note": review["reason"]})["components"], 1)
+        for wrong in [dict(review, main_only=True), dict(review, reason=""), dict(review, shells="debris")]:
+            with self.assertRaisesRegex(ValueError, "separate documented"):
+                process(blob, self.row, "TripoSR", correction=wrong)
+
     def test_enclosed_shell_and_reviewed_debris(self):
         import numpy as np
         import trimesh

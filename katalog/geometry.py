@@ -33,6 +33,14 @@ def decode(blob):
     return v, f, colors
 
 
+def regions(v, f):
+    """Identify surfaces connected by the vertex indices of their triangles."""
+    a, b, c = f.T
+    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
+                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
+    return connected_components(graph.tocsr(), directed=False)
+
+
 def reduce_mesh(v, f, colors, target=32000, *, main_only=False):
     """Decimate in native coordinates. Drop minute disconnected islands."""
     original = v
@@ -42,9 +50,7 @@ def reduce_mesh(v, f, colors, target=32000, *, main_only=False):
     face_areas = np.linalg.norm(np.cross(sides[:, 0], sides[:, 1]), axis=1)
     # Keep even the tiny closing triangles until the manifold pass. Dropping
     # one beforehand could make the edge graph of a closed surface open.
-    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
-                       (np.tile(f[:, 0], 2), np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2)
-    count, labels = connected_components(graph.tocsr(), directed=False)
+    count, labels = regions(v, f)
     face_labels = labels[f[:, 0]]
     weights = np.bincount(face_labels, weights=face_areas, minlength=count)
     keep = weights >= weights.sum() * .001
@@ -112,9 +118,7 @@ def trim_residue(v, f, colors):
     and 0.1% of volume. A larger change warrants an individual review.
     """
     a, b, c = f.T
-    graph = coo_matrix((np.ones(len(f) * 2, dtype=np.uint8),
-                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
-    count, labels = connected_components(graph.tocsr(), directed=False)
+    count, labels = regions(v, f)
     if count == 1:
         return v, f, colors, {}
     # Evaluate the coordinates the reader will see, including float32 rounding.
@@ -148,9 +152,7 @@ def retain_body(v, f, colors, mode):
 
     p = v.astype(np.float32)
     a, b, c = f.T
-    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
-                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
-    count, labels = connected_components(graph.tocsr(), directed=False)
+    count, labels = regions(v, f)
     if count < 2:
         raise ValueError("No separate shells to review")
     points = p.astype(np.float64)
@@ -311,6 +313,42 @@ def fit(v, row, rotation=None, *, keep_up=False, reverse=False, yaw_deg=None):
     }
 
 
+def single_object(v, f, choice, source_digest):
+    """Select one reviewed object from a pair without cutting or joining surfaces.
+
+    The plane uses the initial fit of the complete scene. The selected vertices
+    are fitted again in the original coordinate system.
+    """
+    if (not isinstance(choice, dict) or set(choice) != {"axis", "plane_m", "side", "source_sha256"}
+            or choice["source_sha256"] != source_digest or choice["axis"] not in ("x", "y", "z")
+            or choice["side"] not in ("low", "high") or type(choice["plane_m"]) not in (float, int)
+            or not math.isfinite(choice["plane_m"])):
+        raise ValueError("Invalid or stale object selection")
+    distance = v[:, "xyz".index(choice["axis"])] - choice["plane_m"]
+    keep = distance < 0 if choice["side"] == "low" else distance > 0
+    if (np.min(np.abs(distance)) < .0005 or not keep.any() or keep.all()
+            or np.any(keep[f] != keep[f[:, :1]])):
+        raise ValueError("Expected an empty gap between objects")
+    count, labels = regions(v, f)
+    if count != 2:
+        raise ValueError("Expected exactly two separate objects")
+    a, b, c = f.T
+    cross = np.cross(v[b] - v[a], v[c] - v[a])
+    volumes = np.bincount(labels[a], weights=np.einsum("ij,ij->i", v[a], cross), minlength=2)
+    # Some archive files use inward winding throughout. normals() corrects it.
+    if not (np.all(volumes > 0) or np.all(volumes < 0)):
+        raise ValueError("Inconsistent object winding")
+    areas = np.linalg.norm(cross, axis=1)
+    fraction = float(areas[keep[a]].sum() / areas.sum())
+    if not .15 < fraction < .85:
+        raise ValueError("Expected two substantial objects")
+    indices = np.cumsum(keep, dtype=np.int32) - 1
+    return keep, indices[f[keep[a]]], {
+        "components": 1, "largest_component_fraction": 1.,
+        "selected_object_area_fraction": round(fraction, 6),
+    }
+
+
 def isolate_fragment(v, f, box):
     """Find one disconnected object in a curator-reviewed box, without cutting any triangles.
 
@@ -324,9 +362,7 @@ def isolate_fragment(v, f, box):
     if not inside.any() or np.any(inside[f] != inside[f[:, :1]]):
         raise ValueError("Box must isolate a complete fragment")
     a, b, c = f.T
-    graph = coo_matrix((np.ones(2 * len(f), dtype=np.uint8),
-                        (np.tile(a, 2), np.concatenate([b, c]))), shape=(len(v),) * 2)
-    count, labels = connected_components(graph.tocsr(), directed=False)
+    count, labels = regions(v, f)
     targets = np.unique(labels[inside])
     if count < 2 or len(targets) != 1:
         raise ValueError("Expected one detached fragment")
@@ -476,8 +512,11 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors = decode(blob)
     edit = correction or {}
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
-                      "detail", "shells", "reason"}:
+                      "detail", "shells", "keep_object", "reason"}:
         raise ValueError("Unsupported geometry correction")
+    if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
+                                  or not edit.get("reason")):
+        raise ValueError("Object selection requires a separate documented review")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
     if "detail" in edit:
         if edit["detail"] == "wire":
@@ -491,9 +530,13 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors = repair(v, f, colors)
     options = {"keep_up": edit.get("keep_up", False), "reverse": edit.get("reverse", False),
                "yaw_deg": edit.get("yaw_deg")}
-    if "fragment_box_m" in edit:
-        fitted, _ = fit(v, row, rotation, **options)
-        keep, f, cleaned = isolate_fragment(fitted, f, edit["fragment_box_m"])
+    if "keep_object" in edit or "fragment_box_m" in edit:
+        if "keep_object" in edit:
+            fitted, _ = fit(v, row, rotation)
+            keep, f, cleaned = single_object(fitted, f, edit["keep_object"], counts["source_mesh_sha256"])
+        else:
+            fitted, _ = fit(v, row, rotation, **options)
+            keep, f, cleaned = isolate_fragment(fitted, f, edit["fragment_box_m"])
         comp.update(cleaned)
         v = v[keep]
         if colors is not None:
