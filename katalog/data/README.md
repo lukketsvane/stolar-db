@@ -11,11 +11,14 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Grupper av inventarnummer med same motiv. Berre den første godkjende modellen i kvar gruppe blir med. |
 | `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
+| `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
 | `geometry_review.json` | Endringar i orientering og detaljnivå, eller fjerning av lause restar. Kvar endring har ei grunngjeving. |
 | `component_review.json` | Modellar der vi har samanlikna skilde delar med museumsfotoet og godkjent dei. |
 | `model_review.json` | Objekt vi held utanfor etter visuell kontroll av form, mål og samsvar med kjelda. |
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
+
+Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Den gamle LFS-referansen finst framleis i `originals.jsonl.gz`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
 
 ## Rijksmuseum
 

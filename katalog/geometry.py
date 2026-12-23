@@ -369,7 +369,7 @@ def encode(v, f, n, rgb, extras):
             data + struct.pack("<I4s", len(payload), b"BIN\0") + payload)
 
 
-def process(blob, row, method, *, target=32000, rotation=None, correction=None):
+def process(blob, row, method, *, target=32000, rotation=None, correction=None, reconstruction=None):
     v, f, colors = decode(blob)
     edit = correction or {}
     if edit.keys() - {"main_only", "keep_up", "reverse", "remove_box_m", "detail", "reason"}:
@@ -397,6 +397,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None):
                   description="AI reconstruction. Simplified and fitted to catalogue dimensions. Approximate geometry.")
     if edit:
         source["geometry_review"] = edit["reason"]
+    if reconstruction:
+        source["reconstruction_review"] = reconstruction
     data = encode(v, f, n, colors, source)
     metrics = dict(method=method, sha256=digest(data), bytes=len(data), vertex_colors=colors is not None,
                    **counts, **comp, **spatial, **stats, **cleanup, **residue)

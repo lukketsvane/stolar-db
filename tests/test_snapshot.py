@@ -8,6 +8,7 @@ import unittest
 from katalog.catalogue import normalize, reasons
 from katalog.common import FACTS, ROOT, by_id, clean, read_rows
 from katalog.inputs import legacy_sources, read_json, restore, select_snapshot
+from katalog.provenance import archived_mesh, reviews, validate_review
 from katalog.selection import history_fields, model_issues, photo_groups, remove_repeats
 from katalog.schema import SEATS, json_schema
 
@@ -18,6 +19,7 @@ class Snapshot(unittest.TestCase):
         cls.all = by_id(read_rows(FACTS / "observations.jsonl.gz"))
         cls.chairs, cls.held = select_snapshot()
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
+        cls.originals = legacy_sources()
 
     def test_all_inputs_accounted_for(self):
         self.assertFalse(self.held.keys() & self.chairs.keys())
@@ -97,6 +99,33 @@ class Snapshot(unittest.TestCase):
         ids = [k for group in groups for k in group]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(set(ids) <= self.chairs.keys())
+
+    def test_replacement_provenance(self):
+        reviewed = reviews()
+        self.assertFalse(reviewed.keys() - self.chairs.keys())
+        self.assertFalse(reviewed.keys() & read_json(FACTS / "model_review.json").keys())
+        for key, row in self.chairs.items():
+            decision = reviewed.get(key)
+            validate_review(row, decision)
+            if decision is not None:
+                self.assertFalse(archived_mesh(row, decision))
+                validate_review(row, decision, mesh_sha256=decision["source_mesh_sha256"])
+                if row["museum"] in ("NM", "VA"):
+                    self.assertNotEqual(decision["source_mesh_sha256"], self.originals[key]["sha256"])
+        self.assertTrue(archived_mesh(self.chairs["O118736"], None))
+        self.assertFalse(archived_mesh(self.chairs["NMK.2011.0142"], reviewed["NMK.2011.0142"]))
+
+    def test_replacement_cannot_move_to_another_input(self):
+        from katalog.common import fingerprint
+        record = self.chairs["NMK.2011.0142"]
+        decision = reviews()[record["id"]]
+        self.assertNotEqual(fingerprint(record, None), fingerprint(record, None, reconstruction=decision))
+        for change in (dict(reference="museum"), dict(threshold=0), dict(threshold=True), dict(reason="  "),
+                       dict(image_sha256="0" * 64), dict(method="Other"), dict(unknown=True)):
+            with self.assertRaises(ValueError):
+                validate_review(record, {**decision, **change})
+        with self.assertRaises(ValueError):
+            validate_review(record, decision, mesh_sha256="1" * 64)
 
     def test_offline_rebuild(self):
         with TemporaryDirectory() as folder:

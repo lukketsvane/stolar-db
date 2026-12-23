@@ -109,6 +109,20 @@ def inspect(blob, row):
         ("image_terms", row["image_rights"]), ("units", "metres"), ("up", "+Y"),
     ):
         require(extras[field] == expected, f"Wrong embedded {field}")
+    if "model_method" in row:
+        require(extras["method"] == row["model_method"], "Wrong embedded reconstruction method")
+        require(extras.get("geometry_review") == row["geometry_note"], "Wrong embedded geometry review")
+        review = extras.get("reconstruction_review")
+        if row["reconstruction_note"] is not None:
+            expected = {
+                "method": row["model_method"], "threshold": row["reconstruction_threshold"],
+                "reason": row["reconstruction_note"], "image_sha256": row["image_sha256"],
+                "source_mesh_sha256": row["source_mesh_sha256"],
+                "reference": "archive" if row["archived_image_url"] else "museum",
+            }
+            require(review == expected, "Wrong embedded reconstruction review")
+        else:
+            require(review is None, "Undocumented replacement reconstruction")
     require(doc["nodes"][0].get("name") == row["id"], "Node name mismatch")
     require("AI reconstruction" in extras["description"], "Missing reconstruction declaration")
     target = np.array([row[k + "_cm"] for k in ("width", "height", "depth")], dtype=np.float64) / 100

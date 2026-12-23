@@ -8,6 +8,7 @@ from .catalogue import reasons
 from .common import FACTS, ROOT, by_id, clean, csv_rows, fingerprint, hashfile, read_rows, write_rows
 from .contact import seat_plan
 from .inputs import read_json, select_snapshot, write_json
+from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, threshold, validate_review
 from .schema import COLUMNS
 
 
@@ -61,7 +62,7 @@ def model_issues(metric, parts):
         yield "invalid_topology"
 
 
-def assets(row, metric, checked, parts):
+def assets(row, metric, checked, parts, *, reconstruction=None, correction=None):
     key, museum = row["id"], row["museum"]
     if key != metric["id"] or key != checked["id"]:
         raise ValueError("Wrong asset identifiers for " + key)
@@ -70,10 +71,17 @@ def assets(row, metric, checked, parts):
             raise ValueError(f"Stale {field} for {key}")
     if checked["zero_area_triangles"] or checked["open_edges"] or checked["nonmanifold_edges"]:
         raise ValueError("Invalid mesh for " + key)
-    if checked["method"] != ("Hunyuan3D-2" if museum in ("NM", "VA") else "TripoSR"):
+    validate_review(row, reconstruction, mesh_sha256=metric["source_mesh_sha256"])
+    original = archived_mesh(row, reconstruction)
+    if checked["method"] != (ARCHIVE_METHOD if original else NEW_METHOD):
         raise ValueError("Unknown reconstruction for " + key)
+    if bool(metric["source_mesh_url"]) != original:
+        raise ValueError("Incorrect raw mesh reference for " + key)
     return {
         "model_method": checked["method"], "model_units": "metres", "model_up": "+Y",
+        "reconstruction_threshold": None if original else threshold(reconstruction),
+        "reconstruction_note": reconstruction["reason"] if reconstruction else None,
+        "geometry_note": correction["reason"] if correction else None,
         "model_path": f"models/{museum}/{key}.glb", "model_sha256": checked["sha256"],
         "model_bytes": checked["bytes"], "source_mesh_sha256": metric["source_mesh_sha256"],
         "source_mesh_url": metric["source_mesh_url"], "separate_parts_reviewed": bool(parts),
@@ -139,7 +147,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     image_reviews = read_json(directory / "image_review.json")
     components = read_json(directory / "component_review.json")
     corrections = read_json(directory / "geometry_review.json")
+    reconstructions = reviews(directory)
     reviewed = set(model_reviews) | set(components) | set(corrections) | {k for group in image_reviews for k in group}
+    reviewed.update(reconstructions)
     if reviewed - rows.keys():
         raise ValueError(f"Unexpected review keys: {sorted(reviewed - rows.keys())[:10]}")
     rotations = read_json(directory / "rotations.json") if (directory / "rotations.json").exists() else {}
@@ -165,7 +175,8 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             pending[key] = "unchecked"
             continue
         checks = read_json(checked)
-        signature = fingerprint(row, rotations.get(key), corrections.get(key))
+        reconstruction = reconstructions.get(key)
+        signature = fingerprint(row, rotations.get(key), corrections.get(key), reconstruction)
         if metric["signature"] != signature or checks["sha256"] != metric["sha256"]:
             pending[key] = "stale"
             continue
@@ -182,7 +193,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             museum_path = cache / "museum-glb" / (key + ".glb")
             if hashfile(museum_path) != row["museum_model_sha256"]:
                 raise ValueError("Official museum model digest mismatch: " + key)
-        model = assets(row, metric, checks, parts)
+        model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
         chosen[key] = merge(row, photos[key], model, history, v1)
 
     if pending and not allow_pending:

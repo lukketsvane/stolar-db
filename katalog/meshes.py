@@ -11,6 +11,7 @@ import zstandard
 from .common import FACTS, by_id, digest, dumps, fingerprint, hashfile, read_rows, safe_id
 from .geometry import process
 from .preview import renderer, webp
+from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, validate_review
 
 
 def atomic(path, data):
@@ -19,17 +20,19 @@ def atomic(path, data):
     tmp.replace(path)
 
 
-def build(item, cache, source, render, rotations, force=False, correction=None):
+def build(item, cache, source, render, rotations, force=False, correction=None, reconstruction=None):
     key = safe_id(item["id"])
-    original = item["museum"] in ("VA", "NM")
+    original = archived_mesh(item, reconstruction)
     rotation = rotations.get(key)
-    signature = fingerprint(item, rotation, correction)
+    signature = fingerprint(item, rotation, correction, reconstruction)
     raw = cache / ("legacy" if original else "rawmesh") / (key + (".zst" if original else ".glb"))
     glb = cache / "models" / (key + ".glb")
     image = cache / "preview" / (key + ".webp")
     record = cache / "quality" / (key + ".json")
     if not raw.exists():
         return "pending"
+    if reconstruction is not None:
+        validate_review(item, reconstruction, mesh_sha256=hashfile(raw))
     if not force and record.exists() and glb.exists() and image.exists():
         old = json.loads(record.read_bytes())
         if (old["signature"] == signature and hashfile(glb) == old["sha256"]
@@ -42,8 +45,9 @@ def build(item, cache, source, render, rotations, force=False, correction=None):
         blob = zstandard.ZstdDecompressor().decompress(blob, max_output_size=128 << 20)
         if len(blob) != source[key]["bytes"] or digest(blob) != source[key]["sha256"]:
             raise ValueError("Original GLB does not match the pinned Git LFS object")
-    method = "Hunyuan3D-2" if original else "TripoSR"
-    data, metrics, arrays = process(blob, item, method, rotation=rotation, correction=correction)
+    method = ARCHIVE_METHOD if original else NEW_METHOD
+    data, metrics, arrays = process(blob, item, method, rotation=rotation, correction=correction,
+                                    reconstruction=reconstruction)
     preview = webp(render(arrays))
     # A separate orthogonal view makes it easy to spot incomplete shapes.
     side = webp(render(arrays, yaw=103, pitch=6, size=200))
@@ -75,6 +79,7 @@ def main():
     rows = by_id(read_rows(args.input or cache / "working.jsonl"))
     rotations = json.loads(args.rotations.read_bytes()) if args.rotations.exists() else {}
     corrections = json.loads(args.review.read_bytes())
+    reconstructions = reviews()
     render = renderer(args.raster.resolve())
     summary = Counter()
     start = time.monotonic()
@@ -84,7 +89,8 @@ def main():
         if args.museums and row["museum"] not in args.museums:
             continue
         try:
-            state = build(row, cache, source, render, rotations, force=args.force, correction=corrections.get(key))
+            state = build(row, cache, source, render, rotations, force=args.force,
+                          correction=corrections.get(key), reconstruction=reconstructions.get(key))
             summary[state] += 1
         except Exception as exc:
             print(key, type(exc).__name__, str(exc), flush=True)

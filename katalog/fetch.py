@@ -12,6 +12,7 @@ from urllib3.util.retry import Retry
 
 from .common import by_id, digest, hashfile, read_rows, safe_id
 from .inputs import legacy_sources
+from .provenance import archived_mesh, reviews, validate_review
 
 REVISION = "5b521936b01fbe1890f6f9baed0254ab6351c04a"
 WEIGHTS = {
@@ -34,7 +35,7 @@ WEIGHTS = {
 }
 MEDIA_HOSTS = {
     "media.githubusercontent.com", "images.metmuseum.org", "iiif.micr.io", "openaccess-cdn.clevelandart.org",
-    "ids.si.edu", "www.finna.fi", "museo.disec.fi",
+    "ids.si.edu", "www.finna.fi", "museo.disec.fi", "framemark.vam.ac.uk", "ms01.nasjonalmuseet.no",
     *(f"{n}.api.artsmia.org" for n in range(7)),
 }
 
@@ -128,11 +129,14 @@ def main():
         return
     rows = by_id(read_rows(args.input or cache / "working.jsonl"))
     sources = legacy_sources()
+    reconstructions = reviews()
     failures = []
     for num, key in enumerate(args.ids or rows, 1):
         item = rows[safe_id(key)]
-        legacy = key in sources
+        review = reconstructions.get(key)
+        legacy = archived_mesh(item, review)
         try:
+            validate_review(item, review)
             if args.museum_models and item.get("museum_model_url"):
                 url = item["museum_model_url"]
                 if not url.startswith("https://3d.clevelandart.org/"):
@@ -142,8 +146,8 @@ def main():
             if args.originals and legacy:
                 if original_glb(session, cache, key, sources[key]):
                     time.sleep(.6)
-            if (legacy and args.archived_photos) or (not legacy and args.photos):
-                url = item["archived_image_url"] if legacy else item["image_url"]
+            if (item["archived_image_url"] and args.archived_photos) or (not legacy and args.photos):
+                url = item["archived_image_url"] or item["image_url"]
                 parts = urlsplit(url)
                 if parts.scheme != "https" or parts.hostname not in MEDIA_HOSTS:
                     raise ValueError("Unexpected source host")

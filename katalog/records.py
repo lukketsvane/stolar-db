@@ -5,6 +5,7 @@ from functools import lru_cache
 
 from .catalogue import TYPES, reasons
 from .common import safe_id
+from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD
 from .schema import COLUMNS, SEATS, VERSION, json_schema
 
 
@@ -62,9 +63,16 @@ def check_row(row):
     expect(row["weight_kg"] is None or row["weight_kg"] > 0, "Invalid weight")
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
     legacy = row["museum"] in ("NM", "VA")
-    expect((row["model_method"] == "Hunyuan3D-2") == legacy, "Unexpected reconstruction source")
-    expect(bool(row["source_mesh_url"]) == legacy, "Missing original mesh link")
-    expect(bool(row["archived_image_url"]) == legacy, "Missing archived image link")
+    original = row["model_method"] == ARCHIVE_METHOD
+    expect(not original or legacy, "Unexpected reconstruction source")
+    expect(bool(row["source_mesh_url"]) == original, "Incorrect original mesh link")
+    expect(not original or row["archived_image_url"], "Missing archived image link")
+    expect(legacy or not row["archived_image_url"], "Unexpected archived image link")
+    expect((row["reconstruction_threshold"] is None) == original, "Incorrect surface extraction settings")
+    if original:
+        expect(row["reconstruction_note"] is None, "Unexpected replacement of archived geometry")
+    elif legacy or row["reconstruction_threshold"] != DEFAULT_THRESHOLD:
+        expect(row["reconstruction_note"], "Missing reconstruction review")
     expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
     limit = .5 if row["separate_parts_reviewed"] else .85
     expect(row["largest_component_fraction"] >= limit, "Unreviewed fragments")
@@ -124,6 +132,8 @@ def summary(rows):
         "preview_bytes": sum(row["preview_bytes"] for row in rows),
         "triangles": sum(row["triangles"] for row in rows),
         "model_vertex_colors": sum(row["vertex_colors"] for row in rows),
+        "rebuilt_archive_models": sum(r["museum"] in ("VA", "NM") and r["model_method"] != ARCHIVE_METHOD
+                                      for r in rows),
         "historical_comparisons": count("met_history_dating"),
         "photo_groups": len({row["photo_group_id"] for row in rows}),
         "multi_object_photo_groups": len({row["photo_group_id"] for row in rows if row["photo_group_size"] > 1}),

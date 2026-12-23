@@ -20,8 +20,9 @@ import torch
 import trimesh
 from omegaconf import OmegaConf
 
-from .common import by_id, hashfile, read_rows, safe_id
+from .common import by_id, digest, hashfile, read_rows, safe_id
 from .fetch import WEIGHTS
+from .provenance import DEFAULT_THRESHOLD, archived_mesh, reviews, threshold, validate_review
 
 TRIPOSR = "107cefdc244c39106fa830359024f6a2f1c78871"
 
@@ -87,7 +88,7 @@ def field(tsr, scene, points, *, color=False):
     return np.concatenate(chunks)
 
 
-def surface(tsr, scene, *, steps=256, threshold=25, extent=.78, level0=64):
+def surface(tsr, scene, *, steps=256, threshold=DEFAULT_THRESHOLD, extent=.78, level0=64):
     """Evaluate log density near crossings at 64, 128 and 256 samples per side."""
     if steps not in (level0, level0 * 2, level0 * 4, level0 * 8):
         raise ValueError("Resolution must be a power-of-two multiple of the starting grid")
@@ -119,7 +120,7 @@ def surface(tsr, scene, *, steps=256, threshold=25, extent=.78, level0=64):
     return mesh
 
 
-def reconstruct(cache, model, key, *, force=False):
+def reconstruct(cache, model, key, *, force=False, review=None):
     safe_id(key)
     dst = cache / "rawmesh" / (key + ".glb")
     with (cache / "lock" / key).open("a") as handle:
@@ -127,7 +128,7 @@ def reconstruct(cache, model, key, *, force=False):
             fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return "in progress"
-        if not force and dst.is_file():
+        if not force and dst.is_file() and (review is None or hashfile(dst) == review["source_mesh_sha256"]):
             return "present"
         with Image.open(cache / "inputs" / (key + ".png")) as prepared:
             if prepared.size != (512, 512):
@@ -135,9 +136,12 @@ def reconstruct(cache, model, key, *, force=False):
             image = prepared.convert("RGB")
         with torch.inference_mode():
             code = model([image], device="cpu")
-            mesh = surface(model, code[0])
+            mesh = surface(model, code[0], threshold=threshold(review))
+        blob = mesh.export(file_type="glb")
+        if review is not None and digest(blob) != review["source_mesh_sha256"]:
+            raise ValueError("New raw mesh differs from reviewed version. Check photo, CPU and dependency versions.")
         tmp = dst.with_suffix(".partial")
-        tmp.write_bytes(mesh.export(file_type="glb"))
+        tmp.write_bytes(blob)
         tmp.replace(dst)
     return f"{len(mesh.faces)} triangles"
 
@@ -155,7 +159,10 @@ def main():
     for label in ("rawmesh", "lock"):
         (cache / label).mkdir(exist_ok=True, parents=True)
     rows = by_id(read_rows(args.input or cache / "working.jsonl"))
-    selected = [k for k in (args.ids or rows) if rows[k]["museum"] not in {"NM", "VA"}]
+    reconstructions = reviews()
+    selected = [k for k in (args.ids or rows) if not archived_mesh(rows[k], reconstructions.get(k))]
+    if not selected:
+        return
     tsr = load_model(cache, args.source or cache / "TripoSR", args.threads)
     errors = []
     for index, key in enumerate(selected, 1):
@@ -164,7 +171,9 @@ def main():
             return
         started = monotonic()
         try:
-            state = reconstruct(cache, tsr, key, force=args.force)
+            review = reconstructions.get(key)
+            validate_review(rows[key], review)
+            state = reconstruct(cache, tsr, key, force=args.force, review=review)
             if state != "present":
                 print(index, key, state, f"{monotonic() - started:.1f} s", flush=True)
         except (ValueError, OSError, RuntimeError) as e:

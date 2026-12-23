@@ -10,6 +10,7 @@ import onnxruntime as ort
 from .common import FACTS, by_id, hashfile, read_rows
 from .fetch import WEIGHTS
 from .inputs import read_json
+from .provenance import archived_mesh, reviews, validate_review
 
 
 def segmenter(path, threads=1):
@@ -89,10 +90,13 @@ def main():
     session = segmenter(cache / "weights" / "isnet-general-use.onnx", args.threads)
     rows = by_id(read_rows(args.input or cache / "working.jsonl"))
     corrections = read_json(args.corrections)
+    reconstructions = reviews()
     for i, key in enumerate(args.ids or rows, 1):
         row = rows[key]
         output = folder / "inputs" / (key + ".png")
-        if row["museum"] in {"NM", "VA"} or (output.exists() and not args.force):
+        review = reconstructions.get(key)
+        validate_review(row, review)
+        if archived_mesh(row, review) or (output.exists() and not args.force):
             continue
         source = cache / "media" / (key + ".jpg")
         if hashfile(source) != row["image_sha256"]:

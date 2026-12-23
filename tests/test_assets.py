@@ -35,6 +35,22 @@ class Assets(unittest.TestCase):
         cls.blob, cls.metrics, cls.arrays = process(mesh.export(file_type="glb"), cls.row, "TripoSR", target=4000)
         cls.inspected = inspect(cls.blob, cls.row)
 
+    def test_embedded_replacement_matches_catalogue(self):
+        from katalog.common import digest
+        from katalog.geometry import process
+        from katalog.inspect_glb import inspect
+        review = dict(method="TripoSR", threshold=17, reason="Recover thin supports", reference="museum",
+                      image_sha256="b" * 64, source_mesh_sha256=digest(self.blob))
+        data, _, _ = process(self.blob, self.row, "TripoSR", reconstruction=review)
+        published = dict(self.row, model_method=review["method"], reconstruction_threshold=review["threshold"],
+                         reconstruction_note=review["reason"], archived_image_url=None, geometry_note=None,
+                         image_sha256=review["image_sha256"], source_mesh_sha256=review["source_mesh_sha256"])
+        inspect(data, published)
+        for change in (dict(reconstruction_threshold=25), dict(image_sha256="a" * 64),
+                       dict(geometry_note="New rotation"), dict(reconstruction_note=None)):
+            with self.assertRaises(ValueError):
+                inspect(data, {**published, **change})
+
     def test_embedded_metadata_and_scale(self):
         from katalog.inspect_glb import inspect, unpack
         import numpy as np
