@@ -167,6 +167,38 @@
     "source_mesh_sha256": "5c678f9eeefba584e839e0cb146da90747f83106cc071b82be317532336e6ae1",
     "threshold": 25
   },
+  "CMA-150682": {
+    "image_sha256": "cc7d8682a870829354e0b0778d368a3dcfc27d7d923170c0b60f36afc256bf4d",
+    "method": "TripoSR",
+    "reason": "Use the oblique museum photograph to separate all four legs and show the central supports under the square seat",
+    "reference": "museum",
+    "source_mesh_sha256": "05a8786088e6b81426807823eca969a6d8ccc73e9dd4f60676336e1346cd4961",
+    "threshold": 25
+  },
+  "CMA-150683": {
+    "image_sha256": "bf48b109819ee6e9bc8be2624ac86e2872a79bf3697cf3b794971b7a8d6d1082",
+    "method": "TripoSR",
+    "reason": "Use the oblique museum view to recover the supports set between the apron and each horizontal rail",
+    "reference": "museum",
+    "source_mesh_sha256": "08adea2c910a27ea315a6b9c7a29d340df563bfd925aeea17edeaf02bb2efe55",
+    "threshold": 6
+  },
+  "CMA-150864": {
+    "image_sha256": "e4e4caf31aaef7184443a23118ec80c447a16e1f15c7527477a0365aa7ea642d",
+    "method": "TripoSR",
+    "reason": "Recover all four curved rails beneath the seat from the oblique museum photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "8e21d4f3f4a748b8abc78cc5617008fa2b8de656a824b97222c1de54e65a2440",
+    "threshold": 6
+  },
+  "CMA-150865": {
+    "image_sha256": "91e9165edb67fb3eb4515a3ba9ae704aab11e937c55db3ac9c1cfafddf129e73",
+    "method": "TripoSR",
+    "reason": "Use the oblique museum photograph to show the four carved feet and the side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "c990289c92e8ead4b78df4b4033442e55617b72790d382d7965bf6ff78c9afad",
+    "threshold": 25
+  },
   "CMA-151885": {
     "image_sha256": "5b9531bc83ef9e21ec743f8c7f39464252f89f51cbe6c4094d2e9e87c2ba69b6",
     "method": "TripoSR",
