@@ -1,6 +1,7 @@
 {
   "CH-1926-22-60-a_b": {"reason": "Join the cross stretcher to the side rail on the ladder-back chair", "stretchers_mm": [[-63.9, 109.5, 39.3, -147.5, 109.5, 35.7, 7]]},
   "CH-1931-88-65": {"reason": "Restore the short gap where the central stretcher meets the side rail", "stretchers_mm": [[-111.9, 159, 26.8, -176.5, 155, 24.4, 7]]},
+  "CH-1967-66-1": {"main_only": true, "reason": "Remove a detached fifth leg inferred between the four complete feet visible in the museum image"},
   "CMA-151452": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "CMA-153242": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-145": {"reason": "Reconnect the two side stretchers to the back legs and close the small break in one back spindle", "stretchers_mm": [[-217.4, 295.1, -82.1, -221.2, 301.1, -152.7, 7.6], [208.5, 298.1, -80.9, 218.4, 304.5, -155.5, 7.7]], "uprights_mm": [[34.2, 556.7, -169.1, 37.4, 630.1, -170.9, 6.5]]},
