@@ -12,7 +12,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
-| `image_review.json` | Grupper av inventarnummer med same motiv. Berre den første godkjende modellen i kvar gruppe blir med. |
+| `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
 | `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
 | `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
 | `geometry_review.json` | Endringar i orientering og detaljnivå, eller fjerning av lause restar. Kvar endring har ei grunngjeving. |
@@ -47,7 +47,9 @@ I `associated_entities` finn du namn og stader som museet knyter til stolen. Sj�
 
 * [Smithsonian Open Access](https://www.si.edu/openaccess) gir mellom anna opplysningar om eigarar, brukarar, innsamling og motiv. «Indexed culture» er eit søkjeord hos museet. Staden der ein stol vart brukt, kan vere ein annan enn produksjonsstaden. Datoen i `record_modified` kjem frå `lastTimeUpdated` i samlingsuttrekket og er rekna om til UTC.
 * Hos National Museum of American History brukar vi «ID Number» til å identifisere den enkelte gjenstanden. Andre katalognummer og innkomstnummer står med dei opphavlege feltnamna i `other_numbers`. Tidlegare inventarnummer hos Cleveland Museum of Art ligg i same felt.
+* [V&A](https://developers.vam.ac.uk/) skil mellom tilknyting og motiv. «Associated with» viser kven eller kva museet knyter til stolen. «Subject» tyder at personen, staden eller hendinga er eit motiv. For [W.25-2016](https://collections.vam.ac.uk/item/O1359610/) er Tendo Mokko registrert som produsent, medan Kenzo Tange står i det første av desse felta.
 * `bibliography` inneheld korte litteraturtilvisingar frå museumskatalogane. `locator` kan vise til ei side, ein figur eller eit nummer i ein auksjonskatalog. Same kjelde kan omtale fleire objekt. Vi tek vare på oppgjevne lenkjer til mellom anna Internet Archive og JSTOR. Tilgang til sjølve publikasjonen kan krevje innlogging.
+* V&A kan føre fleire publikasjonar i same innførsel. Vi held ei lenkt bok med lokal katalogkode skild frå ei anna tilvising i friteksten. For lengre oppføringar tek vi med den korte tilvisinga der vi kan skilje henne frå omtalen. På museumssida finn du den fullstendige posten.
 
 I SQLite kan du til dømes finne dokumenterte bruksstader og gå vidare til museumsposten.
 

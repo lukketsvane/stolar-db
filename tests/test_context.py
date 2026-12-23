@@ -70,6 +70,17 @@ class Context(unittest.TestCase):
         with self.assertRaises(ValueError):
             context.validate(dict(item, bibliography=entries * 2))
 
+    def test_library_record_and_free_reference_keep_their_own_citations(self):
+        item = dict(reference={"text": "Chairs in the collection", "id": "B19"}, details="p. 35",
+                    free="From: Smith, <u>Furniture</u>\r\n(London 1930), cat. 543.\r\nChair; oak with a cane seat.")
+        self.assertEqual(context.references("VA", {"bibliographicReferences": [item, item]}), [
+            dict(citation="Chairs in the collection", locator="p. 35", url=None, authority="B19"),
+            dict(citation="Smith, Furniture (London 1930), cat. 543.", locator=None, url=None, authority=None)])
+        for note in ("Contents of the Hôtel Lambert, a Paris house", "Illustrated p.60",
+                     "For further information on this chair: https://example.org", "Literature"):
+            self.assertFalse(context.free_reference(note))
+        self.assertEqual(context.free_reference("Illustrated in:\n<em>Woodwork, 1973</em>"), "Woodwork, 1973")
+
     def test_source_evidence(self):
         rows = by_id(read_rows(FACTS / "observations.jsonl.gz"))
         chair = rows["NMAAHC-2010.28.6"]
@@ -81,3 +92,10 @@ class Context(unittest.TestCase):
         self.assertEqual(side["associated_entities"][0]["role"], "Style of")
         self.assertFalse(side["makers"])
         self.assertIn({"number": "182022", "kind": "accession number"}, rows["NMAH-318224"]["other_numbers"])
+        chair = rows["O1359610"]
+        self.assertTrue(any(v["name"] == "Kenzo Tange" and v["role"] == "Associated with"
+                            for v in chair["associated_entities"]))
+        self.assertTrue(any(v["authority"] == "AUTH345215" and "Plywood: A Material Story" in v["citation"]
+                            for v in chair["bibliography"]))
+        for entry in rows["O76449"]["bibliography"]:
+            self.assertNotIn("the open back consists", entry["citation"])

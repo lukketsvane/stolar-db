@@ -6,7 +6,7 @@ user, subject, historic event or stylistic influence is never a maker here.
 import re
 from urllib.parse import urlsplit
 
-from .common import clean, join
+from .common import clean
 
 VA_FIELDS = {
     "Person": "agent", "Organisations": "agent", "People": "agent",
@@ -83,24 +83,54 @@ def citation_url(value):
     return parts._replace(scheme="https").geturl()
 
 
+def free_reference(raw):
+    """Separate a V&A catalogue heading from any objects described below it."""
+    lines = [s for line in (raw or "").splitlines() if (s := text(line))]
+    if not lines:
+        return ""
+    first = lines.pop(0)
+    if re.fullmatch(r"(?:See (?:also|illustration in)|Illustrated in|Reference)\s*:?", first, re.I):
+        first = lines.pop(0) if lines else ""
+    # Some headings wrap before the place, year, page or publication number.
+    while lines and re.match(r"^(?:\((?:[A-Z]|\d{4})|ISBN\b|pp?\.\s*\d|plate\s+\d)", lines[0], re.I):
+        first = clean(first + " " + lines.pop(0))
+    first = re.sub(r"^(?:From|Illustrated in|See illustration in):\s*", "", first, flags=re.I)
+    first = re.split(r"(?<=\.)\s+(?:The author |In fact |This chair |It is |The chair |Text of catalogue )", first)[0]
+    if (not first or len(first) > 300 or first.endswith((":", ","))
+            or re.search(r"(?:https?://|www\.)", first, re.I)
+            or re.match(r"^(?:Chair[,;.]|Contents of the |The design of |For further information |Literature$"
+                        r"|Style of |Pair of lacquered chairs |A set of these chairs |A painting of "
+                        r"|Illustrated (?:figure |p\.)|Sale catalogue for "
+                        r"|[\d. '‘“]*\d+\.\s*(?:Chair|Large Windsor|Mendelsham)\b)", first, re.I)):
+        return ""
+    return first
+
+
+def victoria_references(value):
+    """A linked publication and a free citation may refer to two different works."""
+    ref = value.get("reference") or {}
+    citation = text(ref.get("text"))
+    detail = text(value.get("details"))
+    if len(detail) > 70 or re.search(r"(?:This object|https?://|www\.)", detail, re.I):
+        detail = ""
+    if citation:
+        yield citation, detail, None, clean(ref.get("id")) or None
+    free = free_reference(value.get("free"))
+    if free and free != citation:
+        yield free, "" if citation else detail, None, None
+
+
 def references(museum, source):
     if museum == "CMA":
-        values = source.get("citations") or []
+        values = ((text(value.get("citation")), text(value.get("page_number")),
+                   citation_url(value.get("url")), None) for value in source.get("citations") or [])
     elif museum == "VA":
-        values = source.get("bibliographicReferences") or []
+        values = (record for value in source.get("bibliographicReferences") or []
+                  for record in victoria_references(value))
     else:
         return []
     entries = []
-    for value in values:
-        if museum == "CMA":
-            citation = text(value.get("citation"))
-            locator = text(value.get("page_number"))
-            url, authority = citation_url(value.get("url")), None
-        else:
-            ref = value.get("reference") or {}
-            citation = join([text(ref.get("text")), text(value.get("free"))], " · ")
-            locator = text(value.get("details"))
-            url, authority = None, clean(ref.get("id")) or None
+    for citation, locator, url, authority in values:
         if not citation or len(citation) > 500 or len(locator) > 180:
             continue
         item = dict(citation=citation, locator=locator or None, url=url, authority=authority)
