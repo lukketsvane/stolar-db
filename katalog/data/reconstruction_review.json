@@ -55,6 +55,14 @@
     "source_mesh_sha256": "e15a08add6791985c9ecdb30b440be49c4bea68d87de0a9fca848e609b5a3f29",
     "threshold": 11
   },
+  "CH-1931-43-112": {
+    "image_sha256": "46358deef2d14d041248d6968fe12df4526a66c641223afd0343b5e448127a09",
+    "method": "TripoSR",
+    "reason": "Close the fine side rail just above the feet",
+    "reference": "museum",
+    "source_mesh_sha256": "2b404f594a1fe2493a8125b7070be89bd466fe2f31767fd2fb5e88462d850cbc",
+    "threshold": 11
+  },
   "CH-1938-58-1083": {
     "image_sha256": "76009a1ea7002d36dcc2f08338fde8e7f5d013f6982f1d7638112bab2184d927",
     "method": "TripoSR",
@@ -95,6 +103,14 @@
     "source_mesh_sha256": "9665179675bf2f4744ac91e7d08f5a2bfd256d7e106f56a164852377b32e8647",
     "threshold": 6
   },
+  "CH-1968-158-3-a_b": {
+    "image_sha256": "96a46b6da6146410c5d094c8e82abea778f7f5e136bea9160df368de71b493af",
+    "method": "TripoSR",
+    "reason": "Reconnect the loose detail beside the cushion to the side of the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "dc3f275f41838e6087e0e684239df923409bcb21da5c571090805183edb45923",
+    "threshold": 11
+  },
   "CH-1997-133-1": {
     "image_sha256": "b44f2daad75fa606178b6ddab0dd58c8dacb008e5062bd9e5b3c1c658636385b",
     "method": "TripoSR",
@@ -110,6 +126,14 @@
     "reference": "museum",
     "source_mesh_sha256": "286d887b9e9459da2777ee2e0c2201b6941d05ac850ce401ae5c86dc7c5b6dfa",
     "threshold": 11
+  },
+  "CH-2004-29-2": {
+    "image_sha256": "3c0cdae53615b05d1fc491fa9b4946812864f7cbc2cd1120ffd1b31d1d3a7425",
+    "method": "TripoSR",
+    "reason": "Restore the lattice back and turned stretchers from the front view",
+    "reference": "museum",
+    "source_mesh_sha256": "f3457bbd9b4110d97eddf0dd78f49853482289a6c564c3339fee1b284971e763",
+    "threshold": 6
   },
   "CH-2010-5-1": {
     "image_sha256": "20723e5c09b615134e00b8fa6d530d2e9ceda8ad0649a046f33799c659a34ae3",
@@ -325,6 +349,54 @@
     "reason": "Preserve the turned finials and rejoin the side stretchers",
     "reference": "museum",
     "source_mesh_sha256": "97e170ec3ecd64d209fa15ef9a82a0388206ee88471f61e7a12f84fed751ef5e",
+    "threshold": 6
+  },
+  "FI-museovirasto.1C23559AE81C931316EC7B73D7173B46": {
+    "image_sha256": "161efe88142708ec5e706388c806391ae4be4905a2d5a6c6be69fe84ee4ab6ae",
+    "method": "TripoSR",
+    "reason": "Keep both narrow uprights intact below the upholstered roundel",
+    "reference": "museum",
+    "source_mesh_sha256": "1b1201fa5885b9ece48804a7b8b6ddfea36de56f296edff664f3a33b0751fc52",
+    "threshold": 11
+  },
+  "FI-museovirasto.231D2D588F05A7A14CE393707D8AD5D7": {
+    "image_sha256": "9d033b5f242140b7f3b4f45a0edcdd9fb15ad2ebddbd750ee9d6cace5954b39a",
+    "method": "TripoSR",
+    "reason": "Recover the second back upright from the narrow timber below the roundel",
+    "reference": "museum",
+    "source_mesh_sha256": "24ac09713472f5b63bc2ee76e4c0e1b9bd78fa10aa89e4f356224cf94c883e43",
+    "threshold": 11
+  },
+  "FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69": {
+    "image_sha256": "00d6a76d5caf3ff66745c9e8e3f57f2d881e3f00fc58ffd596f6e8ec900dcb81",
+    "method": "TripoSR",
+    "reason": "Reconstruct the central stretcher without loose pieces",
+    "reference": "museum",
+    "source_mesh_sha256": "90f90f7ba750c87dc0646975b0181a486de8feb609701f3c731c405c55e34668",
+    "threshold": 6
+  },
+  "FI-museovirasto.95ED8FDAA62C1604E5EE053AD1D48161": {
+    "image_sha256": "34583c10b0ac8efdae9a8d0253a6ee20b665e61a7d6ca52dc65c9d07de987e9e",
+    "method": "TripoSR",
+    "reason": "Reconnect the divided upright below the circular back panel",
+    "reference": "museum",
+    "source_mesh_sha256": "7fbb5954105227aa201e3a24ccfbef4f15860d39939d44d99b96425b8aa2f8ae",
+    "threshold": 11
+  },
+  "FI-museovirasto.ADC5E5B26B936B6AECAE0A9A337AEB5B": {
+    "image_sha256": "3d27e20babbafc2e115509f85977e332cb9b2ff4f30b5284f1ee1d7a56909cc8",
+    "method": "TripoSR",
+    "reason": "Restore the turned cross member along the underside",
+    "reference": "museum",
+    "source_mesh_sha256": "3780e24cc2cde170cdc7567754ef613155471f2e9be630d472dc91e3e7125a2b",
+    "threshold": 6
+  },
+  "FI-museovirasto.CAF8C6A4D900EFA74D77DA25A41F006C": {
+    "image_sha256": "833cda73cf18c0af3c068b65c342210ededec70b0d2224ad4cfde2474060cf84",
+    "method": "TripoSR",
+    "reason": "Keep both side stretchers and the slender central rail",
+    "reference": "museum",
+    "source_mesh_sha256": "5699602dbe86df7b9fd359c7a0e1c76f43ef1e5b36be8a0e80322ddfb21e1cb9",
     "threshold": 6
   },
   "JPGM-103RKR": {
