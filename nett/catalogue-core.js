@@ -102,6 +102,11 @@
     return (row.maker_matches || []).find(match => match.credit_position === position);
   }
 
+  function linkedMaker(row, maker) {
+    const match = makerMatch(row, maker);
+    return match ? 'stolar/' + match.group_id : makerKey(row, maker);
+  }
+
   function makerDirectory(rows) {
     const directory = new Map();
     for (const row of rows) {
@@ -123,6 +128,32 @@
       }
     }
     return directory;
+  }
+
+  // The picker lists the most inclusive verified link for a credit. A name
+  // alone is never a key. Preserve older, narrower links in makerDirectory.
+  function makerChoices(rows, directory) {
+    const names = new Map(), spellings = new Map();
+    for (const row of rows) for (const maker of row.makers) {
+      const key = linkedMaker(row, maker);
+      if (!key) continue;
+      const {name} = directory.get(key);
+      if (!spellings.has(key)) {
+        spellings.set(key, new Set([name, key]));
+        names.set(fold(name), (names.get(fold(name)) || 0) + 1);
+      }
+      const terms = spellings.get(key);
+      terms.add(maker.name);
+      const profile = row.maker_profiles?.find(p => p.authority === maker.authority);
+      if (profile) {
+        terms.add(profile.name);
+        for (const alias of profile.aliases || []) terms.add(alias);
+      }
+    }
+    return [...spellings].map(([key, terms]) => {
+      const {name} = directory.get(key);
+      return {key, name, ambiguous: names.get(fold(name)) > 1, text: fold([...terms].join(' '))};
+    }).sort((a,b) => a.name.localeCompare(b.name, 'nn') || a.key.localeCompare(b.key));
   }
 
   function conceptGroups(terms) {
@@ -177,8 +208,8 @@
       ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
     return {
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
-      makers: [...row.makers.map(m => makerKey(row, m)).filter(Boolean),
-        ...(row.maker_matches || []).map(m => 'stolar/' + m.group_id)],
+      makers: [...new Set([...row.makers.map(m => makerKey(row, m)).filter(Boolean),
+        ...(row.maker_matches || []).map(m => 'stolar/' + m.group_id)])],
       publications: (row.bibliography || []).map(p => publicationKey(row, p)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
@@ -260,14 +291,13 @@
 
   function filters(entries, state, saved = new Set()) {
     const matches = [];
-    const counts = Object.fromEntries(MULTIPLE.map(k => [k, new Map()]));
+    const counts = Object.fromEntries([...MULTIPLE, 'maker'].map(k => [k, new Map()]));
     const tokens = (fold(state.q).match(/"[^"]+"|[^\s"]+/g) || []).map(t => t.replaceAll('"', ''));
     const flags = FLAGS.filter(k => state[k]);
     const active = MULTIPLE.filter(k => state[k].length);
     const measures = RANGES.filter(k => k !== 'year' && (state[k+'Min'] != null || state[k+'Max'] != null));
     for (const item of entries) {
       const row = item.row;
-      if (state.maker && !item.makers.includes(state.maker)) continue;
       if (state.publication && !item.publications.includes(state.publication)) continue;
       if (tokens.some(token => !item.text.includes(token))) continue;
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
@@ -283,6 +313,8 @@
         if (miss) { miss = '*'; break; }
         miss = name;
       }
+      if (!miss) for (const key of item.makers) counts.maker.set(key, (counts.maker.get(key) || 0) + 1);
+      if (state.maker && !item.makers.includes(state.maker)) continue;
       if (!miss) matches.push(item);
       if (miss === '*') continue;
       for (const name of miss ? [miss] : MULTIPLE) {
@@ -348,7 +380,8 @@
   }
 
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, makerDirectory, publicationKey,
+    csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
+    makerDirectory, makerChoices, publicationKey,
     publicationDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;

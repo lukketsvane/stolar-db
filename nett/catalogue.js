@@ -51,6 +51,7 @@
   const labels = {
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
     wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
+    maker: ['Opphavspersonar og firma', 'Linked makers'],
     style: ['Stil', 'Style'], place: ['Stad', 'Place'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
     rights: ['Rettar til kjeldebiletet', 'Reference photo terms'], year: ['Datering', 'Date'],
@@ -304,10 +305,64 @@
     options.append(field, list, empty);
     return list;
   }
+  function makerPicker(group, options) {
+    const field = el('input', 'facet-search');
+    field.type = 'search';
+    field.placeholder = t('Søk etter namn', 'Search names and aliases');
+    field.setAttribute('aria-label', field.placeholder + ' · ' + label('maker'));
+    const list = div('facet-window');
+    const empty = span('facet-empty', t('Ingen treff i lista', 'No matches in this list'));
+    empty.setAttribute('role', 'status');
+    const step = 40;
+    let limit = step;
+    const more = button('show-more', '', () => {
+      const next = list.childElementCount;
+      limit += step;
+      display();
+      list.children[next]?.focus();
+    });
+    options.append(field, list, empty, more);
+    function display() {
+      if (!group.open || !result.counts) return;
+      const totals = result.counts.maker;
+      const tokens = Core.fold(field.value).split(' ');
+      const choices = facets.makers.filter(m => (totals.has(m.key) || state.maker === m.key) &&
+        tokens.every(token => m.text.includes(token)));
+      choices.sort((a,b) => (totals.get(b.key) || 0) - (totals.get(a.key) || 0));
+      const focus = list.contains(d.activeElement) ? d.activeElement.value : null;
+      const offset = list.scrollTop;
+      list.replaceChildren(...choices.slice(0, limit).map(({key, name, ambiguous}) => {
+        const option = button('linked-maker', '', () => {
+          state.maker = state.maker === key ? '' : key;
+          refresh();
+        });
+        option.value = key;
+        press(option, state.maker === key);
+        const title = span('term', name);
+        if (ambiguous) title.append(el('small', '', key));
+        option.append(title, span('num', count(totals.get(key) || 0)));
+        return option;
+      }));
+      list.scrollTop = offset;
+      if (focus) ([...list.children].find(o => o.value === focus) || field).focus({preventScroll:true});
+      empty.hidden = choices.length > 0;
+      more.hidden = choices.length <= limit;
+      more.replaceChildren(icon('plus'), span('', t('Vis fleire', 'Show more') +
+        ' (' + count(Math.max(0, choices.length - limit)) + ')'));
+    }
+    field.addEventListener('input', () => {
+      limit = step;
+      list.scrollTop = 0;
+      display();
+    });
+    group.addEventListener('toggle', display);
+    facets.updateMakers = display;
+  }
   function setupFilters() {
     $('groups').replaceChildren();
-    for (const key of ['type', 'material', 'year', 'dimensions', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
+    for (const key of ['type', 'material', 'year', 'dimensions', 'maker', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
       if (Core.MULTIPLE.includes(key) && !facets.values[key].length) continue;
+      if (key === 'maker' && !facets.makers.length) continue;
       const group = el('details');
       group.open = opened.has(key);
       group.addEventListener('toggle', () => {
@@ -346,6 +401,8 @@
         options.append(histogram(), rangeFields('year'));
       } else if (key === 'dimensions') {
         for (const k of Core.RANGES.slice(1)) options.append(span('range-title', label(k)), rangeFields(k));
+      } else if (key === 'maker') {
+        makerPicker(group, options);
       } else {
         for (const k of Core.FLAGS) {
           if (k !== 'saved') options.append(control(k, 'yes', label(k)));
@@ -364,6 +421,7 @@
     }
   }
   function renderFilters() {
+    facets.updateMakers?.();
     for (const option of $('groups').querySelectorAll('.option:has(.num)')) {
       const input = option.firstChild;
       const total = result.counts[input.name].get(input.value) || 0;
@@ -806,12 +864,11 @@
     return a;
   }
   function makerLink(row, maker, text) {
-    const match = Core.makerMatch(row, maker);
-    const key = match ? 'stolar/' + match.group_id : Core.makerKey(row, maker);
+    const key = Core.linkedMaker(row, maker);
     const total = makerIndex.get(key)?.total;
     if (!total || total < 2) return null;
     const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs') +
-      (match ? t(' · kopla av STOLAR', ' · STOLAR match') : '');
+      (key.startsWith('stolar/') ? t(' · kopla av STOLAR', ' · STOLAR match') : '');
     return filterLink({maker:key}, text || label, label, text ? 'maker-name' : 'maker-results');
   }
   function byline(row) {
@@ -1562,6 +1619,7 @@
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;
     facets = {typeNames:new Map(rows.map(r => [r.type_en,r.type])), totals, values:{}};
+    facets.makers = Core.makerChoices(rows, makerIndex);
     facets.translations = new Map();
     const spellings = new Map();
     for (const row of rows) for (const s of row.search_terms || []) {
