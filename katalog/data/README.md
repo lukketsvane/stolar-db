@@ -19,7 +19,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
 
-Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Den gamle LFS-referansen finst framleis i `originals.jsonl.gz`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
+Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Dersom det fanst ein eldre modell, ligg LFS-referansen framleis i `originals.jsonl.gz`. Når ein post i den eldre CSV-fila fekk sin første modell, har vi kontrollert og registrert museumsfotoet og råmodellen i `reconstruction_review.json`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
 
 ## Kven har laga stolen?
 
@@ -40,6 +40,12 @@ Vi skil den som laga gjenstanden frå den som kan ha inspirert utforminga. Namn 
 Vi fann objekt gjennom [det opne samlingsuttrekket](https://github.com/artsmia/collection/tree/790eb625934680f2eeccb262391618d2ca948486) og kontrollerte ID og inventarnummer mot [den levande katalogen](https://collections.artsmia.org/). Det finst fleire kopiar av mange postar i uttrekket. Vi brukte berre éin post per museums-ID. Datering, namngjeven opphavsperson, avdeling, stil og mål kjem frå posten i `record_url`.
 
 Berre objekt merkte `Public Domain` med full offentleg biletvising og utan særskilt biletmerknad vart vurderte. Sjå [vilkåra til museet](https://new.artsmia.org/copyright-and-image-access). Når museet gav opp både tommar og centimeter, kontrollerte vi at dei tre måla stemde overeins. Eit enkelt mål eller ein diameter kan ikkje erstatte manglande breidd eller djupn. Eit landsnamn i kunstnarfeltet er ikkje eit personnamn. Vi tek vare på den opphavlege tilskrivinga i `attribution`.
+
+## Opphav og roller hos The Met
+
+Vi samanliknar bidragsytarane i objekt-API-et med [den opne tabellen](https://github.com/metmuseum/openaccess). Namna kan stå i ulik rekkjefølgje. Vi krev samsvar mellom objekt-ID og inventarnummer, den fulle namneforma med tilskriving, rolla og referansane til Wikidata og Getty ULAN. Tomme felt i tabellen beheld plassen sin. Slik blir levetida til ein designar verande knytt til designaren når museet òg nemner til dømes ein vevar eller ein oppdragsgjevar.
+
+`name` inneheld namnet. `qualifier` viser korleis museet avgrensar bidraget, til dømes «Attributed to», «Frame by» eller «Workshop of». `role` skil mellom anna oppdragsgjevar (`Patron`), produsent og designar. `attribution` tek vare på heile krediteringa. Ei tilskriving til ein verkstad skal ikkje lesast som ei sikker tilskriving til ein person.
 
 ## Historisk kryssjekk av The Met
 

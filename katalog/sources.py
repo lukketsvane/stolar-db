@@ -243,6 +243,8 @@ def rijks(r):
 
 
 def met(r, bulk):
+    from .makers import met_contributions
+
     code = str(r["objectID"])
     key = "MET-" + code
     if not r.get("isPublicDomain"):
@@ -250,8 +252,8 @@ def met(r, bulk):
     rec = base(key, "MET", code, r["accessionNumber"], r["title"], r["objectName"], r["objectURL"],
                "https://collectionapi.metmuseum.org/public/collection/v1/objects/" + code,
                r.get("primaryImageSmall"), CC0, "The Metropolitan Museum of Art, New York")
-    makers = [person(p.get("name"), p.get("role"), p.get("constituentWikidata_URL")
-                     or p.get("constituentULAN_URL") or p.get("constituentID")) for p in r.get("constituents") or []]
+    credits = met_contributions(r, bulk)
+    makers = [maker for maker, _, _ in credits]
     if bulk["Object Number"] != r["accessionNumber"] or bulk["Is Public Domain"] != "True":
         raise ValueError("Met accession/rights mismatch: " + code)
     rec["object_rights"] = "Public Domain"
@@ -277,8 +279,8 @@ def met(r, bulk):
     origin(rec, r.get("objectDate"), r.get("objectBeginDate"), r.get("objectEndDate"),
            "objectDate", makers, place, [], r.get("medium"), culture=r.get("culture") or bulk.get("Culture"),
            styles=[r.get("period"), r.get("dynasty")], keywords=[r.get("department"), r.get("classification")],
-           credit=r.get("creditLine"), attribution=join([r.get("artistPrefix"), r.get("artistDisplayName"),
-                                                       r.get("artistSuffix")], " "))
+           credit=r.get("creditLine"), attribution=join([line for _, _, line in credits], " | ") or join(
+               [r.get("artistPrefix"), r.get("artistDisplayName"), r.get("artistSuffix")], " "))
     rec.update(met_dimensions(r))
     rec["collections"] = unique([r.get("department")])
     rec["object_authorities"] = unique([(r.get("objectWikidata_URL") or "").replace(

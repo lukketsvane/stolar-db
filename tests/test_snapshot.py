@@ -7,7 +7,7 @@ import unittest
 
 from katalog.catalogue import normalize, reasons
 from katalog.common import FACTS, ROOT, by_id, clean, read_rows
-from katalog.inputs import legacy_sources, read_json, restore, select_snapshot
+from katalog.inputs import archive_references, legacy_sources, read_json, restore, select_snapshot
 from katalog.provenance import archived_mesh, reviews, validate_review
 from katalog.selection import history_fields, model_issues, photo_groups, remove_repeats
 from katalog.schema import SEATS, json_schema
@@ -22,6 +22,7 @@ class Snapshot(unittest.TestCase):
         cls.originals = legacy_sources()
 
     def test_all_inputs_accounted_for(self):
+        self.assertNotIn("awaiting_review", read_json(FACTS / "source_review.json").values())
         self.assertFalse(self.held.keys() & self.chairs.keys())
         self.assertEqual(self.all.keys(), self.chairs.keys() | self.held.keys())
         self.assertGreater(len(self.chairs), 3000)
@@ -88,7 +89,15 @@ class Snapshot(unittest.TestCase):
 
     def test_model_inputs(self):
         original = legacy_sources()
-        self.assertEqual(original.keys(), {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")})
+        archive = {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")}
+        self.assertLessEqual(original.keys(), archive)
+        reviewed = reviews()
+        for key in archive - original.keys():
+            self.assertIn(key, reviewed)
+            self.assertEqual(reviewed[key]["reference"], "museum")
+            self.assertIsNone(self.chairs[key]["archived_image_url"])
+        refs = list(archive_references(self.chairs, original, reviewed))
+        self.assertEqual(by_id(refs), {k: dict(id=k, **ref) for k, ref in original.items()})
         for k, ref in original.items():
             self.assertRegex(ref["sha256"], "^[0-9a-f]{64}$")
             self.assertIn("/STOLAR/glb/" + k + ".glb", ref["url"])
@@ -110,10 +119,22 @@ class Snapshot(unittest.TestCase):
             if decision is not None:
                 self.assertFalse(archived_mesh(row, decision))
                 validate_review(row, decision, mesh_sha256=decision["source_mesh_sha256"])
-                if row["museum"] in ("NM", "VA"):
+                if key in self.originals:
                     self.assertNotEqual(decision["source_mesh_sha256"], self.originals[key]["sha256"])
         self.assertTrue(archived_mesh(self.chairs["O118736"], None))
         self.assertFalse(archived_mesh(self.chairs["NMK.2011.0142"], reviewed["NMK.2011.0142"]))
+
+    def test_first_mesh_needs_verified_museum_photo(self):
+        key = "O118736"
+        row = dict(self.chairs[key], archived_image_url=None)
+        review = dict(method="TripoSR", threshold=25, reference="museum", reason="First mesh",
+                      image_sha256=row["image_sha256"], source_mesh_sha256="a" * 64)
+        self.assertEqual(list(archive_references({key: row}, {}, {key: review})), [])
+        for invalid in ({}, {key: dict(review, image_sha256="0" * 64)}, {key: dict(review, reference="archive")}):
+            with self.assertRaises(ValueError):
+                list(archive_references({key: row}, {}, invalid))
+        with self.assertRaises(ValueError):
+            list(archive_references({key: self.chairs[key]}, {}, {key: dict(review, reference="archive")}))
 
     def test_replacement_cannot_move_to_another_input(self):
         from katalog.common import fingerprint

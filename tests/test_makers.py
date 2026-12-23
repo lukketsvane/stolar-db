@@ -63,6 +63,34 @@ class Authorities(TestCase):
         self.assertIsNone(makers.met(dict(item, artistWikidata_URL=url + "1"),
                                      dict(authority=url, name="Attributed to First")))
 
+    def test_met_bulk_credit_order_is_independent_of_the_api(self):
+        url = "https://www.wikidata.org/wiki/Q101"
+        item = dict(objectID=81, accessionNumber="01.02", isPublicDomain=True, constituents=[
+            dict(name="Attributed to First", constituentWikidata_URL=url, role="Maker"),
+            dict(name="Frame by Second", constituentID=23, role="Carver"),
+        ])
+        bulk = {
+            "Object ID": "81", "Object Number": "01.02", "Is Public Domain": "True",
+            "Artist Role": "Carver|Maker", "Artist Prefix": "Frame by|Attributed to",
+            "Artist Display Name": "Second|First", "Artist Suffix": ", Paris| ",
+            "Artist Display Bio": "|active 1860–1873", "Artist Alpha Sort": "Second|First",
+            "Artist Nationality": "French|", "Artist Wikidata URL": "|" + url, "Artist ULAN URL": "|",
+        }
+        a, b = makers.met_contributions(item, bulk)
+        self.assertEqual(a[0], dict(authority=url, name="First", role="Maker", qualifier="Attributed to"))
+        self.assertEqual(a[1]["dates"], "active 1860–1873")
+        self.assertIsNone(a[1]["nationality"])
+        self.assertEqual(b[0]["name"], "Second")
+        self.assertEqual(b[0]["authority"], "23")
+        self.assertEqual(b[1]["nationality"], "French")
+        self.assertIsNone(b[1]["dates"])
+        self.assertEqual(b[2], "Frame by Second, Paris")
+        for field, value in (("Object Number", "1.02"), ("Is Public Domain", "False"),
+                             ("Artist Display Bio", "active 1860–1873"), ("Artist Role", "Maker|Carver"),
+                             ("Artist Wikidata URL", url + "|"), ("Artist Prefix", "Frame by|")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                makers.met_contributions(item, {**bulk, field: value})
+
     def test_snapshot_ids_names_and_roles(self):
         rows, _ = select_snapshot()
         people = makers.profiles()
@@ -77,3 +105,9 @@ class Authorities(TestCase):
                          [("Peter Opsvik", None), ("Stokke", "Produsent")])
         self.assertEqual([p["dates"] for p in makers.for_chair(gravity)], ["1939–2024", "1932–"])
         self.assertEqual({c for (c, _), p in people.items() if p["wikidata_id"] == "Q503567"}, {"RM", "MET"})
+        met = [m for r in rows.values() if r["museum"] == "MET" for m in r["makers"]]
+        self.assertTrue(all(("MET", m["authority"]) in people for m in met))
+        self.assertTrue(any(m["qualifier"] == "Attributed to" for m in met))
+        self.assertFalse(any(m["name"].startswith("Attributed to ") for m in met))
+        self.assertEqual([(m["name"], m["role"], m["qualifier"]) for m in rows["MET-189330"]["makers"]],
+                         [("René Cresson", "Maker", "Attributed to"), ("Beauvais", "Factory", "Tapestry upholstery by")])

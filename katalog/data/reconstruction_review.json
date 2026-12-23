@@ -1,4 +1,44 @@
 {
+  "MET-13367": {
+    "image_sha256": "03b64cd069aba39d78f35ce0c40770d9a18796e26548d8d2edd0116c8a33d003",
+    "method": "TripoSR",
+    "reason": "Reconnect the thin back splats and reinforce the narrow stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "7308daa545142e49ca58b01e9b50b2dcc35a82c0a6824fa33fd1af65e698e59b",
+    "threshold": 7
+  },
+  "MET-145": {
+    "image_sha256": "e0e8db72219fdd0b1eea0b7b1131674ab89e96e7b4853e1865c67da7cdd1ce99",
+    "method": "TripoSR",
+    "reason": "Rejoin the horizontal stretchers and recover more of the narrow back spindles",
+    "reference": "museum",
+    "source_mesh_sha256": "7291d639a1473695389bb686d657d549c497bbd1bbccbf83139e22f7a101c569",
+    "threshold": 7
+  },
+  "MET-14832": {
+    "image_sha256": "9c613efc82753ceaeb387a1249bf55a236b7c5501a10c53588927096b4fde6f9",
+    "method": "TripoSR",
+    "reason": "Consolidate the rail of the corner chair and remove a detached speck above it",
+    "reference": "museum",
+    "source_mesh_sha256": "8a902d63c55518575f18b891288da52daf9d93d84b35ac6ad0d85a006b43c1af",
+    "threshold": 11
+  },
+  "MET-15297": {
+    "image_sha256": "71bf6f6887cbc51795fde59a84d908e641a48c9500dfe7ad7a858fdb9ddca27c",
+    "method": "TripoSR",
+    "reason": "Strengthen the front legs and continue the rear legs towards the floor",
+    "reference": "museum",
+    "source_mesh_sha256": "ec54469bda4af63f0526cf2a0d6be7caff5206920903d41582dd24b9f8c7fb39",
+    "threshold": 17
+  },
+  "MET-1552": {
+    "image_sha256": "3ec7dea7d2a50b8c89e2bc9eee8c7b4a1ecfed1da1685ca369f551b75f7b0457",
+    "method": "TripoSR",
+    "reason": "Join the detached front foot and the lower rails of the ladder-back armchair",
+    "reference": "museum",
+    "source_mesh_sha256": "a9807c795188be537b78d440c3d10fe1cd439a84270cf877212f6b896ceeb9d5",
+    "threshold": 7
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
@@ -214,5 +254,13 @@
     "reference": "archive",
     "source_mesh_sha256": "81741e07c6a206694ef251c19158877afa5d5539d4aadb89617648ee7ccfb68b",
     "threshold": 25
+  },
+  "RM-20062992": {
+    "image_sha256": "920f172605e0fc6d7c40fa033172e33242c886be805eaf2b7218cbdbc724876d",
+    "method": "TripoSR",
+    "reason": "Recover more of the narrow lower stretchers between the feet",
+    "reference": "museum",
+    "source_mesh_sha256": "e2a3835715fd0f20a277047ecc581e4d91487e0490b25bbb0b171c6a8b76aed3",
+    "threshold": 7
   }
 }

@@ -1,14 +1,20 @@
 {
-  "MET-13367": "incomplete_model",
-  "MET-145": "incomplete_model",
   "MET-146": "incomplete_model",
   "MET-148": "incomplete_model",
-  "MET-14832": "extraneous_geometry",
   "MET-154": "extraneous_geometry",
   "MET-1543": "incomplete_model",
   "MET-1547": "incomplete_model",
-  "MET-1552": "incomplete_model",
   "MET-1572": "incomplete_model",
+  "MET-1595": "incomplete_model",
+  "MET-1600": "incomplete_model",
+  "MET-1601": "incomplete_model",
+  "MET-1604": "incomplete_model",
+  "MET-1616": "incomplete_model",
+  "MET-1622": "incomplete_model",
+  "MET-1623": "incomplete_model",
+  "MET-1630": "distorted_form",
+  "MET-1640": "distorted_form",
+  "MET-1648": "distorted_form",
   "NMK.2005.0661": "incomplete_model",
   "NMK.2013.0359": "ambiguous_overall_height",
   "NMK.2016.0134": "incomplete_model",
@@ -168,6 +174,5 @@
   "RM-20056389": "incomplete_model",
   "RM-20056483": "incomplete_model",
   "RM-20056490": "incomplete_model",
-  "RM-20061985": "background_artifact",
-  "RM-20062504": "incomplete_model"
+  "RM-20061985": "background_artifact"
 }

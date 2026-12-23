@@ -38,6 +38,23 @@ def legacy_sources(directory=FACTS):
     return {key: {k: v for k, v in obj.items() if k != "id"} for key, obj in sources.items()}
 
 
+def archive_references(rows, original, reviewed):
+    """Retain every original reference, including for replaced archive meshes."""
+    from .provenance import validate_review
+
+    for key, row in rows.items():
+        if row["museum"] not in {"NM", "VA"}:
+            continue
+        if key in original:
+            yield dict(id=key, **original[key])
+            continue
+        # A few entries in the historical CSV never had a matching LFS model.
+        review = reviewed.get(key)
+        if review is None or row["archived_image_url"] is not None:
+            raise ValueError(f"Missing archive model or first reconstruction for {key}")
+        validate_review(row, review)
+
+
 def freeze(cache, directory=FACTS):
     """Pack local harvest decisions and original LFS references for offline use."""
     observations = by_id(read_rows(cache / "all_facts.jsonl"))
@@ -57,7 +74,8 @@ def freeze(cache, directory=FACTS):
         diff = [k for k in sorted(set(result) | set(expected)) if result.get(k) != expected.get(k)]
         raise ValueError(f"Harvest and reproducible selection differ on {len(diff)} keys: {diff[:5]}")
     original = read_json(cache / "legacy-manifest.json")
-    sources = [dict(id=key, **original[key]) for key, row in expected.items() if row["museum"] in {"NM", "VA"}]
+    reviewed = read_json(directory / "reconstruction_review.json")
+    sources = list(archive_references(expected, original, reviewed))
     write_rows(directory / "observations.jsonl.gz", observations.values())
     write_rows(directory / "originals.jsonl.gz", sources)
     write_json(directory / "source_review.json", manual)

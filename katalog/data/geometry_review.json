@@ -1,4 +1,5 @@
 {
+  "MET-1634": {"main_only": true, "reason": "Remove a loose sliver near the floor"},
   "NMK.2006.0076": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
   "O112076": {"keep_up": true, "reason": "Preserve the horizontal base of the upholstered stool"},
   "O1135721": {"main_only": true, "reason": "Remove the floor label in front of the turned legs"},
@@ -72,6 +73,7 @@
   "RM-20062244": {"main_only": true, "reason": "Remove a suspended reconstruction fragment below the open seat"},
   "RM-20062247": {"main_only": true, "reason": "Remove a detached fragment between the folding legs"},
   "RM-20062360": {"main_only": true, "reason": "Remove loose fragments from the back and seat"},
+  "RM-20062504": {"main_only": true, "reason": "Remove an isolated duplicate leg behind the four feet"},
   "RM-20063035": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063036": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063045": {"main_only": true, "reason": "Remove loose fragments from the back and seat"},

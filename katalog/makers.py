@@ -139,6 +139,56 @@ def met(record, maker):
     return None
 
 
+def met_contributions(record, bulk):
+    """Join the Met's constituent list to its Open Access artist columns.
+
+    A bulk row stores the fields for several contributors in parallel, with
+    empty positions. The API can list them in a different order. Never assume
+    that the first artist or even the first maker is the same in both sources.
+    """
+    key = clean(record["objectID"])
+    if (not key.isdecimal() or not record["isPublicDomain"] or bulk["Is Public Domain"] != "True"
+            or key != clean(bulk["Object ID"]) or record["accessionNumber"] != bulk["Object Number"]):
+        raise ValueError("Met contributor source mismatch")
+    entries = record.get("constituents") or []
+    if not entries:
+        return []
+    fields = ("Role", "Prefix", "Display Name", "Suffix", "Display Bio", "Alpha Sort",
+              "Nationality", "Wikidata URL", "ULAN URL")
+    columns = {f: [clean(v) for v in (bulk["Artist " + f] or "").split("|")] for f in fields}
+    if any(len(v) != len(entries) for v in columns.values()):
+        raise ValueError("Misaligned artist fields on Met object " + key)
+    lookup = {}
+    for values in zip(*columns.values(), strict=True):
+        item = dict(zip(fields, values, strict=True))
+        credit = clean(item["Prefix"] + " " + item["Display Name"])
+        signature = (credit, item["Role"], item["Wikidata URL"], item["ULAN URL"])
+        if not item["Display Name"] or signature in lookup:
+            raise ValueError("Ambiguous contributor on Met object " + key)
+        lookup[signature] = item
+
+    contributions = []
+    for entry in entries:
+        signature = tuple(clean(entry.get(f)) for f in
+                          ("name", "role", "constituentWikidata_URL", "constituentULAN_URL"))
+        item = lookup.pop(signature, None)
+        if item is None:
+            raise ValueError("Unmatched contributor on Met object " + key)
+        credit, role, wikidata, ulan = signature
+        authority = wikidata or ulan or clean(entry.get("constituentID"))
+        maker = dict(name=item["Display Name"], role=role or None,
+                     qualifier=item["Prefix"] or None, authority=authority or None)
+        url = "https://collectionapi.metmuseum.org/public/collection/v1/objects/" + key
+        bio = profile("MET", authority, maker["name"], url, dates=item["Display Bio"],
+                      nationality=item["Nationality"], aliases=[item["Alpha Sort"]],
+                      references=[wikidata, ulan]) if authority else None
+        suffix = item["Suffix"]
+        if suffix:
+            credit += ("" if suffix.startswith((",", "'", "’")) else " ") + suffix
+        contributions.append((maker, bio, credit))
+    return contributions
+
+
 def cleveland(creator, record_url):
     label = clean(creator["origin"]).removeprefix("(").removesuffix(")")
     # The source gives one label with an origin and optional qualified dates.
