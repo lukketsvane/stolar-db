@@ -33,15 +33,36 @@ def mask(session, image):
     return np.uint8(np.clip(255. * (output - output.min()) / (np.ptp(output) + 1e-8), 0, 255))
 
 
-def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False):
+def adjust_mask(alpha, polygons, value):
+    """Select visible original pixels in a reviewed, source-specific region."""
+    h, w = alpha.shape
+    original = alpha.sum()
+    for polygon in polygons:
+        points = np.asarray(polygon)
+        if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 3
+                or points.dtype.kind not in "iu" or np.any(points < 0) or np.any(points >= [w, h])):
+            raise ValueError("Invalid mask polygon")
+        cv2.fillPoly(alpha, [points.astype(np.int32)], value)
+    if abs(float(alpha.sum()) - float(original)) > .1 * original:
+        raise ValueError("Mask adjustment changes too much foreground")
+
+
+def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False, exclude=(), include=(), fill_threshold=60):
     if not 0.5 <= ratio <= .98:
         raise ValueError("Unexpected foreground ratio")
     h, w = image.shape[:2]
     alpha = cv2.resize(alpha, (w, h), interpolation=cv2.INTER_LINEAR)
+    # Pixel coordinates refer to the exact source file checked in main().
+    if exclude:
+        adjust_mask(alpha, exclude, 0)
+    if include:
+        adjust_mask(alpha, include, 255)
+    if type(fill_threshold) is not int or not 1 <= fill_threshold <= 255:
+        raise ValueError("Invalid panel threshold")
     for x, y in fill:
         # A few light, enclosed upholstery panels were mistaken for open
         # space. Restore only the pixels inside an identified enclosed region.
-        region = np.uint8(alpha < 60)
+        region = np.uint8(alpha < fill_threshold)
         seed = (round(x * (w - 1)), round(y * (h - 1)))
         if not 0 <= x <= 1 or not 0 <= y <= 1 or not region[seed[1], seed[0]]:
             raise ValueError("Fill seed is not inside a hole")

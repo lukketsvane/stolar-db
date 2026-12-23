@@ -55,14 +55,6 @@
     "source_mesh_sha256": "ec54469bda4af63f0526cf2a0d6be7caff5206920903d41582dd24b9f8c7fb39",
     "threshold": 17
   },
-  "MET-1544": {
-    "image_sha256": "bde1ce00ff7b1edf232fa23c244f9d4f6aa5e7cdff90f7dd98d02506f6039363",
-    "method": "TripoSR",
-    "reason": "Remove a gap in the lower frame",
-    "reference": "museum",
-    "source_mesh_sha256": "91423d38f84ed9d113f9d6d93d1a5401201a488927d39fbebf6582a641da86d9",
-    "threshold": 17
-  },
   "MET-1545": {
     "image_sha256": "848c6aa318bf148febc1f7aedf1762fac40b94b193c4137bf4bed760360c9ee2",
     "method": "TripoSR",
@@ -247,6 +239,14 @@
     "source_mesh_sha256": "0a347634e90a3adc81654e34ffd2ceba631167cf37bdd00b4f7298f2c6236a22",
     "threshold": 5
   },
+  "MET-189751": {
+    "image_sha256": "4c41551ec148dc4acb8eb920f243036042abaf5bce27a3ebe5923c02f1c800b4",
+    "method": "TripoSR",
+    "reason": "Recover the complete diagonal stretcher between the rear leg and the centre of the X",
+    "reference": "museum",
+    "source_mesh_sha256": "7a22dc88d65d95c0a480078d8e6a62088db061d43608270054e2c19df8a16633",
+    "threshold": 6
+  },
   "MET-1899": {
     "image_sha256": "4bd6089743db10c83cdc8c369d6e8aad7db8be5f98535544334438648d43f4fd",
     "method": "TripoSR",
@@ -254,6 +254,14 @@
     "reference": "museum",
     "source_mesh_sha256": "12222d11335a457506b5ec013647d8ef75f6fad226eb442ff48fb992654c91ef",
     "threshold": 3
+  },
+  "MET-191": {
+    "image_sha256": "2e79781c309f7b8a3975812ea02e200a6cc1873e49be4dd6b0512c46f405ad19",
+    "method": "TripoSR",
+    "reason": "Restore both thin lower side rails where they meet the rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ae1f5a7d4ededa9d6177fec179c9bfd02677ef551acb7e1555683689e7c6fec9",
+    "threshold": 6
   },
   "MET-191516": {
     "image_sha256": "ad0c76b50c460ce2d6349393c6180cf507c503bbffde173af00b5628a09e9785",
@@ -286,6 +294,14 @@
     "reference": "museum",
     "source_mesh_sha256": "74134d0d128f7cda6e07bd0fcb008cc8c0d87560033a135e2e53726c5772bb99",
     "threshold": 11
+  },
+  "MET-196841": {
+    "image_sha256": "ba5cfd1b0f9c7e34b84a649ae79215601224ac91e75f82504598044bc20ba5ee",
+    "method": "TripoSR",
+    "reason": "Recover the missing sections of the rear and side stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "40b20072887d9691abb9f35313d6de796e494e141861b0c079c32de6e7e9f3d2",
+    "threshold": 6
   },
   "MET-197735": {
     "image_sha256": "a994e61992dec64a7f38be971600a5a62f2567ad6700d11baad87b18c718c563",
@@ -422,6 +438,70 @@
     "reference": "museum",
     "source_mesh_sha256": "4cde3e2d5c3d6103d8ad76f630fbbaf7dff1ee673db1d564a70c522260f9854e",
     "threshold": 11
+  },
+  "MET-236090": {
+    "image_sha256": "3921177df4b11847a2bc0f9acab34eede1149aa09856d7e2feaa739414d8fc7f",
+    "method": "TripoSR",
+    "reason": "Recover the missing upholstery inside the oval frame before rebuilding the chair",
+    "reference": "museum",
+    "source_mesh_sha256": "de637e475aad6a41e2aafb44bcede202282692b80cbeee3bcddbf6fafb72083c",
+    "threshold": 25
+  },
+  "MET-236091": {
+    "image_sha256": "3f83d1ad4ef21d36676ee06044be5104f7f0f76875286cab72e166530f99da79",
+    "method": "TripoSR",
+    "reason": "Trace the feet against the parquet and include the pale panel in the oval back",
+    "reference": "museum",
+    "source_mesh_sha256": "ac6110121736807efc980186761c4ea9f6bb66bdca52cca552a20d79581143b0",
+    "threshold": 25
+  },
+  "MET-236092": {
+    "image_sha256": "ac6f66b2a62a62225fc24344189e15ae1cc2a6ea1e3a61cf5e1f608b6670d4af",
+    "method": "TripoSR",
+    "reason": "Separate the gilded frame from the wall mouldings before reconstruction",
+    "reference": "museum",
+    "source_mesh_sha256": "bfa4952879f8581dcee45e357b78ec9e19e59b68d523629f15f304a3d62d92bc",
+    "threshold": 25
+  },
+  "MET-236093": {
+    "image_sha256": "04079d6e322a512001c04b67ca3b0d5ce58415077f4b0b6950b2e5741ec720ac",
+    "method": "TripoSR",
+    "reason": "Retain the pale oval back panel within the gilded frame",
+    "reference": "museum",
+    "source_mesh_sha256": "0045a4fa18da70b6d3985c3a65f53c71f8d683610fcbafa70ca5cf07111ec469",
+    "threshold": 25
+  },
+  "MET-236094": {
+    "image_sha256": "ec4e9345d0af3b6a9bf4ab4ca29f3b7ddea258db924d0ab68502bd74296ba7db",
+    "method": "TripoSR",
+    "reason": "Preserve the upholstery and feet while excluding the wall behind the chair",
+    "reference": "museum",
+    "source_mesh_sha256": "b0ffeea35252ed586aa761fc71ea7adcbd219023b1770119e8d981cbef17b3c7",
+    "threshold": 25
+  },
+  "MET-236096": {
+    "image_sha256": "8da5d3e37ccbdf60a6a84087809ee10e91eb1962ea48f245a57faac350535517",
+    "method": "TripoSR",
+    "reason": "Separate the chair from the surrounding wall trim before reconstruction",
+    "reference": "museum",
+    "source_mesh_sha256": "6afeaf216a835ce13039730615d7bf6d9ccc82cd6134c489257c781f7027a0cd",
+    "threshold": 25
+  },
+  "MET-236103": {
+    "image_sha256": "94adac94e134687a7c95b6ef6faa6583b8f6876dbd40fcda409bb26ca1a428e1",
+    "method": "TripoSR",
+    "reason": "Preserve the legs and carved arms against the adjacent wall mouldings",
+    "reference": "museum",
+    "source_mesh_sha256": "05ccaa4cbd48d49e6dd859274123715af561d7c85cf63870a5b2582f88b1a194",
+    "threshold": 25
+  },
+  "MET-236105": {
+    "image_sha256": "6dbe68dbb92dc247c1af45f6756fcd41d52acda0fc02401693b595ff63021234",
+    "method": "TripoSR",
+    "reason": "Remove the wall panels around the narrow back and arms before reconstruction",
+    "reference": "museum",
+    "source_mesh_sha256": "46d97aefc577eb5c18ab1de6bfbb58c4665b94d51dce27f09bb42b28ac8e91e9",
+    "threshold": 25
   },
   "MET-4274": {
     "image_sha256": "74f5f29aee10c21641ec856de90012a50c7c79022f11e2999dfa16df65492786",

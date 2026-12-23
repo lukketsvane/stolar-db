@@ -356,6 +356,28 @@ class Assets(unittest.TestCase):
 
 @unittest.skipUnless(found("cv2", "numpy", "onnxruntime"), "Install reconstruction dependencies")
 class Segmentation(unittest.TestCase):
+    def test_wall_trim_and_translucent_upholstery(self):
+        import numpy as np
+        from katalog.foreground import prepare
+        picture = np.full((100, 120, 3), 128, np.uint8)
+        mask = np.zeros((100, 120), np.uint8)
+        mask[10:90, 20:100] = 255
+        mask[22:28, 98:118] = 245
+        mask[22:52, 55:72] = 106
+        before = mask.copy()
+        _, alpha = prepare(picture, mask, fill=[[.5, .3]], fill_threshold=218,
+                           include=[[[21, 85], [29, 85], [29, 96], [21, 96]]],
+                           exclude=[[[100, 20], [119, 20], [119, 31], [100, 31]]])
+        self.assertEqual(alpha[30, 60], 255)
+        self.assertEqual(alpha[24, 111], 0)
+        self.assertEqual(alpha[24, 99], 255)
+        self.assertEqual(alpha[93, 24], 255)
+        np.testing.assert_array_equal(mask, before)
+        for options in (dict(fill_threshold=256), dict(exclude=[[[0, 1], [120, 1], [0, 1]]]),
+                        dict(exclude=[[[10, 10], [100, 10], [100, 90]]])):
+            with self.assertRaises(ValueError):
+                prepare(picture, mask, **options)
+
     def test_protected_fill(self):
         import numpy as np
         from katalog.foreground import prepare

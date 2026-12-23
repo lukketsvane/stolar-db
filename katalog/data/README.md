@@ -15,7 +15,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
-| `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. |
+| `foreground_review.json` | Kontrollerte justeringar av bakgrunnsfjerninga før rekonstruksjon. `include` og `exclude` er polygon i pikselkoordinatane til det kontrollerte kjeldefotoet. `fill` er relative punkt inne i lukka felt, til dømes eit lyst ryggtrekk. |
 | `reconstruction_review.json` | Godkjende nye rekonstruksjonar når den første modellen var skadd eller ufullstendig. Her står grunngjeving, terskelverdi og SHA-256 for både fotografiet og råmodellen. |
 | `geometry_review.json` | Endringar i orientering, detaljnivå og utval av delar. Kvar endring har ei grunngjeving. |
 | `component_review.json` | Merknader om skilde delar som vi har samanlikna med museumsfotoet. Kontrollsummen bind kvar vurdering til éi utgåve av modellen. |
