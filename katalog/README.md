@@ -43,6 +43,12 @@ Feltet `reasons` skil grunnane med teiknet `|`. Ein kode som `same_photo_variant
 
 Ved bygging treng du `STOLAR/pages/`, `STOLAR/api.json` og `STOLAR/STOLAR.csv`. Vi kontrollerer alle tre mot kvarandre og finn riktig side med objekt-ID og museumslenkje. Fleire stolar kan ha heilt lik tittel.
 
+## Søk etter personar, firma og byggjemåte
+
+Under «Opphavspersonar og firma» i galleriet kan du søkje på ulike namneformer. Vel til dømes Verner Panton for å sjå stolar frå fleire museum. Talet ved kvart namn viser kor mange stolar du får med dei andre filtra du har valt. Trykk på namnet ein gong til for å ta bort filteret.
+
+Under «Byggjemåte og detaljar» kan du avgrense utvalet til stolar med til dømes kabriolbein eller svingunderstell. I «Søkjeord frå museumsposten» på kvar stol kan du lese uttrykket museet har brukt. [Kjeldeoversikta](data/README.md#byggjemåte-og-detaljar) viser korleis du kan gjere det same i SQLite.
+
 ## Vel modellar etter korleis dei heng saman
 
 I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane». I SQLite, Parquet eller CSV brukar du `components = 1`. Talet gjeld den fullstendige GLB-fila før komprimering for nettvising.

@@ -7,6 +7,7 @@ It never modifies an institutional term, a production role or a measurement.
 
 import re
 
+from . import features
 from .names import named_terms
 
 # The labels are catalogue translations. Match only complete source words
@@ -124,4 +125,4 @@ def search_terms(row):
     for kind, (en, nn), field, wording in named_terms(row):
         result.setdefault((kind, en), dict(kind=kind, label_en=en, label_nn=nn,
                                           source_field=field, matched_text=wording))
-    return list(result.values())
+    return [*result.values(), *features.for_chair(row)]

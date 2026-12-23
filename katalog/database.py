@@ -192,7 +192,7 @@ def search_values(row):
         join([*row["places"], row["culture"], *row["geographic_terms"],
               *(p[k] for p in row["place_relations"] for k in ("qualifier", "authority"))], " "),
         join([row["medium"], *row["materials"], *row["material_groups"],
-              *(item[f] for item in row["search_terms"] for f in ("label_nn", "label_en"))], " "),
+              *(item[f] for item in row["search_terms"] for f in ("label_nn", "label_en", "matched_text"))], " "),
         join([row["id"], row["accession"], row["source_id"], *row["object_authorities"],
               *row["part_numbers"], *(item["number"] for item in row["other_numbers"]),
               *(item[f] for item in row["term_links"] for f in ("authority", "aat_id", "wikidata_id"))], " "),

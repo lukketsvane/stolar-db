@@ -3,7 +3,7 @@
   'use strict';
 
   const LIMIT = 48;
-  const INDEXED = ['wood', 'technique', 'style', 'place'];
+  const INDEXED = ['feature', 'wood', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
   const FLAGS = ['seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
@@ -197,7 +197,7 @@
       ]),
       ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
       ...(row.term_links || []).flatMap(p => [p.label, p.authority, p.aat_id, p.wikidata_id]),
-      ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn]),
+      ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn, p.matched_text]),
       ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
       ...(row.history_events || []).flatMap(e => [e.title, e.source, e.date_label]),
       row.image_credit, ...(row.other_images || []).map(p => p.image_credit),

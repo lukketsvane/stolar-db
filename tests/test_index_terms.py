@@ -2,6 +2,7 @@
 
 import unittest
 
+from katalog import features
 from katalog.index_terms import search_terms
 from katalog.inputs import select_snapshot
 
@@ -43,12 +44,50 @@ class BilingualSearch(unittest.TestCase):
             terms = search_terms(row)
             self.assertEqual(len(terms), len({(p["kind"], p["label_en"]) for p in terms}))
             for item in terms:
+                if item["source_field"] in features.DESCRIPTIONS.values():
+                    witness = features.index()[row["id"]]
+                    self.assertEqual(witness["field"], item["source_field"])
+                    self.assertEqual(item["kind"], "feature")
+                    self.assertIn(item["matched_text"], witness["phrases"])
+                    continue
                 values = row[item["source_field"]]
                 fields = [values] if isinstance(values, str) else values
                 self.assertTrue(any(item["matched_text"] in field for field in fields), row["id"])
                 if item["kind"] == "wood":
                     self.assertIn("wood", row["material_groups"], row["id"])
         self.assertIn("gilding", {p["label_en"] for p in search_terms(rows["RM-200318392"])})
+        self.assertTrue(set(features.index()) <= rows.keys())
+        found = features.for_chair(rows["RM-200320655"])
+        self.assertIn(("H-stretcher", "H-vormig kruis"), {(p["label_en"], p["matched_text"]) for p in found})
+        self.assertIn("swivel base", {p["label_en"] for p in features.for_chair(rows["O144553"])})
+        for key in ("O119009", "O8281", "O232826", "O94225"):
+            self.assertNotIn("castors", {p["label_en"] for p in features.for_chair(rows[key])})
+
+    def test_distinguish_stretchers_in_three_languages(self):
+        for word in ("H-tuki", "H-form stretchers", "H-shaped stretcher", "H-vormig kruis"):
+            self.assertEqual(list(features.extract(word)), [word])
+            self.assertEqual(features.describe(word, "medium")["label_en"], "H-stretcher")
+        self.assertEqual(features.describe("X-vormige kruis", "referred_to_by")["label_en"], "X-stretcher")
+        chair = dict(title="Folding chair", medium="Folding frame with raked back legs")
+        terms = features.for_chair(chair)
+        self.assertEqual([t["label_en"] for t in terms], ["folding frame", "raked rear legs"])
+        self.assertEqual(terms[0]["source_field"], "title")
+
+    def test_ignore_missing_features(self):
+        for phrase in ("without arm rests", "castors, now removed", "castors are now missing",
+                       "no brass castors", "formerly fitted with casters", "upholstered seat (since removed)",
+                       "cane seat rails", "curved back rails", "backless", "unturned legs"):
+            self.assertEqual(list(features.extract(phrase)), [], phrase)
+        self.assertEqual(list(features.extract("Castors. No armrests.")), ["Castors"])
+
+    def test_check_description_identity_and_phrases(self):
+        row = dict(id="O123", source_id="O123", accession="1", museum="VA")
+        source = dict(row, field="physicalDescription", phrases=["Cabriole legs"])
+        self.assertEqual(features.for_chair(row, {"O123":source})[0]["matched_text"], "Cabriole legs")
+        for change in (dict(id="O001"), dict(accession="2"), dict(museum="RM"), dict(source_id="O1234"),
+                       dict(field="notes"), dict(phrases=[]), dict(phrases=["No cabriole legs"])):
+            with self.assertRaises(ValueError):
+                features.for_chair(row, {"O123":dict(source, **change)})
 
     def test_link_only_explicit_styles(self):
         from katalog.names import named_terms

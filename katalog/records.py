@@ -189,7 +189,7 @@ def summary(rows):
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
                                          if t["kind"] == kind)
-           for kind in ("wood", "technique", "style", "place")},
+           for kind in ("wood", "technique", "style", "place", "feature")},
         "associations_by_role": histogram(t["role"] for r in rows for t in r["associated_entities"]),
         "history_events": histogram(t["kind"] for r in rows for t in r["history_events"]),
         "citations": sum(len(r["bibliography"]) for r in rows),

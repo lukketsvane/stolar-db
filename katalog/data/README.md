@@ -13,6 +13,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
 | `other_images.jsonl.gz` | Fleire museumsfoto med lenkje, kreditering, rettar, biletstorleik og kontrollsummar for kvart foto. |
+| `feature_evidence.jsonl.gz` | Korte uttrykk frå museumsskildringane med post-ID, inventarnummer og kjeldefelt. Sjå ordlista for form og konstruksjon nedanfor. |
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
 | `source_review.json` | Grunnar til å utelate utvalde kandidatar, til dømes fleire møblar i same bilete. I tillegg kjem dei maskinelle krava til mål, datering, materiale og kjelde. |
 | `image_review.json` | Inventarnummer med same fotografi, òg når utsnitt, storleik eller lysstyrke varierer. Berre den første godkjende modellen i kvar gruppe blir med. |
@@ -150,6 +151,30 @@ Sjå alltid på samanhengen. Det nemnde treverket kan høyre til ein liten del a
 [Stil- og stadnamna](../names.py) kjem frå `styles` og `places`. Vi samlar til dømes *rokokoo*, *Rokokko* og *Rococo* under rokokko. Stilperioden i det gamle STOLAR-registeret står for seg i `legacy_style`. Registeret brukar ikkje alder, nasjonalitet eller utsjånad til å fastsetje ein stil.
 
 Søk på *Wien* gir òg treff på *Vienna*. Ein post med «Wien, Itävalta» gir treff på både Wien og Austerrike. Når berre byen er oppgjeven, legg vi ikkje til land. England, Storbritannia og Det sameinte kongeriket har kvart sitt oppslag. Sjå `place_relations` for å skilje staden der ein stol vart teikna frå staden han vart laga. Hald på atterhalda når du brukar slike opplysningar vidare.
+
+## Byggjemåte og detaljar
+
+Kva har eit nederlandsk «H-vormig kruis» og ei finsk «H-tuki» sams? Begge viser til stag som dannar ein H mellom stolbeina. I galleriet kan du velje «Byggjemåte og detaljar» og søkje etter eit av uttrykka. I SQLite finn du dei slik.
+
+```sql
+SELECT c.id, c.title, t.matched_text, t.source_field, c.museum_url
+FROM search_terms AS t JOIN chairs AS c ON c.id = t.chair_id
+WHERE t.kind = 'feature' AND t.label_en = 'H-stretcher'
+ORDER BY c.museum, c.id;
+```
+
+[Ordlista](../features.py) brukar korte uttrykk i `object_type`, `title`, `part_types`, `alternative_titles` og `medium`. Vi har òg henta nemningar frå skildringane i tabellen nedanfor. For desse felta inneheld [kjeldeutdraga](feature_evidence.jsonl.gz) museums-ID, inventarnummer, feltnamn og dei korte uttrykka i originalform. Finna-postane er òg kontrollerte mot institusjonen. Vi har utelate resten av museumsteksten.
+
+| Kjelde | Felt i museumsposten |
+|---|---|
+| V&A | `physicalDescription` |
+| Rijksmuseum | `referred_to_by` med klassane 300404670 og 300435452 |
+| Finna | `objectDescriptionSet` med «fyysinen kuvaus» i LIDO-posten |
+| Cooper Hewitt og National Museum of African American History and Culture | `notes` merkt «Description» |
+
+Du kan kontrollere eit treff med `katalog.descriptions.evidence(rad, svar)`. Bruk rada frå `working.jsonl` og JSON-posten frå museet. For Finna treng du éin post i `records` frå eit svar med LIDO-feltet `fullRecord`. Funksjonen avviser svar for andre gjenstandar. Han returnerer det korte utdraget eller `None` dersom skildringa ikkje har treff. Samanlikn resultatet med `katalog.features.index().get(rad["id"])`. Museumsdata kan ha endra seg sidan vi laga utgåva.
+
+Treffa gjeld ord i museumsposten. Stolen kan ha vore bygd om, trekt om eller reparert. Fleire opplysningar kan gjelde delar av eit sett. Eit manglande treff seier ikkje om ein detalj finst på stolen. Ingen av desse oppslaga byggjer på ei tolking av 3D-modellen.
 
 ## Brukshistorie og litteratur
 

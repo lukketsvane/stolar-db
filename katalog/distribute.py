@@ -279,7 +279,7 @@ def client_files(index):
     yield "README.md", ROOT / "katalog" / "CLIENT.md"
     yield "LICENSE", ROOT / "LICENSE"
     yield f"STOLAR/v2/{INDEX}", index
-    for name in ("__init__", "common", "history", "schema", "catalogue", "download", "publish"):
+    for name in ("__init__", "common", "history", "features", "schema", "catalogue", "download", "publish"):
         yield f"katalog/{name}.py", ROOT / "katalog" / (name + ".py")
 
 

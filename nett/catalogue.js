@@ -52,6 +52,7 @@
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
     wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
     maker: ['Opphavspersonar og firma', 'Linked makers'],
+    feature: ['Byggjemåte og detaljar', 'Construction and details'],
     style: ['Stil', 'Style'], place: ['Stad', 'Place'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
     rights: ['Rettar til kjeldebiletet', 'Reference photo terms'], year: ['Datering', 'Date'],
@@ -988,6 +989,8 @@
     const source = {
       medium:t('Materialomtale','Medium'), materials:t('Materialord','Material terms'),
       techniques:t('Teknikkar','Techniques'), styles:t('Stilar','Styles'), places:t('Stader','Places'),
+      object_type:t('Gjenstandstype','Object type'), title:t('Tittel','Title'),
+      alternative_titles:t('Andre titlar','Alternative titles'), part_types:t('Delar','Parts'),
     };
     for (const item of row.search_terms) {
       const key = item.kind, value = item.label_en;
@@ -996,7 +999,9 @@
       const title = t('Vis stolar med søkjeordet ', 'Show chairs indexed under ') + name;
       const a = filterLink({[key]:[value]}, name + ' (' + n + ')', title, 'authority-link');
       const detail = div('term-labels');
-      detail.append(a, div('term-links', source[item.source_field] + ' · “' + item.matched_text + '”'));
+      const from = source[item.source_field] || t('Museumsskildring', 'Museum description') +
+        ' (' + item.source_field + ')';
+      detail.append(a, div('term-links', from + ' · “' + item.matched_text + '”'));
       body.append(facts([[label(key), detail]]));
     }
     return details(t('Søkjeord frå museumsposten','Search terms from the museum record'), body,

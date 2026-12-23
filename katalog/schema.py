@@ -1,6 +1,6 @@
 """A single, documented type contract for JSONL, Parquet, CSV and SQLite."""
 
-from . import history
+from . import features, history
 from .catalogue import MATERIALS, TYPES
 
 VERSION = "2.0.0"
@@ -217,13 +217,15 @@ COLUMNS = {
                              choice("Material group.", MATERIALS), required=True),
     "techniques": array("Techniques explicitly indexed by the source."),
     "search_terms": array(
-        "Bilingual index of wood, technique, style and place mentions, derived by STOLAR. A mention can "
+        "Bilingual index of wood, technique, style, place and furniture feature mentions. A mention can "
         "describe one part, a repair, a design location or an uncertain attribution. Check the source field.",
-        record(dict(kind=choice("Index category.", ["wood", "technique", "style", "place"]),
+        record(dict(kind=choice("Index category.", ["wood", "technique", "style", "place", "feature"]),
                     label_en=string("English search label."),
                     label_nn=string("Norwegian Nynorsk search label."),
-                    source_field=choice("Field containing the match.",
-                                        ["materials", "techniques", "medium", "styles", "places"]),
+                    source_field=choice("Catalogue or museum description field containing the match.",
+                                        ["materials", "techniques", "medium", "styles", "places", "title",
+                                         "object_type", "part_types", "alternative_titles",
+                                         *sorted(set(features.DESCRIPTIONS.values()))]),
                     matched_text=string("One exact phrase in that field, preserving case.")))),
     "styles": array("Style, period or dynasty terms supplied by the source."),
     "legacy_style": string("STOLAR v1 classification for continuity. This is a project label.", optional=True),

@@ -272,6 +272,19 @@ test('share place and style labels without inferring them from legacy fields', (
   assert.deepEqual(core.filters(rows,{...core.blank(),q:'nyrokokko'}).rows,result.rows);
 });
 
+test('construction filters preserve a museum phrase alongside both translations', () => {
+  const terms = [{kind:'feature', label_en:'X-stretcher', label_nn:'X-forma stag mellom beina',
+    matched_text:'X-vormige kruis', source_field:'referred_to_by'}];
+  const chairs = [item('X',1800,{search_terms:terms}),item('Y',1900,{search_terms:[]})];
+  for (const q of ['x-stretcher', 'stag mellom beina', '"X-vormige kruis"']) {
+    const state = {...core.blank(),feature:['X-stretcher'],q};
+    const result = core.filters(chairs,state);
+    assert.deepEqual(result.rows.map(r => r.id), ['X']);
+    assert.equal(result.counts.feature.get('X-stretcher'), 1);
+    assert.deepEqual(core.fromQuery(core.toQuery(state).toString()),state);
+  }
+});
+
 test('wood and technique filters combine, count and share a bilingual index', () => {
   const terms = [
     {kind:'wood',label_en:'oak',label_nn:'eik'},
