@@ -51,5 +51,10 @@
   "OK-1978-0220": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
   "OK-1987-0096": {"detail": "fine", "reason": "Retain thin struts and openwork"},
   "OK-1999-0053": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
-  "OK-2001-0189": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"}
+  "OK-2001-0189": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
+  "RM-20056600": {"reverse": true, "reason": "Show the open front of the rocking chair"},
+  "RM-20062244": {"main_only": true, "reason": "Remove a suspended reconstruction fragment below the open seat"},
+  "RM-20062247": {"main_only": true, "reason": "Remove a detached fragment between the folding legs"},
+  "RM-20063035": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
+  "RM-20063036": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"}
 }

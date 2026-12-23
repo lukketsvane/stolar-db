@@ -158,9 +158,13 @@
   "OK-2003-0200": "incomplete_model",
   "OK-2003-0249": "incomplete_model",
   "RM-20022205": "incomplete_model",
+  "RM-20042095": "incomplete_model",
   "RM-20044024": "incomplete_model",
   "RM-20044025": "incomplete_model",
+  "RM-20054680": "incomplete_model",
   "RM-20054796": "ambiguous_axis_labels",
   "RM-20054805": "incomplete_model",
-  "RM-20054806": "incomplete_model"
+  "RM-20054806": "incomplete_model",
+  "RM-20061985": "background_artifact",
+  "RM-20062504": "incomplete_model"
 }
