@@ -87,15 +87,38 @@ const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const positions = { three: [.50, .21], front: [0, 0], profile: [Math.PI / 2, 0], top: [0, Math.PI / 2 - .0001] };
 const svgNS = 'http://www.w3.org/2000/svg';
 
+function project(point, camera, width, height) {
+  point.project(camera);
+  return [(point.x + 1) * width / 2, (1 - point.y) * height / 2];
+}
+
+// The review anchors use millimetres in the coordinate system of the full
+// GLB. Project them after rendering so the marks follow every camera move,
+// even when the repaired portion is behind another part of the chair.
+function markRepairs(overlay, {camera, row}, width, height) {
+  const pixelsPerMM = height / (camera.top - camera.bottom) / 1000;
+  const pt = (x, y, z) => project(vector(x, y, z).multiplyScalar(.001), camera, width, height);
+  for (const span of row.frame_repairs) {
+    const [x1, y1] = pt(span.x1_mm, span.y1_mm, span.z1_mm);
+    const [x2, y2] = pt(span.x2_mm, span.y2_mm, span.z2_mm);
+    const thickness = clamp(span.radius_mm * 2 * pixelsPerMM, 5, 16);
+    for (const border of [true, false]) {
+      const line = document.createElementNS(svgNS, 'line');
+      for (const [key, val] of Object.entries({x1, y1, x2, y2})) line.setAttribute(key, val);
+      line.setAttribute('stroke-linecap', 'round');
+      line.setAttribute('stroke-width', border ? thickness + 3 : thickness);
+      line.setAttribute('class', border ? 'repair-border' : 'repair-span');
+      overlay.append(line);
+    }
+  }
+}
+
 function measure(overlay, item, width, height, angle, pitch, fmt) {
   const {camera, size, row} = item;
   const x = size.x / 2, y = size.y, z = size.z / 2;
   const side = Math.cos(angle) >= 0 ? 1 : -1;
   const front = Math.sin(angle) >= 0 ? 1 : -1;
-  const pt = point => {
-    point.project(camera);
-    return [(point.x + 1) * width / 2, (1 - point.y) * height / 2];
-  };
+  const pt = point => project(point, camera, width, height);
   function append(kind, attrs, text) {
     const tag = document.createElementNS(svgNS, kind);
     for (const [key, value] of Object.entries(attrs)) tag.setAttribute(key, value);
@@ -160,7 +183,7 @@ export async function open(container, rows, buffers, { signal, description, form
   container.replaceChildren(canvas, overlay);
   const count = objects.length;
   let [angle, pitch] = positions[count > 1 ? 'front' : 'three'];
-  let zoom = 1, measurements = false, frame = null;
+  let zoom = 1, measurements = false, repairs = false, frame = null;
   let lastW = 0, lastH = 0;
   const mode = style => {
     for (const item of objects) {
@@ -214,6 +237,7 @@ export async function open(container, rows, buffers, { signal, description, form
     }
     renderer.setScissorTest(false);
     overlay.replaceChildren();
+    if (repairs && count === 1) markRepairs(overlay, objects[0], w, h);
     if (measurements && count === 1) measure(overlay, objects[0], w, h, angle, pitch, format);
   }
   function queue() {
@@ -281,5 +305,9 @@ export async function open(container, rows, buffers, { signal, description, form
     renderer.renderLists.dispose();
   }, {once:true});
   draw();
-  return { setView, magnify, mode, measure(enabled) { measurements = enabled; queue(); } };
+  return {
+    setView, magnify, mode,
+    measure(enabled) { measurements = enabled; queue(); },
+    markRepairs(enabled) { repairs = enabled; queue(); },
+  };
 }

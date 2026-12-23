@@ -59,6 +59,7 @@
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
+    repaired: ['Modell med utfylte mellomrom i ramma', 'Model with repaired frame gaps'],
     cited: ['Med litteraturtilvisingar', 'With references'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
@@ -711,7 +712,25 @@
     tools.append(views, options);
     tools.querySelectorAll('button').forEach(b => { b.disabled = true; });
     stage.append(still, surface, status);
-    box.append(div('scene-hint', hint), stage, tools);
+    const caption = div('scene-hint', hint);
+    const repairs = !multi && rows[0].frame_repairs?.length;
+    if (repairs) {
+      const note = el('span','',hint);
+      let visible = false;
+      const mark = button('repair-toggle', t('Vis utfyllingar', 'Show repairs') + ' · ' + count(repairs), () => {
+        if (!api) return;
+        visible = !visible;
+        api.markRepairs(visible);
+        press(mark, visible);
+        note.textContent = visible ? t('Markeringane viser estimerte delar, også bak stolen.',
+          'Marks show estimated sections, including hidden ones.') : hint;
+      });
+      press(mark, false);
+      mark.disabled = true;
+      caption.classList.add('has-repairs');
+      caption.replaceChildren(mark, note);
+    }
+    box.append(caption, stage, tools);
     function fallback() {
       if (controller.signal.aborted) return;
       controller.abort();
@@ -731,6 +750,7 @@
         still.hidden = true;
         status.hidden = true;
         tools.querySelectorAll('button').forEach(b => { b.disabled = false; });
+        if (repairs) caption.querySelector('button').disabled = false;
       } catch (err) {
         if (!controller.signal.aborted) { console.warn('3D:', err.message); fallback(); }
       }

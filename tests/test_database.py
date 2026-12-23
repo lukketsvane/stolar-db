@@ -44,6 +44,19 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_repair_anchors_remain_signed_and_ordered(self):
+        chair = sample("CH-3", "R3", "ACC 03")
+        chair["frame_repairs"] = [
+            dict(kind="stretcher", x1_mm=-78.5, y1_mm=123, z1_mm=-11,
+                 x2_mm=65, y2_mm=122, z2_mm=-9, radius_mm=8.5),
+            dict(kind="upright", x1_mm=167, y1_mm=272, z1_mm=88,
+                 x2_mm=166, y2_mm=310, z2_mm=89, radius_mm=9),
+        ]
+        database.insert(self.db, [chair])
+        repairs = self.db.execute("SELECT kind, x1_mm, y2_mm, radius_mm FROM frame_repairs "
+                                  "WHERE chair_id=? ORDER BY position", ("CH-3",)).fetchall()
+        self.assertEqual(repairs, [("stretcher", -78.5, 122, 8.5), ("upright", 167, 310, 9)])
+
     def test_linked_objects_and_search(self):
         database.verify(self.db, self.rows)
         self.assertEqual(self.db.execute("SELECT * FROM linked_chairs").fetchall(), [("CH-1", "CH-2", "Set")])

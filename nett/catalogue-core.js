@@ -5,7 +5,7 @@
   const LIMIT = 48;
   const INDEXED = ['wood', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
-  const FLAGS = ['seat', 'named', 'colours', 'connected', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const FLAGS = ['seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -173,6 +173,7 @@
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
         photos: !!row.other_images?.length,
         colours: row.vertex_colors, connected: row.components === 1,
+        repaired: !!row.frame_repairs?.length,
         cited: !!row.bibliography?.length, official: !!row.museum_model_url},
     };
   }

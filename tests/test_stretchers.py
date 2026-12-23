@@ -3,6 +3,30 @@
 from importlib.util import find_spec
 import unittest
 
+from katalog.provenance import frame_repairs
+
+
+class RepairRecords(unittest.TestCase):
+    row = dict(id="example", height_cm=86, width_cm=54, depth_cm=49)
+    span = [-91, 125.5, -8, 66, 127, -6, 6.5]
+
+    def test_exported_frame_order_and_units(self):
+        self.assertEqual(frame_repairs(self.row, None), [])
+        self.assertEqual(frame_repairs(self.row, dict(reverse=True)), [])
+        edits = dict(reason="Reviewed", uprights_mm=[[92, 602, -180, 92, 658, -180, 5]],
+                     stretchers_mm=[self.span], back_rails_mm=[[-86, 720, -192, 10, 720, -192, 5]])
+        result = frame_repairs(self.row, edits)
+        self.assertEqual([r["kind"] for r in result], ["stretcher", "back_rail", "upright"])
+        self.assertEqual(result[0], dict(kind="stretcher", x1_mm=-91, y1_mm=125.5, z1_mm=-8,
+                                         x2_mm=66, y2_mm=127, z2_mm=-6, radius_mm=6.5))
+
+    def test_invalid_spans_are_not_exported(self):
+        for bad in [[self.span] * 2, [self.span[:-1]], [self.span[:-1] + [float('nan')]],
+                    [[-300] + self.span[1:]], [[2, -10, 1, 0, 78, 1, 6]],
+                    [[1, 1, 1, 1, 2, 1, 6]], [[True] + self.span[1:]]]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                frame_repairs(self.row, dict(stretchers_mm=bad, reason="Reviewed"))
+
 
 @unittest.skipUnless(all(find_spec(name) for name in ("numpy", "scipy", "manifold3d",
                                                       "fast_simplification", "trimesh")),

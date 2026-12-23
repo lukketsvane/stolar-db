@@ -54,6 +54,14 @@ test('filter by full mesh connectivity independently of colour and model source'
   assert.equal(core.toQuery(params).get('connected'), '1');
 });
 
+test('the repaired frame filter ignores orientation changes and unrelated mesh cleanups', () => {
+  const rows = [item('A', 1950, {geometry_note:'Rotation', frame_repairs:[]}),
+    item('B', 1951, {frame_repairs:[{kind:'stretcher'}]}), item('C', 1961)];
+  const state = core.fromQuery('repaired=1');
+  assert.deepEqual(core.filters(rows, state).rows.map(r => r.id), ['B']);
+  assert.equal(core.toQuery(state).get('repaired'), '1');
+});
+
 test('supplementary photographs retain credits and filter by object', () => {
   const image = {image_credit:'Kuvaaja', image_rights:'https://creativecommons.org/licenses/by/4.0/'};
   const rows = [item('A', 1900, {other_images:[image, image]}), item('B', 1912, {other_images:[]}),

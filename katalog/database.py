@@ -5,6 +5,7 @@ from contextlib import closing
 from itertools import zip_longest
 
 from .common import dumps, join
+from .provenance import FRAME_FIELDS
 from .schema import COLUMNS, types
 
 # Main records retain every field. The child tables let SQLite clients query
@@ -18,6 +19,7 @@ RELATIONS = {
                                           "year_from", "year_to", "start_date", "end_date")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
+    "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
                                       "pixel_sha256", "phash", "width_px", "height_px")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),

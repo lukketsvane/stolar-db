@@ -5,6 +5,7 @@ whose original model failed review. A reviewed reconstruction must match the
 specific photograph and raw mesh that were compared with the museum object.
 """
 
+import math
 import re
 
 from .common import FACTS, clean
@@ -13,6 +14,29 @@ from .inputs import read_json
 DEFAULT_THRESHOLD = 25
 ARCHIVE_METHOD = "Hunyuan3D-2"
 NEW_METHOD = "TripoSR"
+FRAME_FIELDS = ("x1_mm", "y1_mm", "z1_mm", "x2_mm", "y2_mm", "z2_mm", "radius_mm")
+
+
+def frame_repairs(row, correction):
+    """Describe the reviewed additions in the same order the mesh builder applied them."""
+    if not correction:
+        return []
+    result = []
+    for field, kind in (("stretchers_mm", "stretcher"), ("back_rails_mm", "back_rail"),
+                        ("uprights_mm", "upright")):
+        for span in correction.get(field, []):
+            if (len(span) != len(FRAME_FIELDS) or not clean(correction.get("reason"))
+                    or not all(type(n) in (int, float) and math.isfinite(n) for n in span)
+                    or not 3 <= span[6] <= 23 or math.dist(span[:3], span[3:6]) <= span[6] * 3):
+                raise ValueError("Invalid frame repair for " + row["id"])
+            for x, y, z in (span[:3], span[3:6]):
+                if not (abs(x) < row["width_cm"] * 5 and 0 < y < row["height_cm"] * 10
+                        and abs(z) < row["depth_cm"] * 5):
+                    raise ValueError("Repair anchor outside fitted bounds for " + row["id"])
+            result.append(dict(kind=kind, **dict(zip(FRAME_FIELDS, span))))
+    if len(result) > 4 or any(r in result[:i] for i, r in enumerate(result)):
+        raise ValueError("Excess or repeated frame repairs for " + row["id"])
+    return result
 
 
 def reviews(directory=FACTS):

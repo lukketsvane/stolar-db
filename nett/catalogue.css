@@ -236,6 +236,8 @@ dialog[open] { display: flex; flex-direction: column; }
 .surface canvas:focus-visible { outline-offset: -4px; }
 .dimension-overlay { pointer-events: none; overflow: visible; }
 .dimension-overlay path { stroke-width: 1; stroke: var(--accent); fill: none; }
+.dimension-overlay .repair-span { stroke: #b73617; }
+.dimension-overlay .repair-border { stroke: #fff9ef; }
 .dimension-overlay text {
   font: 12px var(--mono); dominant-baseline: middle; text-anchor: middle; fill: var(--accent);
   stroke: var(--canvas); stroke-width: 9px; paint-order: stroke; stroke-linejoin: round;
@@ -252,6 +254,15 @@ dialog[open] { display: flex; flex-direction: column; }
 .scene-tools button:not(:disabled):hover { color: var(--accent); }
 .scene-tools svg { width: 17px; height: 17px; }
 .scene-hint { color: var(--muted); font: 11px var(--mono); text-align: center; padding: 15px 15px 0; }
+.scene-hint.has-repairs {
+  display: flex; gap: 5px 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 9px;
+}
+.repair-toggle {
+  padding: 6px 10px; font: 600 12px var(--sans); border: 1px solid var(--line); border-radius: 4px;
+  background: var(--paper); color: var(--ink); min-height: 32px;
+}
+.repair-toggle[aria-pressed=true] { background: #b73617; border-color: #b73617; color: white; }
+.repair-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
 .info { padding: 31px clamp(24px, 3vw, 46px) 36px; overflow-wrap: anywhere; min-width: 0; }
 .eyebrow { font: 11.5px/1.55 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
 .info h2, .document h2, .comparison h2 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; margin-bottom: 12px; }

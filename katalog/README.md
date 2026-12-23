@@ -49,6 +49,20 @@ I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane
 
 For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar for seg. Det kan vere ein stolrygg, eit understell, ein utskoren detalj eller einskilde trådar i ein fletta setevev. Ein del kan røre ved ein annan utan at dei deler punkt i modellen. Talet på delar i modellen seier difor lite om korleis stolen er bygd. Ein samanhengande modell kan òg ha feil i skøytar og ornament.
 
+## Sjå kvar vi har fylt ut mellomrom i ein modell
+
+På nokre modellar mangla eit stykke av ei sprosse, ein tverrpinne, eit bein eller eit ornament. Der fotografiet og endane som stod att, viste kvar stykket høyrde heime, har vi lagt til eit rett stykke mellom endane. Du finn desse modellane ved å velje «Modell med utfylte mellomrom i ramma» under «Meir om postane». Opne ein stol og vel «Vis utfyllingar». Markeringane følgjer modellen når du snur han. Dei er synlege også på baksida.
+
+`geometry_note` forklarer tilpassinga. I `frame_repairs` finn du dei to festepunkta inne i modellen og radiusen vi brukte. Dette er overslag i millimeter. Origo ligg midt i grunnflata ved golvet, med Y-aksen opp. Del på 1 000 for å få koordinatane i meter slik dei står i GLB-fila. Lengda mellom punkta omfattar òg dei delane av stykket som ligg inne i ramma. Opplysningane gjeld arbeidet med 3D-modellen. Dei seier ingenting om restaurering av sjølve stolen.
+
+Spørjinga under viser éi rad per stykke, i den rekkjefølgja vi la dei inn. Bruk `WHERE json_array_length(frame_repairs) = 0` i `chairs` for å velje modellar utan slike utfyllingar.
+
+```sql
+SELECT chair_id, position, kind, x1_mm, y1_mm, z1_mm, x2_mm, y2_mm, z2_mm, radius_mm
+FROM frame_repairs
+ORDER BY chair_id, position;
+```
+
 ## Finn liknande former
 
 Opne «Næraste 3D-former» i galleriet for å samanlikne ein stol med opptil seks andre. Feltet `shape_neighbors` og SQLite-tabellen med same namn brukar dei store GLB-filene. Du kan finne dei næraste formene til ein bestemt stol slik i SQLite.

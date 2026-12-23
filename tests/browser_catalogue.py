@@ -55,7 +55,7 @@ def address(root, offline, file=False):
             worker.join()
 
 
-def execute(browser, url, screenshots, available, photo_record, mobile=False):
+def execute(browser, url, screenshots, available, photo_record, repaired_record, mobile=False):
     name = "mobile" if mobile else "desktop"
     page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
                             reduced_motion="reduce", color_scheme="light", has_touch=mobile)
@@ -397,6 +397,31 @@ def execute(browser, url, screenshots, available, photo_record, mobile=False):
             element("#chips button").first.click()
             expect(element("#chips")).not_to_contain_text("Other museum photos")
             print(name, "museum photo credits, terms and filter passed", flush=True)
+        if repaired_record:
+            page.goto(url + "#lang=en&repaired=1&id=" + repaired_record["id"])
+            expect(element("#panel-breadcrumb")).to_contain_text(repaired_record["id"])
+            three()
+            toggle = element(".repair-toggle")
+            marks = element(".dimension-overlay .repair-span")
+            expect(marks).to_have_count(0)
+            toggle.click()
+            expect(toggle).to_have_attribute("aria-pressed", "true")
+            expect(marks).to_have_count(len(repaired_record["frame_repairs"]))
+            before = marks.first.get_attribute("x1")
+            element(".scene-tools button").filter(has_text="Side").click()
+            element(".scene-tools [data-icon=ruler]").click()
+            expect(element(".dimension-overlay text").first).to_be_visible()
+            expect(marks.first).not_to_have_attribute("x1", before)
+            element(".scene-tools button").filter(has_text="3D").click()
+            fit()
+            capture("repairs")
+            toggle.click()
+            expect(marks).to_have_count(0)
+            expect(element(".dimension-overlay text").first).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Model with repaired frame gaps")
+            print(name, "frame repair locations follow the 3D view", flush=True)
         if photo_record and photo_record.get("shape_neighbors"):
             page.goto(url + "#lang=en&id=" + photo_record["id"])
             expect(element("#panel-breadcrumb")).to_contain_text(photo_record["id"])
@@ -483,19 +508,22 @@ def main():
     args = parser.parse_args()
     catalogue = args.offline.parent if args.offline else args.root / "STOLAR" / "v2"
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
-        available, photo_record = set(), None
+        available, photo_record, repaired_record = set(), None, None
         for record in map(json.loads, handle):
             available.add(record["id"])
             if record.get("other_images") and not photo_record:
                 photo_record = record
+            if record.get("frame_repairs") and (not repaired_record or
+                    len(record["frame_repairs"]) > len(repaired_record["frame_repairs"])):
+                repaired_record = record
     expect.set_options(timeout=30000)
     with address(args.root, args.offline, args.file) as url, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=args.chromium, timeout=120000,
                                     args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                                           "--disable-background-networking", "--disable-dev-shm-usage"])
         try:
-            execute(browser, url, args.screenshots, available, photo_record)
-            execute(browser, url, args.screenshots, available, photo_record, mobile=True)
+            execute(browser, url, args.screenshots, available, photo_record, repaired_record)
+            execute(browser, url, args.screenshots, available, photo_record, repaired_record, mobile=True)
             if not args.offline:
                 fallbacks(browser, url)
         finally:

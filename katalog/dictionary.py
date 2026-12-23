@@ -78,7 +78,8 @@ def render(rows, stats):
         f"# STOLAR {VERSION} field reference", "",
         f"Each of the {n:,} objects has the same {len(COLUMNS)} top-level fields. "
         "Use `id` to join tables. Keep accession numbers as text. "
-        "The full records use centimetres for measurements and metres for the 3D coordinates.", "",
+        "Object measurements use centimetres. GLB coordinates use metres. "
+        "The anchor positions and radii in `frame_repairs` use millimetres.", "",
         "Counts show how many objects have a value. An empty list or a null means the catalogue has no value "
         "for that field. Zero, false and explicit status labels count as values. "
         "A question mark after a type means the field can be null. CSV stores lists as JSON.", "",

@@ -274,6 +274,18 @@ COLUMNS.update({
                                         integer=True, minimum=1, maximum=100, optional=True),
     "reconstruction_note": string("Reason for using a reviewed replacement reconstruction.", optional=True),
     "geometry_note": string("Reason for a reviewed repair, cleanup or orientation adjustment to the mesh.", optional=True),
+    "frame_repairs": dict(array(
+        "Estimated straight sections added to close visible gaps in the reconstructed frame. "
+        "Anchor coordinates are in fitted millimetres relative to the centre of the footprint at ground level. "
+        "Divide by 1,000 for GLB coordinates. An empty list means no such sections were added.",
+        record({
+            "kind": choice("Location of the added section.", ["stretcher", "back_rail", "upright"]),
+            **{f"{axis}{n}_mm": numeric(
+                f"{axis.upper()} coordinate of anchor {n} inside the existing frame, in mm.",
+                minimum=0 if axis == "y" else None)
+               for n in (1, 2) for axis in "xyz"},
+            "radius_mm": numeric("Estimated radius of the inserted section in mm.", minimum=3, maximum=23),
+        })), maxItems=4, uniqueItems=True),
     "model_units": choice("Unit of mesh coordinates.", ["metres"]),
     "model_up": choice("Up axis of the fitted GLB.", ["+Y"]),
     "model_sha256": checksum("SHA-256 of the distributed full-resolution model."),

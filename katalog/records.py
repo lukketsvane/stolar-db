@@ -6,10 +6,11 @@ from functools import lru_cache
 from . import context, getty, history, kanto, mobilier, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
-from .common import safe_id
+from .common import FACTS, safe_id
 from .contact import weight_label
 from .index_terms import search_terms
-from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews
+from .inputs import read_json
+from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews, frame_repairs
 from .schema import COLUMNS, SEATS, VERSION, json_schema
 
 
@@ -21,7 +22,7 @@ def validator():
     return Draft202012Validator(schema)
 
 
-def check_row(row, *, parts=None):
+def check_row(row, *, parts=None, corrections=None):
     key = safe_id(row["id"])
 
     def expect(ok, why):
@@ -107,6 +108,12 @@ def check_row(row, *, parts=None):
     elif legacy or row["reconstruction_threshold"] != DEFAULT_THRESHOLD:
         expect(row["reconstruction_note"], "Missing reconstruction review")
     expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
+    if corrections is None:
+        corrections = read_json(FACTS / "geometry_review.json")
+    edit = corrections.get(key)
+    expect(row["geometry_note"] == (edit["reason"] if edit else None), "Stale geometry note")
+    expect(row["frame_repairs"] == frame_repairs(row, edit), "Incorrect frame repair coordinates")
+    expect(not row["frame_repairs"] or row["components"] == 1, "Disconnected repaired frame")
     review = (component_reviews() if parts is None else parts).get(key)
     expect(row["separate_parts_reviewed"] == (row["components"] > 1), "Incorrect component review flag")
     expect(row["component_note"] == component_note(review, row["components"], row["model_sha256"]),
@@ -126,8 +133,9 @@ def validate(rows):
     seen, groups, profiles = {}, defaultdict(list), {}
     exhibitions = {}
     parts = component_reviews()
+    corrections = read_json(FACTS / "geometry_review.json")
     for row in rows:
-        check_row(row, parts=parts)
+        check_row(row, parts=parts, corrections=corrections)
         key = row["id"]
         for item in row["history_events"]:
             if item["source_id"]:
@@ -192,6 +200,7 @@ def summary(rows):
         "preview_bytes": sum(row["preview_bytes"] for row in rows),
         "triangles": sum(row["triangles"] for row in rows),
         "model_vertex_colors": sum(row["vertex_colors"] for row in rows),
+        "frame_repairs": histogram(edit["kind"] for row in rows for edit in row["frame_repairs"]),
         "rebuilt_archive_models": sum(r["museum"] in ("VA", "NM") and r["model_method"] != ARCHIVE_METHOD
                                       for r in rows),
         "historical_comparisons": count("met_history_dating"),
