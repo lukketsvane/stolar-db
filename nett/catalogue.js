@@ -1,0 +1,1163 @@
+(function () {
+  'use strict';
+
+  const Core = window.StolarCore;
+  const $ = id => document.getElementById(id);
+  const site = 'https://github.com/lukketsvane/stolar-db';
+  const tag = 'stolar-v2.0.0';
+  const release = site + '/releases/tag/' + tag;
+  const remote = 'https://raw.githubusercontent.com/lukketsvane/stolar-db/' + tag + '/STOLAR/v2/';
+  const base = window.STOLAR_DATA ? '' : location.protocol === 'file:' ? remote : '../STOLAR/v2/';
+  const mobile = matchMedia('(max-width: 1000px)');
+  const narrow = matchMedia('(max-width: 520px)');
+  const strokes = {
+    search: 'M20.5 20.5l-5-5M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0Z',
+    download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    close: 'M5 5l14 14M19 5 5 19', moon: 'M20.5 14a8 8 0 0 1-10.4-10.5A9 9 0 1 0 20.5 14Z',
+    sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    list: 'M7 5h14M7 12h14M7 19h14M3 5h.5M3 12h.5M3 19h.5',
+    bookmark: 'M6 3h12v18l-6-4-6 4Z', plus: 'M5 12h14M12 5v14', minus: 'M5 12h14',
+    external: 'M6 18 18 6M6 6h12v12',
+    filter: 'M3 7h4m5 0h9M3 17h10m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+    compare: 'M3 5h6v14H3zM15 5h6v14h-6zM12 2v20',
+    left: 'M14.5 5 7.5 12l7 7', right: 'm9.5 5 7 7-7 7', down: 'm5 9 7 7 7-7',
+    ruler: 'M3 15 15 3l6 6L9 21Zm3-3 2 2m1-5 3 3m0-6 2 2',
+    reset: 'M4 4v6h6M5 9a8 8 0 1 1-.5 5', tick: 'm4 12 5 5L20 6',
+    info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.2',
+    cube: 'm12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10',
+    share: 'M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.6-5.7l-2.3 2.3M14 11a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.6 5.7l2.3-2.3',
+    expand: 'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',
+    empty: 'M4 12h16',
+  };
+  const materialNN = {
+    wood: 'Tre', metal: 'Metall', textile: 'Tekstil', leather: 'Skinn og lær',
+    'plant fibre': 'Plantefiber', polymer: 'Plast og gummi', padding: 'Polstring',
+    glass: 'Glas', composite: 'Kompositt', paper: 'Papir', stone: 'Stein', ceramic: 'Keramikk',
+  };
+  const museums = {
+    VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',
+    CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
+    NMAAHC: 'National Museum of African American History and Culture',
+  };
+  const makers = {
+    anonymous: ['Anonym', 'Anonymous'], unidentified: ['Ukjend', 'Unidentified'],
+    unrecorded: ['Ikkje oppgjeve', 'Unrecorded'],
+  };
+  const labels = {
+    type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
+    institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
+    rights: ['Fotorettar', 'Image terms'], year: ['Datering', 'Date'],
+    dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
+    width: ['Breidd', 'Width'], depth: ['Djupn', 'Depth'], seatHeight: ['Setehøgd', 'Seat height'],
+    seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
+    colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
+    more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
+    collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
+    name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
+    narrow: ['Smalaste først', 'Narrowest first'], wide: ['Breiaste først', 'Widest first'],
+  };
+  function storage(key) {
+    try { return JSON.parse(localStorage.getItem('stolar-v2-' + key)); } catch { return null; }
+  }
+  function persist(key, value) {
+    try { localStorage.setItem('stolar-v2-' + key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+  const params = () => new URLSearchParams(location.hash.slice(1));
+  let en = (params().get('lang') || storage('lang')) === 'en';
+  let theme = storage('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const t = (nn, english) => en ? english : nn;
+  const label = key => t(...labels[key]);
+  const count = n => en ? n.toLocaleString('en-GB') : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+  const format = number => String(number).replace('.', en ? '.' : ',');
+  const cm = n => n == null ? '—' : format(n) + ' cm';
+  const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const type = row => en ? capital(row.type_en) : row.type;
+  const abbr = row => ({VA: 'V&A', NM: 'NM', MET: 'MET', CH: 'CH'})[row.museum] || row.museum;
+  const museum = row => row.museum === 'FI' ? row.institution : museums[row.museum] || row.institution;
+  const rights = key => ({museum: t('Museumsvilkår', 'Museum terms'), PDM: 'Public Domain Mark'})[key] || key;
+  const rowName = row => row.title;
+  const role = person => [person.name, person.role, person.qualifier].filter(Boolean).join(' · ');
+  const readDate = row => row.dating;
+  const d = document;
+  const saved = new Set();
+  let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
+  let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, abortModel;
+  let toastTimer, import3D, lastFocus, updating = false, seq = 0;
+  const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
+  const el = (tag, cls, text) => {
+    const node = d.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const div = (cls, text) => el('div', cls, text);
+  const span = (cls, text) => el('span', cls, text);
+  const press = (button, value) => button.setAttribute('aria-pressed', value ? 'true' : 'false');
+  function symbol(node, name) {
+    node.dataset.icon = name;
+    node.setAttribute('aria-hidden', 'true');
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = d.createElementNS(ns, 'svg'), line = d.createElementNS(ns, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    line.setAttribute('d', strokes[name]);
+    for (const [key, value] of Object.entries({fill:'none', stroke:'currentColor', 'stroke-width':'1.65',
+      'stroke-linejoin':'round', 'stroke-linecap':'round'})) line.setAttribute(key, value);
+    svg.append(line);
+    node.replaceChildren(svg);
+    return node;
+  }
+  const icon = name => symbol(span(), name);
+  function button(cls, text, callback, pictogram) {
+    const node = el('button', cls);
+    node.type = 'button';
+    if (pictogram) node.append(icon(pictogram));
+    if (text) node.append(span('', text));
+    if (callback) node.addEventListener('click', callback);
+    return node;
+  }
+  function accessible(node, name) {
+    node.setAttribute('aria-label', name);
+    node.title = name;
+    return node;
+  }
+  function iconButton(name, title, callback) {
+    return accessible(button('icon-btn', '', callback, name), title);
+  }
+  function link(text, url, cls = 'plain-link', external = true) {
+    const a = el('a', cls, text);
+    a.href = url;
+    if (external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.append(icon('external'));
+    }
+    return a;
+  }
+  function notice(message) {
+    const node = $('notice');
+    if ($('panel').open) $('panel').append(node);
+    else d.body.append(node);
+    node.hidden = false;
+    node.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { node.hidden = true; }, 3100);
+  }
+  function saveAs(name, data, mime) {
+    const blob = data instanceof Blob ? data : new Blob([data], {type: mime});
+    const a = link('', URL.createObjectURL(blob), '', false);
+    a.download = name;
+    d.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  function preview(row) {
+    const img = el('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = img.height = 384;
+    img.alt = '';
+    img.src = base + row.preview_path;
+    return img;
+  }
+  function queryPath(panel = active) {
+    const q = Core.toQuery(state);
+    if (en) q.set('lang', 'en');
+    if (panel?.page === 'chair') q.set('id', panel.id);
+    if (panel?.page === 'compare') q.set('compare', compared.join(','));
+    if (panel?.page === 'about' || panel?.page === 'download') q.set('panel', panel.page);
+    return q.size ? '#' + q.toString() : '#';
+  }
+  function writeLocation(push = false) {
+    if (updating) return;
+    const next = queryPath();
+    if (location.hash === next || (!location.hash && next === '#')) return;
+    const action = push ? 'pushState' : 'replaceState';
+    history[action]({stolar:true}, '', next);
+  }
+  function themeApply() {
+    d.documentElement.dataset.theme = theme;
+    symbol($('theme').firstElementChild, theme === 'dark' ? 'sun' : 'moon');
+  }
+  function searchHint() {
+    $('query').placeholder = narrow.matches ? t('Søk på namn eller ID', 'Search by name or ID') :
+      t('Søk etter stol, designar, stad eller ID', 'Search by chair, maker, place or ID');
+  }
+  function language(next) {
+    en = next;
+    d.documentElement.lang = en ? 'en' : 'nn';
+    for (const node of d.querySelectorAll('[data-en]')) {
+      if (!node.dataset.nn) node.dataset.nn = node.textContent;
+      node.textContent = t(node.dataset.nn, node.dataset.en);
+    }
+    for (const node of d.querySelectorAll('[data-en-label]')) {
+      if (!node.dataset.nnLabel) node.dataset.nnLabel = node.getAttribute('aria-label');
+      node.setAttribute('aria-label', t(node.dataset.nnLabel, node.dataset.enLabel));
+    }
+    press($('en'), en); press($('nn'), !en);
+    searchHint();
+    accessible($('downloads'), t('Last ned', 'Download'));
+    $('order').replaceChildren(...Core.ORDERS.map(k => new Option(label(k), k)));
+    if (records.length) { setupFilters(); syncControls(); draw(); }
+  }
+  function rangeFields(key) {
+    const min = key + 'Min', max = key + 'Max';
+    const wrap = div('range');
+    for (const field of [min, max]) {
+      const input = el('input');
+      input.type = 'number';
+      input.step = key === 'year' ? '1' : 'any';
+      input.inputMode = key === 'year' ? 'text' : 'decimal';
+      input.name = field;
+      input.placeholder = field === min ? t('Frå', 'From') : t('Til', 'To');
+      input.setAttribute('aria-label', label(key) + ' · ' + input.placeholder);
+      input.addEventListener('input', () => {
+        state[field] = Core.decimal(input.value);
+        refresh();
+      });
+      if (field === max) wrap.append(span('', '–'));
+      wrap.append(input);
+    }
+    return wrap;
+  }
+  function histogram() {
+    const bars = div('histogram');
+    const bins = [{first:null, last:1499}];
+    for (let start = 1500; start <= 2025; start += 25) bins.push({first:start, last:start+24});
+    for (const bin of bins) bin.total = records.filter(row => {
+      const year = row.year_from ?? row.year_to;
+      return (bin.first === null || year >= bin.first) && year <= bin.last;
+    }).length;
+    const height = Math.max(...bins.map(b => b.total), 1);
+    for (const bin of bins) {
+      const period = bin.first === null ? t('Før 1500', 'Before 1500') : bin.first + '–' + bin.last;
+      const bar = accessible(button('', '', () => {
+        state.yearMin = bin.first; state.yearMax = bin.last;
+        syncControls(); refresh();
+      }), period + ' · ' + count(bin.total) + t(' etter startår', ' by start year'));
+      bar.style.height = Math.max(3, 98 * Math.sqrt(bin.total / height)) + '%';
+      bar.dataset.first = bin.first ?? -5000;
+      bar.dataset.last = bin.last;
+      bars.append(bar);
+    }
+    return bars;
+  }
+  function term(key, value) {
+    if (key === 'material') return en ? capital(value) : (materialNN[value] || value);
+    if (key === 'type') return en ? capital(value) : facets.typeNames.get(value) || value;
+    if (key === 'rights') return rights(value);
+    if (key === 'source') return museums[value] || value;
+    return value;
+  }
+  function control(name, value, text, counted = false) {
+    const box = el('label', 'option'), input = el('input');
+    input.type = 'checkbox'; input.name = name; input.value = value;
+    input.addEventListener('change', () => {
+      if (counted) state[name] = input.checked ? [...state[name], value] : state[name].filter(v => v !== value);
+      else state[name] = input.checked;
+      refresh();
+    });
+    box.append(input, span('term', text));
+    if (counted) box.append(span('num'));
+    return box;
+  }
+  function setupFilters() {
+    $('groups').replaceChildren();
+    for (const key of ['type', 'material', 'year', 'dimensions', 'institution', 'source', 'more', 'rights']) {
+      const group = el('details');
+      group.open = opened.has(key);
+      group.addEventListener('toggle', () => {
+        if (!group.isConnected) return;
+        if (group.open) opened.add(key);
+        else opened.delete(key);
+      });
+      group.dataset.group = key;
+      const options = div('options');
+      group.append(el('summary', '', label(key)), options);
+      if (Core.MULTIPLE.includes(key)) {
+        const limit = key === 'type' ? 6 : 5;
+        const terms = facets.values[key];
+        terms.forEach((v,i) => {
+          const option = control(key, v, term(key, v), true);
+          if (i >= limit) option.classList.add('extra');
+          options.append(option);
+        });
+        if (terms.length > limit) {
+          const toggle = button('show-more', '', () => {
+            if (expanded.has(key)) expanded.delete(key);
+            else expanded.add(key);
+            display();
+          });
+          const display = () => {
+            const show = expanded.has(key);
+            group.classList.toggle('expanded', show);
+            toggle.setAttribute('aria-expanded', String(show));
+            toggle.replaceChildren(icon(show ? 'minus' : 'plus'), span('', show ? t('Vis færre','Show less') :
+              t('Vis alle ', 'Show all ') + terms.length));
+          };
+          display(); options.append(toggle);
+        }
+      } else if (key === 'year') {
+        options.append(histogram(), rangeFields('year'));
+      } else if (key === 'dimensions') {
+        for (const k of Core.RANGES.slice(1)) options.append(span('range-title', label(k)), rangeFields(k));
+      } else {
+        for (const k of ['seat', 'named', 'colours', 'official']) options.append(control(k, 'yes', label(k)));
+      }
+      $('groups').append(group);
+    }
+  }
+  function syncControls() {
+    $('order').value = state.sort;
+    $('query').value = state.q;
+    for (const input of $('groups').querySelectorAll('input')) {
+      const v = state[input.name];
+      if (input.type === 'checkbox') input.checked = Array.isArray(v) ? v.includes(input.value) : v;
+      else input.value = v ?? '';
+    }
+  }
+  function renderFilters() {
+    for (const option of $('groups').querySelectorAll('.option:has(.num)')) {
+      const input = option.firstChild;
+      const total = result.counts[input.name].get(input.value) || 0;
+      input.disabled = !total && !input.checked;
+      option.lastChild.textContent = count(total);
+    }
+    for (const range of $('groups').querySelectorAll('.range')) {
+      const a = state[range.firstChild.name], b = state[range.lastChild.name];
+      range.classList.toggle('invalid', a != null && b != null && a > b);
+    }
+    for (const bar of $('groups').querySelectorAll('.histogram button')) {
+      bar.classList.toggle('faded', (state.yearMax != null && state.yearMax < Number(bar.dataset.first)) ||
+        (state.yearMin != null && state.yearMin > Number(bar.dataset.last)));
+    }
+    const list = $('chips');
+    list.replaceChildren();
+    function chip(text, remove) {
+      const b = accessible(button('tag', text, () => {
+        remove();
+        syncControls(); refresh();
+      }), t('Fjern ', 'Remove ') + text);
+      b.append(icon('close')); list.append(b);
+    }
+    for (const key of Core.MULTIPLE) for (const v of state[key]) {
+      chip(term(key, v), () => { state[key] = state[key].filter(x => x !== v); });
+    }
+    for (const key of Core.FLAGS) if (state[key]) chip(label(key), () => { state[key] = false; });
+    for (const key of Core.RANGES) {
+      const a = state[key+'Min'], b = state[key+'Max'];
+      if (a == null && b == null) continue;
+      const range = a == null ? '≤ ' + format(b) : b == null ? '≥ ' + format(a) : format(a) + '–' + format(b);
+      chip(label(key) + ' ' + range + (key === 'year' ? '' : ' cm'), () => {
+        state[key + 'Min'] = state[key + 'Max'] = null;
+      });
+    }
+    $('filter-count').textContent = list.childElementCount || '';
+    $('reset').disabled = !list.childElementCount && !state.q;
+    if (state.q) chip('“' + state.q + '”', () => { state.q = ''; });
+  }
+
+  function updateMark(node) {
+    const {key, action} = node.dataset;
+    const save = action === 'save';
+    const on = save ? saved.has(key) : compared.includes(key);
+    const desc = save ? on ? t('Fjern frå lagra', 'Unsave') : t('Lagre', 'Save') :
+      on ? t('Fjern frå samanlikning', 'Remove from comparison') : t('Samanlikn', 'Compare');
+    press(node, on);
+    accessible(node, desc + ' · ' + rowName(byID.get(key)));
+    if (!node.classList.contains('icon-btn')) node.lastChild.textContent = save ?
+      on ? t('Lagra','Saved') : t('Lagre','Save') : on ? t('Vald','Selected') : t('Samanlikn','Compare');
+    if (!save) symbol(node.firstChild, on ? 'tick' : 'compare');
+  }
+  function markButton(row, action, withText = false) {
+    const save = action === 'save';
+    const pictogram = save ? 'bookmark' : 'compare';
+    const callback = () => {
+      if (save) {
+        if (saved.has(row.id)) saved.delete(row.id);
+        else saved.add(row.id);
+        if (!persist('saved', [...saved])) notice(t('Lagra berre i dette vindauget','Saved for this session only'));
+        if (state.saved) draw();
+      } else {
+        if (compared.includes(row.id)) compared = compared.filter(key => key !== row.id);
+        else if (compared.length < 4) compared.push(row.id);
+        else { notice(t('Vel opptil fire stolar om gongen.','Choose up to four chairs at a time.')); return; }
+        tray();
+      }
+      $('save-count').textContent = count(saved.size);
+      d.querySelectorAll('[data-action]').forEach(node => {
+        if (node.dataset.key === row.id) updateMark(node);
+      });
+    };
+    const node = withText ? button('outline', ' ', callback, pictogram) :
+      iconButton(pictogram, '', callback);
+    node.classList.add('add-' + action);
+    node.dataset.key = row.id;
+    node.dataset.action = action;
+    updateMark(node);
+    return node;
+  }
+  function tray() {
+    $('compare-bar').hidden = compared.length === 0;
+    d.body.classList.toggle('comparing', compared.length > 0);
+    const stack = $('compare-stack');
+    stack.replaceChildren();
+    for (const id of compared) {
+      const row = byID.get(id);
+      const item = accessible(button('', '', () => {
+        compared = compared.filter(k => k !== id);
+        tray();
+      }), t('Fjern ', 'Remove ') + rowName(row));
+      item.append(preview(row), icon('close')); stack.append(item);
+    }
+    const text = t('Samanlikn', 'Compare') + ' (' + compared.length + ')';
+    $('compare-open').textContent = text;
+    $('compare-open').disabled = compared.length < 2;
+    $('compare-open').title = compared.length < 2 ? t('Vel ein stol til','Choose one more chair') : text;
+    d.querySelectorAll('[data-action=compare]').forEach(updateMark);
+    const immediate = $('compare-now');
+    if (immediate) {
+      immediate.hidden = compared.length < 2;
+      immediate.textContent = text;
+    }
+  }
+  function chair(row, index) {
+    const item = el('article', 'item');
+    const a = link('', queryPath({page:'chair', id:row.id}), '', false);
+    a.dataset.id = row.id;
+    a.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      openSheet('chair', row.id);
+    });
+    const tile = div('tile'), img = preview(row);
+    if (index < 10) img.loading = 'eager';
+    tile.append(img, span('abbr', abbr(row)));
+    tile.lastChild.title = row.institution;
+    const title = div('item-name', rowName(row));
+    title.title = row.title;
+    const text = div('item-text'), subtitle = div('item-secondary');
+    const who = row.makers[0]?.name || museum(row);
+    const secondary = span('item-sub', who);
+    secondary.title = who;
+    const date = span('item-date', readDate(row));
+    date.title = row.dating;
+    subtitle.append(date, span('', '·'), secondary);
+    text.append(title, subtitle);
+    const extra = div('item-extra');
+    extra.append(el('strong', '', [row.height_cm, row.width_cm, row.depth_cm].map(format).join(' × ') + ' cm'),
+      div('clip', row.institution));
+    a.append(tile, text, extra);
+    const actions = div('row-buttons');
+    actions.append(markButton(row, 'save'), markButton(row, 'compare'));
+    item.append(a, actions);
+    return item;
+  }
+  function pages(list) {
+    const nav = $('pagination');
+    nav.replaceChildren();
+    if (list.pages <= 1) return;
+    const go = page => {
+      state.page = page;
+      draw(true);
+      $('results').scrollIntoView({block:'start'});
+      const first = $('items').querySelector('a');
+      if (first) first.focus({preventScroll:true});
+    };
+    const prev = iconButton('left', t('Førre side','Previous page'), () => go(list.number - 1));
+    const next = iconButton('right', t('Neste side','Next page'), () => go(list.number + 1));
+    prev.disabled = list.number === 1;
+    next.disabled = list.number === list.pages;
+    nav.append(prev);
+    let last = 0;
+    const radius = innerWidth < 480 ? 1 : 2;
+    for (let i = 1; i <= list.pages; i++) {
+      if (i !== 1 && i !== list.pages && Math.abs(i - list.number) > radius) continue;
+      if (i > last + 1) nav.append(span('', '…'));
+      const b = accessible(button('', i, () => go(i)), t('Side ', 'Page ') + i);
+      if (i === list.number) b.setAttribute('aria-current', 'page');
+      nav.append(b);
+      last = i;
+    }
+    nav.append(next);
+  }
+  function empty(title, text, action, callback) {
+    const box = $('empty');
+    box.hidden = false;
+    box.querySelector('h2').textContent = title;
+    box.querySelector('p').textContent = text;
+    box.querySelector('button').textContent = action;
+    box.querySelector('button').onclick = callback;
+  }
+  function draw(push = false) {
+    if (!records.length) return;
+    result = Core.filters(searchIndex, state, saved);
+    const list = Core.page(result.rows, state.page);
+    state.page = list.number;
+    const n = result.rows.length;
+    const total = count(records.length), sources = count(facets.values.institution.length);
+    const filtered = n !== records.length;
+    const summary = $('summary');
+    const entries = n === 1 ? t(' stol',' chair') : t(' stolar',' chairs');
+    const institutions = filtered ? new Set(result.rows.map(r => r.institution)).size : facets.values.institution.length;
+    summary.replaceChildren(span('', filtered ?
+      count(n) + t(' av ', ' of ') + total + t(' stolar', ' chairs') : total + entries),
+      span('sep', '·'), span('', (filtered ? count(institutions) : sources) + t(' museum', institutions === 1 ? ' museum':' museums')),
+      span('sep','·'), span('', t('Alle i 3D', 'All in 3D')));
+    $('collection-name').textContent = state.saved ? label('saved') : t('Stolkatalogen','Chair catalogue');
+    $('result-count').textContent = n ? count(list.start + 1) + '–' + count(list.start + list.rows.length) +
+      t(' av ', ' of ') + count(n) : t('Ingen treff', 'No matches');
+    $('apply-filter').textContent = t('Vis ', 'Show ') + count(n) + entries;
+    $('downloads').disabled = false;
+    $('save-count').textContent = count(saved.size);
+    press($('saved'), state.saved);
+    press($('all'), !state.saved);
+    press($('grid'), state.view === 'grid');
+    press($('list'), state.view === 'list');
+    renderFilters();
+    const items = $('items');
+    items.className = state.view === 'list' ? 'items-list' : 'cards';
+    items.replaceChildren(...list.rows.map(chair));
+    items.setAttribute('aria-busy','false');
+    $('empty').hidden = true;
+    if (!n) {
+      const bookmarks = state.saved && !saved.size;
+      empty(bookmarks ? t('Ingen lagra stolar enno','No saved chairs yet') : t('Ingen stolar passar','No matching chairs'),
+        bookmarks ? t('Bruk bokmerket på ein stol for å finne han att her.', 'Use the bookmark on a chair to find it here.') :
+          t('Prøv eit anna søkjeord eller fjern eit filter.', 'Try a different search or remove a filter.'),
+        bookmarks ? t('Sjå samlinga','View collection') : t('Nullstill søk og filter','Clear search and filters'), reset);
+    }
+    pages(list);
+    if (!active) d.title = 'Stolar · ' + $('collection-name').textContent;
+    writeLocation(push);
+  }
+  function refresh() { state.page = 1; draw(); }
+  function reset() {
+    state = {...Core.blank(), view: state.view};
+    syncControls(); draw();
+  }
+  function showFilters() {
+    const mobileFilters = $('mobile-filters');
+    mobileFilters.append($('filters'));
+    mobileFilters.showModal();
+  }
+  function closeFilters() {
+    if ($('mobile-filters').open) $('mobile-filters').close();
+    $('filter-slot').append($('filters'));
+  }
+
+  // The optional offline ZIP supplies local scripts with a compressed GLB per ID.
+  // The ordinary website serves binary GLBs directly. Both use the same digest.
+  const binaries = new Map();
+  const ready = new Map();
+  window.StolarGeometry = (id, payload) => {
+    if (byID.has(id) && ready.has(id)) binaries.set(id, Uint8Array.from(atob(payload), c => c.charCodeAt(0)));
+  };
+  function script(url) {
+    return new Promise((resolve, reject) => {
+      const s = el('script');
+      s.src = url;
+      s.onload = () => { s.remove(); resolve(); };
+      s.onerror = () => { s.remove(); reject(Error('Cannot load script')); };
+      d.head.append(s);
+    });
+  }
+  async function asBytes(response) {
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  async function verifyBytes(bytes, hash) {
+    if (!hash || !window.crypto?.subtle) return;
+    const result = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    if (Array.from(result, n => n.toString(16).padStart(2,'0')).join('') !== hash) {
+      throw Error('Checksum mismatch');
+    }
+  }
+  async function loadModel(row) {
+    if (ready.has(row.id)) return ready.get(row.id);
+    const job = (async () => {
+      const path = 'web/' + row.museum + '/' + row.id;
+      const meta = info.models[row.id];
+      let data;
+      if (window.STOLAR_DATA) {
+        await script(path + '.js');
+        data = binaries.get(row.id);
+        binaries.delete(row.id);
+      } else data = await asBytes(await fetch(base + path + '.glb'));
+      if (!data || data.byteLength !== meta.bytes) throw Error('Incomplete GLB');
+      await verifyBytes(data, meta.sha256);
+      return data;
+    })();
+    ready.set(row.id, job);
+    try {
+      const data = await job;
+      if (ready.size > 60) ready.delete(ready.keys().next().value);
+      return data;
+    } catch (err) {
+      ready.delete(row.id);
+      throw err;
+    }
+  }
+  async function modelDownload(row) {
+    try {
+      saveAs(row.id + '-web.glb', await loadModel(row), 'model/gltf-binary');
+    } catch { notice(t('Klarte ikkje å hente modellen.', 'Could not fetch the model.')); }
+  }
+  function viewer(rows) {
+    const box = div('inspect'), stage = div('stage'), tools = div('scene-tools');
+    const surface = div('surface'), still = div('fallback'), status = div('stage-label', t('Hentar 3D …','Loading 3D …'));
+    const multi = rows.length > 1;
+    const views = div(), options = div();
+    const description = t('Dra for å rotere. Bruk piltastane, + og − for å styre visinga.',
+      'Drag to rotate. Use the arrow keys, + and − to control the view.');
+    const hint = multi ? t('Felles målestokk · Dra for å rotere', 'Same scale · Drag to rotate') :
+      matchMedia('(pointer: coarse)').matches ?
+        t('Dra for å rotere · Knip for å zoome', 'Drag to rotate · Pinch to zoom') :
+        t('Dra for å rotere · Rull for å zoome', 'Drag to rotate · Scroll to zoom');
+    const controller = new AbortController();
+    abortModel = controller;
+    let api, measured = false, mode = 'original';
+    for (const row of rows) {
+      const img = preview(row);
+      img.alt = row.title; img.loading = 'eager';
+      still.append(img);
+    }
+    const viewNames = [
+      ['three', '3D'], ['front', t('Frå framsida','Front')], ['profile', t('Profil','Side')], ['top', t('Ovanfrå','Top')],
+    ];
+    for (const [id, name] of viewNames) {
+      const b = button('', name, () => {
+        if (!api) return;
+        api.setView(id);
+        for (const other of views.children) press(other, other === b);
+      });
+      press(b, id === (multi ? 'front' : 'three'));
+      views.append(b);
+    }
+    const zoomOut = iconButton('minus', t('Zoom ut','Zoom out'), () => api?.magnify(1/1.25));
+    const zoomIn = iconButton('plus', t('Zoom inn','Zoom in'), () => api?.magnify(1.25));
+    const ink = iconButton('cube', t('Byt mellom original, leire og trådmodell','Switch between original, clay and wireframe'), () => {
+      if (!api) return;
+      mode = {original:'clay', clay:'wire', wire:'original'}[mode];
+      api.mode(mode);
+      press(ink, mode !== 'original');
+      notice({original:t('Originalvising','Original'), clay:t('Leire','Clay'), wire:t('Trådmodell','Wireframe')}[mode]);
+    });
+    const ruler = iconButton('ruler', t('Vis mål', 'Show dimensions'), () => {
+      if (!api) return;
+      measured = !measured; api.measure(measured); press(ruler, measured);
+    });
+    press(ink, false); press(ruler, false);
+    if (!multi) options.append(ruler);
+    options.append(ink, zoomOut, zoomIn);
+    const fit = iconButton('reset', t('Still tilbake visinga','Reset view'), () => views.children[multi ? 1 : 0].click());
+    options.append(fit);
+    tools.append(views, options);
+    tools.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    stage.append(still, surface, status);
+    box.append(div('scene-hint', hint), stage, tools);
+    function fallback() {
+      if (controller.signal.aborted) return;
+      controller.abort();
+      still.hidden = false; surface.hidden = true; status.hidden = false; tools.hidden = true;
+      status.classList.add('error');
+      status.textContent = t('Viser førehandsbilete. 3D er ikkje tilgjengeleg i denne visinga.',
+        'Showing previews. Interactive 3D is unavailable in this view.');
+      box.firstChild.textContent = multi ? t('Førehandsbileta har ulik målestokk.', 'Previews use different scales.') : '';
+    }
+    (async () => {
+      try {
+        if (!import3D) import3D = script('assets/viewer.min.js').catch(err => { import3D = null; throw err; });
+        const [buffers] = await Promise.all([Promise.all(rows.map(loadModel)), import3D]);
+        if (controller.signal.aborted) return;
+        api = await window.Stolar3D.open(surface, rows, buffers, {signal:controller.signal, description, format, onLoss:fallback});
+        if (!api || controller.signal.aborted) return;
+        still.hidden = true;
+        status.hidden = true;
+        tools.querySelectorAll('button').forEach(b => { b.disabled = false; });
+      } catch (err) {
+        if (!controller.signal.aborted) { console.warn('3D:', err.message); fallback(); }
+      }
+    })();
+    return box;
+  }
+
+  function facts(pairs) {
+    const list = el('dl','facts');
+    for (const [name, data] of pairs) {
+      if (data == null || data === '' || Array.isArray(data) && !data.length) continue;
+      const dd = el('dd');
+      dd.append(Array.isArray(data) ? data.join(' · ') : data);
+      list.append(el('dt','',name), dd);
+    }
+    return list;
+  }
+  function details(name, ...content) {
+    const group = el('details'), body = div();
+    body.append(...content);
+    group.append(el('summary','',name),body);
+    return group;
+  }
+  async function copyText(value, confirmation) {
+    try {
+      await navigator.clipboard.writeText(value);
+      notice(confirmation);
+    } catch {
+      const area = el('textarea');
+      area.value = value;
+      area.readOnly = true;
+      $('content').append(area);
+      area.select();
+      if (d.execCommand('copy')) notice(confirmation);
+      else window.prompt(t('Kopier teksten','Copy text'), value);
+      area.remove();
+    }
+  }
+  function share(row) {
+    if (location.protocol === 'file:') {
+      copyText(row.id, t('Stol-ID kopiert', 'Chair ID copied'));
+      return;
+    }
+    const q = new URLSearchParams({id: row.id});
+    if (en) q.set('lang', 'en');
+    const url = new URL(location.href);
+    url.hash = q.toString();
+    copyText(url.href, t('Lenkje kopiert', 'Link copied'));
+  }
+  function objectSheet(row) {
+    const content = div('object'), infoSide = div('info');
+    const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
+    title.id = 'panel-heading';
+    const fields = row.makers.length ? row.makers.map(m => m.name).join(' · ') : row.institution;
+    infoSide.append(div('eyebrow', type(row) + ' / ' + readDate(row)),
+      title, el('p', 'byline', fields), link(t('Sjå posten hos ', 'View record at ') + museum(row), row.museum_url, 'source-link'));
+    const actions = div('inline-actions');
+    const copy = iconButton('share', location.protocol === 'file:' ? t('Kopier ID','Copy ID') :
+      t('Kopier lenkje','Copy link'), () => share(row));
+    const go = button('link', '', () => openSheet('compare'));
+    go.id = 'compare-now';
+    actions.append(markButton(row,'save',true), markButton(row,'compare',true), copy, go);
+    const dims = el('dl','dimensions');
+    for (const key of ['height','width','depth']) {
+      const part = div(), dd = el('dd', '', format(row[key + '_cm']));
+      dd.append(el('small','','cm'));
+      part.append(el('dt','', label(key)), dd);
+      dims.append(part);
+    }
+    infoSide.append(actions, dims);
+    infoSide.append(facts([
+      [label('material'), row.medium],
+      [t('Opphav', 'Origin'), row.places.length ? row.places : row.culture],
+      [t('Stil og periode', 'Style and period'), row.styles],
+      [t('Teknikk', 'Technique'), row.techniques],
+      [label('seatHeight'), row.seat_height_cm != null ? cm(row.seat_height_cm) : null],
+      [t('Vekt','Weight'), row.weight_kg ? format(row.weight_kg) + ' kg' : null],
+      [label('institution'), row.institution], [t('Inventarnr.', 'Accession'), row.accession],
+    ]));
+    const roles = row.makers.length ? row.makers.map(role).join('\n') :
+      t(...(makers[row.maker_status] || makers.unrecorded));
+    const origin = [
+      [t('Andre namn','Other names'), row.alternative_titles],
+      [t('Nemning','Object term'),row.object_type],
+      [t('Opphavspersonar','Makers'),roles], [t('Tilskriving','Attribution'),row.attribution],
+      [t('Stader','Places'),row.place_relations.map(role).join('\n')],
+      [t('Kultur','Culture'),row.culture], [t('Samling','Collection'),row.collections],
+      [t('Emne','Subjects'),row.keywords], [t('Materialord','Material terms'),row.materials],
+      [t('Datert av kjelda','Source date'),row.source_dating],
+      [t('Datofelt','Date source'),row.date_source],
+      [t('Hendingar','Events'),row.date_events.map(v => [v.label,v.role,v.qualifier].filter(Boolean).join(' · ')).join('\n')],
+      [t('Årsintervall','Year interval'), (row.year_from ?? '…') + ' – ' + (row.year_to ?? '…')],
+      [t('År for innkomst','Accession year'),row.accession_year],
+      [t('Kreditering','Credit'),row.credit_line],
+      [t('Endra hos kjelda','Source updated'), row.record_modified],
+    ];
+    if (row.date_note) origin.push([t('Datomerknad','Date note'), row.date_note === 'era_differs_from_creation_range' ?
+      t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
+        'The indexed period differs from the production years. The catalogue uses production years.') :
+      t('Dateringa gjeld treverket.', 'The date refers to the woodwork.')]);
+    infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    const seat = [
+      ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
+      ['seat_width',t('Setebreidd','Seat width')], ['seat_depth',t('Setedjupn','Seat depth')],
+      ['seat_front_width',t('Sete framme','Front seat width')], ['seat_back_width',t('Sete bak','Rear seat width')],
+    ].filter(([k]) => row[k+'_cm'] != null).map(([k,name]) =>
+      [name, cm(row[k+'_cm']) + ' · ' + row[k+'_label']]);
+    infoSide.append(details(t('Mål og målepunkt','Measurements and evidence'),
+      facts([...seat, [t('Kjelde','Source'),row.measurement_source]]), el('p','',row.measurement_text)));
+    const credit = [row.title, row.institution, row.accession, row.image_credit, row.museum_url,
+      row.image_url, row.image_rights, 'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.'].join('\n');
+    infoSide.append(details(t('Kjelder og rettar','Sources and rights'), facts([
+      ['STOLAR', row.id], [t('Kjelde-ID','Source ID'),row.source_id],
+      [t('Foto','Image'),row.image_credit],
+      [t('Biletrettar','Image terms'), link(rights(Core.rights(row)),row.image_rights)],
+      [t('Oppløysing','Resolution'), row.image_width_px + ' × ' + row.image_height_px + ' px'],
+    ]), link(t('Kjeldebilete','Reference photo'),row.archived_image_url || row.image_url),
+      link(t('Kjeldepost','Source record'),row.record_url),
+      link(t('Bruksvilkår','Terms of use'),base + 'TERMS.md'),
+      el('p','credit',t('Ta med krediteringa, lenkjene og endringane ved gjenbruk. Sjekk vilkåra for kvar gjenstand.',
+        'Keep the credit, links and description of changes with the work. Check the terms for each object.')),
+      button('link',t('Kopier kreditering','Copy attribution'),() => copyText(credit,t('Kreditering kopiert','Attribution copied')))));
+    const meta = info.models[row.id];
+    const mesh = details(t('Modell og filer','Model and files'), facts([
+      [t('Metode', 'Method'),row.model_method], [t('Eining', 'Units'),t('Meter · Y opp','Metres · Y up')],
+      [t('Trekantar','Triangles'), count(row.triangles)], [t('Punkt','Vertices'), count(row.vertices)],
+      [t('Modellstorleik','File size'),format(Math.round(row.model_bytes / 1000)) + ' kB'],
+      ['SHA-256',row.model_sha256], [t('Fil i arkivet','Archive path'),row.model_path],
+    ]), el('p','',t('Nettsida viser ein mindre modell med Draco-komprimering. Heile fila ligg i modellarkivet.',
+      'The viewer uses a smaller Draco-compressed model. The model archive contains the full file.')));
+    const full = mesh.lastElementChild;
+    if (info.hub) full.append(link(t('Heil 3D-modell','Full 3D model'), info.hub + '/resolve/main/' + row.model_path));
+    if (meta.archive) full.append(link(t('Modellarkiv','Model archive') + ' · ' + meta.archive,
+      site + '/releases/download/' + tag + '/' + meta.archive));
+    if (row.museum_model_url) full.append(link(t('Museet sin eigen 3D-modell','Museum-provided 3D model'),row.museum_model_url));
+    if (row.source_mesh_url) full.append(link(t('Historisk modell','Original STOLAR model'),row.source_mesh_url));
+    infoSide.append(mesh, el('p','model-caption',t(
+      'KI-rekonstruksjon frå foto. Forma er tilnærma og skalert etter museumsmåla. Detaljar og fargar kan avvike.',
+      'AI reconstruction from a photograph, fitted to museum measurements. Shape, detail and colour are approximate.')));
+    const exports = div('inline-actions');
+    exports.append(button('action', t('Nettmodell','Web model') + ' · GLB', () => modelDownload(row),'download'),
+      button('outline', 'JSON', () => saveAs(row.id + '.json', JSON.stringify(row,null,2),'application/json'),'download'));
+    infoSide.append(exports);
+    content.append(viewer([row]),infoSide);
+    return content;
+  }
+  function comparison() {
+    const rows = compared.map(id => byID.get(id));
+    const box = div('comparison'), title = el('h2','',t('Samanlikn stolar','Compare chairs'));
+    title.id='panel-heading';
+    const scroll = div('compare-scroll'), sheet = div('comparison-sheet');
+    const header = div('compare-header'), navigation = div('compare-paging');
+    const pan = step => {
+      const cell = sheet.clientWidth / rows.length;
+      scroll.scrollTo({left:(Math.round(scroll.scrollLeft / cell) + step) * cell,
+        behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    };
+    const left = iconButton('left', t('Vis førre kolonne','Show previous column'), () => pan(-1));
+    const right = iconButton('right', t('Vis neste kolonne','Show next column'), () => pan(1));
+    const sync = () => {
+      navigation.hidden = scroll.scrollWidth <= scroll.clientWidth + 1;
+      left.disabled = scroll.scrollLeft < 1;
+      right.disabled = scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 1;
+    };
+    navigation.hidden = true;
+    navigation.append(left,right);
+    header.append(title,navigation);
+    scroll.setAttribute('role','region');
+    scroll.setAttribute('aria-labelledby','panel-heading');
+    scroll.tabIndex = 0;
+    scroll.addEventListener('scroll',sync,{passive:true});
+    sheet.style.setProperty('--count',rows.length);
+    sheet.append(viewer(rows));
+    const observer = new ResizeObserver(sync);
+    observer.observe(scroll);
+    observer.observe(sheet);
+    abortModel.signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+    const head = div('compare-line');
+    for (const r of rows) {
+      const cell = div();
+      cell.append(iconButton('close', t('Fjern ', 'Remove ') + r.title, () => {
+        compared = compared.filter(k => k !== r.id);
+        tray();
+        if (compared.length < 2) closeSheet();
+        else openSheet('compare', null, false);
+      }), button('compare-name',r.title, () => openSheet('chair', r.id)));
+      head.append(cell);
+    }
+    sheet.append(head);
+    const fields = [
+      [label('height'), r => r.height_cm, true], [label('width'), r => r.width_cm, true],
+      [label('depth'), r => r.depth_cm, true], [label('seatHeight'),r => r.seat_height_cm,true],
+      [label('year'),readDate], [label('type'),type],
+      [t('Opphavspersonar','Makers'),r => r.makers.map(m => m.name).join(', ')],
+      [label('material'),r => r.medium], [t('Opphav','Origin'),r => r.places.join(', ') || r.culture],
+      [label('institution'),r => r.institution], [t('Inventarnr.', 'Accession'), r => r.accession],
+      [t('Metode','Method'),r => r.model_method],
+    ];
+    for (const [title, get, measurement] of fields) {
+      const line = div('compare-line');
+      const max = measurement ? Math.max(...rows.map(get)) : 0;
+      for (const row of rows) {
+        const value = get(row), cell = div();
+        cell.append(span('metric',title),span(measurement ? 'measure' : '',measurement ? cm(value) : value || '—'));
+        if (measurement && value != null) {
+          const bar = span('measure-meter'), fill = el('i');
+          fill.style.width = value / max * 100 + '%';
+          bar.append(fill); cell.append(bar);
+        }
+        line.append(cell);
+      }
+      sheet.append(line);
+    }
+    scroll.append(sheet);
+    box.append(header,scroll,el('p','model-caption',t(
+      'Alle 3D-modellane har same målestokk. Målestrekane i kvar rad viser forholdet til den største verdien i rada.',
+      'The 3D models share one scale. Each bar shows the measurement relative to the largest value in its row.')));
+    return box;
+  }
+  function documentPage(page) {
+    const box = div('document');
+    const heading = el('h2','',page === 'about' ? t('Om samlinga','About the collection') :
+      t('Last ned data','Download data'));
+    heading.id = 'panel-heading';
+    box.append(div('eyebrow','STOLAR / ' + info.version), heading);
+    const para = (nn, english) => box.append(el('p','',t(nn,english)));
+    const title = (nn, english) => box.append(el('h3','',t(nn,english)));
+    const download = (name, note, fn) => {
+      const linkOut = typeof fn === 'string';
+      const node = linkOut ? link('',fn,'export-option',true) : button('export-option','',fn);
+      const description = span('',name);
+      description.append(el('small','',note));
+      if (linkOut) node.prepend(description);
+      else node.append(description,icon('download'));
+      box.append(node);
+    };
+    if (page === 'download') {
+      title('Dette utvalet · ' + count(result.rows.length), 'Current selection · ' + count(result.rows.length));
+      if (result.rows.length) {
+        download('CSV',t('Alle felt og treff, i same rekkjefølgje som i katalogen.', 'All fields and matches in their current order.'),
+          () => saveAs('stolar.csv',Core.csv(result.rows),'text/csv;charset=utf-8'));
+        download('JSONL',t('Éin komplett post per linje.', 'One complete record per line.'),
+          () => saveAs('stolar.jsonl',result.rows.map(r => JSON.stringify(r)).join('\n') + '\n','application/x-ndjson'));
+      } else para('Ingen treff å laste ned.', 'There are no matching records to download.');
+      title('Heile samlinga','Complete collection');
+      if (info.hub) download('Hugging Face',t('Datasett med individuelle 3D-filer.', 'Dataset with individual 3D files.'),info.hub);
+      download('GitHub Releases',t('Modellarkiv, førehandsbilete og katalogen for fråkopla bruk.',
+        'Model archives, previews and the offline catalogue.'),release);
+      download('Parquet',t('Strukturerte data med typar og lister.', 'Typed data including structured lists.'),base + 'catalogue.parquet');
+      download('SQLite',t('Database med fulltekstsøk og relasjonar.', 'Relational database with full-text search.'),
+        site + '/releases/download/' + tag + '/stolar.sqlite');
+      download('JSON Schema',t('Definisjonar for alle felt.', 'Definitions for every field.'),base + 'schema.json');
+      para('CSV og JSONL inneheld metadata, filstiar og lenkjer. Last ned modellarkiva for sjølve 3D-filene.',
+        'CSV and JSONL contain metadata, paths and links. Download the model archives for the 3D files.');
+    } else {
+      para('Katalogen samlar stolar, krakkar og andre einskildsete frå museum. Kvar post viser til ein konkret gjenstand med eige inventarnummer. Fleire gjenstandar kan ha same design.',
+        'This collection brings together chairs, stools and other single seats from museums. Each entry represents one accessioned object. Several objects can share a design.');
+      const figures = div('figures');
+      for (const [num, name] of [[records.length,t('gjenstandar','objects')],
+        [facets.values.institution.length,t('museum','museums')],
+        [records.filter(r=>r.seat_height_cm!=null).length,t('setehøgder','seat heights')]]) {
+        const item = div('',name);
+        item.prepend(el('b','',count(num))); figures.append(item);
+      }
+      box.append(figures);
+      title('Slik les du katalogen','Reading a record');
+      para('Namn, datering og materiale følgjer museumspostane. Stoltype og materialgrupper er søkjeord i Stolar. Manglande opplysningar står opne. Eit årssøk tek med alle dateringar som overlappar tidsrommet du vel. Negative år er før vår tidsrekning.',
+        'Names, dates and materials follow museum records. Chair types and material groups are search labels assigned by Stolar. Unknowns are left blank. Date filters include intervals that overlap the selected years. Negative years indicate BCE.');
+      para('Lagra stolar ligg i denne nettlesaren. Vel samanlikning på to til fire stolar for å sjå dei i felles målestokk. Bruk piltastane for å snu ein modell, + og − for å zoome, og Home for å starte på nytt.',
+        'Saved chairs stay in this browser. Choose two to four chairs to compare at the same scale. Use the arrow keys to turn a model, + and − to zoom, and Home to reset.');
+      title('Kva modellen viser','What the model shows');
+      para('Modellane er laga med Hunyuan3D-2 eller TripoSR frå museumsfoto og er skalerte etter høgd, breidd og djupn. Tynne sprosser, samanføyingar, fargar og skjulte flater kan avvike. Bruk museumsmåla til samanlikning. Modellane eignar seg ikkje som arbeidsteikningar.',
+        'Models were reconstructed from photographs with Hunyuan3D-2 or TripoSR and fitted to the catalogued height, width and depth. Thin spindles, joints, colours and hidden surfaces can differ. Use catalogue measurements for comparison. These models are unsuitable as manufacturing drawings.');
+      title('Museum og kjelder','Museums and sources');
+      const table = el('table','doc-table');
+      for (const name of facets.values.institution) {
+        const line = el('tr');
+        line.append(el('td','',name),el('td','',count(facets.totals.institution.get(name))));
+        table.append(line);
+      }
+      box.append(table);
+      para('Sjå kreditering og rettar i kvar post. Originalfotoa ligg hos kjeldene. Finna formidlar samlingar frå fleire finske museum.',
+        'Check credits and usage terms on each record. Original photographs are linked separately. Finna represents collections from multiple Finnish museums.');
+      box.append(link(t('Metode og kjeldekode','Methods and source code'), site + '/tree/' + tag + '/katalog'));
+    }
+    const links = div('inline-actions');
+    links.append(link(t('Rettar og vilkår','Rights and terms'),base + 'TERMS.md','outline'));
+    if (page === 'about') links.append(button('action',t('Last ned data','Download data'),() => openSheet('download'),'download'));
+    box.append(links);
+    return box;
+  }
+
+  function changeChair(step) {
+    if (active?.page !== 'chair') return;
+    const i = result.rows.findIndex(r => r.id === active.id);
+    if (i >= 0 && result.rows[i + step]) {
+      openSheet('chair',result.rows[i + step].id,false);
+    }
+  }
+  function openSheet(page, id = null, push = true) {
+    const panel = $('panel'), nav = $('panel-nav');
+    if (!records.length || (page === 'chair' && !byID.has(id)) || (page === 'compare' && compared.length < 2)) return;
+    if (!panel.open) lastFocus = d.activeElement;
+    const initial = !active;
+    abortModel?.abort();
+    abortModel = null;
+    active = {page,id};
+    panel.dataset.page = page;
+    nav.replaceChildren();
+    let content;
+    $('notice').hidden = true;
+    $('panel-breadcrumb').textContent = 'STOLAR / ' + info.version;
+    if (page === 'chair') {
+      const row = byID.get(id), i = result.rows.findIndex(r => r.id === id);
+      $('panel-breadcrumb').textContent = abbr(row) + ' / ' + row.id;
+      const prev = iconButton('left',t('Førre stol','Previous chair'),() => changeChair(-1));
+      const next = iconButton('right',t('Neste stol','Next chair'),() => changeChair(1));
+      prev.disabled = i < 1;
+      next.disabled = i < 0 || i >= result.rows.length - 1;
+      if (i >= 0) nav.append(prev,span('index',count(i+1) + ' / ' + count(result.rows.length)),next);
+      content = objectSheet(row);
+    } else if (page === 'compare') {
+      content = comparison();
+      nav.append(button('link',t('Tøm samanlikninga','Clear comparison'),() => {
+        compared = []; tray(); closeSheet();
+      }));
+    } else content = documentPage(page);
+    $('content').replaceChildren(content);
+    tray();
+    if (!panel.open) panel.showModal();
+    else $('close-panel').focus({preventScroll:true});
+    // Hidden dialogs retain their scroll position and ignore scrollTop on
+    // some browsers. Always start the next sheet at the viewer and title.
+    $('content').scrollTop = 0;
+    d.title = $('panel-heading').textContent + ' · Stolar';
+    writeLocation(initial && push);
+  }
+  function closeSheet() {
+    if (!active) return;
+    const old = active;
+    active = null;
+    abortModel?.abort(); abortModel = null;
+    $('panel').close();
+    $('content').replaceChildren();
+    $('notice').hidden = true;
+    d.title = 'Stolar · ' + $('collection-name').textContent;
+    writeLocation();
+    if (lastFocus?.isConnected) lastFocus.focus({preventScroll:true});
+    else if (old.page === 'chair') $('items').querySelector('a')?.focus({preventScroll:true});
+  }
+  function readLocation() {
+    if (!records.length) return;
+    updating = true;
+    try {
+      const q = params();
+      state = Core.fromQuery(location.hash.slice(1));
+      if (q.has('lang') && en !== (q.get('lang') === 'en')) language(q.get('lang') === 'en');
+      syncControls(); draw();
+      const panel = q.get('panel');
+      if (q.has('compare')) {
+        compared = [...new Set(q.get('compare').split(','))].filter(id => byID.has(id)).slice(0,4);
+        tray();
+      }
+      if (byID.has(q.get('id'))) openSheet('chair', q.get('id'),false);
+      else if (q.has('compare') && compared.length >= 2) openSheet('compare',null,false);
+      else if (panel === 'download' || panel === 'about') openSheet(panel,null,false);
+      else if (active) closeSheet();
+    } finally { updating = false; }
+  }
+  function listen() {
+    $('query').addEventListener('input', event => {
+      state.q = event.target.value;
+      const n = ++seq;
+      requestAnimationFrame(() => { if (n === seq) refresh(); });
+    });
+    $('filter-form').addEventListener('submit', event => {event.preventDefault();closeFilters();});
+    $('open-filter').onclick = showFilters;
+    $('hide-filter').onclick = $('apply-filter').onclick = closeFilters;
+    $('mobile-filters').addEventListener('close',() => $('filter-slot').append($('filters')));
+    mobile.addEventListener('change',() => { if (!mobile.matches) closeFilters(); });
+    narrow.addEventListener('change',searchHint);
+    $('reset').onclick = reset;
+    $('all').onclick = reset;
+    $('home').onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || !records.length) return;
+      event.preventDefault();
+      reset(); window.scrollTo(0,0);
+    };
+    $('saved').onclick = () => { state.saved = !state.saved; refresh(); };
+    $('order').onchange = event => { state.sort = event.target.value; refresh(); };
+    for (const view of ['grid','list']) $(view).onclick = () => { state.view = view; draw(); };
+    $('theme').onclick = () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      persist('theme',theme); themeApply();
+    };
+    for (const lang of ['nn','en']) $(lang).onclick = () => {
+      persist('lang',lang);
+      language(lang === 'en'); tray();
+    };
+    $('compare-open').onclick = () => openSheet('compare');
+    $('compare-clear').onclick = () => { compared = []; tray(); };
+    $('downloads').onclick = () => openSheet('download');
+    $('about').onclick = $('mobile-about').onclick = () => openSheet('about');
+    $('close-panel').onclick = closeSheet;
+    $('panel').addEventListener('cancel', event => {event.preventDefault();closeSheet();});
+    for (const modal of [$('panel'), $('mobile-filters')]) {
+      modal.addEventListener('click',event => {
+        if (event.target !== modal) return;
+        const b = modal.getBoundingClientRect();
+        if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) {
+          if (modal === $('panel')) closeSheet();
+          else closeFilters();
+        }
+      });
+    }
+    window.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.defaultPrevented ||
+          /INPUT|SELECT|TEXTAREA/.test(event.target.tagName)) return;
+      if (active?.page === 'chair' && event.key === 'ArrowLeft') changeChair(-1);
+      if (active?.page === 'chair' && event.key === 'ArrowRight') changeChair(1);
+      if (!active && !$('mobile-filters').open && event.key === '/') { event.preventDefault(); $('query').focus(); }
+    });
+    window.addEventListener('popstate',readLocation);
+    window.addEventListener('storage',event => {
+      if (event.key !== 'stolar-v2-saved') return;
+      saved.clear(); restoreSaved();
+      draw();
+      d.querySelectorAll('[data-action=save]').forEach(updateMark);
+    });
+  }
+  function restoreSaved() {
+    const data = storage('saved');
+    if (Array.isArray(data)) data.filter(id => byID.has(id)).forEach(id => saved.add(id));
+  }
+  async function loadCatalogue() {
+    if (window.STOLAR_DATA) return window.STOLAR_DATA;
+    const [meta, bytes] = await Promise.all([
+      fetch(base + 'web.json').then(r => {
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        return r.json();
+      }),
+      fetch(base + 'catalogue.jsonl').then(asBytes),
+    ]);
+    await verifyBytes(bytes,meta.catalogue_sha256);
+    const lines = new TextDecoder('utf-8',{fatal:true}).decode(bytes).trimEnd().split('\n');
+    return { rows: lines.map(line => JSON.parse(line)), info: meta };
+  }
+  async function start() {
+    d.querySelectorAll('[data-icon]').forEach(node => symbol(node,node.dataset.icon));
+    language(en); themeApply();
+    $('downloads').disabled = true;
+    $('summary').textContent = t('Hentar samlinga …','Loading the collection …');
+    const {rows, info: data} = await loadCatalogue();
+    const usable = (r) => /^[\w.-]+$/.test(r.id) && !r.id.includes('..') && /^[A-Z]{2,8}$/.test(r.museum) &&
+      r.preview_path === 'preview/' + r.museum + '/' + r.id + '.webp' &&
+      r.model_path === 'models/' + r.museum + '/' + r.id + '.glb' &&
+      data.models[r.id]?.bytes > 0 &&
+      [r.museum_url,r.record_url,r.image_url,r.archived_image_url,r.image_rights,r.source_mesh_url,r.museum_model_url]
+        .every(url => url == null || /^https:\/\/\S+$/.test(url));
+    if (!rows.length || rows.length !== data.entries || !rows.every(usable) ||
+        new Set(rows.map(r => r.id)).size !== rows.length ||
+        (data.hub && !data.hub.startsWith('https://huggingface.co/datasets/'))) {
+      throw Error('Invalid catalogue');
+    }
+    info = data;
+    records = rows;
+    byID = new Map(rows.map(row => [row.id, row]));
+    restoreSaved();
+    searchIndex = rows.map(Core.indexed);
+    const totals = Core.filters(searchIndex,Core.blank()).counts;
+    facets = {typeNames:new Map(rows.map(r => [r.type_en,r.type])), totals, values:{}};
+    for (const key of Core.MULTIPLE) {
+      facets.values[key] = [...totals[key].keys()].sort((a,b) => totals[key].get(b)-totals[key].get(a) || a.localeCompare(b));
+    }
+    setupFilters(); listen(); readLocation(); tray();
+  }
+  start().catch(error => {
+    console.error(error);
+    $('items').setAttribute('aria-busy','false');
+    $('summary').textContent = t('Samlinga er utilgjengeleg.','Collection unavailable.');
+    empty(t('Klarte ikkje å laste katalogen','Could not load the catalogue'),
+      t('Kontroller tilkoplinga eller opne den utpakka katalogen frå GitHub Releases.',
+        'Check your connection or open the extracted offline catalogue from GitHub Releases.'),
+      t('Prøv igjen','Retry'), () => location.reload());
+  });
+})();

@@ -1,0 +1,74 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const core = require('../nett/catalogue-core.js');
+
+function item(id, year, data = {}) {
+  return core.indexed({
+    id, title: 'Stol', accession: 'A.001', source_id: id, museum: 'NM', institution: 'Museum A',
+    makers: [{name: 'Bjørn Østgård'}], materials: ['Tre'], material_groups: ['wood'], keywords: [],
+    object_authorities: [], alternative_titles: [], geographic_terms: [], collections: [],
+    places: ['Trøndelag'], techniques: [], styles: [], type_en: 'chair', type: 'Stol',
+    year_from: year, year_to: year, height_cm: 90, width_cm: 42, depth_cm: 50, seat_height_cm: null,
+    image_rights: 'https://creativecommons.org/publicdomain/zero/1.0/', ...data,
+  });
+}
+
+const list = [
+  item('A', 1890, {year_to: 1905, seat_height_cm: 45, height_cm: 115}),
+  item('B', 2000, {year_to: null, material_groups: ['metal','textile'], seat_height_cm: 32.4,
+    type_en: 'armchair', institution: 'Museum B', makers: [{name: 'Aino Aalto'}]}),
+  item('C', null, {year_to: 1800, height_cm: 109, material_groups: ['wood','metal']}),
+  item('D', -1525, {height_cm: 45.2, type_en: 'stool', material_groups: ['stone']}),
+];
+const query = (state, saved) => core.filters(list, {...core.blank(),sort:'old',...state},saved);
+const ids = (state, saved) => query(state,saved).rows.map(r => r.id);
+
+test('search retains museum inventory and finds accents', () => {
+  assert.deepEqual(ids({q: '"bjorn ostgard" TRONDELAG'}), ['D','C','A']);
+  assert.deepEqual(ids({q: 'A.001 Aalto'}), ['B']);
+  assert.deepEqual(ids({q: 'a.00 metal'}), ['C','B']);
+});
+
+test('dates overlap, including BCE and one-sided bounds', () => {
+  assert.deepEqual(ids({yearMin: 1905, yearMax: 1950}), ['A']);
+  assert.deepEqual(ids({yearMin: 2004}), ['B']);
+  assert.deepEqual(ids({yearMin: -1700, yearMax: -1200}), ['D','C']);
+  assert.deepEqual(ids({yearMin: 1900, yearMax: 1800}), []);
+  assert.deepEqual(ids({sort:'recent'}), ['B','A','C','D']);
+});
+
+test('no imputation of seat measurements during filtering', () => {
+  assert.deepEqual(ids({seatHeightMax:45}), ['A','B']);
+  assert.deepEqual(ids({seatHeightMin:30, seatHeightMax:34}), ['B']);
+  assert.deepEqual(ids({seat:true, heightMax:100}), ['B']);
+  assert.deepEqual(ids({heightMax:46, saved:true}, new Set(['A','D'])), ['D']);
+  assert.deepEqual(ids({sort:'short'}), ['D','B','C','A']);
+});
+
+test('multiple selections per facet and disjunctive counts', () => {
+  const result = query({material:['wood','textile'], type:['chair']});
+  assert.deepEqual(result.rows.map(r => r.id), ['C','A']);
+  assert.equal(result.counts.type.get('armchair'),1);
+  assert.equal(result.counts.material.get('metal'),1);
+  assert.equal(result.counts.material.get('wood'),2);
+  assert.equal(result.counts.material.has('stone'),false);
+});
+
+test('query state round-trips without relying on locale or page size', () => {
+  const q = {...core.blank(), sort:'recent', q:'stuhl & stol', material:['wood','metal'],
+    institution:['Kunst & design'], yearMin:-2300, widthMin:41.5, view:'list', seat:true, page:2};
+  assert.deepEqual(core.fromQuery(core.toQuery(q).toString()),q);
+  assert.equal(core.fromQuery('page=0&sort=unknown').page,1);
+  assert.equal(core.fromQuery('widthMax=44%2C5').widthMax,44.5);
+  assert.equal(core.fromQuery('view=unknown&heightMin=NaN').heightMin,null);
+  assert.equal(core.page([...Array(52)],50).number,2);
+  assert.equal(core.page([...Array(52)],50).rows.length,4);
+  assert.equal(core.page([],45).start,0);
+});
+
+test('CSV exports protect formula-like text and retain literal numbers', () => {
+  const csv = core.csv([{id:'-A42', t:'=1+1', note:'"A"', value:null, year:-1500, a:['x']}]);
+  assert.equal(csv, '\ufeff"id","t","note","value","year","a"\r\n"\'-A42","\'=1+1","""A""","","-1500","[""x""]"\r\n');
+});

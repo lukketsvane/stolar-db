@@ -41,6 +41,15 @@ class Snapshot(unittest.TestCase):
             self.assertIsNone(row["seat_height_cm"])
         self.assertEqual(self.chairs["O118736"]["seat_height_cm"], 39)
 
+    def test_browser_ready_source_links(self):
+        for key, row in self.chairs.items():
+            for field in ("image_url", "archived_image_url", "museum_url", "museum_model_url",
+                          "record_url", "image_rights"):
+                if row.get(field):
+                    self.assertRegex(row[field], r"^https://\S+$", (key, field))
+        original = dict(self.all["O118736"], image_url="https://example.org/test chair%20photo.jpg")
+        self.assertEqual(normalize(original)["image_url"], "https://example.org/test%20chair%20photo.jpg")
+
     def test_model_inputs(self):
         original = legacy_sources()
         self.assertEqual(original.keys(), {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")})

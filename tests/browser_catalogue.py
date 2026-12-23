@@ -1,0 +1,284 @@
+"""Exercise the static gallery and its extracted offline edition with Playwright.
+
+Run from the repository root with Python 3.12 and Playwright Chromium installed.
+Use --offline PATH/TO/index.html to check the standalone ZIP on loopback.
+--file uses file:// directly where the browser permits it.
+"""
+import argparse
+import contextlib
+import csv
+import functools
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+from pathlib import Path
+import threading
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 48
+
+
+class LocalFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def copyfile(self, *args):
+        # A search can replace the results before a lazy preview finishes.
+        with contextlib.suppress(BrokenPipeError, ConnectionResetError):
+            super().copyfile(*args)
+
+
+@contextlib.contextmanager
+def address(root, offline, file=False):
+    if offline and file:
+        yield offline.resolve().as_uri()
+        return
+    path = "nett/index.html"
+    if offline:
+        path = offline.name
+        root = offline.parent
+    with Server(("127.0.0.1", 0), functools.partial(LocalFiles, directory=root)) as server:
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/{path}"
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def execute(browser, url, screenshots, mobile=False):
+    name = "mobile" if mobile else "desktop"
+    page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
+                            reduced_motion="reduce", color_scheme="light", has_touch=mobile)
+    page.set_default_timeout(90000)
+    errors, unexpected = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def restrict(request):
+        parts = urlsplit(request.url)
+        if parts.scheme in ("http", "https") and (parts.netloc != urlsplit(url).netloc):
+            unexpected.append(request.url)
+    page.on("request", restrict)
+    element = page.locator
+    cards = element("#items article")
+    panel = element("#panel")
+
+    def capture(suffix):
+        if screenshots:
+            screenshots.mkdir(exist_ok=True, parents=True)
+            page.evaluate("document.fonts.ready")
+            page.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))")
+            page.screenshot(path=str(screenshots / (name + "-" + suffix + ".png")))
+
+    def fit():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, page.url)
+        if panel.is_visible():
+            assert panel.evaluate("n=>n.scrollWidth <= n.clientWidth+1"), (name, page.url)
+            assert element("#content").evaluate("n=>n.scrollWidth <= n.clientWidth+1"), (name, page.url)
+
+    def export(button, filename):
+        with page.expect_download() as download:
+            button.click()
+        value = download.value
+        assert value.suggested_filename == filename
+        return value.path().read_bytes()
+
+    def three():
+        expect(element(".surface canvas")).to_have_count(1)
+        expect(element(".scene-tools button").first).to_be_enabled()
+        expect(element(".stage-label.error")).to_have_count(0)
+        expect(element(".fallback")).to_be_hidden()
+        assert element(".surface canvas").evaluate("n=>n.width>1 && n.height>1")
+        fit()
+
+    try:
+        page.goto(url + "#lang=nn", wait_until="domcontentloaded")
+        expect(cards).to_have_count(48)
+        page.evaluate("Promise.all(Array.from(document.images).slice(0,9).map(i=>i.decode()))")
+        keys = element("article > a").evaluate_all("nodes=>nodes.map(n => n.dataset.id)")
+        assert len(set(keys)) == 48
+        capture("initial")
+        fit()
+        element("#en").click()
+        expect(element("html")).to_have_attribute("lang", "en")
+        expect(element("h1")).to_have_text("Chair catalogue")
+        element("#theme").click()
+        expect(element("html")).to_have_attribute("data-theme", "dark")
+        element("#list").click()
+        expect(element("#items")).to_have_class("items-list")
+        fit()
+        element("button[aria-label='Next page']").click()
+        expect(element("[aria-current=page]")).to_have_text("2")
+        assert keys[0] != element("article > a").first.get_attribute("data-id")
+        page.go_back()
+        expect(element("[aria-current=page]")).to_have_text("1")
+        expect(element("article > a").first).to_have_attribute("data-id", keys[0])
+        capture("list")
+        print(name,"pagination passed", flush=True)
+        element("#grid").click()
+        if mobile:
+            element("#open-filter").click()
+            expect(element("#mobile-filters")).to_be_visible()
+        element("input[name=type][value=armchair]").check()
+        element("[data-group=dimensions] summary").click()
+        element("input[name=widthMax]").fill("100")
+        if mobile:
+            capture("filters")
+            element("#apply-filter").click()
+            expect(element("#mobile-filters")).not_to_be_visible()
+        print(name,"filters",page.url, flush=True)
+        assert "type=armchair" in page.url and "widthMax=100" in page.url
+        expect(element("#chips button")).to_have_count(2)
+        expect(cards.first).to_be_visible()
+        element("#home").click()
+        expect(element("#chips button")).to_have_count(0)
+        element("#query").fill("ThisWillNeverMatchAChair24736")
+        expect(element("#empty")).to_be_visible()
+        expect(cards).to_have_count(0)
+        element("#empty button").click()
+        expect(cards).to_have_count(48)
+        for index in range(2):
+            cards.nth(index).locator(".add-save").click()
+        element("#saved").click()
+        expect(cards).to_have_count(2)
+        print(name,"search and save passed", flush=True)
+        page.reload(wait_until="domcontentloaded")
+        expect(cards).to_have_count(2)
+        expect(element("#save-count")).to_have_text("2")
+        expect(element("h1")).to_have_text("Saved chairs")
+        element("#downloads").click()
+        expect(panel).to_be_visible()
+        downloaded = export(panel.get_by_role("button", name="JSONL"), "stolar.jsonl")
+        rows = [json.loads(line) for line in downloaded.splitlines()]
+        assert [r["id"] for r in rows] == keys[:2]
+        data = export(panel.get_by_role("button", name="CSV"), "stolar.csv")
+        csv_rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+        assert [r["id"] for r in csv_rows] == keys[:2]
+        assert csv_rows[0].keys() == rows[0].keys()
+        fit()
+        page.keyboard.press("Escape")
+        expect(panel).to_be_hidden()
+        element("#saved").click()
+        expect(cards).to_have_count(48)
+        element("#query").fill(keys[0])
+        expect(cards).to_have_count(1)
+        cards.first.locator("a").click()
+        three()
+        expect(element("#panel-heading")).to_have_text(rows[0]["title"])
+        assert "id=" + keys[0] in page.url
+        canvas = element(".surface canvas")
+        canvas.press("ArrowRight")
+        canvas.press("+")
+        canvas.press("Home")
+        element(".scene-tools [data-icon=ruler]").click()
+        expect(element(".dimension-overlay text")).to_have_count(3)
+        capture("measurements")
+        element(".scene-tools [data-icon=cube]").click()
+        element(".scene-tools [data-icon=cube]").click()
+        expect(element("#notice")).to_have_text("Wireframe")
+        metadata = export(panel.get_by_role("button", name="JSON", exact=True), keys[0] + ".json")
+        assert json.loads(metadata) == rows[0]
+        model = export(panel.get_by_role("button", name="Web model"), keys[0] + "-web.glb")
+        assert model[:4] == b"glTF" and int.from_bytes(model[8:12], "little") == len(model)
+        print(name, "verified download", keys[0], hashlib.sha256(model).hexdigest()[:16], flush=True)
+        element("#close-panel").click()
+        expect(panel).to_be_hidden()
+        element("#home").click()
+        for i in range(4):
+            cards.nth(i).locator(".add-compare").click()
+        expect(element("#compare-stack button")).to_have_count(4)
+        fit()
+        element("#compare-open").click()
+        three()
+        assert element("#content").evaluate("n=>n.scrollTop === 0")
+        expect(element(".compare-name")).to_have_count(4)
+        capture("comparison")
+        if mobile:
+            next_column = element("button[aria-label='Show next column']")
+            next_column.click()
+            next_column.click()
+            expect(next_column).to_be_disabled()
+            assert element(".compare-scroll").evaluate("n=>n.scrollLeft>0")
+            capture("comparison-right")
+        element(".comparison .compare-line .icon-btn").last.click()
+        expect(element(".compare-name")).to_have_count(3)
+        three()
+        element("#panel-nav button").click()
+        expect(panel).to_be_hidden()
+        expect(element("#compare-bar")).to_be_hidden()
+        element("#mobile-about" if mobile else "#about").click()
+        expect(element("#panel-heading")).to_have_text("About the collection")
+        fit()
+        capture("about")
+        page.keyboard.press("Escape")
+        page.goto(url + "#lang=en&id=" + keys[1])
+        three()
+        expect(element("#panel-heading")).to_have_text(rows[1]["title"])
+        element("button[aria-label='Previous chair']").click()
+        expect(element("#panel-heading")).to_have_text(rows[0]["title"])
+        three()
+        page.keyboard.press("Escape")
+        expect(panel).to_be_hidden()
+        for width in ([320, 360, 412, 600, 768] if mobile else [810, 955, 1024, 1280, 1680]):
+            page.set_viewport_size({"width": width, "height": 840})
+            fit()
+        assert not errors, errors
+        assert not unexpected, unexpected
+        print(name, "gallery and viewer passed", flush=True)
+    except Exception:
+        print("Failed", name, page.url, errors, unexpected, flush=True)
+        capture("failure")
+        raise
+    finally:
+        page.close()
+
+
+def fallbacks(browser, url):
+    if url.startswith("file:"):
+        return
+    page = browser.new_page()
+    page.route("**/web/*/*.glb", lambda route: route.fulfill(body=b"broken data", status=200))
+    page.goto(url + "#lang=en", wait_until="domcontentloaded")
+    page.locator("article > a").first.click()
+    expect(page.locator(".stage-label.error")).to_be_visible()
+    expect(page.locator(".fallback img")).to_be_visible()
+    page.route("**/catalogue.jsonl", lambda route: route.fulfill(body=b"{}", status=200))
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("#empty")).to_be_visible()
+    expect(page.locator("#downloads")).to_be_disabled()
+    page.close()
+    print("Damaged catalogue and model handled", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--offline", type=Path)
+    parser.add_argument("--file", action="store_true")
+    parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--chromium")
+    args = parser.parse_args()
+    expect.set_options(timeout=30000)
+    with address(args.root, args.offline, args.file) as url, sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=args.chromium, timeout=120000,
+                                    args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+                                          "--disable-background-networking", "--disable-dev-shm-usage"])
+        try:
+            execute(browser, url, args.screenshots)
+            execute(browser, url, args.screenshots, mobile=True)
+            if not args.offline:
+                fallbacks(browser, url)
+        finally:
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()

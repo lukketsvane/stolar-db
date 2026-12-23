@@ -157,6 +157,12 @@ def normalize(fact):
     row = dict(fact)
     safe_id(row["id"])
     reconcile_date(row)
+    # The Met's API can supply literal spaces in image filenames. Preserve
+    # pre-escaped octets and the original API response in the input snapshot.
+    for field in ("image_url", "archived_image_url", "museum_url", "museum_model_url",
+                  "record_url", "image_rights"):
+        if row.get(field):
+            row[field] = row[field].replace(" ", "%20")
     row["institution"] = row.get("institution") or MUSEUMS.get(row["museum"], "")
     if row["museum"] == "CH":
         row["object_type"] = re.sub("^furniture, Decorative Arts, ", "", row["object_type"], flags=re.I)
@@ -203,7 +209,7 @@ def reasons(row):
             yield "missing_" + field
     for field in ("museum_url", "record_url", "image_url", "image_rights"):
         parts = urlsplit(row.get(field) or "")
-        if parts.scheme != "https" or not parts.netloc:
+        if parts.scheme != "https" or not parts.netloc or re.search(r"\s", row[field]):
             yield "invalid_" + field
     if not re.fullmatch(r"[a-f0-9]{64}", row.get("image_sha256") or ""):
         yield "missing_source_image"

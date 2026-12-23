@@ -1,0 +1,180 @@
+// Search, filtering, export and shareable query state. No DOM or network required.
+(function (global) {
+  'use strict';
+
+  const LIMIT = 48;
+  const MULTIPLE = ['type', 'material', 'institution', 'source', 'rights'];
+  const FLAGS = ['seat', 'named', 'colours', 'official', 'saved'];
+  const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
+  const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
+  const selected = [
+    'O144553', 'RM-20054829', 'NMK.2018.0423', 'RM-20054874', 'O120564',
+    'RM-20054877', 'OK-1966-0108', 'RM-20054866', 'O301144', 'RM-200107102',
+    'NMK.2005.0638', 'RM-20054831', 'O144560', 'RM-20054822', 'O21561',
+    'RM-20054842', 'O1741693', 'NMK.2008.0111', 'RM-20054850', 'NMK.2010.0164',
+  ];
+  const featured = new Map(selected.map((id, i) => [id, i]));
+
+  function fold(value) {
+    return String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+      .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss')
+      .replace(/œ/g, 'oe').replace(/ł/g, 'l').replace(/\s+/g, ' ').trim();
+  }
+
+  function rank(id) {
+    if (featured.has(id)) return featured.get(id);
+    // A fixed, reproducible mix avoids presenting whole suites consecutively.
+    let value = 2166136261;
+    for (let i = 0; i < id.length; i++) value = Math.imul(value ^ id.charCodeAt(i), 16777619);
+    value = Math.imul(value ^ (value >>> 16), 0x7feb352d);
+    return selected.length + ((value ^ (value >>> 15)) >>> 0);
+  }
+
+  function rights(row) {
+    const url = row.image_rights;
+    if (url.includes('/publicdomain/zero/')) return 'CC0';
+    if (url.includes('/licenses/by/4.0/')) return 'CC BY 4.0';
+    if (url.includes('/publicdomain/mark/')) return 'PDM';
+    return 'museum';
+  }
+
+  function indexed(row) {
+    const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
+      row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
+      row.attribution, row.model_method, ...row.makers.map(m => m.name), ...row.places,
+      ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,
+      ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
+    return {
+      row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
+      facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
+        source: [row.museum], rights: [rights(row)]},
+      flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
+        colours: row.vertex_colors, official: !!row.museum_model_url},
+    };
+  }
+
+  function blank() {
+    return {
+      q: '', sort: 'collection', page: 1, view: 'grid',
+      ...Object.fromEntries(MULTIPLE.map(name => [name, []])),
+      ...Object.fromEntries(FLAGS.map(name => [name, false])),
+      ...Object.fromEntries(RANGES.flatMap(name => [[name+'Min', null], [name+'Max', null]])),
+    };
+  }
+
+  function decimal(value) {
+    const raw = String(value ?? '').trim().replace(',', '.');
+    return /^-?\d{1,5}(?:\.\d{1,3})?$/.test(raw) ? Number(raw) : null;
+  }
+
+  function fromQuery(search) {
+    const p = new URLSearchParams(search);
+    const state = blank();
+    state.q = (p.get('q') || '').slice(0, 250);
+    for (const name of MULTIPLE) {
+      state[name] = [...new Set(p.getAll(name).filter(x => x && x.length <= 256))].slice(0, 75);
+    }
+    for (const name of FLAGS) state[name] = p.get(name) === '1';
+    for (const key of RANGES) {
+      for (const side of ['Min', 'Max']) state[key + side] = decimal(p.get(key + side));
+    }
+    if (ORDERS.includes(p.get('sort'))) state.sort = p.get('sort');
+    if (p.get('view') === 'list') state.view = 'list';
+    if (/^[1-9]\d{0,3}$/.test(p.get('page'))) state.page = Number(p.get('page'));
+    return state;
+  }
+
+  function toQuery(state) {
+    const p = new URLSearchParams();
+    const base = blank();
+    for (const [key, value] of Object.entries(state)) {
+      if (!(key in base) || value == null || value === base[key]) continue;
+      if (Array.isArray(value)) value.forEach(item => p.append(key, item));
+      else p.set(key, value === true ? '1' : String(value));
+    }
+    return p;
+  }
+
+  function within(min, max, low, high) {
+    if (min == null && max == null) return true;
+    if (low == null && high == null) return false;
+    if (min != null && max != null && min > max) return false;
+    return !(min != null && high != null && high < min || max != null && low != null && low > max);
+  }
+
+  function ranker(order) {
+    const chronological = r => r.year_from ?? r.year_to;
+    const latest = r => r.year_to ?? r.year_from;
+    const key = {
+      old: chronological, recent: r => -latest(r), short: r => r.height_cm,
+      tall: r => -r.height_cm, narrow: r => r.width_cm, wide: r => -r.width_cm,
+    }[order];
+    return (a, b) => {
+      const diff = key ? key(a.row) - key(b.row) : order === 'name' ? a.title.localeCompare(b.title, 'nn') : 0;
+      return diff || a.rank - b.rank || a.row.id.localeCompare(b.row.id);
+    };
+  }
+
+  function filters(entries, state, saved = new Set()) {
+    const matches = [];
+    const counts = Object.fromEntries(MULTIPLE.map(k => [k, new Map()]));
+    const tokens = (fold(state.q).match(/"[^"]+"|[^\s"]+/g) || []).map(t => t.replaceAll('"', ''));
+    const flags = FLAGS.filter(k => state[k]);
+    const active = MULTIPLE.filter(k => state[k].length);
+    const measures = RANGES.filter(k => k !== 'year' && (state[k+'Min'] != null || state[k+'Max'] != null));
+    for (const item of entries) {
+      const row = item.row;
+      if (tokens.some(token => !item.text.includes(token))) continue;
+      if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
+      if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
+      if (measures.some(k => {
+        const value = row[(k === 'seatHeight' ? 'seat_height' : k) + '_cm'];
+        return !within(state[k+'Min'], state[k+'Max'], value, value);
+      })) continue;
+      // Counts ignore the current facet, so alternatives stay selectable.
+      let miss = null;
+      for (const name of active) {
+        if (state[name].some(value => item.facets[name].includes(value))) continue;
+        if (miss) { miss = '*'; break; }
+        miss = name;
+      }
+      if (!miss) matches.push(item);
+      if (miss === '*') continue;
+      for (const name of miss ? [miss] : MULTIPLE) {
+        const tally = counts[name];
+        for (const value of item.facets[name]) tally.set(value, (tally.get(value) || 0) + 1);
+      }
+    }
+    matches.sort(ranker(state.sort));
+    return {rows: matches.map(item => item.row), counts};
+  }
+
+  function page(rows, pageNumber) {
+    const pages = Math.max(1, Math.ceil(rows.length / LIMIT));
+    const actual = clampPage(pageNumber, pages);
+    const start = (actual - 1) * LIMIT;
+    return {pages, number: actual, start, rows: rows.slice(start, start + LIMIT)};
+  }
+  function clampPage(n, max) {
+    return Number.isSafeInteger(n) ? Math.min(Math.max(n, 1), max) : 1;
+  }
+
+  function csv(rows) {
+    if (!rows.length) return '';
+    const keys = Object.keys(rows[0]);
+    const field = value => {
+      let data = value == null ? '' : Array.isArray(value) ? JSON.stringify(value) : String(value);
+      // Spreadsheet applications must treat catalogue text as data, including
+      // leading punctuation in an inventory number. Numeric BCE years stay numeric.
+      if (typeof value === 'string' && /^\s*[=+\-@\t\r]/.test(data)) data = "'" + data;
+      return '"' + data.replaceAll('"', '""') + '"';
+    };
+    return '\ufeff' + [keys.map(field).join(','), ...rows.map(row => keys.map(k => field(row[k])).join(','))]
+      .join('\r\n') + '\r\n';
+  }
+
+  const api = { LIMIT, MULTIPLE, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
+    csv, rank, rights, fold, decimal };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else global.StolarCore = api;
+})(globalThis);

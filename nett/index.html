@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Bla i målsette 3D-modellar av stolar frå museumssamlingar. Søk etter formgjevar, materiale, tid og mål.">
+  <title>Stolar · Samlinga</title>
+  <link rel="icon" href="stolar.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="catalogue.css">
+  <script defer src="catalogue-core.js"></script>
+  <!-- offline-data -->
+  <script defer src="catalogue.js"></script>
+</head>
+<body>
+  <a href="#results" class="skip" data-en="Skip to the collection">Gå til samlinga</a>
+  <header class="mast">
+    <div class="wrap topbar">
+      <a href="index.html" class="brand" id="home">
+        <img src="stolar.svg" alt="" width="34" height="40">Stolar
+      </a>
+      <nav class="main-nav" aria-label="Meny" data-en-label="Menu">
+        <button id="all" aria-pressed="true" data-en="Collection">Samlinga</button>
+        <button id="about" data-en="About the data">Om dataa</button>
+      </nav>
+      <div class="tools">
+        <button id="saved" class="plain" aria-pressed="false" data-en-label="Saved chairs" aria-label="Lagra stolar">
+          <span data-icon="bookmark"></span><span class="wide" data-en="Saved">Lagra</span><b id="save-count">0</b>
+        </button>
+        <div class="languages" role="group" aria-label="Språk" data-en-label="Language">
+          <button lang="nn" aria-label="Nynorsk" id="nn" aria-pressed="true">NN</button>
+          <button lang="en" aria-label="English" id="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" id="theme" aria-label="Byt fargetema" data-en-label="Switch theme"><span data-icon="moon"></span></button>
+        <button id="mobile-about" class="icon-btn" aria-label="Om dataa" data-en-label="About the data"><span data-icon="info"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="intro" aria-labelledby="collection-name">
+      <div>
+        <h1 id="collection-name" data-en="Chair catalogue">Stolkatalogen</h1>
+        <p class="lede" id="summary" aria-live="polite">Hentar samlinga …</p>
+      </div>
+      <div class="search-actions">
+        <label class="searchbox">
+          <span data-icon="search"></span>
+          <input id="query" type="search" autocomplete="off" maxlength="250" placeholder="Søk etter stol, designar, stad eller ID" aria-label="Søk i samlinga" data-en-label="Search the collection">
+          <kbd>/</kbd>
+        </label>
+        <button class="action" id="downloads"><span data-icon="download"></span><span data-en="Download">Last ned</span></button>
+      </div>
+    </section>
+    <div class="layout">
+      <div id="filter-slot">
+        <aside class="filters" id="filters" aria-label="Filter" data-en-label="Filters">
+          <div class="filter-title">
+            <h2><span data-icon="filter"></span><span data-en="Filters">Filter</span></h2>
+            <button class="link" id="reset" data-en="Reset">Nullstill</button>
+            <button class="icon-btn" id="hide-filter" aria-label="Lukk filter" data-en-label="Close filters"><span data-icon="close"></span></button>
+          </div>
+          <form id="filter-form" autocomplete="off">
+            <div id="groups"></div>
+          </form>
+          <button class="action" id="apply-filter" data-en="Show results">Vis treff</button>
+        </aside>
+      </div>
+      <section class="results" id="results" aria-label="Stolar" data-en-label="Chairs">
+        <div class="results-head">
+          <button class="outline" id="open-filter"><span data-icon="filter"></span><span data-en="Filters">Filter</span><span id="filter-count"></span></button>
+          <strong id="result-count" role="status"></strong>
+          <div class="sort">
+            <label for="order" class="wide" data-en="Sort by">Sorter etter</label>
+            <select id="order" aria-label="Sortering" data-en-label="Order"></select>
+            <span data-icon="down"></span>
+          </div>
+          <div class="modes" role="group" aria-label="Vising" data-en-label="View">
+            <button class="icon-btn" id="grid" aria-pressed="true" aria-label="Rutenett" data-en-label="Grid"><span data-icon="grid"></span></button>
+            <button class="icon-btn" id="list" aria-pressed="false" aria-label="Liste" data-en-label="List"><span data-icon="list"></span></button>
+          </div>
+        </div>
+        <div id="chips"></div>
+        <div id="items" class="cards" aria-busy="true"></div>
+        <section class="empty" id="empty" hidden>
+          <h2></h2><p></p><button class="outline"></button>
+        </section>
+        <nav id="pagination" aria-label="Sider" data-en-label="Pages"></nav>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <span data-en="STOLAR 02 · Museum catalogue">STOLAR 02 · Museumskatalog</span>
+    <span data-en="Approximate 3D reconstructions from photographs.">3D-modellane er tilnærma rekonstruksjonar frå foto.</span>
+    <a href="https://github.com/lukketsvane/stolar-db" target="_blank" rel="noopener">GitHub <span data-icon="external"></span></a>
+  </footer>
+  <div class="compare-bar" id="compare-bar" hidden>
+    <div id="compare-stack"></div>
+    <button id="compare-open" class="action"></button>
+    <button id="compare-clear" class="icon-btn" aria-label="Tøm samanlikninga" data-en-label="Clear comparison"><span data-icon="close"></span></button>
+  </div>
+  <dialog id="mobile-filters" aria-label="Filter" data-en-label="Filters"></dialog>
+  <dialog id="panel" aria-labelledby="panel-heading">
+    <div class="dialog-head">
+      <strong id="panel-breadcrumb"></strong>
+      <div id="panel-nav"></div>
+      <button id="close-panel" class="icon-btn" autofocus aria-label="Lukk" data-en-label="Close"><span data-icon="close"></span></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript><p>Slå på JavaScript for å sjå katalogen. <a href="../STOLAR/v2/catalogue.jsonl">Last ned alle postane som JSONL.</a></p></noscript>
+</body>
+</html>
