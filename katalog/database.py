@@ -173,7 +173,7 @@ def search_values(row):
               *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
               *(item["relation"] for item in row["related_objects"]),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
-              *(item[f] for item in row["bibliography"] for f in ("citation", "authority")),
+              *(item[f] for item in row["bibliography"] for f in ("citation", "locator", "authority")),
               *(item["label"] for item in row["term_links"])], " "),
     )
 

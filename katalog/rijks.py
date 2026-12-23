@@ -2,10 +2,13 @@
 
 import re
 
-from .common import clean, many, unique
+from . import context
+from .common import clean, join, many, unique
 from .sources import notation, person, rm_text, year
 
 BASE = "https://id.rijksmuseum.nl/"
+AAT = "http://vocab.getty.edu/aat/"
+INSTANCE = "http://id.loc.gov/ontologies/bibframe/Instance"
 OBJECT_ID = re.compile(r"https://id\.rijksmuseum\.nl/(\d+)")
 # The two general publication sets and the image-only filter are not departments.
 SKIP_SETS = {"260238", "260251", "260241"}
@@ -101,12 +104,77 @@ def locations(part, authorities):
             yield dict(name=name, role="produced_by", authority=authority, qualifier=qualifiers.get(authority))
 
 
-def enrich(row, obj, authorities):
+def publication(book, key):
+    """Resolve an explicit BIBFRAME instance to its public library record."""
+    url = (book.get("url") or {}).get("id")
+    link = context.RIJKS_LIBRARY.fullmatch(url or "")
+    if not link or book.get("id") != key or key != BASE + "301" + link[1]:
+        raise ValueError("Wrong Rijksmuseum publication: " + key)
+    title = context.text(book.get("name"))
+    if not title:
+        raise ValueError("Untitled publication: " + key)
+    series = many((book.get("isPartOf") or {}).get("name"))
+    events = book.get("publication") or []
+    imprint = join(context.text(e.get("name")) for e in events)
+    if not imprint:
+        imprint = join((e.get("startDate") or {}).get("@value") for e in events)
+    credit = context.text(book.get("creditText"))
+    # Some credits transcribe the full editorial board. Keep the link to it.
+    citation = join([title, context.text(series[0]) if series else "",
+                     credit if len(credit) <= 230 else "", imprint], " · ")
+    return citation, url
+
+
+def classified(entry, code):
+    return any(x.get("id") == AAT + code for x in entry.get("classified_as", []))
+
+
+def references(obj, books):
+    """Keep the exact object-to-edition link and the associated page or item numbers."""
+    for assignment in obj.get("assigned_by", []):
+        if assignment.get("assigned_property") != "referred_to_by" or not classified(assignment, "300311954"):
+            continue
+        for ref in assignment.get("assigned", []):
+            if ref.get("type") == INSTANCE:
+                target, identifiers = ref, []
+            elif ref.get("type") == "LinguisticObject":
+                identifiers = [v for v in ref.get("identified_by", []) if classified(v, "300311705")]
+                parents = ref.get("part_of", [])
+                if not parents:
+                    for item in identifiers:
+                        label = context.text(item.get("content"))
+                        if label and not re.match(r"^(?:Documentatiemap\b|Voor documentatie\b|Inzoomer object\b)",
+                                                  label, re.I):
+                            yield label, "", None, None
+                    continue
+                if len(parents) != 1 or parents[0].get("type") != INSTANCE:
+                    continue
+                target = parents[0]
+            else:
+                continue
+            key = target.get("id")
+            if key not in books:
+                continue
+            title, url = publication(books[key], key)
+            locators = []
+            for item in identifiers:
+                for part in item.get("part", []):
+                    value = context.text(part.get("content"))
+                    if value and classified(part, "300404620"):
+                        locators.append("nr. " + value)
+                    elif value and classified(part, "300445022"):
+                        locators.append(value)
+            yield title, join(locators, " · "), url, key
+
+
+def enrich(row, obj, authorities, *, books=None):
     """Require a matching object and inventory number before attaching links."""
     if (row["museum"] != "RM" or obj["id"] != BASE + row["source_id"]
             or row["accession"] != clean(rm_text(obj["identified_by"], "312355"))):
         raise ValueError("Wrong Rijksmuseum source: " + row["id"])
     rec = dict(row)
+    if books is not None:
+        rec["bibliography"] = context.bibliography(references(obj, books))
     rec["related_objects"] = links(obj, authorities)
     rec["collections"] = unique(named(s, authorities) for s in obj.get("member_of", [])
                                 if s.get("id", "").rsplit("/", 1)[-1] not in SKIP_SETS)

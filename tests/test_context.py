@@ -83,6 +83,11 @@ class Context(unittest.TestCase):
 
     def test_source_evidence(self):
         rows = by_id(read_rows(FACTS / "observations.jsonl.gz"))
+        edition = next(v for v in rows["RM-200318392"]["bibliography"]
+                       if v["authority"] == "https://id.rijksmuseum.nl/30125657")
+        self.assertIn("Catalogus van meubelen en betimmeringen", edition["citation"])
+        self.assertEqual(edition["locator"], "nr. 466")
+        self.assertTrue(edition["url"].endswith("biblionumber=25657"))
         chair = rows["NMAAHC-2010.28.6"]
         self.assertTrue(any(t["name"].startswith("Robert Smalls") and t["role"] == "Owned by"
                             for t in chair["associated_entities"]))

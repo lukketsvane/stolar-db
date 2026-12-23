@@ -5,7 +5,7 @@ from katalog.common import FACTS, by_id, clean, read_rows, safe_id
 from katalog.contact import seat_plan
 from katalog.measurements import (
     converted, finna_dimensions, met_dimensions, nm_dimensions,
-    rm_dimensions, text_dimensions, va_dimensions,
+    rm_dimensions, text_dimensions, va_dimensions, va_value,
 )
 from katalog.sources import base, date_label, nm_accession_year, origin
 
@@ -158,6 +158,51 @@ class Dimensions(unittest.TestCase):
             {"dimension": "Height", "unit": "cm", "value": "104", "note": "Seat height: 39cm"}]}
         self.assertEqual(va_dimensions(rec)["height_cm"], 104)
         self.assertEqual(va_dimensions(rec)["seat_height_cm"], 39)
+
+    def test_va_fractional_imperial_readings(self):
+        for raw, unit, cm in [
+            ("19½", "in", 49.53), ("1 ft 11 1/2", "in", 59.69),
+            ("3 ft 1 1/2 in", "", 95.25), ("17 1/4", "in", 43.815),
+            ("3' 2 1/4\"", "in", 97.155), ("1′ 9½″", "", 54.61),
+            ("65cm", "cm", 65), ("45.5cm", "", 45.5),
+        ]:
+            with self.subTest(raw=raw):
+                converted_value, label = va_value(raw, unit)
+                self.assertEqual(converted_value, cm)
+                self.assertIn(raw, label)
+        for raw, unit in [
+            ("23 cm", "in"), ("19½", ""), ("18 1/2", "cm"),
+            ("2 ft 12", "in"), ("1 ft 12½", "in"), ("1 to 2", "in"),
+            ("4 2/0", "in"), ("-½", "in"), ("4 5/2", "in"), ("1 ft 2", ""),
+        ]:
+            with self.subTest(raw=raw):
+                self.assertIsNone(va_value(raw, unit)[0])
+
+    def test_va_complete_metric_series_preserves_both_readings(self):
+        obj = {"dimensions": [
+            {"dimension": "Width", "unit": "in", "value": "13"},
+            {"dimension": "Depth", "unit": "in", "value": "12"},
+            {"dimension": "Height", "unit": "cm", "value": "52"},
+            {"dimension": "Width", "unit": "cm", "value": "34.3"},
+            {"dimension": "Depth", "unit": "cm", "value": "35"},
+        ]}
+        row = va_dimensions(obj)
+        self.assertEqual((row["width_cm"], row["depth_cm"]), (34.3, 35))
+        self.assertIn("complete metric set", row["measurement_source"])
+        self.assertIn("Width 13 in", row["measurement_text"])
+        self.assertIn("Width 34.3 cm", row["measurement_text"])
+
+    def test_va_independent_seat_and_rail_notes(self):
+        depth = {"dimension": "Depth", "unit": "cm", "value": "41", "note": "Height of seat 45.5cm"}
+        rail = {"dimension": "Height", "unit": "cm", "value": "46", "note": "43cm to top of seat rail"}
+        back = {"dimension": "Height", "unit": "cm", "value": "95.5"}
+        row = va_dimensions({"systemNumber": "O131701", "dimensions": [back, depth]})
+        self.assertEqual((row["depth_cm"], row["seat_height_cm"]), (41, 45.5))
+        row = va_dimensions({"systemNumber": "O119009", "dimensions": [rail]})
+        self.assertEqual((row["height_cm"], row["seat_rail_height_cm"]), (46, 43))
+        self.assertIsNone(row["seat_height_cm"])
+        part = {"dimension": "Depth", "unit": "cm", "value": "42", "part": "of seat"}
+        self.assertIsNone(va_dimensions({"dimensions": [part]})["depth_cm"])
 
     def test_nm_main_statement(self):
         attr = {"Mål": {"items": ["H 108 x B 73 x D 127 cm"], "children": {"Høyde": ["40 cm"]}}}

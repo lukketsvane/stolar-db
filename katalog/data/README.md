@@ -23,6 +23,12 @@ Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å les
 
 Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. Dersom det fanst ein eldre modell, ligg LFS-referansen framleis i `originals.jsonl.gz`. Når ein post i den eldre CSV-fila fekk sin første modell, har vi kontrollert og registrert museumsfotoet og råmodellen i `reconstruction_review.json`. `source_mesh_url` er berre fylt ut dersom den historiske modellen faktisk vart brukt. Dersom vi valde eit anna foto frå museet, viser `image_url` til det valde fotoet og `archived_image_url` er tomt. På den måten kan ein skilje kjeldebiletet frå ein annan visingsvinkel av same gjenstand.
 
+## Slik les du måla
+
+Høgd, breidd og djupn gjeld heile møbelet. Mål av setet, framkanten, bakkanten og sargen har eigne felt. I `measurement_text` finn du måla slik museet skreiv dei, eller ei avskrift av verdiane med einingar og merknader. `measurement_source` viser kva kjeldefelt vi har brukt.
+
+V&A oppgir enkelte mål i fot og tommar. Til dømes svarar 1 fot og 11½ tommar til 59,69 cm. Når museet gir alle tre måla i metriske einingar i tillegg til eldre mål i tommar, brukar vi det samla metriske settet. Du kan samanlikne begge seriane i avskrifta. Eit omrekna mål kan ha fleire desimalar enn presisjonen i kjelda tilseier.
+
 ## Kven har laga stolen?
 
 Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom designar, produsent og møbeltapetserar. `qualifier` tek vare på atterhald ved ei tilskriving. Den opphavlege teksten står i `attribution`. Manglar det opplysningar om opphav, viser `maker_status` korleis museet har registrert dette.
@@ -60,6 +66,7 @@ I `associated_entities` finn du namn og stader som museet knyter til stolen. Sj�
 * [V&A](https://developers.vam.ac.uk/) skil mellom tilknyting og motiv. «Associated with» viser kven eller kva museet knyter til stolen. «Subject» tyder at personen, staden eller hendinga er eit motiv. For [W.25-2016](https://collections.vam.ac.uk/item/O1359610/) er Tendo Mokko registrert som produsent, medan Kenzo Tange står i det første av desse felta.
 * `bibliography` inneheld korte litteraturtilvisingar frå museumskatalogane. `locator` kan vise til ei side, ein figur eller eit nummer i ein auksjonskatalog. Same kjelde kan omtale fleire objekt. Vi tek vare på oppgjevne lenkjer til mellom anna Internet Archive og JSTOR. Tilgang til sjølve publikasjonen kan krevje innlogging.
 * V&A kan føre fleire publikasjonar i same innførsel. Vi held ei lenkt bok med lokal katalogkode skild frå ei anna tilvising i friteksten. For lengre oppføringar tek vi med den korte tilvisinga der vi kan skilje henne frå omtalen. På museumssida finn du den fullstendige posten.
+* Rijksmuseum koplar somme gjenstandar til bøker og artiklar i biblioteket sitt. Vi følgjer tilvisinga i `assigned_by` og kontrollerer identifikatoren for kvar utgåve mot bibliotekposten. Til dømes er [RM-200318392](https://id.rijksmuseum.nl/200318392) ført som nummer 466 i [Catalogus van meubelen en betimmeringen](https://id.rijksmuseum.nl/30125657). I galleriet kan du gå vidare til andre stolar som museet knyter til den same utgåva.
 
 I SQLite kan du til dømes finne dokumenterte bruksstader og gå vidare til museumsposten.
 

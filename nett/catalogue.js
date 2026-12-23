@@ -59,6 +59,7 @@
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
+    cited: ['Med litteraturtilvisingar', 'With references'],
     more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
     collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
     name: ['Namn A–Å', 'Name A–Z'], short: ['Lågaste først', 'Shortest first'], tall: ['Høgaste først', 'Tallest first'],
@@ -94,7 +95,7 @@
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
-  let bySource = new Map(), makerIndex = new Map();
+  let bySource = new Map(), makerIndex = new Map(), publications = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, abortModel;
   let toastTimer, import3D, lastFocus, updating = false, seq = 0;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
@@ -386,6 +387,10 @@
       chip(term(key, v), () => { state[key] = state[key].filter(x => x !== v); });
     }
     if (state.maker) chip(makerIndex.get(state.maker)?.name || state.maker, () => { state.maker = ''; });
+    if (state.publication) {
+      const citation = publications.get(state.publication)?.citation || state.publication;
+      chip(citation.length > 45 ? citation.slice(0, 44) + '…' : citation, () => { state.publication = ''; });
+    }
     for (const key of Core.FLAGS) if (state[key]) chip(label(key), () => { state[key] = false; });
     for (const key of Core.RANGES) {
       const a = state[key+'Min'], b = state[key+'Max'];
@@ -894,12 +899,23 @@
   }
   function bibliography(row) {
     const list = el('ol','bibliography');
+    const linked = new Set();
     for (const item of row.bibliography) {
       const entry = el('li','',item.citation);
       if (item.locator) entry.append(' · ' + item.locator);
-      if (item.authority) entry.append(el('span','ref-number',' · ' + item.authority));
+      const library = /^https:\/\/library\.rijksmuseum\.nl\/cgi-bin\/koha\/opac-detail\.pl\?biblionumber=(\d+)$/.exec(item.url);
+      if (library && row.museum === 'RM' && item.authority === 'https://id.rijksmuseum.nl/301' + library[1]) {
+        entry.append(' ',link(t('Bibliotekpost','Library record'),item.url,'authority-link'));
+      } else if (item.authority) entry.append(el('span','ref-number',' · ' + item.authority));
       if (/^https:\/\/(archive\.org|www\.jstor\.org|www\.apollo-magazine\.com|libmma\.contentdm\.oclc\.org)\//.test(item.url)) {
         entry.append(' ',link(t('Opne kjelda','Open source'),item.url,'authority-link'));
+      }
+      const publication = Core.publicationKey(row, item);
+      const total = publications.get(publication)?.total;
+      if (total > 1 && !linked.has(publication)) {
+        const label = t('Sjå alle ', 'View all ') + count(total) + t(' stolar i kjelda', ' chairs in this source');
+        entry.append(' ',filterLink({publication}, label, item.citation, 'publication-link'));
+        linked.add(publication);
       }
       list.append(entry);
     }
@@ -1412,6 +1428,7 @@
     byID = new Map(rows.map(row => [row.id, row]));
     bySource = new Map(rows.map(row => [row.museum + '/' + row.source_id, row]));
     makerIndex = Core.makerDirectory(rows);
+    publications = Core.publicationDirectory(rows);
     restoreSaved();
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;

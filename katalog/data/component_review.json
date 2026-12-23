@@ -79,6 +79,11 @@
     "model_sha256": "962c3aea0c480036507bb51c9bc1e028d2d98c8f41899f5cb17ce6abdc2abc09",
     "note": "A short section of the woven back is separate from the surrounding strands."
   },
+  "O297115": {
+    "kind": "detail",
+    "model_sha256": "89526f55fef93a9d659dc12c4789d30e8717a7fba4a6f2310db9b8b30f9b3f9d",
+    "note": "The finial at the centre of the crossed stretchers forms a separate piece with a small gap at its base."
+  },
   "O371732": {
     "kind": "assembly",
     "model_sha256": "ebbcf94169ef2ce830c92189141c9939259d11b80cd39d16c3bb87fbefe0c523",

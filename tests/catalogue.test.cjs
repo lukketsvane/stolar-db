@@ -159,6 +159,26 @@ test('usage, subjects and literature are searchable without changing the maker f
   assert.equal(entry.makers.length,0);
 });
 
+test('publication links count chairs once and keep editions separate', () => {
+  const book = {citation:'Collection guide', authority:'117', locator:'pl. LX'};
+  const entries = [
+    item('V1', 1911, {museum:'VA', bibliography:[book, {...book,locator:'pl. XII'}]}),
+    item('V2', 1940, {museum:'VA', bibliography:[book]}),
+    item('V3', 1940, {museum:'VA', bibliography:[{...book, authority:'1172'}]}),
+    item('R1', 1950, {museum:'RM', bibliography:[book]}),
+    item('V4', 1960, {museum:'VA', bibliography:[{citation:book.citation}]}),
+    item('U1', 1800),
+  ];
+  const directory = core.publicationDirectory(entries.map(e => e.row));
+  assert.equal(directory.size, 3);
+  assert.deepEqual(directory.get('VA/117'), {citation:'Collection guide', total:2});
+  const query = {...core.blank(), publication:'VA/117', cited:true};
+  assert.deepEqual(core.fromQuery(core.toQuery(query).toString()), query);
+  assert.deepEqual(core.filters(entries, query).rows.map(r => r.id).sort(), ['V1','V2']);
+  assert.deepEqual(core.filters(entries, {...query, q:'"pl. XII"'}).rows.map(r => r.id), ['V1']);
+  assert.equal(core.filters(entries, {...query, publication:''}).rows.length, 5);
+});
+
 test('share place and style labels without inferring them from legacy fields', () => {
   const terms = [
     {kind:'place',label_en:'Finland',label_nn:'Finland'},

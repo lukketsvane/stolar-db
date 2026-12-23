@@ -21,6 +21,7 @@ REGIONS = {
     "aikaisempi kunta/kaupunki", "maa/valtio",
 }
 PUBLICATIONS = {"archive.org", "www.jstor.org", "www.apollo-magazine.com", "libmma.contentdm.oclc.org"}
+RIJKS_LIBRARY = re.compile(r"https://library\.rijksmuseum\.nl/cgi-bin/koha/opac-detail\.pl\?biblionumber=(\d+)")
 
 
 def associate(entries, name, kind, role, authority=None):
@@ -76,6 +77,8 @@ def text(value):
 
 def citation_url(value):
     raw = clean(value)
+    if RIJKS_LIBRARY.fullmatch(raw):
+        return raw
     parts = urlsplit(raw)
     if (parts.scheme not in {"http", "https"} or parts.netloc not in PUBLICATIONS
             or re.search(r"[\s\\<>]", raw)):
@@ -129,6 +132,11 @@ def references(museum, source):
                   for record in victoria_references(value))
     else:
         return []
+    return bibliography(values)
+
+
+def bibliography(values):
+    """Use one representation for museum citations, keeping distinct page references."""
     entries = []
     for citation, locator, url, authority in values:
         if not citation or len(citation) > 500 or len(locator) > 180:
@@ -151,3 +159,6 @@ def validate(row):
         if (ref["url"] and citation_url(ref["url"]) != ref["url"]
                 or len(ref["citation"]) > 500 or len(ref["locator"] or "") > 180):
             raise ValueError("Invalid reference for " + row["id"])
+        book = RIJKS_LIBRARY.fullmatch(ref["url"] or "")
+        if book and (row["museum"] != "RM" or ref["authority"] != "https://id.rijksmuseum.nl/301" + book[1]):
+            raise ValueError("Rijksmuseum library ID mismatch for " + row["id"])

@@ -271,6 +271,30 @@
     "source_mesh_sha256": "bf9a071b12a00991507db17beb3d53c1b0e9dea940f346c1f529089c4d6f2e6f",
     "threshold": 5
   },
+  "MET-193332": {
+    "image_sha256": "ac6afb64bca7908055237dde27b2b20f4c040ecf6fb60df520292e5374c7f2a3",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower legs and the side rails of the faldstool",
+    "reference": "museum",
+    "source_mesh_sha256": "08f145eddab51b92e86883ebceb9bd49ef9af67c8b0c51f2a56ca2e4df025b22",
+    "threshold": 11
+  },
+  "MET-193354": {
+    "image_sha256": "6ad5390f89c4059251491d7c1c4a68727906d4db9e2b11d1d6c5e101305a65e4",
+    "method": "TripoSR",
+    "reason": "Remove a small inward-facing shell near the seat edge and retain the turned frame",
+    "reference": "museum",
+    "source_mesh_sha256": "74134d0d128f7cda6e07bd0fcb008cc8c0d87560033a135e2e53726c5772bb99",
+    "threshold": 11
+  },
+  "MET-197735": {
+    "image_sha256": "a994e61992dec64a7f38be971600a5a62f2567ad6700d11baad87b18c718c563",
+    "method": "TripoSR",
+    "reason": "Reconnect the interrupted rear section of the crossed stretchers between the legs",
+    "reference": "museum",
+    "source_mesh_sha256": "c0a54a531ed6193c6a53178cd95e4cb038de52a6dfb6a12ba0163a1be95b5ad4",
+    "threshold": 7
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",

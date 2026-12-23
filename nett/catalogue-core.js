@@ -5,7 +5,7 @@
   const LIMIT = 48;
   const INDEXED = ['wood', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
-  const FLAGS = ['seat', 'named', 'colours', 'connected', 'official', 'saved'];
+  const FLAGS = ['seat', 'named', 'colours', 'connected', 'cited', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -113,6 +113,25 @@
     return [...groups.values()];
   }
 
+  function publicationKey(row, ref) {
+    return ref.authority ? row.museum + '/' + ref.authority : '';
+  }
+
+  function publicationDirectory(rows) {
+    const books = new Map();
+    for (const row of rows) {
+      const seen = new Set();
+      for (const ref of row.bibliography || []) {
+        const key = publicationKey(row, ref);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        if (!books.has(key)) books.set(key, {citation:ref.citation, total:0});
+        books.get(key).total++;
+      }
+    }
+    return books;
+  }
+
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
@@ -126,7 +145,7 @@
       ...(row.term_links || []).flatMap(p => [p.label, p.authority, p.aat_id, p.wikidata_id]),
       ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn]),
       ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
-      ...(row.bibliography || []).flatMap(p => [p.citation, p.authority]),
+      ...(row.bibliography || []).flatMap(p => [p.citation, p.locator, p.authority]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,
@@ -134,18 +153,20 @@
     return {
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
       makers: row.makers.map(m => makerKey(row, m)).filter(Boolean),
+      publications: (row.bibliography || []).map(p => publicationKey(row, p)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
           (row.search_terms || []).filter(p => p.kind === kind).map(p => p.label_en)])),
         source: [row.museum], rights: [rights(row)]},
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
-        colours: row.vertex_colors, connected: row.components === 1, official: !!row.museum_model_url},
+        colours: row.vertex_colors, connected: row.components === 1,
+        cited: !!row.bibliography?.length, official: !!row.museum_model_url},
     };
   }
 
   function blank() {
     return {
-      q: '', maker: '', sort: 'collection', page: 1, view: 'grid',
+      q: '', maker: '', publication: '', sort: 'collection', page: 1, view: 'grid',
       ...Object.fromEntries(MULTIPLE.map(name => [name, []])),
       ...Object.fromEntries(FLAGS.map(name => [name, false])),
       ...Object.fromEntries(RANGES.flatMap(name => [[name+'Min', null], [name+'Max', null]])),
@@ -162,6 +183,7 @@
     const state = blank();
     state.q = (p.get('q') || '').slice(0, 250);
     state.maker = (p.get('maker') || '').slice(0, 512);
+    state.publication = (p.get('publication') || '').slice(0, 512);
     for (const name of MULTIPLE) {
       state[name] = [...new Set(p.getAll(name).filter(x => x && x.length <= 256))].slice(0, 75);
     }
@@ -216,6 +238,7 @@
     for (const item of entries) {
       const row = item.row;
       if (state.maker && !item.makers.includes(state.maker)) continue;
+      if (state.publication && !item.publications.includes(state.publication)) continue;
       if (tokens.some(token => !item.text.includes(token))) continue;
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
       if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
@@ -295,7 +318,8 @@
   }
 
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, conceptGroups, unpackTable };
+    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, publicationKey,
+    publicationDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

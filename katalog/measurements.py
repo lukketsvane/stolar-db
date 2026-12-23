@@ -6,6 +6,7 @@ are eligible. Neither model dimensions nor model estimates can fill gaps.
 
 import math
 import re
+import unicodedata
 
 from .common import clean, join
 
@@ -29,6 +30,48 @@ def converted(value, unit, weight=False):
     scale = ({"kg": 1, "g": .001, "lb": .45359237} if weight else TO_CM).get(clean(unit).lower())
     n = number(value)
     return round(n * scale, 3) if n and scale else None
+
+
+def va_value(raw, unit, *, weight=False):
+    """Return the metric reading and its source label, including mixed imperial units."""
+    text = clean(raw)
+    unit = clean(unit).lower()
+    if weight:
+        return converted(text, unit, True), join([text, unit], " ")
+    # Some fields repeat a unit in the number, others leave the unit column blank.
+    suffix = re.search(r"(mm|cm|in|ft|[″\"′'])$", text, re.I)
+    if suffix:
+        explicit = {"″": "in", '"': "in", "′": "ft", "'": "ft"}.get(suffix[1], suffix[1].lower())
+        if unit and unit != explicit:
+            return None, text
+        unit, value, label = explicit, text[:suffix.start()].strip(), text
+    else:
+        value, label = text, join([text, unit], " ")
+    simple = converted(value, unit)
+    if simple is not None or unit != "in":
+        return simple, label
+    feet = re.fullmatch(r"(\d+)\s*(?:ft|['′])\s*(.+)", value, re.I)
+    inches = feet[2] if feet else value
+    # Expand one vulgar fraction separately. Normalizing the entire string
+    # would turn 19½ into 191/2 and lose the boundary between the numbers.
+    if inches.endswith(tuple("¼½¾⅛⅜⅝⅞")):
+        fraction = unicodedata.normalize("NFKC", inches[-1])
+        inches = (inches[:-1] + " " + fraction).strip()
+    mixed = re.fullmatch(r"(?:(\d+)\s+)?(\d+)[/⁄](\d+)", inches)
+    if mixed:
+        numerator, denominator = int(mixed[2]), int(mixed[3])
+        if not 0 < numerator < denominator:
+            return None, label
+        amount = int(mixed[1] or 0) + numerator / denominator
+    elif feet and re.fullmatch(NUM, inches):
+        amount = float(inches.replace(",", "."))
+    else:
+        return None, label
+    if feet:
+        if amount >= 12:
+            return None, label
+        amount += int(feet[1]) * 12
+    return converted(amount, "in"), label
 
 
 def finish(numbers, basis, description, seat_label="", rail_label=""):
@@ -97,9 +140,25 @@ def met_dimensions(r):
     return result
 
 
+# Labels in these accessions place an independently numbered seat or rail
+# measurement in the description of a different dimension.
+VA_SEAT_NOTES = {"O118736", "O371936", "O130191", "O131701", "O1578864", "O371872", "O371873"}
+VA_EXTENTS = {
+    "height": {"at rest", "at lowest height", "including cushion"},
+    "width": {"at feet; width across rails is 64cm", "at widest point including seat nails", "feet"},
+    "depth": {
+        "front to back", "including lean of seat back", "to front of feet", "at deepest point including nails",
+        "measured at foot level", "deepest point is at the feet", "when unfolded · approximately", "leg knees",
+        "from widest point of front leg to widest point of back leg", "maimum (along rockers)",
+    },
+}
+
+
 def va_dimensions(r):
     candidates = {}
     lines = []
+    metric = {}
+    imperial = set()
     for d in r.get("dimensions") or []:
         typ = clean(d.get("dimension")).lower()
         if typ not in (*AXES, "weight"):
@@ -109,16 +168,18 @@ def va_dimensions(r):
         desc = label.lower()
         raw = clean(d.get("value"))
         unit = clean(d.get("unit"))
-        value = converted(raw, unit, typ == "weight")
+        value, reading = va_value(raw, unit, weight=typ == "weight")
         if value is None:
             continue
-        lines.append(join([typ.title(), raw, unit, label], " "))
+        lines.append(join([typ.title(), reading, label], " "))
         rank = 0
         # Some "maximum across seat" widths and "top rail to front
         # feet" depths explicitly describe the object's full envelope.
         maximum = bool(re.search(r"\b(?:max(?:imum)?|greatest|full height|total|overall)\b", desc))
         rail_depth = typ == "depth" and "rail" in desc and "front" in desc and "seat" not in desc
-        if typ in ("width", "depth") and (maximum or rail_depth):
+        if desc in VA_EXTENTS.get(typ, ()):
+            rank = -1
+        elif typ in ("width", "depth") and (maximum or rail_depth):
             rank = -1
         elif "seat" in desc or "rail" in desc:
             if typ != "height":
@@ -147,22 +208,31 @@ def va_dimensions(r):
         elif part.lower().startswith(("max", "overall", "whole", "total")):
             rank = -1
         candidates.setdefault(typ, []).append((rank, value, label))
+        if typ in AXES and unit in ("mm", "cm", "m"):
+            metric.setdefault(typ, []).append((rank, value, label))
+        if typ in AXES and unit in ("in", "ft"):
+            imperial.add(typ)
     selected = {typ: min(entries, key=lambda x: x[0]) for typ, entries in candidates.items()}
+    # A historical note in inches can disagree with the metric dimensions.
+    # Keep both transcriptions, but avoid building a hybrid across unit sets.
+    basis = "V&A · dimensions"
+    if imperial and len(metric) == len(AXES):
+        selected.update({axis: min(metric[axis], key=lambda x: x[0]) for axis in AXES})
+        basis += " · complete metric set"
     values = {k: v[1] for k, v in selected.items()}
-    # For these records the overall height field has a *different* number
-    # for the seat inside a sentence in its note. Read both attributed numbers.
-    if r.get("systemNumber") in {"O118736", "O371936"}:
+    if r.get("systemNumber") in VA_SEAT_NOTES | {"O119009"}:
         for d in r["dimensions"]:
-            match = re.search(r"Seat height: (\d+)cm", d.get("note") or "")
-            if d["dimension"] == "Height" and not d.get("part") and match:
-                values["height"] = converted(d["value"], d["unit"])
-                values["seat_height"] = number(match[1])
-                selected["seat_height"] = (0, number(match[1]), match[0])
-                rail = re.search(r"(\d+)cm to top of seat rails", d["note"])
-                if rail:
-                    values["seat_rail_height"] = number(rail[1])
-                    selected["seat_rail_height"] = (0, number(rail[1]), rail[0])
-    return finish(values, "V&A · dimensions", join(lines, " | "),
+            label = join([d.get(k) for k in ("part", "qualifier", "note")], " · ")
+            seat = re.search(rf"\b(?:seat height|height of seat):?\s*({NUM})\s*cm\b", label, re.I)
+            rail = re.search(rf"\b({NUM})\s*cm to top of seat rails?\b", label, re.I)
+            if d["dimension"] not in ("Height", "Depth") or not (seat or rail):
+                continue
+            values[d["dimension"].lower()] = va_value(d["value"], d["unit"])[0]
+            for field, match in (("seat_height", seat), ("seat_rail_height", rail)):
+                if match:
+                    values[field] = number(match[1])
+                    selected[field] = (0, number(match[1]), match[0])
+    return finish(values, basis, join(lines, " | "),
                   selected.get("seat_height", (0, 0, ""))[2],
                   selected.get("seat_rail_height", (0, 0, ""))[2])
 

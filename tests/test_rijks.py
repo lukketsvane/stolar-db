@@ -1,6 +1,7 @@
 import unittest
 
-from katalog.rijks import BASE, contributors, enrich, links, locations, named
+from katalog import context
+from katalog.rijks import BASE, INSTANCE, contributors, enrich, links, locations, named, references
 
 AAT = "http://vocab.getty.edu/aat/300"
 
@@ -15,6 +16,39 @@ def name(value, lang="388277"):
 
 
 class Rijksmuseum(unittest.TestCase):
+    def test_edition_and_page_belong_together(self):
+        edition = reference("3011234", INSTANCE)
+        key = edition["id"]
+        url = "https://library.rijksmuseum.nl/cgi-bin/koha/opac-detail.pl?biblionumber=1234"
+        book = dict(id=key, url={"id": url}, name="Dutch furniture", creditText="Author",
+                    publication=[{"startDate": {"@value": "2004"}}])
+
+        def entry(code, **data):
+            return dict(classified_as=[dict(id=AAT + code)], **data)
+
+        def reference_to(**data):
+            return dict(type="LinguisticObject", identified_by=[entry("311705", **data)])
+
+        item = reference_to(part=[entry("404620", content="122f"), entry("445022", content="p. 406-411")])
+        item["part_of"] = [edition]
+        obj = dict(assigned_by=[entry("311954", assigned_property="referred_to_by", assigned=[
+            item, item, edition, reference_to(content="Documentatiemap."), reference_to(content="Apollo, 1978"),
+        ]), entry("311954", assigned_property="unrelated", assigned=[reference_to(content="Unrelated")])])
+        found = context.bibliography(references(obj, {key: book}))
+        self.assertEqual(len(found), 3)
+        self.assertEqual(found[0], dict(citation="Dutch furniture · Author · 2004", authority=key,
+                                        url=url, locator="nr. 122f · p. 406-411"))
+        self.assertIsNone(found[1]["locator"])
+        self.assertEqual(found[2]["citation"], "Apollo, 1978")
+        self.assertIsNone(found[2]["authority"])
+        self.assertIsNone(context.citation_url(url + "&redirect=1"))
+        row = dict(id="RM-7", museum="RM", bibliography=found, associated_entities=[])
+        context.validate(row)
+        with self.assertRaisesRegex(ValueError, "library ID"):
+            context.validate(dict(row, bibliography=[dict(found[0], authority="different")]))
+        with self.assertRaisesRegex(ValueError, "publication"):
+            list(references(obj, {key: dict(book, url={"id": url + "7"})}))
+
     def test_relation_not_identity(self):
         item = reference(22)
         authority = dict(item, identified_by=[dict(type="Identifier", content="BK-002",

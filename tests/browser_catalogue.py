@@ -358,6 +358,26 @@ def execute(browser, url, screenshots, available, mobile=False):
             expect(element("#chips")).to_contain_text("Gilding")
             assert "technique=gilding" in page.url
             print(name, "linked wood and technique terms passed", flush=True)
+        if {"RM-200318392", "RM-20054574"} <= available:
+            page.goto(url + "#lang=en&id=RM-200318392")
+            expect(element("#panel-breadcrumb")).to_contain_text("RM-200318392")
+            element("summary").filter(has_text="Bibliography").click()
+            ref = element(".bibliography li").filter(has_text="nr. 466")
+            expect(ref).to_contain_text("Catalogus van meubelen en betimmeringen")
+            expect(ref.locator('a[href$="biblionumber=25657"]')).to_be_visible()
+            ref.scroll_into_view_if_needed()
+            fit()
+            capture("publication")
+            ref.locator(".publication-link").click()
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Catalogus van meubelen")
+            assert "publication=RM" in page.url
+            element("#query").fill("RM-20054574")
+            expect(cards).to_have_count(1)
+            element("#chips button").first.click()
+            expect(element("#chips")).not_to_contain_text("Catalogus van meubelen")
+            element("#query").fill("")
+            print(name, "shared library references passed", flush=True)
         if "O1359610" in available:
             page.goto(url + "#lang=en&id=O1359610")
             expect(element("#panel-breadcrumb")).to_contain_text("O1359610")
