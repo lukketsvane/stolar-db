@@ -144,6 +144,24 @@ class Database(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "aliases"):
             database.verify(self.db, all_rows)
 
+    def test_matching_can_join_sources_without_changing_credits(self):
+        chairs = [sample("FI-87", "R87", "ACC 87"), sample("VA-91", "R91", "ACC 91")]
+        for row, label in zip(chairs, ("O. Berg", "Berg, Olav")):
+            row["museum"] = row["id"].split("-")[0]
+            row["makers"].append(dict(name=label, role="designer", authority=None, qualifier="possibly"))
+            row["maker_matches"] = [dict(group_id="olav-berg", display_name="Olav Berg",
+                                         credit_position=1, basis="name_context")]
+        database.insert(self.db, chairs)
+        database.verify(self.db, self.rows + chairs)
+        self.assertEqual(self.db.execute("SELECT group_id, sources, chairs FROM shared_makers").fetchall(),
+                         [("olav-berg", 2, 2)])
+        self.assertEqual(self.db.execute(
+            "SELECT name, qualifier FROM credits WHERE group_id = 'olav-berg' ORDER BY chair_id"
+        ).fetchall(), [("O. Berg", "possibly"), ("Berg, Olav", "possibly")])
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'Olav'").fetchone(), (2,))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE maker_matches SET credit_position = 2")
+
     def test_wood_index_is_bilingual_and_unique_per_object(self):
         row = sample("FI-7", "R7", "ACC 07")
         row["search_terms"] = [dict(kind="wood", label_en="birch", label_nn="bjørk",

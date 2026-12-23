@@ -9,6 +9,7 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
+| `maker_matches.json` | Kontrollerte koplingar mellom samlingar. Kvar kreditering har ei liste over gjenstandane ho gjeld. |
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
 | `other_images.jsonl.gz` | Fleire museumsfoto med lenkje, kreditering, rettar, biletstorleik og kontrollsummar for kvart foto. |
@@ -98,6 +99,28 @@ Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom
 Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseum, The Met, Cleveland Museum of Art og Mobilier national til namna i samlingsregistra. Nøkkelen er kombinasjonen av museum og lokal identifikator (`authority`). Vi slår aldri to personar saman berre fordi dei har same namn. Nokre museum viser òg til Wikidata eller Gettys Union List of Artist Names. Ein slik referanse kan hjelpe deg å finne den same formgjevaren i fleire samlingar.
 
 `maker_profiles` inneheld berre profilar som er knytte til stolen. I SQLite ligg namneformene i `maker_aliases`. Visninga `credits` koplar profilane til rollene og tek òg med dei som manglar profil. Årstal i ein profil gjeld personen eller verksemda. Sjå `dating` for alderen på stolen. For nokre V&A-gjenstandar har vi henta modellnamn og søkjeord frå museumsomtalen.
+
+### Same opphavsperson i fleire samlingar
+
+I `maker_matches` viser `credit_position` til plassen i `makers`. Den første krediteringa har nummer 0. `group_id` knyter saman ulike namneformer. Kvar kopling gjeld ei bestemt kjelde, ein gjenstand, eit namn, ei rolle og eventuelle atterhald og identifikatorar. Ei tilskriving er framleis usikker sjølv om identiteten til personen er kjend.
+
+Feltet `basis` viser kva vi bygde vurderinga på.
+
+| Verdi | Grunnlag |
+|---|---|
+| `identifier` | Felles identifikator i Wikidata eller Getty ULAN. |
+| `name_dates` | Namnet og årstala for liv eller verksemd samsvarar. |
+| `name_context` | Namn, rolle og opplysningar om gjenstandane peikar på den same personen eller verksemda. |
+| `date_variants` | Kjeldene oppgir ulike årstal. Vi held på årstala frå kvart museum. |
+
+Verksemda Gebrüder Thonet og personen Michael Thonet har kvar si gruppe. Den uspesifiserte namneforma «Thonet» gir inga automatisk kopling. I SQLite viser `shared_makers` berre grupper med minst to kjelder i utgåva. Du kan til dømes samanlikne kva musea skriv om stolane til Verner Panton.
+
+```sql
+SELECT c.id, c.institution, c.title, c.dating, m.name, m.role, m.qualifier, m.match_basis
+FROM credits AS m JOIN chairs AS c ON c.id = m.chair_id
+WHERE m.group_id = 'verner-panton'
+ORDER BY c.year_from, c.id;
+```
 
 ### Finske designarar og verksemder
 

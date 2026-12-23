@@ -12,6 +12,7 @@ from .schema import COLUMNS, types
 # relationships without requiring JSON path expressions.
 RELATIONS = {
     "makers": ("makers", ("name", "role", "authority", "qualifier")),
+    "maker_matches": ("maker_matches", ("group_id", "credit_position", "display_name", "basis")),
     "places": ("place_relations", ("name", "role", "authority", "qualifier")),
     "material_ids": ("material_authorities", ("name", "authority")),
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
@@ -106,6 +107,9 @@ def create(db):
         if table == "shape_neighbors":
             definition = """target_id TEXT NOT NULL REFERENCES chairs(id) CHECK(target_id != chair_id),
                 distance REAL NOT NULL CHECK(distance >= 0), UNIQUE(chair_id, target_id)"""
+        if table == "maker_matches":
+            definition += """, UNIQUE(chair_id, credit_position),
+                FOREIGN KEY(chair_id, credit_position) REFERENCES makers(chair_id, position)"""
         db.execute(f"""CREATE TABLE {table} (
             chair_id TEXT NOT NULL REFERENCES chairs(id), position INTEGER NOT NULL,
             {definition}, PRIMARY KEY(chair_id, position)
@@ -145,9 +149,16 @@ def create(db):
     db.execute("CREATE INDEX profile_alias ON maker_aliases(alias COLLATE NOCASE)")
     db.execute("""CREATE VIEW credits AS
         SELECT m.chair_id, m.position, c.museum, m.authority, m.name, m.role, m.qualifier,
-               p.name AS profile_name, p.kind, p.dates, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, p.url
+               p.name AS profile_name, p.kind, p.dates, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, p.url,
+               x.group_id, x.display_name, x.basis AS match_basis
         FROM makers m JOIN chairs c ON c.id=m.chair_id
-        LEFT JOIN maker_profiles p ON p.museum=c.museum AND p.authority=m.authority""")
+        LEFT JOIN maker_profiles p ON p.museum=c.museum AND p.authority=m.authority
+        LEFT JOIN maker_matches x ON x.chair_id=m.chair_id AND x.credit_position=m.position""")
+    db.execute("""CREATE VIEW shared_makers AS
+        SELECT group_id, display_name, match_basis, count(DISTINCT museum) AS sources,
+               count(DISTINCT chair_id) AS chairs
+        FROM credits WHERE group_id IS NOT NULL
+        GROUP BY group_id, display_name, match_basis HAVING count(DISTINCT museum) > 1""")
     db.execute("""CREATE VIRTUAL TABLE search USING fts5(
         id UNINDEXED, title, names, places, materials, identifiers, description,
         tokenize='unicode61 remove_diacritics 2'
@@ -173,6 +184,7 @@ def search_values(row):
         row["id"], join([row["title"], row["object_type"], row["type"], row["type_en"],
                          *row["alternative_titles"]], " "),
         join([*(m[k] for m in row["makers"] for k in ("name", "role", "qualifier", "authority")),
+              *(m["display_name"] for m in row["maker_matches"]),
               *(p[k] for p in row["maker_profiles"]
                 for k in ("name", "nationality", "occupation", "wikidata_id", "ulan_id")),
               *(s for p in row["maker_profiles"] for s in p["aliases"]),

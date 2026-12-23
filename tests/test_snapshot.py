@@ -22,6 +22,30 @@ class Snapshot(unittest.TestCase):
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
 
+    def test_all_concordance_links_match_the_recorded_credits(self):
+        from katalog import concordance, kanto, makers
+
+        groups = concordance.index()
+        self.assertTrue(groups.keys() <= self.chairs.keys())
+        self.assertGreater(len(groups), 500)
+        evidence = {}
+        for key in groups:
+            row = self.chairs[key]
+            credits, profiles = (kanto.for_chair(row) if row["museum"] == "FI"
+                                 else (row["makers"], makers.for_chair(row)))
+            links = concordance.for_chair(dict(row, makers=credits))
+            self.assertEqual(len(links), len(groups[key]))
+            for link in links:
+                if link["basis"] != "identifier":
+                    continue
+                source_id = credits[link["credit_position"]]["authority"]
+                profile = next(p for p in profiles if p["authority"] == source_id)
+                evidence.setdefault(link["group_id"], []).append(
+                    {profile["wikidata_id"], profile["ulan_id"]} - {None})
+        self.assertTrue(evidence)
+        for group, identifiers in evidence.items():
+            self.assertTrue(set.intersection(*identifiers), group)
+
     def test_all_inputs_accounted_for(self):
         self.assertNotIn("awaiting_review", read_json(FACTS / "source_review.json").values())
         self.assertFalse(self.held.keys() & self.chairs.keys())

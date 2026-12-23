@@ -42,7 +42,8 @@
     ['antatt usikker', 'Considered uncertain'], ['usikker', 'Uncertain'],
   ]);
 
-  function qualified({name, qualifier}, english) {
+  function qualified({name, qualifier, role}, english) {
+    if (!qualifier && /^(attributed to|after|circle of|workshop of)$/i.test(role || '')) qualifier = role;
     if (!qualifier || fold(name).startsWith(fold(qualifier) + ' ')) return name;
     const key = qualifier.toLowerCase();
     if (key === 'mentioned on object') {
@@ -95,11 +96,24 @@
     return row.museum + '/' + maker.authority;
   }
 
+  // Keep source-specific filters and URLs usable alongside the editorial links.
+  function makerMatch(row, maker) {
+    const position = row.makers.indexOf(maker);
+    return (row.maker_matches || []).find(match => match.credit_position === position);
+  }
+
   function makerDirectory(rows) {
     const directory = new Map();
     for (const row of rows) {
       const seen = new Set();
       for (const maker of row.makers) {
+        const match = makerMatch(row, maker);
+        if (match) {
+          const group = 'stolar/' + match.group_id;
+          if (!directory.has(group)) directory.set(group, {name:match.display_name, total:0});
+          if (!seen.has(group)) directory.get(group).total++;
+          seen.add(group);
+        }
         const key = makerKey(row, maker);
         if (!key || seen.has(key)) continue;
         seen.add(key);
@@ -146,6 +160,7 @@
       row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
       ...(row.part_numbers || []), ...(row.part_types || []), ...(row.other_numbers || []).map(item => item.number),
       ...row.makers.flatMap(m => [m.name, m.role, m.authority, m.qualifier]), ...row.places,
+      ...(row.maker_matches || []).map(match => match.display_name),
       ...(row.maker_profiles || []).flatMap(p => [
         p.name, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, ...p.aliases,
       ]),
@@ -162,7 +177,8 @@
       ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
     return {
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
-      makers: row.makers.map(m => makerKey(row, m)).filter(Boolean),
+      makers: [...row.makers.map(m => makerKey(row, m)).filter(Boolean),
+        ...(row.maker_matches || []).map(m => 'stolar/' + m.group_id)],
       publications: (row.bibliography || []).map(p => publicationKey(row, p)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
@@ -332,7 +348,7 @@
   }
 
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerDirectory, publicationKey,
+    csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, makerDirectory, publicationKey,
     publicationDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;

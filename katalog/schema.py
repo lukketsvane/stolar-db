@@ -10,6 +10,8 @@ DATASET = "STOLAR"
 RELEASE = REPOSITORY + "/releases/tag/" + TAG
 SHA256 = r"^[0-9a-f]{64}$"
 IDENTIFIER = r"^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
+MATCH_BASES = ("identifier", "name_dates", "name_context", "date_variants")
+GROUP_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
 
 def string(description, *, optional=False, pattern=None):
@@ -165,6 +167,16 @@ COLUMNS = {
                                      qualifier=string("Source uncertainty.", optional=True)))),
     "makers": array("Named contributors only. Names can identify people or organizations. "
                     "STOLAR:KANTO: identifies editorial links to the National Library of Finland.", named("Maker name")),
+    "maker_matches": array(
+        "Editorial links between selected credits in different source catalogues. "
+        "A link identifies a contributor. Keep the role and uncertainty of the original credit.",
+        record(dict(
+            credit_position=numeric("Zero-based index into makers on this row.", integer=True),
+            group_id=string("Stable STOLAR group for a person or firm.", pattern=GROUP_PATTERN),
+            display_name=string("Shared name for search. The museum wording stays in makers."),
+            basis=choice("Evidence used in review. identifier means a shared ULAN or Wikidata ID. "
+                         "name_dates uses matching life or activity dates. name_context uses object details "
+                         "and roles. date_variants flags differing dates for the same contributor.", MATCH_BASES)))),
     "maker_profiles": array(
         "Linked authority records in first-credit order. Join by museum and makers.authority. "
         "For roles, scope and attribution qualifiers consult makers.",

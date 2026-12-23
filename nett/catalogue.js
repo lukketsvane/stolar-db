@@ -806,10 +806,12 @@
     return a;
   }
   function makerLink(row, maker, text) {
-    const key = Core.makerKey(row, maker);
+    const match = Core.makerMatch(row, maker);
+    const key = match ? 'stolar/' + match.group_id : Core.makerKey(row, maker);
     const total = makerIndex.get(key)?.total;
     if (!total || total < 2) return null;
-    const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs');
+    const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs') +
+      (match ? t(' · kopla av STOLAR', ' · STOLAR match') : '');
     return filterLink({maker:key}, text || label, label, text ? 'maker-name' : 'maker-results');
   }
   function byline(row) {
@@ -824,7 +826,25 @@
   }
   function makerDetails(row) {
     const profiles = div('maker-list');
-    for (const p of row.maker_profiles) {
+    const contributed = new Set();
+    function matchInfo(card, maker) {
+      const match = Core.makerMatch(row, maker);
+      if (!match || contributed.has(match.group_id)) return;
+      contributed.add(match.group_id);
+      const basis = {
+        identifier: t('Felles ID i Wikidata eller Getty ULAN', 'Shared Wikidata or Getty ULAN ID'),
+        name_dates: t('Namn og årstal', 'Name and dates'),
+        name_context: t('Namn, rolle og gjenstand', 'Name, role and object'),
+        date_variants: t('Kjeldene oppgir ulike årstal', 'Dates differ between sources'),
+      }[match.basis];
+      const links = div('maker-links');
+      links.append(div('maker-description', 'STOLAR · ' + match.display_name + ' · ' + basis));
+      const all = makerLink(row, maker);
+      if (all) links.append(all);
+      card.append(links);
+    }
+    const people = row.maker_profiles || [];
+    for (const p of people) {
       const card = div('maker-profile');
       const credits = row.makers.filter(m => m.authority === p.authority);
       const roles = [...new Set(credits.map(m => [Core.qualified(m, en), m.role].filter(Boolean).join(' · ')))];
@@ -846,13 +866,27 @@
       sources.append(link(source,p.url,'authority-link'));
       if (p.wikidata_id) sources.append(link('Wikidata','https://www.wikidata.org/wiki/' + p.wikidata_id,'authority-link'));
       if (p.ulan_id) sources.append(link('Getty ULAN','https://vocab.getty.edu/page/ulan/' + p.ulan_id,'authority-link'));
-      const all = makerLink(row,p);
-      if (all) sources.append(all);
+      if (!credits.some(m => Core.makerMatch(row, m))) {
+        const all = makerLink(row,p);
+        if (all) sources.append(all);
+      }
       card.append(sources);
+      for (const m of credits) matchInfo(card, m);
+      profiles.append(card);
+    }
+    for (const match of row.maker_matches || []) {
+      if (contributed.has(match.group_id)) continue;
+      const card = div('maker-profile');
+      const credits = row.maker_matches.filter(m => m.group_id === match.group_id)
+        .map(m => row.makers[m.credit_position]);
+      card.append(el('h3', '', match.display_name));
+      card.append(facts([[t('Kreditering','Credited as'),
+        credits.map(m => [m.name, m.role, m.qualifier].filter(Boolean).join(' · '))]]));
+      matchInfo(card, credits[0]);
       profiles.append(card);
     }
     return details(t('Opphavspersonar og verksemder','People and organisations') +
-      ' · ' + count(row.maker_profiles.length),profiles);
+      ' · ' + count(profiles.childElementCount),profiles);
   }
   function termDetails(row) {
     const kinds = {
@@ -1131,7 +1165,7 @@
     if (row.other_images?.length) infoSide.append(otherPhotos(row));
     if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
     if (row.search_terms?.length) infoSide.append(indexDetails(row));
-    if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
+    if (row.maker_profiles?.length || row.maker_matches?.length) infoSide.append(makerDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));

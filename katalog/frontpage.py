@@ -62,6 +62,10 @@ ORDER BY s.position;
 
 Høgd, breidd og djupn gjeld heile møbelet og står i centimeter. {amount(counted['seat_height_cm'])} postar har eit eige mål for setehøgd. Høgda til sargen står i eit anna felt. Ukjende mål står tomme. [Feltoversikta](STOLAR/v2/FIELDS.md#coverage-by-source) viser kva kvar kjelde dekkjer.
 
+## Samanlikn museum
+
+For {amount(counted['maker_matches'])} postar har vi [kopla opphavspersonar og verksemder på tvers av samlingane](katalog/data/README.md#same-opphavsperson-i-fleire-samlingar). Vel eit namn i galleriet for å finne fleire stolar. I SQLite viser `shared_makers` kor mange kjelder og stolar som høyrer til kvar gruppe. I `credits` finn du namnet, rolla og eventuelle atterhald frå museet.
+
 ## Om modellane
 
 Modellane er laga med KI frå fotografi og tilpassa dei tre hovudmåla. GLB-filene brukar meter med Y-aksen opp. Fargar, ornament og delar som ligg i skjul på fotografiet, kan avvike frå originalen. Bruk kjeldemåla til samanlikning. Modellane er ikkje arbeidsteikningar.

@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import context, getty, history, kanto, mobilier, views, vocabulary
+from . import concordance, context, getty, history, kanto, mobilier, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -36,6 +36,7 @@ def check_row(row, *, parts=None, corrections=None):
         raise ValueError(f"{key}: {issue}")
     expect(row["type"] == TYPES[row["type_en"]], "Inconsistent type labels")
     expect((row["maker_status"] == "named") == bool(row["makers"]), "Conflicting maker status")
+    expect(row["maker_matches"] == concordance.for_chair(row), "Incorrect maker match")
     linked = [p["authority"] for p in row["maker_profiles"]]
     expected = dict.fromkeys(m["authority"] for m in row["makers"] if m["authority"] in linked)
     expect(linked == list(expected), "Unlinked, repeated or misplaced maker profile")
@@ -183,6 +184,7 @@ def summary(rows):
         "material_groups": histogram(m for r in rows for m in r["material_groups"]),
         "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
+        "maker_groups": len({m["group_id"] for r in rows for m in r["maker_matches"]}),
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]

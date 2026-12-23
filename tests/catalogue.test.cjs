@@ -176,6 +176,23 @@ test('maker searches include variant names and isolate same-named people by auth
   assert.equal(core.makerKey(entries[0].row, {name:'A. Test'}),'');
 });
 
+test('reviewed maker links preserve local URLs, alternative credits and uncertainty', () => {
+  const names = ['J. Smith', 'Smith, Jane', 'Smith, Jane'];
+  const entries = names.map((name,i) => item('M'+i,1950,{
+    museum:['VA','CH','RM'][i],
+    makers:[{name,authority:i === 1 ? null : 'a',role:'Attributed to'}],
+    maker_matches:i===2 ? [] : [{credit_position:0, group_id:'jane-smith', display_name:'Jane Smith'}],
+  }));
+  const index = core.makerDirectory(entries.map(item => item.row));
+  assert.deepEqual(index.get('stolar/jane-smith'), {name:'Jane Smith', total:2});
+  assert.equal(index.get('VA/a').total, 1);
+  const state = {...core.blank(), maker:'stolar/jane-smith', q:'"Jane Smith"'};
+  assert.deepEqual(core.filters(entries,state).rows.map(r=>r.id).sort(), ['M0','M1']);
+  assert.equal(core.makerMatch(entries[2].row,entries[2].row.makers[0]), undefined);
+  assert.equal(core.qualified(entries[0].row.makers[0],true),'Attributed to J. Smith');
+  assert.equal(core.qualified(entries[0].row.makers[0],false),'Tilskriven J. Smith');
+});
+
 test('museum vocabulary links languages without merging homonyms', () => {
   const source = 'http://www.yso.fi/onto/koko/';
   const term_links = [

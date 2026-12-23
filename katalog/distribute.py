@@ -154,6 +154,8 @@ def web_report(cache, web, rows):
 def qualified(item):
     """Keep attribution caveats even in the flattened, v1-style fields."""
     name, term = item["name"], item.get("qualifier")
+    if not term and (item.get("role") or "").casefold() in {"attributed to", "after", "circle of", "workshop of"}:
+        term = item["role"]
     if not term or name.casefold().startswith(term.casefold() + " "):
         return name
     if term == "mentioned on object":
