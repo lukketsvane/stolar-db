@@ -44,6 +44,7 @@
     MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national', JPGM: 'J. Paul Getty Museum',
     MKG: 'Museum für Kunst und Gewerbe Hamburg',
     WAM: 'Walters Art Museum',
+    MV: 'Museums Victoria',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {

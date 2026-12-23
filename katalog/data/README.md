@@ -2,6 +2,14 @@
 
 Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga utgåve av katalogen. Ein post blir berre med i den publiserte utgåva når både metadata og 3D-modellen er kontrollerte.
 
+## Museums Victoria
+
+Koden `MV` viser til [Museums Victoria](https://collections.museumsvictoria.com.au/developers). Både objektposten og kvart foto i dette utvalet har lisensen [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `victoria.py` kontrollerer registreringsnummer, biletnummer, fotograf og rettar kvar for seg. Opphavspersonane står slik museet skriv dei i objektposten. Fotokrediteringa beheld skrivemåten frå biletposten, også når namna er stava ulikt.
+
+For HT 15584 og SH 931249 svarar «Length» til djupna. Vi held på ordlyden og merker tolkinga i `measurement_source`. For HT 11964 oppgir museet «Depth». Året 1973 for Tessa T4 er designåret. Vi held det skilt frå produksjonsår. Den samanleggbare fluktstolen HT 21057 har same oppgitte lengd i begge stillingane og er utelaten.
+
+Den same JPEG-fila kan få ulik koding ved ei ny nedlasting. [Fotokreditering og dei tre kjeldefilene](museums-victoria/) gjer det mogleg å kontrollere sjekksummane og byggje modellane frå nøyaktig dei same filene.
+
 ## Walters Art Museum
 
 Vi brukar den [faste utgåva av dei opne tabellane](https://github.com/WaltersArtMuseum/api-thewalters-org/tree/90459e68ea079ec6e95d0bbf120475ee55151eeb) frå Baltimore. Museet gjev ut både foto og data under [CC0](https://api.thewalters.org/). Kvar rad viser til objektet gjennom den permanente lenkja i `ResourceURL`.

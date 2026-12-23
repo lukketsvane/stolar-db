@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier, unit_pairs, views, vocabulary, walters
+from . import concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier, unit_pairs, victoria, views, vocabulary, walters
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -60,6 +60,8 @@ def check_row(row, *, parts=None, corrections=None):
         mobilier.validate(row)
     if row["museum"] == "JPGM":
         getty.validate(row)
+    if row["museum"] == "MV":
+        victoria.validate(row)
     if row["museum"] == "WAM":
         walters.validate(row)
     if row["museum"] == "MKG":

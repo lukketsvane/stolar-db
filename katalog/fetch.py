@@ -37,7 +37,7 @@ MEDIA_HOSTS = {
     "media.githubusercontent.com", "images.metmuseum.org", "iiif.micr.io", "openaccess-cdn.clevelandart.org",
     "ids.si.edu", "www.finna.fi", "museo.disec.fi", "framemark.vam.ac.uk", "ms01.nasjonalmuseet.no",
     "collection.mobilier-national.fr", "media.getty.edu", "resources.digicult-museen.net",
-    "art.thewalters.org",
+    "art.thewalters.org", "collections.museumsvictoria.com.au",
     *(f"{n}.api.artsmia.org" for n in range(7)),
 }
 
@@ -83,14 +83,19 @@ def download(session, url, path, expected, *, photo=False):
 def museum_photo(session, cache, item, url):
     key, expected = safe_id(item["id"]), item["image_sha256"]
     path = cache / "media" / (key + ".jpg")
-    if item["museum"] == "WAM":
-        # The museum CDN can recompress these public-domain JPEGs on repeat
-        # requests, even with no-transform. Use the original CC0 input.
-        from . import walters
-        walters.validate(item)
-        source = FACTS / "walters" / path.name
+    if item["museum"] in {"WAM", "MV"}:
+        # Repeated requests can return differently encoded JPEGs. Use the
+        # preserved, credited files and insist on the exact reviewed bytes.
+        from . import victoria, walters
+        if item["museum"] == "WAM":
+            walters.validate(item)
+            directory = "walters"
+        else:
+            victoria.validate(item)
+            directory = "museums-victoria"
+        source = FACTS / directory / path.name
         if url != item["image_url"] or hashfile(source) != expected:
-            raise ValueError("Walters photo differs from the reviewed source")
+            raise ValueError(item["museum"] + " photo differs from the reviewed source")
         if path.exists():
             if hashfile(path) != expected:
                 raise ValueError("Different file already exists for " + key)

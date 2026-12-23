@@ -9,7 +9,7 @@ from functools import lru_cache
 import re
 from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
 
-from . import walters
+from . import victoria, walters
 from .common import FACTS, by_id, clean, join, read_rows, unique
 from .sources import CC0, PDM, smithsonian_number
 
@@ -57,6 +57,12 @@ def matches(row, image):
         return (source == row["museum"] + " · online_media"
                 and rights == row["image_rights"] == CC0 and credit == row["image_credit"]
                 and bool(re.fullmatch(re.escape(SI_IMAGES + prefix) + r"-[A-Za-z0-9_-]{1,100}&max=950", url)))
+    if row["museum"] == "MV":
+        item = victoria.REVIEW.get(row["source_id"])
+        return bool(item and row["accession"] == item["accession"]
+                    and source == "MV · media" and rights == row["image_rights"] == BY
+                    and credit == row["image_credit"] == victoria.credit(item)
+                    and url in {victoria.image_url(n) for n in item["media"]})
     if row["museum"] == "WAM":
         return (source == "WAM · media.csv" and rights == row["image_rights"] == CC0
                 and credit == row["image_credit"] and walters.image_matches(row["accession"], url))
@@ -111,6 +117,10 @@ def candidates(row, raw):
                 continue
             yield link(f"https://framemark.vam.ac.uk/collections/{asset}/full/!800,800/0/default.jpg",
                        "images", VA_TERMS, credit)
+    elif row["museum"] == "MV":
+        identity(raw["id"], raw["registrationNumber"])
+        for url in victoria.media(raw):
+            yield link(url, "media", BY)
     elif row["museum"] == "WAM":
         art, photos = raw
         identity(art["ObjectID"], art["AccessionNumber"])

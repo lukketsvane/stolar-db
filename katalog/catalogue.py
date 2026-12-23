@@ -146,7 +146,8 @@ def reconcile_date(row):
         elif any(v["role"] == "suunnittelu" for v in row["date_events"]):
             row["date_source"] = "Finna · LIDO suunnittelu"
             row["date_note"] = "design_date_only"
-    if row["museum"] == "MKG" and row["date_source"] == "MKG · Entwurf":
+    if ((row["museum"] == "MKG" and row["date_source"] == "MKG · Entwurf")
+            or (row["museum"] == "MV" and row["date_source"] == "MV · objectSummary · design")):
         row["date_note"] = "design_date_only"
     if (row["id"] == "MET-460620" and row["year_from"] == row["year_to"] == 15 and
             row["dating"] == "15th or 16th century (textiles) and 16th century, second half (woodwork)"):
