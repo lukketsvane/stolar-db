@@ -1,4 +1,52 @@
 {
+  "CMA-104571": {
+    "image_sha256": "caec2dc7a38235a1648bb476b25dea3d75cf446a733c008daf3a8e030c85b25c",
+    "method": "TripoSR",
+    "reason": "Recover the two missing joins between the stretchers and the carved legs",
+    "reference": "museum",
+    "source_mesh_sha256": "adc0bb11ce95efd00a33cc60a6a084d00adf76169799d1d83fbf61d1532368ca",
+    "threshold": 6
+  },
+  "CMA-125221": {
+    "image_sha256": "ed056f877fca69cfa8a60db524926f103dbfbbb50fb486997d13b44f7c67e3c8",
+    "method": "TripoSR",
+    "reason": "Reconnect the four legs to the carved X stretcher beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "f327088ddeaae26ae811f116b279c626da2c3f8ae9ebf607ef1541832c665841",
+    "threshold": 11
+  },
+  "CMA-125222": {
+    "image_sha256": "415a063518eb345a81a26610a0c335041ac345880bdd5cbe8cd61b4000ceb125",
+    "method": "TripoSR",
+    "reason": "Reconnect the ends of the lower cross frame to the turned legs",
+    "reference": "museum",
+    "source_mesh_sha256": "b60ea98acab46b7b1d8c42dbd8a29d1d44ef2238824a11e084ccdd70742dbc11",
+    "threshold": 6
+  },
+  "CMA-125223": {
+    "image_sha256": "5b1413763cf8971355cd6392117dc672a984a889daa411c223510c230e3ea319",
+    "method": "TripoSR",
+    "reason": "Close the short gap between the carved X stretcher and the foot",
+    "reference": "museum",
+    "source_mesh_sha256": "685a966eb89cdca0f9e9ea4a7cb022f1be2eaa8fe9d4519eabc3ad05c15483cd",
+    "threshold": 11
+  },
+  "CMA-126807": {
+    "image_sha256": "08907e9d842af5b0474f24665ae2ee3f826041fe772e090dc85a47fd0f9019e3",
+    "method": "TripoSR",
+    "reason": "Retain the fine metalwork along both sides of the folding chair",
+    "reference": "museum",
+    "source_mesh_sha256": "cdc6a394fa022be70df4e695c9a0a28a1118ae029b274c454151a1145e1a25ac",
+    "threshold": 11
+  },
+  "CMA-137166": {
+    "image_sha256": "d76a1c22d97b3261bfb0fbfc79fdf7ce59b5484322e18e041a4d95a1a5f5149d",
+    "method": "TripoSR",
+    "reason": "Join the narrow decorative branch to the shield-shaped back",
+    "reference": "museum",
+    "source_mesh_sha256": "a7416eb257864e36eeda4b10b031235e5957942a297951599145c292447414e0",
+    "threshold": 11
+  },
   "MET-13367": {
     "image_sha256": "03b64cd069aba39d78f35ce0c40770d9a18796e26548d8d2edd0116c8a33d003",
     "method": "TripoSR",
@@ -774,6 +822,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ae7436599c13470a34c807512505ab028cac7999db77cad8519da2542f6cd737",
     "threshold": 11
+  },
+  "MET-54284": {
+    "image_sha256": "affbb057ee4b32bab3fb81df43f20b16294f8bd3d718f5b9ba25d18a8f210410",
+    "method": "TripoSR",
+    "reason": "Recover both thin spindles beneath the arms of the calligraphic chair",
+    "reference": "museum",
+    "source_mesh_sha256": "4357405ae78b7ea69a0a6548b9830ff06aef57856b4331752bf1a6894a3230b6",
+    "threshold": 2
   },
   "MET-6874": {
     "image_sha256": "0440c3d940d7c817d4081930416a9705804ac3ad3d2e7d3a75d78112a47f723f",

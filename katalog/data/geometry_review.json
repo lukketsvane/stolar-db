@@ -1,4 +1,6 @@
 {
+  "CMA-151452": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
+  "CMA-153242": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "MET-145": {"reason": "Reconnect the two side stretchers to the back legs and close the small break in one back spindle", "stretchers_mm": [[-217.4, 295.1, -82.1, -221.2, 301.1, -152.7, 7.6], [208.5, 298.1, -80.9, 218.4, 304.5, -155.5, 7.7]], "uprights_mm": [[34.2, 556.7, -169.1, 37.4, 630.1, -170.9, 6.5]]},
   "MET-14919": {"reason": "Continue the rear stretcher to the adjoining leg across the missing section", "stretchers_mm": [[-67.7, 150.8, -154.2, -162.4, 150.8, -168.3, 10.3]]},
   "MET-1541": {"reason": "Close short gaps in a turned back spindle, the lower stretcher and side rail", "stretchers_mm": [[85.2, 79, -27.2, 127.8, 79, -27.3, 9.8], [-210.2, 91.3, -125.1, -211.1, 91.3, -50.9, 9]], "uprights_mm": [[134.2, 660, -146.2, 136.3, 705, -146.7, 6.2]]},
