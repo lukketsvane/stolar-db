@@ -3,6 +3,7 @@
   "CH-2010-5-1": {"ratio": 0.95},
   "CMA-105715": {"fill": [[0.26, 0.28]]},
   "CMA-105716": {"fill": [[0.26, 0.28]]},
+  "FI-museovirasto.17D3D701EFAC5482A4279B7335EA1856": {"mirror": true, "ratio": 0.92},
   "FI-museovirasto.7352C9DE98E6F29ADA02692DA5B0811E": {"ratio": 0.95},
   "FI-museovirasto.CB0C0CCA155D8EF0E5703AAC97082166": {"ratio": 0.95},
   "JPGM-103RKR": {"ratio": 0.95},

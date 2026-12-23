@@ -351,6 +351,14 @@
     "source_mesh_sha256": "97e170ec3ecd64d209fa15ef9a82a0388206ee88471f61e7a12f84fed751ef5e",
     "threshold": 6
   },
+  "FI-museovirasto.17D3D701EFAC5482A4279B7335EA1856": {
+    "image_sha256": "8f2e04e579daca14f77d43af8c6880566c6c3d5ae481ebe6dbeeea018261c117",
+    "method": "TripoSR",
+    "reason": "Restore the H-shaped stretcher from the mirrored photo and reduce the tilt of the legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ae9cc0dc5c295b4e7819c189b8b9571474abb070e73fc9b0668697f690e98ef4",
+    "threshold": 11
+  },
   "FI-museovirasto.1C23559AE81C931316EC7B73D7173B46": {
     "image_sha256": "161efe88142708ec5e706388c806391ae4be4905a2d5a6c6be69fe84ee4ab6ae",
     "method": "TripoSR",
@@ -413,6 +421,94 @@
     "reason": "Connect the thin uprights and low rails of the painted corner chair in a tighter framing",
     "reference": "museum",
     "source_mesh_sha256": "640d3db38e8973353220bf082fb6724c78228f93d59b6c52cae6d322c08dbf44",
+    "threshold": 6
+  },
+  "FI-museovirasto.D76A133B98D6BBDC1D1D6B26BE843084": {
+    "image_sha256": "d4bb2afc656702555f13343f53b0c64e34ff6680c8edc5e3fd019bf925c35646",
+    "method": "TripoSR",
+    "reason": "Join the middle crosspiece to the carved side stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "46d18e5854b7a787213efbc1c4502c6b7ef6818bbff8b81fe26db36b23ff8519",
+    "threshold": 6
+  },
+  "FI-museovirasto.E4924EC7886DCB4C47D339ADFA6E709A": {
+    "image_sha256": "699514e4841ce09f97200a019537b4ed6627ecfcc29c59dbf44d9b0d346c1217",
+    "method": "TripoSR",
+    "reason": "Recover the widest connected part of the centre bar under the slatted chair",
+    "reference": "museum",
+    "source_mesh_sha256": "1a08a529c774db14b99caf6b7eb05dbcf0edd3d5fa7ab0eb2b84c2682653eb16",
+    "threshold": 6
+  },
+  "FI-porvoonmuseo.5F1ED28E-420E-4A37-9A34-6200CAEFBA5E": {
+    "image_sha256": "cf59eadccd33b3c7be757147908411fdd8764367ecd334ba8c8c7107bdea8fae",
+    "method": "TripoSR",
+    "reason": "Recover the suspended front bar and its connections to both turned front legs",
+    "reference": "museum",
+    "source_mesh_sha256": "aac23343efd5b389dc519f7d450b5247485bea8068b1cf93a69cde02679fe966",
+    "threshold": 6
+  },
+  "FI-porvoonmuseo.641EE886-B4FC-4723-AE31-D9E2F3E30927": {
+    "image_sha256": "b101f82234c6be79bb0cdf2980abde6dd02adefd46a7e322940e1ee07c33b335",
+    "method": "TripoSR",
+    "reason": "Close the central gap in the slim bar below the front of the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "0610f06e9430b50e7a730d736d453db9d6fed8530e9b9ed14a06efa6d27e3c1a",
+    "threshold": 6
+  },
+  "FI-porvoonmuseo.C7889CEA-4CCE-40EA-B7A0-B292B4B06DA4": {
+    "image_sha256": "0bfd89febb479b592033f583bba9027b85af6c13d945ca46cf6fb7536d357775",
+    "method": "TripoSR",
+    "reason": "Join the thin transverse bar to the two front legs under the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4ca78182aed7229d752faaa2f5f6002c22d2d27ff84a9b1ce2e538d40ae0416f",
+    "threshold": 6
+  },
+  "FI-porvoonmuseo.DCF23C8D-1D4C-4743-916B-9A94C7C6023A": {
+    "image_sha256": "8ad09a668529c8b6ed41bb1d0056c4b9625ebeffd9541357bc7727e74723a0f7",
+    "method": "TripoSR",
+    "reason": "Recover the front bar and its ends under the embroidered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "fd98359f9c89e315228286cbcc743028a225422909a6515b0cc06f6bc6d2aa4f",
+    "threshold": 6
+  },
+  "FI-satakunnanmuseo.365D307D-20DA-40CA-AA6C-2EDC93F6915E": {
+    "image_sha256": "c09a3598d3778d5d21b184b65fc79b3cedb6d27990c0c4dbfbe0357ecd58422d",
+    "method": "TripoSR",
+    "reason": "Join the detached tips and recover the lower crossbar between the two side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "d18b4bee2512d0eb8a732e8db6949d948060ecba4bd20b33166c923ec6882cf2",
+    "threshold": 11
+  },
+  "FI-satakunnanmuseo.C847EDD4-1F4A-4EEF-A794-D5576C925CB5": {
+    "image_sha256": "f82bf2125b835901b07e19977130d4d0525629956d708deec61f98f561223ab9",
+    "method": "TripoSR",
+    "reason": "Recover the central stretcher and join the thin feet to the side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "b4f78926b9c2c37df4d812ce736eb200c750c326e6b61dc106b7a9e33afcfeee",
+    "threshold": 6
+  },
+  "FI-tmk.160988065469000": {
+    "image_sha256": "3cb340584443264d302b2ba63c9346f9afeda4aba000eb768f98d110ccbc768d",
+    "method": "TripoSR",
+    "reason": "Reconnect both detached lengths of the painted lower stretcher under the striped seat",
+    "reference": "museum",
+    "source_mesh_sha256": "680f04eda72c0194578112594f51acbfea67445bc15bbeac148a80ca6a2295b6",
+    "threshold": 6
+  },
+  "FI-tmk.160988065864500": {
+    "image_sha256": "a686aa65b895c73d021c4118bc78cce8ffb393fec139381a58522aeed0c53d7f",
+    "method": "TripoSR",
+    "reason": "Close the gaps between the middle stretcher and the two curved side members",
+    "reference": "museum",
+    "source_mesh_sha256": "8e34581ab69ea4d1ad407b589ec40fc30f1bb520d75f872a395eae21df9fcb9a",
+    "threshold": 6
+  },
+  "FI-tmk.160988504556700": {
+    "image_sha256": "347a8d1af51a802395cc57a26779da885a2aafe6591557f84ca1712ff8b7b795",
+    "method": "TripoSR",
+    "reason": "Continue the H-shaped stretcher between the curved white side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "0f6a45041d4973d501992b0df84fd81be888cdfc50d40ace7c8b321deae43edf",
     "threshold": 6
   },
   "JPGM-103RKR": {
