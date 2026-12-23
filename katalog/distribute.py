@@ -1,0 +1,283 @@
+"""Build the compact web catalogue and deterministic GitHub Release downloads.
+
+The full dataset is assembled and checked by katalog.release. The ZIP files
+here are a second transport for precisely the same bytes. The gallery's
+Draco-compressed models have their own digests and are never substituted for
+the originals in the release manifest.
+"""
+
+import argparse
+import base64
+from collections import Counter
+from itertools import groupby
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import zipfile
+
+from .card import PARQUET
+from .common import ROOT, by_id, digest, dumps, hashfile, read_rows, safe_id
+from .inputs import read_json, write_json
+from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
+from .release import hardlink
+from .schema import REPOSITORY, TAG, VERSION
+
+RAW = f"https://raw.githubusercontent.com/lukketsvane/stolar-db/{TAG}/STOLAR/v2/"
+DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
+CATALOGUE = "catalogue.zip"
+PREVIEWS = "previews.zip"
+OFFLINE = "stolar-offline.zip"
+INDEX = "stolar-archives.json"
+PART_SIZE = 90 * (1 << 20)
+WEB = ("catalogue-core.js", "catalogue.js", "catalogue.css", "stolar.svg")
+TABLES = ("catalogue.jsonl", "TERMS.md", "schema.json", "stats.json")
+HUB = re.compile(r"https://huggingface\.co/datasets/[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*", re.ASCII)
+
+
+def split(rows, limit=PART_SIZE):
+    """Deterministic museum partitions, sized before ZIP compression."""
+    record = lambda r: (r["museum"], r["id"])
+    for code, group in groupby(sorted(rows, key=record), lambda r: r["museum"]):
+        check(bool(re.fullmatch(r"[A-Z]{2,8}", code)), "Invalid museum code")
+        batch, size, part = [], 0, 1
+        for row in group:
+            n = row["model_bytes"]
+            check(0 < n <= limit, "Invalid model size for " + row["id"])
+            if size + n > limit:
+                yield f"models-{code}-{part:02}.zip", batch
+                batch, size, part = [], 0, part + 1
+            batch.append(row)
+            size += n
+        if batch:
+            yield f"models-{code}-{part:02}.zip", batch
+
+
+def zip_files(path, files):
+    """Write stable timestamps, paths and permissions. Check every byte on readback."""
+    expected = {}
+    with zipfile.ZipFile(path, "x") as archive:
+        for name, source in files:
+            check(name not in expected and not name.startswith("/") and ".." not in name and
+                  re.fullmatch(r"[A-Za-z0-9_./-]+", name) and Path(name).as_posix() == name,
+                  "Unexpected or repeated ZIP path: " + name)
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            data = source if isinstance(source, bytes) else source.read_bytes()
+            compressed = name.endswith((".webp", ".parquet", ".woff2"))
+            mode = zipfile.ZIP_STORED if compressed else zipfile.ZIP_DEFLATED
+            archive.writestr(info, data, compress_type=mode, compresslevel=None if compressed else 4)
+            expected[name] = digest(data)
+    with zipfile.ZipFile(path) as archive:
+        check(archive.namelist() == list(expected), "ZIP member order mismatch")
+        for name, sha in expected.items():
+            check(digest(archive.read(name)) == sha, "Damaged archive member: " + name)
+    return expected
+
+
+def web_report(cache, web, rows):
+    """Decode each Draco payload, then verify its metadata and Khronos report."""
+    encoder = Path(__file__).with_name("web-model.cjs")
+    validator = encoder.with_name("validate-gltf.cjs")
+    keys = [safe_id(r["id"]) for r in rows]
+    packed = {}
+    # Limit command line length even on systems with small argument buffers.
+    for start in range(0, len(keys), 300):
+        args = ["node", str(encoder), str(cache / "lod"), str(cache / "draco"), *keys[start:start + 300]]
+        result = subprocess.run(args, check=True, stdout=subprocess.PIPE)
+        packed.update(by_id(json.loads(s) for s in result.stdout.splitlines()))
+    variants = {}
+    for row in rows:
+        key, code = row["id"], row["museum"]
+        compressed = cache / "draco" / (key + ".glb")
+        simple = read_json(cache / "lod-checks" / (key + ".json"))
+        variant = packed[key]
+        data = compressed.read_bytes()
+        magic, version, total, size, kind = struct.unpack_from("<4sIII4s", data)
+        check((magic, version, total, kind) == (b"glTF", 2, len(data), b"JSON"), "Bad GLB header: " + key)
+        doc = json.loads(data[20:20 + size])
+        attrib = doc["asset"]["extras"]
+        check(key == attrib["id"] == simple["id"] == variant["id"], "Mismatched object: " + key)
+        check(row["model_sha256"] == simple["archival_sha256"] == attrib["archival_sha256"] and
+              simple["sha256"] == variant["parent_sha256"] == attrib["parent_sha256"] and
+              len(data) == variant["bytes"] and digest(data) == variant["sha256"],
+              "Mismatched web GLB ancestry: " + key)
+        check("KHR_draco_mesh_compression" in doc["extensionsRequired"] and
+              all(simple[field] == 0 for field in ("zero_area_triangles", "open_edges", "nonmanifold_edges")),
+              "Invalid web mesh: " + key)
+        primitive = doc["meshes"][0]["primitives"][0]
+        xyz = doc["accessors"][primitive["attributes"]["POSITION"]]
+        check(all(abs(hi - lo - row[axis + "_cm"] / 100) <= .0002
+                  for hi, lo, axis in zip(xyz["max"], xyz["min"], ("width", "height", "depth"), strict=True)),
+              "Model bounds changed: " + key)
+        check(doc["accessors"][primitive["indices"]]["count"] == simple["triangles"] * 3,
+              "Changed web triangle count: " + key)
+        hardlink(compressed, web / "web" / code / (key + ".glb"))
+        variants[key] = dict(sha256=variant["sha256"], bytes=len(data), triangles=simple["triangles"])
+    result = subprocess.run(["node", str(validator), str(web / "web")], stdout=subprocess.PIPE, check=True)
+    validated = by_id(json.loads(s) for s in result.stdout.splitlines())
+    check(validated.keys() == variants.keys(), "Partial validator results")
+    for key, variant in variants.items():
+        report = validated[key]
+        check(not (report["errors"] or report["warnings"] or report["truncated"])
+              and (variant["sha256"], variant["bytes"]) == (report["sha256"], report["bytes"]),
+              "Failed web validation: " + key)
+    return variants
+
+
+def api(rows, info):
+    """Small, link-oriented index. The canonical 100-field table is catalogue.jsonl."""
+    entries = []
+    for row in rows:
+        key = row["id"]
+        web = info["models"][key]
+        chair = {k: row[k] for k in (
+            "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
+            "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "weight_kg",
+            "museum_url", "image_rights", "image_credit", "model_method", "model_sha256", "model_path",
+        )}
+        chair.update(
+            name=row["title"], designer=" · ".join(dict.fromkeys(m["name"] for m in row["makers"])) or None,
+            origin=" · ".join(row["places"]) or row["culture"], materials=", ".join(row["materials"]),
+            materials_desc=row["medium"], technique=", ".join(row["techniques"]) or None,
+            keywords=", ".join(row["keywords"]) or None, acquisition=row["credit_line"],
+            style=", ".join(row["styles"]) or None, source_image_url=row["image_url"],
+            preview_url=RAW + row["preview_path"], preview_sha256=row["preview_sha256"],
+            glb_url=f"{RAW}web/{row['museum']}/{key}.glb", glb_sha256=web["sha256"], glb_bytes=web["bytes"],
+            archive_url=DOWNLOAD + web["archive"],
+        )
+        if info.get("hub"):
+            chair["full_glb_url"] = info["hub"] + "/resolve/main/" + row["model_path"]
+        entries.append(chair)
+    return {
+        "version": VERSION, "total": len(rows), "with_3d": len(rows), "with_preview": len(rows),
+        "base_url": RAW, "catalogue_url": RAW + "catalogue.jsonl",
+        "catalogue_sha256": info["catalogue_sha256"], "glb_compression": "KHR_draco_mesh_compression",
+        "model_units": "metres", "model_up": "+Y", "terms": RAW + "TERMS.md", "chairs": entries,
+    }
+
+
+def web_tree(cache, folder, web, rows, parts, report, hub):
+    web.mkdir(parents=True, exist_ok=False)
+    check(not hub or HUB.fullmatch(hub) and ".." not in hub, "Invalid Hub dataset URL")
+    # The v1 GLBs are stored in Git LFS. The small web GLBs must be directly
+    # available at their raw GitHub URLs, including in a sparse checkout.
+    (web / ".gitattributes").write_text(
+        "*.glb -filter -diff -merge -text\n*.webp -filter -diff -merge -text\n"
+        "*.parquet -filter -diff -merge -text\n*.jsonl -text\n", encoding="ascii")
+    for name in TABLES:
+        hardlink(folder / name, web / name)
+    hardlink(folder / PARQUET, web / "catalogue.parquet")
+    write_json(web / "selection.json", report)
+    for row in rows:
+        hardlink(folder / row["preview_path"], web / row["preview_path"])
+    variants = web_report(cache, web, rows)
+    for name, batch in parts.items():
+        for row in batch:
+            variants[row["id"]]["archive"] = name
+    info = dict(version=VERSION, entries=len(rows), catalogue_sha256=hashfile(web / "catalogue.jsonl"),
+                models=variants)
+    if hub:
+        info["hub"] = hub
+    # Compact JSON reduces the cost of opening the gallery in a browser.
+    for filename, data in [("web.json", info), ("api.json", api(rows, info))]:
+        (web / filename).write_bytes((dumps(data) + "\n").encode())
+        check(read_json(web / filename) == data, "JSON round trip failed: " + filename)
+    return info
+
+
+def offline_files(web, rows, info):
+    site = ROOT / "nett"
+    template = (site / "index.html").read_text(encoding="utf8")
+    marker = "<!-- offline-data -->"
+    check(template.count(marker) == 1, "Missing gallery data hook")
+    template = template.replace(marker, '<script defer src="data.js"></script>')
+    template = template.replace("../STOLAR/v2/catalogue.jsonl", "catalogue.jsonl")
+    yield "index.html", template.encode()
+    for name in WEB:
+        yield name, site / name
+    for path in sorted((site / "assets").iterdir()):
+        check(not path.is_symlink() and path.is_file() and path.name.endswith((".woff2", "-LICENSE.txt", "viewer.min.js")),
+              "Unexpected gallery asset " + path.name)
+        yield "assets/" + path.name, path
+    for name in (*TABLES, "catalogue.parquet"):
+        yield name, web / name
+    data = dumps({"rows": rows, "info": info}).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    yield "data.js", ("window.STOLAR_DATA=" + data + ";\n").encode()
+    for row in rows:
+        key = row["id"]
+        prefix = f"web/{row['museum']}/{key}"
+        source = (web / (prefix + ".glb")).read_bytes()
+        check(digest(source) == info["models"][key]["sha256"], "Changed web GLB: " + key)
+        yield prefix + ".js", b"window.StolarGeometry(" + dumps(key).encode() + b',"' + base64.b64encode(source) + b'");\n'
+        yield row["preview_path"], web / row["preview_path"]
+
+
+def archives(folder, output, rows, hashes, parts, web, info, pilot):
+    """The union of the data ZIPs is exactly the verified Hub tree."""
+    output.mkdir(parents=True, exist_ok=False)
+    files, covered = {}, {}
+
+    def register(name, kind, entries):
+        path = output / name
+        files[name] = dict(kind=kind, entries=entries, sha256=hashfile(path), bytes=path.stat().st_size)
+
+    def pack(name, kind, members, entries):
+        print(f"{name} · {len(members)} files", flush=True)
+        found = zip_files(output / name, ((file, folder / file) for file in members))
+        check(not covered.keys() & found.keys(), "Repeated archive members")
+        covered.update(found)
+        register(name, kind, entries)
+
+    pack(CATALOGUE, "metadata", sorted(ROOT_FILES | {MANIFEST}), len(rows))
+    pack(PREVIEWS, "previews", sorted(row["preview_path"] for row in rows), len(rows))
+    for name, batch in parts.items():
+        pack(name, "models", [r["model_path"] for r in batch], len(batch))
+    check(covered == hashes, "Archive coverage or checksums do not match the verified dataset")
+    hardlink(folder / "stolar.sqlite", output / "stolar.sqlite")
+    register("stolar.sqlite", "sqlite", len(rows))
+    print(f"{OFFLINE} · {len(rows)} objects", flush=True)
+    zip_files(output / OFFLINE, offline_files(web, rows, info))
+    register(OFFLINE, "gallery", len(rows))
+    manifest = dict(version=VERSION, tag=TAG, entries=len(rows), sources=dict(Counter(row["museum"] for row in rows)),
+                    manifest_sha256=hashes[MANIFEST], catalogue_sha256=hashes["catalogue.jsonl"], files=files,
+                    pilot=pilot)
+    write_json(output / INDEX, manifest)
+    hardlink(output / INDEX, web / INDEX)
+    with (output / MANIFEST).open("x", encoding="ascii", newline="\n") as f:
+        for name in sorted({*files, INDEX}):
+            f.write(f"{hashfile(output / name)}  {name}\n")
+
+
+def assemble(cache, folder, web, output, *, hub=None, pilot=False):
+    check(not web.exists() and not output.exists(), "Use fresh web and release output directories")
+    hashes, count = verify(folder, minimum=1 if pilot else MINIMUM)
+    report = read_json(cache / ("pilot-selection.json" if pilot else "selection.json"))
+    rows = list(read_rows(folder / "catalogue.jsonl"))
+    check(report["released"] == count and (pilot or not report["pending"]), "Selection is incomplete")
+    check(rows == list(read_rows(cache / ("pilot-selected.jsonl" if pilot else "selected.jsonl"))),
+          "The gallery and full release must use the same selection")
+    parts = dict(split(rows))
+    print(f"Verifying {count} web models", flush=True)
+    info = web_tree(cache, folder, web, rows, parts, report, hub)
+    archives(folder, output, rows, hashes, parts, web, info, pilot)
+    print(f"Built {count} objects, {len(parts)} model archives and a local gallery", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("folder", type=Path, help="Complete, verified katalog.release directory")
+    parser.add_argument("web", type=Path, help="New STOLAR/v2 directory")
+    parser.add_argument("output", type=Path, help="New directory of GitHub Release attachments")
+    parser.add_argument("--hub", help="Public, verified Hub dataset URL, if available")
+    parser.add_argument("--pilot", action="store_true", help="Test the workflow with a labelled pilot only")
+    args = parser.parse_args()
+    assemble(args.cache.resolve(), args.folder.resolve(), args.web.resolve(), args.output.resolve(),
+             hub=args.hub, pilot=args.pilot)
+
+
+if __name__ == "__main__":
+    main()
