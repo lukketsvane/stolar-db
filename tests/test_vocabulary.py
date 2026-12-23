@@ -87,6 +87,8 @@ class Vocabulary(unittest.TestCase):
                 self.assertFalse(set(row["techniques"]) & roles)
         self.assertTrue(any(row["museum"] == "RM" and "gild" in row["techniques"] for row in rows.values()))
         self.assertEqual({k["language"] for row in rows.values() for k in row["term_links"] if k["language"]},
-                         {"fi", "sv", "se", "nl", "en"})
+                         {"fi", "sv", "se", "nl", "en", "fr"})
+        self.assertTrue(any(t["label"] == "Cuir" and t["language"] == "fr" and t["authority"] == "material-53"
+                            for t in rows["MNF-GMT-12988-005"]["term_links"]))
         self.assertTrue(any(t["label"] == "stuolut" and t["language"] == "se"
                             for r in rows.values() for t in r["term_links"]))

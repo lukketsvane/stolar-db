@@ -35,6 +35,14 @@ Vi vel ei komplett, datert måling av sjølve gjenstanden når denne kan skiljas
 
 Eit særskilt mål i `dimensionsNote` frå V&A må ha både målepunkt og eining. For `O80448` er setehøgda 46 cm, medan toppen av sargen er 39,5 cm over golvet. Dersom det finst fleire høgder utan opplysning om målepunktet, brukar vi den største for heile gjenstanden. Feltet `weight_label` viser kva tal, eining og eventuelle atterhald som høyrer til vekta i `weight_kg`.
 
+## Mobilier national
+
+For kvar stol frå Mobilier national (`MNF`) har vi kontrollert at inventarnummeret på gjenstandssida og i filnamnet til fotografiet stemmer overeins. Vi brukar berre foto som samlinga merker med `pub` (Licence Ouverte 2.0). Andre foto av same stol kan ha andre vilkår. I `other_numbers` finn du både ID-en til gjenstanden og ID-en til fotografiet. Namn på fotografen og oppdateringsår der det finst, står i `image_credit`.
+
+Museet oppgir tre mål i centimeter i rekkjefølgja *h × l × L*. For sitjemøblar les vi dei som høgd, breidd og djupn. Vi kontrollerer at tala stemmer med dei tre måla i meter i samlingsregisteret. Den siste aksen er tolka som djupn. Sjå `measurement_text` for ordlyden i kjelda.
+
+Tidsrommet for ein stilperiode kan vere lengre enn perioden som er registrert på gjenstanden. Vi tek vare på namnet på perioden og brukar årstala frå gjenstandsposten. Årstal for utforming står i `date_events` med rolla `conception`. Namngjevne verkstader i `production_origin` står under opphav, med eigne identifikatorar. Kvar av dei franske termlistene for materiale, stil og møbeltype har si eiga nummerrekkje.
+
 ## Bruk og utstillingar
 
 `date_events` gjeld formgjeving og produksjon. I `history_events` finn du tidsrom for bruk og utstillingar som musea har knytt til stolen. Opplysningane der påverkar ikkje dateringa av møbelet. Finna brukar `käyttö` for bruk og `näyttely` for utstilling. Vi tek vare på usikre bruksperiodar som tekst. Datoar i utstillingstitlar og opningsdatoar utan sluttdato gir ingen sluttdato i registeret.
@@ -52,7 +60,7 @@ ORDER BY c.institution, c.id;
 
 Feltet `makers` gjeld sjølve gjenstanden. Her finn du til dømes skiljet mellom designar, produsent og møbeltapetserar. `qualifier` tek vare på atterhald ved ei tilskriving. Den opphavlege teksten står i `attribution`. Manglar det opplysningar om opphav, viser `maker_status` korleis museet har registrert dette.
 
-Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseum, The Met og Cleveland Museum of Art til namna i samlingsregistra. Nøkkelen er kombinasjonen av museum og lokal identifikator (`authority`). Vi slår aldri to personar saman berre fordi dei har same namn. Nokre museum viser òg til Wikidata eller Gettys Union List of Artist Names. Ein slik referanse kan hjelpe deg å finne den same formgjevaren i fleire samlingar.
+Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseum, The Met, Cleveland Museum of Art og Mobilier national til namna i samlingsregistra. Nøkkelen er kombinasjonen av museum og lokal identifikator (`authority`). Vi slår aldri to personar saman berre fordi dei har same namn. Nokre museum viser òg til Wikidata eller Gettys Union List of Artist Names. Ein slik referanse kan hjelpe deg å finne den same formgjevaren i fleire samlingar.
 
 `maker_profiles` inneheld berre profilar som er knytte til stolen. I SQLite ligg namneformene i `maker_aliases`. Visninga `credits` koplar profilane til rollene og tek òg med dei som manglar profil. Årstal i ein profil gjeld personen eller verksemda. Sjå `dating` for alderen på stolen. For nokre V&A-gjenstandar har vi henta modellnamn og søkjeord frå museumsomtalen.
 

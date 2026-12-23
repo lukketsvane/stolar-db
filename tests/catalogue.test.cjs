@@ -4,6 +4,19 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../nett/catalogue-core.js');
 
+test('French photo terms and scoped vocabulary links', () => {
+  const row = {museum:'MNF', image_rights:'https://collection.mobilier-national.fr/info'};
+  assert.equal(core.rights(row), 'Licence Ouverte 2.0');
+  assert.equal(core.rights({...row, museum:'NM'}), 'museum');
+  const prefix = 'https://collection.mobilier-national.fr/recherche?';
+  assert.equal(core.mobilierTermUrl({kind:'object_type', authority:'object_type-12'}),
+    prefix + 'product_type_ids%5B%5D=12');
+  assert.equal(core.mobilierTermUrl({kind:'material', authority:'material-27'}),
+    prefix + 'material_ids%5B%5D=27');
+  assert.equal(core.mobilierTermUrl({kind:'style', authority:'material-27'}), '');
+  assert.equal(core.mobilierTermUrl({kind:'style', authority:'style-10&other=2'}), '');
+});
+
 function item(id, year, data = {}) {
   return core.indexed({
     id, title: 'Stol', accession: 'A.001', source_id: id, museum: 'NM', institution: 'Museum A',

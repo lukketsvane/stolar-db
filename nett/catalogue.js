@@ -41,7 +41,7 @@
   const museums = {
     VA: 'V&A', NM: 'Nasjonalmuseet', RM: 'Rijksmuseum', MET: 'The Met', FI: 'Finna',
     CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
-    MIA: 'Minneapolis Institute of Art',
+    MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national',
     NMAAHC: 'National Museum of African American History and Culture',
   };
   const makers = {
@@ -849,6 +849,10 @@
       const refs = div('term-links');
       const id = term.authority || '';
       if (row.museum === 'VA' && id) refs.append(el('span','','V&A ' + id));
+      if (row.museum === 'MNF') {
+        const url = Core.mobilierTermUrl(term);
+        if (url) refs.append(link('Mobilier national',url,'authority-link'));
+      }
       if (/^https:\/\/id\.rijksmuseum\.nl\/\d+$/.test(id)) {
         refs.append(link('Rijksmuseum',id,'authority-link'));
       }
@@ -945,7 +949,8 @@
     return messages[key] || key;
   }
   function dateEvent(event) {
-    const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design')}[event.role] || event.role;
+    const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design'),
+      conception:t('Utforming','Design')}[event.role] || event.role;
     return [role,event.label,event.qualifier && !event.label.includes(event.qualifier) ? event.qualifier : '']
       .filter(Boolean).join(' · ');
   }

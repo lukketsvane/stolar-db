@@ -21,6 +21,7 @@ MUSEUMS = {
     "MET": "The Metropolitan Museum of Art",
     "CMA": "Cleveland Museum of Art",
     "MIA": "Minneapolis Institute of Art",
+    "MNF": "Mobilier national",
     "CH": "Cooper Hewitt, Smithsonian Design Museum",
     "FI": "Finna",
     "NMAFA": "National Museum of African Art, Smithsonian Institution",

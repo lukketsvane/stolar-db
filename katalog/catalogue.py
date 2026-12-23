@@ -19,14 +19,15 @@ TYPES = {
 }
 TYPE_PATTERNS = [
     ("child's chair", r"\bchild(?:ren)?\b|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
-    ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel"),
+    ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel|fauteuil de trône"),
     ("sgabello", r"\bsgabell[oi]\b"),
     ("stool", r"stool|tabouret|taboeret|taburetti|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
-    ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli|kla(?:ffi|hvi)tuoli"),
+    ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli|kla(?:ffi|hvi)tuoli|\bpliante?\b"),
     ("stacking chair", r"stacking|stablestol|pinottava"),
     ("swivel chair", r"swivel|revolving chair|svingstol|draaistoel|kääntötuoli"),
-    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|työtuoli|toimistotuoli"),
+    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|työtuoli|toimistotuoli|"
+                   r"fauteuil de bureau"),
     ("reclining chair", r"reclining (?:arm)?chair|recliner\b"),
     ("lounge chair", r"lounge chair|easy chair|lenestol|leunstoel|hvilestol|lepotuoli"),
     ("school chair", r"school chair|skolestol|skulestol|koulutuoli|pulpettituoli"),
@@ -83,15 +84,18 @@ MATERIALS = {
             r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind)\b|valnøtt|palisander|mahogni|"
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
-            r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk",
+            r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
+            r"\b(?:bois|acajou|noyer|hêtre|palissandre|chêne|frêne|merisier|cerisier|ébène)\b",
     "metal": r"metal|stahl|steel|iron(?!wood)|copper|brass|alumini?um|bronze|silver|(?<!poly)chrome|chromium|"
              r"stål|(?<!k)jern(?!yl)|chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer|zinc|teräs|"
-             r"rauta|messinki|metalli|kupari|bronse|pronssi|\bzink\b|pewter|gold leaf|gullblad",
+             r"rauta|messinki|metalli|kupari|bronse|pronssi|\bzink\b|pewter|gold leaf|gullblad|"
+             r"\b(?:métal|cuivre|laiton)\b",
     "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
                r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
                r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
-               r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa",
-    "leather": r"(?<!faux )(?<!imitation )(?<!artificial )(?<!synthetic )leather(?!ette|-cloth)|"
+               r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa|"
+               r"\b(?:reps|damas|lampas|soie|tapisserie)\b",
+    "leather": r"\bcuir\b(?! et skaï)|(?<!faux )(?<!imitation )(?<!artificial )(?<!synthetic )leather(?!ette|-cloth)|"
                r"hide\b|skinn|(?<!kunst)lær|leder|leer\b|(?<!teko)(?<!keino)nahka",
     "synthetic leather": r"(?:faux|imitation|artificial|synthetic) leather|leatherette|leather-cloth|"
                          r"(?:teko|keino)nahka|kunstlær|naugahyde",
@@ -110,7 +114,7 @@ MATERIALS = {
     "horn and antler": r"\b(?:horns?|antlers?|gevir|sarvi|sarvet|gewei)\b",
     "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor",
     "surface finish": r"\bgild(?:ed|ing)\b|\bgilt\b|lacquer|gesso|\bstain(?:ed)?\b|\bpaint(?:ed|ing)?\b|"
-                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome",
+                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome|\b(?:doré|bois peint)\b",
 }
 TAGS = [(group, re.compile(pattern, re.I)) for group, pattern in MATERIALS.items()]
 UNKNOWN = re.compile(

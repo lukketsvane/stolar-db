@@ -36,6 +36,7 @@ WEIGHTS = {
 MEDIA_HOSTS = {
     "media.githubusercontent.com", "images.metmuseum.org", "iiif.micr.io", "openaccess-cdn.clevelandart.org",
     "ids.si.edu", "www.finna.fi", "museo.disec.fi", "framemark.vam.ac.uk", "ms01.nasjonalmuseet.no",
+    "collection.mobilier-national.fr",
     *(f"{n}.api.artsmia.org" for n in range(7)),
 }
 

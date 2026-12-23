@@ -88,6 +88,24 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(self.held["MIA-4964"], ["different_object"])
         self.assertIn("multiple_objects", self.held["MIA-259"])
 
+    def test_mobilier_national(self):
+        from katalog import makers, mobilier
+
+        french = [r for r in self.chairs.values() if r["museum"] == "MNF"]
+        self.assertGreaterEqual(len(french), 68)
+        for item in french:
+            mobilier.validate(dict(item, maker_profiles=makers.for_chair(item)))
+        throne = self.chairs["MNF-GMT-1294-003"]
+        self.assertEqual(throne["type_en"], "throne")
+        self.assertTrue(throne["image_url"].endswith("GMT-1294-003_9-2026-image(600x_).jpg"))
+        self.assertEqual({part["number"] for part in throne["other_numbers"]
+                          if part["kind"] == "Mobilier national image ID"}, {"1360458"})
+        self.assertEqual(self.held["MNF-GMT-12988-006"], ["repeated_photo"])
+        self.assertEqual(self.held["MNF-GME-1698-002"], ["same_image_variant"])
+        chair = self.chairs["MNF-GMT-1306-000"]
+        self.assertEqual([chair[field] for field in ("height_cm", "width_cm", "depth_cm")], [105, 68, 57])
+        self.assertTrue(any(r["locator"] == "p. 162" for r in chair["bibliography"]))
+
     def test_model_inputs(self):
         original = legacy_sources()
         archive = {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")}

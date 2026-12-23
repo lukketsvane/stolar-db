@@ -16,10 +16,11 @@ Use `object_rights` and `object_rights_holders` for the museum's notices about t
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
 | MIA | Minneapolis Institute of Art | The [collection data](https://github.com/artsmia/collection) is CC0. Only photographs of objects marked Public Domain with full public image access were used. See [Mia's image policy](https://new.artsmia.org/copyright-and-image-access). |
+| MNF | Mobilier national | Only individually credited photographs identified for public reuse under [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) were selected. Keep the source, photographer, update year when given, and links to the object and [collection terms](https://collection.mobilier-national.fr/info). Other views of the same object may be restricted to personal use. |
 | CH, NMAH, NMAAHC | Smithsonian Institution | [Smithsonian Open Access](https://www.si.edu/openaccess). Selected reference images are marked CC0. |
 | FI | Collections published through Finna | Rights and credit are specific to the record. Retain the named rights holder, the institution, the source link, a description of the changes and the applicable licence. |
 
-For [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) records, keep the supplied credits and licence link with the material. This distribution changed the presentation of the metadata, isolated the photographed furniture, reconstructed its approximate shape, simplified and fitted the mesh, and rendered a preview. A suggested individual credit follows.
+For [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and Licence Ouverte records, keep the supplied credits and licence link with the material. This distribution changed the presentation of the metadata, isolated the photographed furniture, reconstructed its approximate shape, simplified and fitted the mesh, and rendered a preview. A suggested individual credit follows.
 
 > {title}, {institution}, {accession}. Source image credited to {image_credit}, {museum_url}, {image_url}. Source terms at {image_rights}. Approximate AI reconstruction, mesh processing and render by STOLAR.
 

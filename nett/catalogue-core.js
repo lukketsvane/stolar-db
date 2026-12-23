@@ -71,10 +71,18 @@
 
   function rights(row) {
     const url = row.image_rights;
+    if (row.museum === 'MNF' && url === 'https://collection.mobilier-national.fr/info') return 'Licence Ouverte 2.0';
     if (url.includes('/publicdomain/zero/')) return 'CC0';
     if (url.includes('/licenses/by/4.0/')) return 'CC BY 4.0';
     if (url.includes('/publicdomain/mark/')) return 'PDM';
     return 'museum';
+  }
+
+  function mobilierTermUrl(term) {
+    const local = /^(material|object_type|style)-([1-9][0-9]*)$/.exec(term.authority || '');
+    if (!local || local[1] !== term.kind) return '';
+    const field = term.kind === 'object_type' ? 'product_type' : term.kind;
+    return 'https://collection.mobilier-national.fr/recherche?' + field + '_ids%5B%5D=' + local[2];
   }
 
   // A bare museum identifier is only unique inside that collection.
@@ -321,7 +329,7 @@
   }
 
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, publicationKey,
+    csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerDirectory, publicationKey,
     publicationDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;

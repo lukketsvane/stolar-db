@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import context, history, vocabulary
+from . import context, history, mobilier, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
@@ -51,6 +51,8 @@ def check_row(row, *, parts=None):
     expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
     vocabulary.validate(row)
+    if row["museum"] == "MNF":
+        mobilier.validate(row)
     context.validate(row)
     history.validate(row)
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
