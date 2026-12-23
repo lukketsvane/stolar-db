@@ -172,6 +172,7 @@
   "RM-20041978": {"main_only": true, "reason": "Remove loose fragments from the back and seat"},
   "RM-20041979": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20042098": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
+  "RM-20044012": {"back_rails_mm": [[135.6, 622.4, -200, 209, 621, -192, 17.7]], "reason": "Estimate two gaps in the lower side rails and the short section between the bottom back rail and the upright", "stretchers_mm": [[234, 67, -101, 235, 73, -214, 12], [-202, 79, -99, -210, 78, -142, 10]]},
   "RM-20054484": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20054485": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
   "RM-20054503": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
@@ -201,10 +202,14 @@
   "RM-20063035": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063036": {"reverse": true, "reason": "Turn the open side of the armchair towards the viewer"},
   "RM-20063045": {"main_only": true, "reason": "Remove loose fragments from the back and seat. Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
-  "RM-20063052": {"reason": "Interpolate the missing part of the straight lower crossbar between side rails, following the museum photograph and the surviving centre section. The thickness is approximate.", "stretchers_mm": [[-48, 113, -29, 162, 106, -30, 9.5]]},
+  "RM-20063052": {"reason": "Interpolate the two gaps on either side of the surviving centre section of the straight lower crossbar, following the museum photograph. The thickness is approximate.", "stretchers_mm": [[-38, 112.67, -29.05, 29, 110.43, -29.37, 9.5], [40, 110.07, -29.42, 162, 106, -30, 9.5]]},
   "RM-20063997": {"main_only": true, "reason": "Remove the detached finial above the carved crest"},
   "RM-20064955": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20064956": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "RM-20065067": {"main_only": true, "reason": "Remove a floating fragment under the seat"},
-  "RM-20065093": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"}
+  "RM-20065093": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
+  "RM-20075582": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-103, 204, 9, 160, 191, 7, 7.2], [-183, 215, -73, -193, 217, -121, 8]]},
+  "RM-20075583": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-105, 203, 3, 165, 191, 3, 7.5], [-187, 213, -67, -197, 213, -137, 8]]},
+  "RM-20075584": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-98, 204, 7, 166, 191, 6, 7.8], [-190, 214, -68, -200, 214, -132, 8]]},
+  "RM-20075586": {"reason": "Interpolate the centre stretcher between the side rails and reconnect the short gap in the left side rail", "stretchers_mm": [[-82, 200, 19, 167, 189, 15, 7.4], [-186, 211, -59, -196, 211, -138, 8.5]]}
 }

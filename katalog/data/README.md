@@ -42,7 +42,9 @@ Eit objekt som fekk ny modell, har same museums-ID og inventarnummer som før. D
 
 Nokre arkivmodellar syner to møblar i same fotografi. Der vi kan kjenne att den katalogførte gjenstanden, vel `keep_object` den eine av to skilde former. Vi kontrollerer SHA-256 for råmodellen og at det er eit tomrom mellom formene. Den valde forma får måla til gjenstanden. Når museet har registrert eit par med mål for éin stol, viser vi éin representant og opplyser om dette i `geometry_note`. Paret tel som éin post.
 
-På somme modellar har ein rett sprosse mellom stolbeina fått eit brot under rekonstruksjonen. Vi fyller berre eit slikt gap når både fotografiet og delane som står att, viser kvar sprossa gjekk. I `geometry_review.json` oppgir `stretchers_mm` to punkt og ein radius i millimeter for kvar slik reparasjon. Tala er anslag i koordinatsystemet til den ferdige modellen. Dei er ikkje mål frå museet.
+På somme modellar har ein rett sprosse fått eit brot under rekonstruksjonen. Vi fyller berre eit slikt gap når fotografiet og delane som står att, viser kvar sprossa gjekk. I `geometry_review.json` gjeld `stretchers_mm` sprosser mellom beina og `back_rails_mm` korte brot i tverrsprosser i ryggen. Kvar reparasjon har to endepunkt og ein radius i millimeter. Tala er anslag i koordinatsystemet til den ferdige modellen. Dei er ikkje mål frå museet.
+
+Kontrollen krev at begge endepunkta ligg inne i den opphavlege forma, at det er eit gap mellom dei, og at kvar ny del gir nøyaktig éi ny kopling. Kjem ein ny sprosse til å gå tvers gjennom ein tredje del av stolen, stoppar bygginga. Yttermåla skal vere uendra.
 
 For `RM-20063052` ser ein til dømes ei tynn tverrsprosse mellom sidene. Modellen mangla ein del av henne. Dei to endepunkta for reparasjonen må liggje inni dei opphavlege delane. Vi kontrollerer at sprossa kryssar eit ope gap, at modellen heng saman etterpå, og at yttergrensene er uendra. Du finn forklaringa i `geometry_note` i katalogen og i sjølve GLB-fila.
 

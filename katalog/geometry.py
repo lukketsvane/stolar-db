@@ -413,8 +413,8 @@ def remove_background(v, f, colors, box):
     return xyz, faces, colors
 
 
-def restore_stretchers(v, f, colors, spans):
-    """Bridge reviewed gaps in straight stretchers between existing parts of a frame.
+def restore_stretchers(v, f, colors, spans, *, back_rails=None):
+    """Bridge reviewed gaps in straight stretchers and short back rails.
 
     The two anchors and radius are estimates in fitted millimetres. Every
     anchor must be inside the input solid. Each bridge must cross open space
@@ -422,7 +422,10 @@ def restore_stretchers(v, f, colors, spans):
     """
     import manifold3d as ma
 
-    if not isinstance(spans, list) or not 1 <= len(spans) <= 4:
+    if back_rails is None:
+        back_rails = []
+    if (not isinstance(spans, list) or not isinstance(back_rails, list)
+            or not 1 <= len(spans) + len(back_rails) <= 4):
         raise ValueError("Expected between one and four reviewed bars")
     points = np.ascontiguousarray(v, dtype=np.float32)
     part = ma.Manifold(ma.Mesh(vert_properties=points, tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
@@ -430,7 +433,7 @@ def restore_stretchers(v, f, colors, spans):
         raise ValueError("Expected a solid frame")
     bounds = np.array([points.min(0), points.max(0)])
     connecting = part
-    for segment in spans:
+    for i, segment in enumerate(spans + back_rails):
         spec = np.asarray(segment, dtype=float)
         if spec.shape != (7,) or not np.isfinite(spec).all():
             raise ValueError("Invalid stretcher dimensions")
@@ -439,8 +442,14 @@ def restore_stretchers(v, f, colors, spans):
         delta = b - a
         length = np.linalg.norm(delta)
         width = np.ptp(bounds, axis=0)[np.argmax(abs(delta))]
+        if i >= len(spans):
+            if (min(a[1], b[1]) <= .50 * bounds[1, 1] or abs(delta[0]) < .88 * length
+                    or length > .42 * width):
+                raise ValueError("Back rails must span a short horizontal gap above the seat")
+        elif max(a[1], b[1]) > .50 * bounds[1, 1]:
+            raise ValueError("A lower stretcher must be in the lower half of the frame")
         if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
-                or abs(delta[1]) > .12 * length or max(a[1], b[1]) > .50 * bounds[1, 1]):
+                or abs(delta[1]) > .12 * length):
             raise ValueError("Unexpected stretcher size or slope")
         for p in (a, b):
             outer = p + np.array([.017, bounds[1, 1] + .1, .013])
@@ -457,6 +466,10 @@ def restore_stretchers(v, f, colors, spans):
         gain = (joined.volume() - connecting.volume()) / bar.volume()
         if not .02 < gain < .94:
             raise ValueError("Insufficient free space or intersection along the stretcher")
+        # One bar joins two surfaces exactly once. Reject a bar that crosses
+        # a third frame member, seals an opening or misses either anchor.
+        if joined.genus() != connecting.genus() + 1:
+            raise ValueError("A single repair must add exactly one connection")
         connecting = joined
     if not 1 < connecting.volume() / part.volume() < 1.02:
         raise ValueError("Unexpected volume after bridging gaps")
@@ -574,13 +587,14 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, f, colors = decode(blob)
     edit = correction or {}
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "remove_box_m", "fragment_box_m",
-                      "detail", "shells", "keep_object", "reason", "stretchers_mm"}:
+                      "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm"}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
                                   or not edit.get("reason")):
         raise ValueError("Object selection requires a separate documented review")
-    if "stretchers_mm" in edit and not edit.get("reason"):
-        raise ValueError("Stretcher repairs require a documented review")
+    rails = edit.keys() & {"stretchers_mm", "back_rails_mm"}
+    if rails and (not edit.get("reason") or any(not edit[name] for name in rails)):
+        raise ValueError("Rail repairs require a documented review")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
     if "detail" in edit:
         if edit["detail"] == "wire":
@@ -613,8 +627,9 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     if "shells" in edit:
         v, f, colors = retain_body(v, f, colors, edit["shells"])
         comp.update(components=1, largest_component_fraction=1.0)
-    if "stretchers_mm" in edit:
-        v, f, colors = restore_stretchers(v, f, colors, edit["stretchers_mm"])
+    if rails:
+        v, f, colors = restore_stretchers(v, f, colors, edit.get("stretchers_mm", []),
+                                         back_rails=edit.get("back_rails_mm"))
         v, f, colors, cleaned = collapse_degenerate(v, f, colors)
         cleanup.update(cleaned)
         comp.update(components=1, largest_component_fraction=1.0)

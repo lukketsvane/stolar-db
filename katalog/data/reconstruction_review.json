@@ -431,6 +431,14 @@
     "source_mesh_sha256": "d6c7e8621694c992f577a47d31949bd7a327d12286bf6d673c12e918f236d42d",
     "threshold": 11
   },
+  "MET-461136": {
+    "image_sha256": "44a45c178438432a5b11d4d7fcf53ffe65ca930e292a37ac10bb35a2645f6f6c",
+    "method": "TripoSR",
+    "reason": "Reconnect the small section of trim beneath the leather seat",
+    "reference": "museum",
+    "source_mesh_sha256": "fa080215791feb191cbc7075ed43a63a540af96e723d13f7790d93348f614a9b",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
