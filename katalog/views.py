@@ -76,6 +76,11 @@ def matches(row, image):
     return False
 
 
+def finna_texture(item):
+    """Partage Plus also supplied texture strips in the photographic index."""
+    return bool(re.fullmatch(r"NBA99050_\d+(?:_\d+)+\.jpg", item.get("name") or ""))
+
+
 def candidates(row, raw):
     """Read the fields of a single public museum response, before checking bytes."""
     def link(url, field, rights=CC0, credit=None):
@@ -172,7 +177,7 @@ def candidates(row, raw):
             rights = item.get("rights") or {}
             terms = TERMS.get(rights.get("copyright"))
             url = item.get("url", "")
-            if not index or not terms or not url.startswith("https://www.finna.fi/Cover/Show?"):
+            if not index or not terms or finna_texture(item) or not url.startswith("https://www.finna.fi/Cover/Show?"):
                 continue
             if parse_qs(urlsplit(url).query).get("index") != [str(index)]:
                 continue

@@ -167,6 +167,11 @@ class MuseumPhotos(unittest.TestCase):
         raw = dict(id="x.4", rawData={"identifier": ["X.2"]}, institutions=[{"value": "Museo"}],
                    collections=["Esineet"], imagesExtended=[{}, image, image,
                        dict(image, url=url.replace("index=1", "index=3"), rights={"copyright": "CC BY-NC"})])
+        raw["imagesExtended"].extend(
+            dict(image, url=url.replace("index=1", f"index={i}"), name=name)
+            for i, name in enumerate(["NBA99050_108_4.jpg", "NBA99050_228_1_2.jpg"], 4)
+        )
+        raw["imagesExtended"][1]["name"] = "99050_108.jpg"
         item, = views.candidates(row, raw)
         self.assertEqual(item["image_credit"], "Kuvaaja · Museo · Esineet")
         self.assertEqual(item["image_rights"], views.BY)

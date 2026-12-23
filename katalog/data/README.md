@@ -51,7 +51,7 @@ Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då 
 
 ## Fleire foto av ein gjenstand
 
-`katalog.views` knyter foto til gjenstanden med både post-ID og inventarnummer. Met gjev oss `primaryImageSmall` og `additionalImages`, Cleveland `images` og `alternate_images` og Finna `imagesExtended`. For Finna sjekkar vi biletnummer og rettar for kvart einskilt foto. Ved Met brukar vi storleiken `web-large`. Vi har kontrollert at bileta kan lesast, og lagra storleiken og SHA-256 for den versjonen vi fekk. Musea kan seinare byte ut filene.
+`katalog.views` knyter foto til gjenstanden med både post-ID og inventarnummer. Met gjev oss `primaryImageSmall` og `additionalImages`, Cleveland `images` og `alternate_images` og Finna `imagesExtended`. For Finna sjekkar vi biletnummer og rettar for kvart einskilt foto. Vi har utelate teksturkarta frå Partage Plus med filnamn som `NBA99050_108_4.jpg`. Vi tek med detaljfoto som viser stempel og undersider. Ved Met brukar vi storleiken `web-large`. Vi har kontrollert at bileta kan lesast, og lagra storleiken og SHA-256 for den versjonen vi fekk. Musea kan seinare byte ut filene.
 
 For Nasjonalmuseet samanliknar vi nettadressa til gjenstanden og inventarnummeret med museumsposten. Vi følgjer `images` når filnamnet stemmer med IIIF-manifestet, og lagrar krediteringa frå kvart foto. Vi tek ikkje med panorama, gigapikselbilete eller 360-gradarsvisingar. Lenkja i `image_rights` viser til samlinga. Sjekk alltid vilkåra for kvart foto hos museet.
 
