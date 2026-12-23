@@ -31,6 +31,17 @@ def check_row(row):
         raise ValueError(f"{key}: {issue}")
     expect(row["type"] == TYPES[row["type_en"]], "Inconsistent type labels")
     expect((row["maker_status"] == "named") == bool(row["makers"]), "Conflicting maker status")
+    linked = [p["authority"] for p in row["maker_profiles"]]
+    expected = dict.fromkeys(m["authority"] for m in row["makers"] if m["authority"] in linked)
+    expect(linked == list(expected), "Unlinked, repeated or misplaced maker profile")
+    for profile in row["maker_profiles"]:
+        aliases = profile["aliases"]
+        expect(len(aliases) == len(set(aliases)) and profile["name"] not in aliases, "Repeated maker name")
+        if row["museum"] == "VA":
+            url = f"https://api.vam.ac.uk/v2/{profile['kind']}/{profile['authority']}"
+            expect(profile["url"] == url, "Wrong V&A authority")
+        if row["museum"] in ("NM", "RM"):
+            expect(profile["url"] == profile["authority"], "Wrong museum authority")
     status = "recorded" if row["places"] else "culture_only" if row["culture"] else "unrecorded"
     expect(row["location_status"] == status, "Conflicting location status")
     expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
@@ -84,10 +95,14 @@ def validate(rows):
     """Validate all records together, including hashes and photo grouping."""
     if not rows:
         raise ValueError("The catalogue is empty")
-    seen, groups = {}, defaultdict(list)
+    seen, groups, profiles = {}, defaultdict(list), {}
     for row in rows:
         check_row(row)
         key = row["id"]
+        for profile in row["maker_profiles"]:
+            identity = row["museum"], profile["authority"]
+            if profiles.setdefault(identity, profile) != profile:
+                raise ValueError(f"Inconsistent maker profile at {key}")
         names = ["id", "image_sha256", "pixel_sha256", "image_url", "shape_sha256", "model_sha256",
                  "source_mesh_sha256", "preview_sha256", "model_path", "preview_path"]
         handles = [(field, row[field]) for field in names]
@@ -123,6 +138,7 @@ def summary(rows):
         "seating_types": distribution("type_en"), "method": distribution("model_method"),
         "material_groups": histogram(m for r in rows for m in r["material_groups"]),
         "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
+        "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
         "location_status": distribution("location_status"), "date_kinds": distribution("date_kind"),
         "date_notes": histogram(r["date_note"] for r in rows if r["date_note"]),
         "measured_ranges": {k: bounds(k) for k in ["height_cm", "width_cm", "depth_cm", "year_from", "year_to",

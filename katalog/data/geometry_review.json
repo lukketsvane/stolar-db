@@ -36,7 +36,6 @@
   "O372069": {"remove_box_m": [[0.17, 0.49, -0.2], [0.3, 0.684, -0.12]], "reason": "Remove the tag hanging from the edge of the back"},
   "O372083": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
   "O372098": {"remove_box_m": [[-0.3, -0.05, -0.3], [0.3, 0.016, 0.3]], "reason": "Remove four shelf pads under the feet"},
-  "O372243": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
   "O372248": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
   "O442551": {"detail": "fine", "reason": "Retain thin struts and openwork"},
   "O59261": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},

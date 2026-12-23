@@ -91,7 +91,7 @@
   const d = document;
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
-  let bySource = new Map();
+  let bySource = new Map(), makerIndex = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, abortModel;
   let toastTimer, import3D, lastFocus, updating = false, seq = 0;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
@@ -352,6 +352,7 @@
     for (const key of Core.MULTIPLE) for (const v of state[key]) {
       chip(term(key, v), () => { state[key] = state[key].filter(x => x !== v); });
     }
+    if (state.maker) chip(makerIndex.get(state.maker)?.name || state.maker, () => { state.maker = ''; });
     for (const key of Core.FLAGS) if (state[key]) chip(label(key), () => { state[key] = false; });
     for (const key of Core.RANGES) {
       const a = state[key+'Min'], b = state[key+'Max'];
@@ -723,6 +724,62 @@
     }
     return group;
   }
+  function makerLink(row, maker, text) {
+    const key = Core.makerKey(row, maker);
+    const total = makerIndex.get(key)?.total;
+    if (!total || total < 2) return null;
+    const query = Core.toQuery({...Core.blank(), maker:key, view:state.view});
+    if (en) query.set('lang','en');
+    const label = t('Sjå alle ', 'View all ') + count(total) + t(' tilknytte stolar', ' associated chairs');
+    const a = link(text || label, '#' + query.toString(), text ? 'maker-name' : 'maker-results', false);
+    a.title = label;
+    a.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({stolar:true}, '', a.hash);
+      readLocation();
+      $('chips').querySelector('button')?.focus({preventScroll:true});
+      $('results').scrollIntoView({block:'start'});
+    });
+    return a;
+  }
+  function byline(row) {
+    const line = el('p','byline');
+    if (!row.makers.length) line.append(row.institution);
+    row.makers.forEach((maker, i) => {
+      if (i) line.append(' · ');
+      const name = Core.qualified(maker, en);
+      line.append(makerLink(row, maker, name) || name);
+    });
+    return line;
+  }
+  function makerDetails(row) {
+    const profiles = div('maker-list');
+    for (const p of row.maker_profiles) {
+      const card = div('maker-profile');
+      const credits = row.makers.filter(m => m.authority === p.authority);
+      const roles = [...new Set(credits.map(m => [Core.qualified(m, en), m.role].filter(Boolean).join(' · ')))];
+      card.append(el('h3','',p.name));
+      const notes = [p.occupation, p.dates];
+      if (p.nationality && !p.dates?.includes(p.nationality)) notes.unshift(p.nationality);
+      if (notes.some(Boolean)) card.append(div('maker-description',notes.filter(Boolean).join(' · ')));
+      const names = p.aliases.filter(name => !credits.some(m => m.name === name));
+      card.append(facts([
+        [t('Kreditering','Credited as'),roles],
+        [t('Andre namn','Other names'),names],
+      ]));
+      const sources = div('maker-links');
+      sources.append(link(t('Museumsdata', 'Museum data'),p.url,'authority-link'));
+      if (p.wikidata_id) sources.append(link('Wikidata','https://www.wikidata.org/wiki/' + p.wikidata_id,'authority-link'));
+      if (p.ulan_id) sources.append(link('Getty ULAN','https://vocab.getty.edu/page/ulan/' + p.ulan_id,'authority-link'));
+      const all = makerLink(row,p);
+      if (all) sources.append(all);
+      card.append(sources);
+      profiles.append(card);
+    }
+    return details(t('Opphavspersonar og verksemder','People and organisations') +
+      ' · ' + count(row.maker_profiles.length),profiles);
+  }
   function dateNote(key) {
     const messages = {
       era_differs_from_creation_range: t('Tidsperioden hos kjelda avvik frå produksjonsåra. Katalogen følgjer produksjonsåra.',
@@ -789,9 +846,8 @@
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
     title.id = 'panel-heading';
-    const fields = row.makers.length ? row.makers.map(m => Core.qualified(m, en)).join(' · ') : row.institution;
     infoSide.append(div('eyebrow', type(row) + ' / ' + readDate(row)),
-      title, el('p', 'byline', fields), link(t('Sjå posten hos ', 'View record at ') + museum(row), row.museum_url, 'source-link'));
+      title, byline(row), link(t('Sjå posten hos ', 'View record at ') + museum(row), row.museum_url, 'source-link'));
     const actions = div('inline-actions');
     const copy = iconButton('share', location.protocol === 'file:' ? t('Kopier ID','Copy ID') :
       t('Kopier lenkje','Copy link'), () => share(row));
@@ -839,6 +895,7 @@
     ];
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    if (row.maker_profiles?.length) infoSide.append(makerDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
@@ -1221,6 +1278,7 @@
     records = rows;
     byID = new Map(rows.map(row => [row.id, row]));
     bySource = new Map(rows.map(row => [row.museum + '/' + row.source_id, row]));
+    makerIndex = Core.makerDirectory(rows);
     restoreSaved();
     searchIndex = rows.map(Core.indexed);
     const totals = Core.filters(searchIndex,Core.blank()).counts;

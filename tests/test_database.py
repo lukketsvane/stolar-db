@@ -53,6 +53,24 @@ class Database(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'designer'").fetchone(), (2,))
         self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Set'").fetchall(), [("CH-1",)])
 
+    def test_maker_directory_is_normalized_and_searchable(self):
+        first, second = sample("VA-4", "R4", "ACC 04"), sample("VA-5", "R5", "ACC 05")
+        for row in (first, second):
+            row["museum"] = "VA"
+            row["maker_profiles"] = [dict(authority="A1", name="Øyvind", kind="person", dates="1890–",
+                                          nationality="Norwegian", occupation=None, aliases=["Ole"],
+                                          wikidata_id=None, ulan_id=None, url="https://api.vam.ac.uk/v2/person/A1")]
+        database.insert(self.db, [first, second])
+        all_rows = [*self.rows, first, second]
+        database.verify(self.db, all_rows)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM maker_profiles").fetchone(), (1,))
+        self.assertEqual(self.db.execute("SELECT alias FROM maker_aliases").fetchall(), [("Ole",)])
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM credits WHERE profile_name IS NULL").fetchone(), (2,))
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'Ole'").fetchone(), (2,))
+        self.db.execute("UPDATE maker_aliases SET alias='Incorrect'")
+        with self.assertRaisesRegex(ValueError, "aliases"):
+            database.verify(self.db, all_rows)
+
     def test_changed_child_row_or_fulltext_document(self):
         for query, message in [
             ("UPDATE part_types SET term='Wrong term' WHERE position=1", "part_types"),

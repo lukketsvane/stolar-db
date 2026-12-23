@@ -8,6 +8,7 @@ from .catalogue import reasons
 from .common import FACTS, ROOT, by_id, clean, csv_rows, fingerprint, hashfile, read_rows, write_rows
 from .contact import seat_plan
 from .inputs import read_json, select_snapshot, write_json
+from .makers import for_chair, profiles
 from .provenance import ARCHIVE_METHOD, NEW_METHOD, archived_mesh, reviews, threshold, validate_review
 from .schema import COLUMNS
 
@@ -93,12 +94,13 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
     }
 
 
-def merge(row, photo, model, history, v1):
+def merge(row, photo, model, history, v1, maker_index=None):
     if photo["id"] != row["id"] or photo["image_sha256"] != row["image_sha256"]:
         raise ValueError("Source photograph mismatch: " + row["id"])
     old = v1.get(row["id"], {})
     result = {
         **row, **seat_plan(row), **photo, **model, **history_fields(row, history),
+        "maker_profiles": for_chair(row, maker_index),
         "legacy_type": clean(old.get("type")) or None,
         "legacy_style": clean(old.get("style")) or None,
     }
@@ -142,6 +144,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     if rows.keys() != photos.keys():
         raise ValueError("The photo audit and catalogue cover different source IDs")
     history = by_id(read_rows(directory / "met-history.jsonl"))
+    maker_index = profiles(directory)
     v1 = by_id(read_json(ROOT / "STOLAR" / "api.json")["chairs"])
     model_reviews = read_json(directory / "model_review.json")
     image_reviews = read_json(directory / "image_review.json")
@@ -194,7 +197,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             if hashfile(museum_path) != row["museum_model_sha256"]:
                 raise ValueError("Official museum model digest mismatch: " + key)
         model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
-        chosen[key] = merge(row, photos[key], model, history, v1)
+        chosen[key] = merge(row, photos[key], model, history, v1, maker_index)
 
     if pending and not allow_pending:
         problem = sorted(pending.items())[:5]

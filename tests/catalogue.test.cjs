@@ -99,3 +99,24 @@ test('compact and transparently decoded catalogues have identical contents and b
   await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:100}), /Oversized/);
   await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:data.byteLength+1}), /Incomplete/);
 });
+
+test('maker searches include variant names and isolate same-named people by authority', () => {
+  function chair(id, source, wikidata, authority = '123') {
+    const makers = [{name:'A. Test', authority, role:'designer'}, {name:'A. Test', authority, role:'maker'}];
+    const maker_profiles = [{
+      name:'A. Test', authority, aliases:['Alicia Example'], nationality:'Danish', wikidata_id:wikidata,
+    }];
+    return item(id, 1970, {museum:source, makers, maker_profiles});
+  }
+  const entries = [chair('E','VA'),chair('F','NM'),chair('G','MET','Q4999'),chair('H','RM','Q4999','12')];
+  const index = core.makerDirectory(entries.map(x=>x.row));
+  assert.equal(index.size, 3);
+  assert.equal(index.get('wd/Q4999').total, 2);
+  assert.equal(index.get('VA/123').total, 1);
+  const q = {...core.blank(), maker:'VA/123', q:'"Alicia Example" Danish'};
+  assert.deepEqual(core.filters(entries,q).rows.map(r=>r.id),['E']);
+  assert.deepEqual(core.fromQuery(core.toQuery(q).toString()),q);
+  assert.deepEqual(core.filters(entries,{...q,maker:'wd/Q4999'}).rows.map(r=>r.id).sort(),['G','H']);
+  assert.equal(core.filters(entries,{...q,maker:'RM/123'}).rows.length,0);
+  assert.equal(core.makerKey(entries[0].row, {name:'A. Test'}),'');
+});

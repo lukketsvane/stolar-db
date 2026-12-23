@@ -253,6 +253,15 @@ dialog[open] { display: flex; flex-direction: column; }
 .info h2, .document h2, .comparison h2 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; margin-bottom: 12px; }
 .info h2.long { font-size: clamp(23px, 2vw, 31px); }
 .info .byline { line-height: 1.45; font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+.maker-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.maker-name:hover, .maker-name:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+.maker-profile { font-size: 14px; line-height: 1.5; }
+.maker-profile + .maker-profile { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.maker-profile h3 { font-size: 16px; font-weight: 550; margin: 0; }
+.maker-description { color: var(--muted); margin-top: 2px; }
+.maker-profile .facts { margin-top: 10px; gap: 6px 14px; }
+.maker-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; }
+.maker-results { flex-basis: 100%; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .source-link, .plain-link { display: inline-flex; gap: 5px; align-items: center; color: var(--accent); font-weight: 470; text-decoration-thickness: 1px; font-size: 14px; }
 .source-link svg, .plain-link svg { width: 15px; height: 15px; }
 .inline-actions { gap: 9px; margin-top: 24px; flex-wrap: wrap; }

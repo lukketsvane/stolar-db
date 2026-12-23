@@ -25,6 +25,12 @@
     ['possibly', 'Kanskje'], ['probably', 'Truleg'], ['possibly by', 'Kanskje av'],
     ['after', 'Etter'], ['attributed to', 'Tilskriven'], ['circle of', 'Krinsen rundt'],
     ['workshop of', 'Verkstaden til'], ['attributed to workshop of', 'Tilskriven verkstaden til'],
+    ['antatt', 'Truleg'], ['antatt sikker', 'Rekna som sikker'],
+    ['antatt usikker', 'Rekna som usikker'], ['usikker', 'Usikker'],
+  ]);
+  const englishQualifier = new Map([
+    ['antatt', 'Presumed'], ['antatt sikker', 'Considered certain'],
+    ['antatt usikker', 'Considered uncertain'], ['usikker', 'Uncertain'],
   ]);
 
   function qualified({name, qualifier}, english) {
@@ -33,7 +39,8 @@
     if (key === 'mentioned on object') {
       return name + (english ? ' (mentioned on object)' : ' (nemnd på gjenstanden)');
     }
-    const label = (!english && uncertainty.get(key)) || qualifier[0].toUpperCase() + qualifier.slice(1);
+    const translated = (english ? englishQualifier : uncertainty).get(key);
+    const label = translated || qualifier[0].toUpperCase() + qualifier.slice(1);
     return label + ' ' + name;
   }
 
@@ -61,12 +68,41 @@
     return 'museum';
   }
 
+  // A bare museum identifier is only unique inside that collection.
+  // Use a shared authority only where the museums provide the actual ID.
+  function makerKey(row, maker) {
+    if (!maker.authority) return '';
+    const profile = row.maker_profiles?.find(p => p.authority === maker.authority);
+    if (profile?.wikidata_id) return 'wd/' + profile.wikidata_id;
+    if (profile?.ulan_id) return 'ulan/' + profile.ulan_id;
+    return row.museum + '/' + maker.authority;
+  }
+
+  function makerDirectory(rows) {
+    const directory = new Map();
+    for (const row of rows) {
+      const seen = new Set();
+      for (const maker of row.makers) {
+        const key = makerKey(row, maker);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        const name = row.maker_profiles?.find(p => p.authority === maker.authority)?.name || maker.name;
+        if (!directory.has(key)) directory.set(key, {name, total:0});
+        directory.get(key).total++;
+      }
+    }
+    return directory;
+  }
+
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
       row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
       ...(row.part_numbers || []), ...(row.part_types || []), ...(row.other_numbers || []).map(item => item.number),
       ...row.makers.flatMap(m => [m.name, m.role, m.authority, m.qualifier]), ...row.places,
+      ...(row.maker_profiles || []).flatMap(p => [
+        p.name, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, ...p.aliases,
+      ]),
       ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
       ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
@@ -74,6 +110,7 @@
       ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
     return {
       row, text: fold(terms.join(' ')), rank: rank(row.id), title: fold(row.title),
+      makers: row.makers.map(m => makerKey(row, m)).filter(Boolean),
       facets: {type: [row.type_en], material: row.material_groups, institution: [row.institution],
         source: [row.museum], rights: [rights(row)]},
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
@@ -83,7 +120,7 @@
 
   function blank() {
     return {
-      q: '', sort: 'collection', page: 1, view: 'grid',
+      q: '', maker: '', sort: 'collection', page: 1, view: 'grid',
       ...Object.fromEntries(MULTIPLE.map(name => [name, []])),
       ...Object.fromEntries(FLAGS.map(name => [name, false])),
       ...Object.fromEntries(RANGES.flatMap(name => [[name+'Min', null], [name+'Max', null]])),
@@ -99,6 +136,7 @@
     const p = new URLSearchParams(search);
     const state = blank();
     state.q = (p.get('q') || '').slice(0, 250);
+    state.maker = (p.get('maker') || '').slice(0, 512);
     for (const name of MULTIPLE) {
       state[name] = [...new Set(p.getAll(name).filter(x => x && x.length <= 256))].slice(0, 75);
     }
@@ -152,6 +190,7 @@
     const measures = RANGES.filter(k => k !== 'year' && (state[k+'Min'] != null || state[k+'Max'] != null));
     for (const item of entries) {
       const row = item.row;
+      if (state.maker && !item.makers.includes(state.maker)) continue;
       if (tokens.some(token => !item.text.includes(token))) continue;
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
       if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
@@ -231,7 +270,7 @@
   }
 
   const api = { LIMIT, MULTIPLE, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal, qualified, locations, unpackTable };
+    csv, rank, rights, fold, decimal, qualified, locations, makerKey, makerDirectory, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

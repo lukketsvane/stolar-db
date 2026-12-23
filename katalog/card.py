@@ -149,6 +149,15 @@ ORDER BY c.height_cm, c.id
 LIMIT 20;
 ```
 
+The `credits` view keeps each contribution and its attribution qualifier together. To see the roles recorded for one designer across collections, use the following query.
+
+```sql
+SELECT c.id, c.title, p.name, p.role, p.qualifier, p.url
+FROM credits AS p JOIN chairs AS c ON c.id = p.chair_id
+WHERE p.name LIKE '%Panton%' OR p.profile_name LIKE '%Panton%'
+ORDER BY c.id, p.position;
+```
+
 ## Coverage and provenance
 
 | Code | Collection or service | Objects |
@@ -159,6 +168,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 
 * All {n:,} records use the same {stats["fields"]}-field schema. Undocumented facts remain null or empty lists. A date can have an open bound. Negative years denote BCE.
 * {filled["makers"]:,} have named contributors. `maker_status` distinguishes anonymous, unidentified and unrecorded authorship. Consult attribution qualifiers before assigning credit.
+* {filled["maker_profiles"]:,} records link to {stats["maker_authorities"]:,} museum authority records. The pair `museum` and `authority` identifies a profile. Profile dates describe the person or organization. Alternate names are searchable. Different institutions can have their own records for the same maker.
 * {filled["places"]:,} records have production places. Another {stats["location_status"].get("culture_only", 0):,} have a cultural attribution alone. A holding institution's address is never used to fill a missing place of production.
 * {filled["seat_height_cm"]:,} have a documented seat height. {filled["seat_rail_height_cm"]:,} have a separate rail height. A missing seat measurement is never inferred from a model. Part-specific measurements include their evidence labels.
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection.

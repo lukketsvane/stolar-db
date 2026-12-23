@@ -31,6 +31,21 @@ TERMS = {
 TEXT_TYPES = {"array": "TEXT", "integer": "INTEGER", "boolean": "INTEGER", "number": "REAL", "string": "TEXT"}
 UNIQUE = {"model_sha256", "shape_sha256", "image_sha256", "pixel_sha256", "preview_sha256",
           "source_mesh_sha256", "image_url", "model_path", "preview_path"}
+PROFILE_COLUMNS = ("authority", "name", "kind", "dates", "nationality", "occupation", "wikidata_id", "ulan_id", "url")
+
+
+def maker_tables(rows):
+    profiles = {}
+    for row in rows:
+        for profile in row["maker_profiles"]:
+            key = row["museum"], profile["authority"]
+            if profiles.setdefault(key, profile) != profile:
+                raise ValueError("Conflicting profiles for " + str(key))
+    values, aliases = [], []
+    for (museum, authority), profile in sorted(profiles.items()):
+        values.append((museum, *(profile[k] for k in PROFILE_COLUMNS)))
+        aliases.extend((museum, authority, i, alias) for i, alias in enumerate(profile["aliases"]))
+    return values, aliases
 
 
 def sql_value(value):
@@ -90,6 +105,25 @@ def create(db):
             term TEXT NOT NULL, PRIMARY KEY(chair_id, position), UNIQUE(chair_id, term)
         ) STRICT, WITHOUT ROWID""")
         db.execute(f"CREATE INDEX {table}_term ON {table}(term COLLATE NOCASE)")
+    db.execute("""CREATE TABLE maker_profiles (
+        museum TEXT NOT NULL, authority TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
+        dates TEXT, nationality TEXT, occupation TEXT, wikidata_id TEXT, ulan_id TEXT, url TEXT NOT NULL,
+        PRIMARY KEY(museum, authority)
+    ) STRICT, WITHOUT ROWID""")
+    db.execute("""CREATE TABLE maker_aliases (
+        museum TEXT NOT NULL, authority TEXT NOT NULL, position INTEGER NOT NULL, alias TEXT NOT NULL,
+        PRIMARY KEY(museum, authority, position), UNIQUE(museum, authority, alias),
+        FOREIGN KEY(museum, authority) REFERENCES maker_profiles(museum, authority)
+    ) STRICT, WITHOUT ROWID""")
+    db.execute("CREATE INDEX profile_wikidata ON maker_profiles(wikidata_id) WHERE wikidata_id IS NOT NULL")
+    db.execute("CREATE INDEX profile_ulan ON maker_profiles(ulan_id) WHERE ulan_id IS NOT NULL")
+    db.execute("CREATE INDEX profile_name ON maker_profiles(name COLLATE NOCASE)")
+    db.execute("CREATE INDEX profile_alias ON maker_aliases(alias COLLATE NOCASE)")
+    db.execute("""CREATE VIEW credits AS
+        SELECT m.chair_id, m.position, c.museum, m.authority, m.name, m.role, m.qualifier,
+               p.name AS profile_name, p.kind, p.dates, p.nationality, p.occupation, p.wikidata_id, p.ulan_id, p.url
+        FROM makers m JOIN chairs c ON c.id=m.chair_id
+        LEFT JOIN maker_profiles p ON p.museum=c.museum AND p.authority=m.authority""")
     db.execute("""CREATE VIRTUAL TABLE search USING fts5(
         id UNINDEXED, title, names, places, materials, identifiers, description,
         tokenize='unicode61 remove_diacritics 2'
@@ -115,6 +149,9 @@ def search_values(row):
         row["id"], join([row["title"], row["object_type"], row["type"], row["type_en"],
                          *row["alternative_titles"]], " "),
         join([*(m[k] for m in row["makers"] for k in ("name", "role", "qualifier", "authority")),
+              *(p[k] for p in row["maker_profiles"]
+                for k in ("name", "nationality", "occupation", "wikidata_id", "ulan_id")),
+              *(s for p in row["maker_profiles"] for s in p["aliases"]),
               row["attribution"]], " "),
         join([*row["places"], row["culture"], *row["geographic_terms"],
               *(p[k] for p in row["place_relations"] for k in ("qualifier", "authority"))], " "),
@@ -139,6 +176,9 @@ def insert(db, rows):
     for table, key in TERMS.items():
         db.executemany(f"INSERT INTO {table} VALUES (?, ?, ?)",
                        ((r["id"], pos, term) for r in rows for pos, term in enumerate(r[key])))
+    profiles, aliases = maker_tables(rows)
+    db.executemany("INSERT INTO maker_profiles VALUES (?,?,?,?,?,?,?,?,?,?)", profiles)
+    db.executemany("INSERT INTO maker_aliases VALUES (?,?,?,?)", aliases)
     db.executemany("INSERT INTO search VALUES (?,?,?,?,?,?,?)", map(search_values, rows))
     db.execute("INSERT INTO search(search) VALUES ('optimize')")
     db.execute("INSERT INTO search(search) VALUES ('integrity-check')")
@@ -150,6 +190,16 @@ def verify(db, rows):
     if db.execute("PRAGMA foreign_key_check").fetchall():
         raise ValueError("SQLite orphan data")
     ordered = sorted(rows, key=lambda r: r["id"])
+    profiles, aliases = maker_tables(ordered)
+    if db.execute("SELECT * FROM maker_profiles ORDER BY museum, authority").fetchall() != profiles:
+        raise ValueError("Changed maker profiles")
+    if db.execute("SELECT * FROM maker_aliases ORDER BY museum, authority, position").fetchall() != aliases:
+        raise ValueError("Changed maker aliases")
+    for row in ordered:
+        expected = {p["authority"] for p in row["maker_profiles"]}
+        links = db.execute("SELECT authority FROM credits WHERE chair_id=? AND profile_name IS NOT NULL", (row["id"],))
+        if expected != {link[0] for link in links}:
+            raise ValueError("Inconsistent maker links at " + row["id"])
     for table, field in {**TERMS, **{t: v[0] for t, v in RELATIONS.items()}}.items():
         if table in RELATIONS:
             columns = RELATIONS[table][1]

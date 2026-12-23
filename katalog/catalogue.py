@@ -21,7 +21,7 @@ TYPE_PATTERNS = [
     ("child's chair", r"\bchild(?:ren)?\b|high ?chair|barnestol|kinderstoel|lasten|syöttötuoli"),
     ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel"),
     ("sgabello", r"\bsgabell[oi]\b"),
-    ("stool", r"stool|tabouret|taboeret|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
+    ("stool", r"stool|tabouret|taboeret|taburetti|krakk|kruk|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
     ("folding chair", r"folding|vouwstoel|klappstol|taittotuoli|kla(?:ffi|hvi)tuoli"),
     ("stacking chair", r"stacking|stablestol|pinottava"),

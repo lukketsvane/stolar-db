@@ -121,6 +121,26 @@ COLUMNS = {
                                      year_from=year("Earliest event year."), year_to=year("Latest event year."),
                                      qualifier=string("Source uncertainty.", optional=True)))),
     "makers": array("Named contributors only. Names can identify people or organizations.", named("Maker name")),
+    "maker_profiles": array(
+        "Linked authority records in first-credit order. Join by museum and makers.authority. "
+        "For roles, scope and attribution qualifiers consult makers.",
+        record(dict(
+            authority=string("Identifier in the same source collection as the chair."),
+            name=string("Museum display name for this authority."),
+            kind=choice("Type of contributor when distinguished by the source.",
+                        ["person", "organisation", "group", "unknown"]),
+            dates=string("Life, activity or company dates, sometimes with place or period qualifiers. "
+                         "An open end means that the corresponding date was not supplied.", optional=True),
+            nationality=string("National or geographic attribution given for the maker.", optional=True),
+            occupation=string("Profession or trade in the authority record, distinct from the object role.",
+                              optional=True),
+            aliases=array("Other name forms recorded by the source, including inverted names."),
+            wikidata_id=string("Wikidata identifier linked by the museum.", pattern=r"^Q[1-9]\d*$", optional=True),
+            ulan_id=string("Getty Union List of Artist Names identifier linked by the museum.",
+                           pattern=r"^\d+$", optional=True),
+            url=link("Museum authority record or the collection record supplying these details."),
+        )),
+    ),
     "maker_status": choice("Availability of named contributors.",
                            ["named", "anonymous", "unidentified", "unrecorded"]),
     "attribution": string("Source wording for attribution, including possible or former attributions.",

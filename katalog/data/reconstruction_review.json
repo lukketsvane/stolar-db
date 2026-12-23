@@ -31,6 +31,14 @@
     "source_mesh_sha256": "427bef63dcb78e300ac7fc90958c03dd19b1febc9deb4d6720dc3db3f1cc1f8d",
     "threshold": 25
   },
+  "O11752": {
+    "image_sha256": "5caa11cfc204b0e448cae26a06ad616b6c155e2590914dac4d5b03720832bbc4",
+    "method": "TripoSR",
+    "reason": "Use the single-chair museum view to replace a reconstruction made from a group photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "0e453be795d4bf405a28d1e8c5368cfa579e9508e661808b3891325fed366fe6",
+    "threshold": 25
+  },
   "O1175279": {
     "image_sha256": "9e6cb27b6457fd8d5fc3238c401ff5a8e15e6d72e77f97aabcd60b919a98d543",
     "method": "TripoSR",
@@ -47,6 +55,14 @@
     "source_mesh_sha256": "e597008ed6859fe61bb12d066333c54dfaee7a73c8680a1e7816feec3e37e8c0",
     "threshold": 25
   },
+  "O1176157": {
+    "image_sha256": "df974dfdaa6730cb986d342361b5ef72b598b3f4a07bea800303d00fa33a70ba",
+    "method": "TripoSR",
+    "reason": "Replace unreadable archive geometry using an oblique view of the teak arm supports and cane seat",
+    "reference": "museum",
+    "source_mesh_sha256": "12fdb8f53e9554df7dc52598cee20747258a5e4c03f6694e18b01706e54fb751",
+    "threshold": 25
+  },
   "O1176649": {
     "image_sha256": "70d0ed049f6dba4ed1080a087f3e02f21b2ce530d01c7377bb58c471df6e4cd0",
     "method": "TripoSR",
@@ -55,12 +71,60 @@
     "source_mesh_sha256": "7dca0e9555fec70ea4266533c7ccfa8fa02b5f3b2c5d89e5586b56b02768df84",
     "threshold": 25
   },
+  "O120406": {
+    "image_sha256": "77dc5371295269e0223a018327c0d3f4811c6ab626e69405abc889c8132e03d5",
+    "method": "TripoSR",
+    "reason": "Use the full museum photograph in place of the archive detail of the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "b68b89dec643cfbe640c4d3c1ba616380ba88634795b76ba68c624d7b4f92b53",
+    "threshold": 25
+  },
   "O1241466": {
     "image_sha256": "df476c82942142d65115ec50842a8e6d550da2ed2a75577ce168051f539d1a2e",
     "method": "TripoSR",
     "reason": "Recover the inflatable chair and correct the distorted proportions of the archive mesh",
     "reference": "archive",
     "source_mesh_sha256": "b90d2e552b4b8cba94b5570f2d029642d9b56542a94e942f5f02584bd62f15cb",
+    "threshold": 25
+  },
+  "O129647": {
+    "image_sha256": "fb8926068bb6035748e389da82070c507114b4818bb848bd447af5764bef4718",
+    "method": "TripoSR",
+    "reason": "Use the full gilded walnut chair in place of the detail photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "d3da57e1a3a1003d8c5e09d8612ceeb24d9eaefb24eb0e93dd0c8951faad2cff",
+    "threshold": 25
+  },
+  "O1298370": {
+    "image_sha256": "27f4232f87007fd7a2c08ec66476e24660971f95ec066e9f62a2ee82d1b823f8",
+    "method": "TripoSR",
+    "reason": "Use the museum view of the assembled red chair alone, excluding the disassembled pieces",
+    "reference": "museum",
+    "source_mesh_sha256": "84ce39c58900cf12e6012fae2255a40d838dcf52e38b9c16e52a4f6d1aebe706",
+    "threshold": 25
+  },
+  "O1298380": {
+    "image_sha256": "819ea2724986f318f2ae3392429ce872ea28465ceac99881f553242ac34b2854",
+    "method": "TripoSR",
+    "reason": "Use the museum view of the assembled yellow chair alone, excluding the disassembled pieces",
+    "reference": "museum",
+    "source_mesh_sha256": "781b189a8532bb6e4d10d6c25996cbe70d88d5724e8a2e9cfbba38ca7d233c81",
+    "threshold": 25
+  },
+  "O144055": {
+    "image_sha256": "d592fdac2020c4c4e0993458176c9add49cc7356719587fa35f47096c0307c02",
+    "method": "TripoSR",
+    "reason": "Reconstruct the black Supporto chair from a single-object view without the white chair",
+    "reference": "museum",
+    "source_mesh_sha256": "7359a867b87ce5c43795f34af04d81a2907e15515aa50cabf3d579abedcd4b76",
+    "threshold": 25
+  },
+  "O158241": {
+    "image_sha256": "df8f3c94fb99b33098c0eae1de8700da138b9abfea9090a8de4094cd70041c0c",
+    "method": "TripoSR",
+    "reason": "Use an oblique museum photograph to recover the turned frame and exclude the line beside it",
+    "reference": "museum",
+    "source_mesh_sha256": "c2255e031542ef8d9788dc8c5b08629ea7e99c6a53983c7dbc6cc6a78a1c5ed4",
     "threshold": 25
   },
   "O21544": {
@@ -87,6 +151,14 @@
     "source_mesh_sha256": "63925e2f49a4fb3081fc8f3e481b2adfb75c3687a87278dd5735d9187cceb197",
     "threshold": 25
   },
+  "O372125": {
+    "image_sha256": "2b4a62e55c3a78734a3585df52ac87f1c76ded11c629a7335d40ebcb34aa8909",
+    "method": "TripoSR",
+    "reason": "Use a photograph of the individual chair in place of the page showing multiple examples",
+    "reference": "museum",
+    "source_mesh_sha256": "06a74f08bb90f1613da34781dd2a275cd825a016a037d582282f9adce2f77c34",
+    "threshold": 25
+  },
   "O372143": {
     "image_sha256": "33af7c1c6058f6d58e96fa9c0d432880deeb767044e3e6cb220094387dd4ed2c",
     "method": "TripoSR",
@@ -95,12 +167,44 @@
     "source_mesh_sha256": "6c47de4f62322e7f165116544d014420c26afc3c9a05ce1b3fa52a5d54ef9fb3",
     "threshold": 25
   },
+  "O372243": {
+    "image_sha256": "47fddc2ab539560b23309e619590735efdec7b7c2b922bf143d6136485f87410",
+    "method": "TripoSR",
+    "reason": "Use the museum view of the chair without the cord crossing the seat and back",
+    "reference": "museum",
+    "source_mesh_sha256": "f4f3393276836a8d4010832467717b4928116806c0621b9fce35ae2871ffdda8",
+    "threshold": 25
+  },
   "O61490": {
     "image_sha256": "c5a9ff53935de0433412968c23fe00817b8101df47ebc7ff56340f024008b1a5",
     "method": "TripoSR",
     "reason": "Recover missing back rails and replace the fragmented seat in the archived mesh",
     "reference": "archive",
     "source_mesh_sha256": "ce4db0b50fb7813e746c2063ebae2c7c77b01438471b01462c0b55f3160d74ed",
+    "threshold": 25
+  },
+  "O71057": {
+    "image_sha256": "70089bfca20b2e1b7f259508a8794235f3d94939d9d544b1614fb21b844a121a",
+    "method": "TripoSR",
+    "reason": "Use a single view of the corner chair in place of the photograph of a pair",
+    "reference": "museum",
+    "source_mesh_sha256": "94023a8948d355503df8654dd8c9bb16085259e523ae2fca5079c32fc3929653",
+    "threshold": 25
+  },
+  "OK-07456": {
+    "image_sha256": "e7d294cac6aa06c0366a1839a8a0e0651fb6903184e05fb8f12175e2075f6caf",
+    "method": "TripoSR",
+    "reason": "Replace the archive detail of the cane seat with a full view from the museum",
+    "reference": "museum",
+    "source_mesh_sha256": "6fff0d6cd20b28591f6ae5072fc57b922fe4a26b24b839f86a1403f9f1c2f822",
+    "threshold": 25
+  },
+  "OK-10330D": {
+    "image_sha256": "07cb5cfad724aa76cb7e9c0fe88fb178c57913de5fd2bb631fe6e23b4d534fab",
+    "method": "TripoSR",
+    "reason": "Rebuild the individual chair from its own museum photograph in place of the paired view",
+    "reference": "museum",
+    "source_mesh_sha256": "63673371b8dd81d4230bcbf661aef9a28021aa7631a78031a389f210b7c15620",
     "threshold": 25
   },
   "OK-2003-0200": {
