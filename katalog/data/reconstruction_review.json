@@ -415,6 +415,14 @@
     "source_mesh_sha256": "9cd4c4495224b3f814715dcf35451ba3fea6c3ba7f099cb1e4476fdbbff3c1e1",
     "threshold": 11
   },
+  "MET-232021": {
+    "image_sha256": "defe313573b71b39500eb192fb13e1057cea439cd52d2c8a2fe5514bd21e7928",
+    "method": "TripoSR",
+    "reason": "Connect the loose section of the carved lower rail to the leg",
+    "reference": "museum",
+    "source_mesh_sha256": "4cde3e2d5c3d6103d8ad76f630fbbaf7dff1ee673db1d564a70c522260f9854e",
+    "threshold": 11
+  },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",
     "method": "TripoSR",
@@ -749,6 +757,22 @@
     "reason": "Recover more of the narrow lower stretchers between the feet",
     "reference": "museum",
     "source_mesh_sha256": "e2a3835715fd0f20a277047ecc581e4d91487e0490b25bbb0b171c6a8b76aed3",
+    "threshold": 7
+  },
+  "RM-20063056": {
+    "image_sha256": "fd74b2b7b90eaf6548a0199b04e3f6c699a139fec0df7a1e5a92d13031466a5e",
+    "method": "TripoSR",
+    "reason": "Restore the continuous crossbar between the two side stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "c8ade64bf54d706a6daf22f7882b7934a1cd5243f4a2aaf7436465c93881983d",
+    "threshold": 7
+  },
+  "RM-20075585": {
+    "image_sha256": "d9384168516f615fdb41040b6427d200e687d83da9862c965aef88672f2ff731",
+    "method": "TripoSR",
+    "reason": "Reconnect the central stretcher to both side rails below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "586dee1cb55236c88a0c1f184a4ec55e1e40a0dc4d544f9133d4d2fcf42ef902",
     "threshold": 7
   }
 }
