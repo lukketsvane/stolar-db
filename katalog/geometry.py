@@ -50,7 +50,7 @@ def reduce_mesh(v, f, colors, target=32000, *, main_only=False):
     keep = weights >= weights.sum() * .001
     if main_only:
         if weights.max() < weights.sum() * .92 or int(keep.sum()) < 2:
-            raise ValueError("Expected a separate small museum label")
+            raise ValueError("Expected a small, separate secondary surface")
         keep = np.arange(count) == weights.argmax()
     if not keep.any():
         raise ValueError("No substantial surface")

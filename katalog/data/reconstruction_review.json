@@ -62,5 +62,53 @@
     "reference": "archive",
     "source_mesh_sha256": "b90d2e552b4b8cba94b5570f2d029642d9b56542a94e942f5f02584bd62f15cb",
     "threshold": 25
+  },
+  "O21544": {
+    "image_sha256": "11aaf9f68600b1de6eea6ea37bd3ac70fce1b6abe3846ec33abdd271b82ba94d",
+    "method": "TripoSR",
+    "reason": "Reconstruct the curved armchair with all four feet and its upholstered back",
+    "reference": "archive",
+    "source_mesh_sha256": "bbcbdc4be175440b994fa13266f3f338b26cb941c158d86d936338767860a984",
+    "threshold": 25
+  },
+  "O301125": {
+    "image_sha256": "9ebeb3a22f026f55c29551ef9f61e1d694ba5a094d995e247aa44a59fac2a2de",
+    "method": "TripoSR",
+    "reason": "Rebuild the slatted back and arm supports without the extra frame in the archive model",
+    "reference": "archive",
+    "source_mesh_sha256": "0abd0718511e642f6844ca512f8f555fc5504e37389092c164c1a64021e8eeba",
+    "threshold": 25
+  },
+  "O303262": {
+    "image_sha256": "949a66c97b0962eb67db6ca5d24f2ac22949b847c412f193f9470aa5596a0488",
+    "method": "TripoSR",
+    "reason": "Rebuild the ladder back without the floating label beside the archive mesh",
+    "reference": "archive",
+    "source_mesh_sha256": "63925e2f49a4fb3081fc8f3e481b2adfb75c3687a87278dd5735d9187cceb197",
+    "threshold": 25
+  },
+  "O372143": {
+    "image_sha256": "33af7c1c6058f6d58e96fa9c0d432880deeb767044e3e6cb220094387dd4ed2c",
+    "method": "TripoSR",
+    "reason": "Recover the two missing cross rails of the back from the archive photograph",
+    "reference": "archive",
+    "source_mesh_sha256": "6c47de4f62322e7f165116544d014420c26afc3c9a05ce1b3fa52a5d54ef9fb3",
+    "threshold": 25
+  },
+  "O61490": {
+    "image_sha256": "c5a9ff53935de0433412968c23fe00817b8101df47ebc7ff56340f024008b1a5",
+    "method": "TripoSR",
+    "reason": "Recover missing back rails and replace the fragmented seat in the archived mesh",
+    "reference": "archive",
+    "source_mesh_sha256": "ce4db0b50fb7813e746c2063ebae2c7c77b01438471b01462c0b55f3160d74ed",
+    "threshold": 25
+  },
+  "OK-2003-0200": {
+    "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",
+    "method": "TripoSR",
+    "reason": "Recover the rounded back and continuous arms from the archive photograph",
+    "reference": "archive",
+    "source_mesh_sha256": "81741e07c6a206694ef251c19158877afa5d5539d4aadb89617648ee7ccfb68b",
+    "threshold": 25
   }
 }
