@@ -9,6 +9,7 @@ the originals in the release manifest.
 import argparse
 import base64
 from collections import Counter
+import gzip
 from itertools import groupby
 import json
 from pathlib import Path
@@ -18,7 +19,7 @@ import subprocess
 import zipfile
 
 from .card import PARQUET
-from .common import ROOT, by_id, digest, dumps, hashfile, read_rows, safe_id
+from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
 from .inputs import read_json, write_json
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
 from .release import hardlink
@@ -180,6 +181,17 @@ def api(rows, info):
     }
 
 
+def compress_table(web):
+    """Also offer gzip for static hosts that serve JSONL without transfer compression."""
+    data = (web / "catalogue.jsonl").read_bytes()
+    blob = compressed(data)
+    path = web / "catalogue.jsonl.gz"
+    with path.open("xb") as out:
+        out.write(blob)
+    check(gzip.decompress(path.read_bytes()) == data, "Bad compressed web catalogue")
+    return dict(catalogue_sha256=digest(data), catalogue_bytes=len(data), catalogue_gzip_bytes=len(blob))
+
+
 def web_tree(cache, folder, web, rows, parts, report, hub):
     web.mkdir(parents=True, exist_ok=False)
     check(not hub or HUB.fullmatch(hub) and ".." not in hub, "Invalid Hub dataset URL")
@@ -198,8 +210,7 @@ def web_tree(cache, folder, web, rows, parts, report, hub):
     for name, batch in parts.items():
         for row in batch:
             variants[row["id"]]["archive"] = name
-    info = dict(version=VERSION, entries=len(rows), catalogue_sha256=hashfile(web / "catalogue.jsonl"),
-                models=variants)
+    info = dict(version=VERSION, entries=len(rows), models=variants, **compress_table(web))
     if hub:
         info["hub"] = hub
     # Compact JSON reduces the cost of opening the gallery in a browser.

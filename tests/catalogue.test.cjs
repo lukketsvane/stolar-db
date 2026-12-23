@@ -84,3 +84,18 @@ test('CSV exports protect formula-like text and retain literal numbers', () => {
   const csv = core.csv([{id:'-A42', t:'=1+1', note:'"A"', value:null, year:-1500, a:['x']}]);
   assert.equal(csv, '\ufeff"id","t","note","value","year","a"\r\n"\'-A42","\'=1+1","""A""","","-1500","[""x""]"\r\n');
 });
+
+test('compact and transparently decoded catalogues have identical contents and bounded size', async () => {
+  const {gzipSync} = require('node:zlib');
+  const data = new TextEncoder().encode('{"id":"OK-89","material":"lær"}\n'.repeat(2300));
+  const bytes = gzipSync(data);
+  const meta = {catalogue_bytes:data.byteLength, catalogue_gzip_bytes:bytes.byteLength};
+  assert.deepEqual(await core.unpackTable(bytes, meta), data);
+  assert.equal(await core.unpackTable(data, meta), data);
+  await assert.rejects(core.unpackTable(bytes.slice(3), meta), /Incomplete/);
+  await assert.rejects(core.unpackTable(bytes.slice(0, -2), meta), /Incomplete/);
+  await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:0}), /Invalid/);
+  await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:128*1024*1024+1}), /Invalid/);
+  await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:100}), /Oversized/);
+  await assert.rejects(core.unpackTable(bytes, {...meta, catalogue_bytes:data.byteLength+1}), /Incomplete/);
+});

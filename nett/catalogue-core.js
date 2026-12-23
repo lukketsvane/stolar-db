@@ -201,8 +201,37 @@
       .join('\r\n') + '\r\n';
   }
 
+  async function unpackTable(bytes, meta) {
+    const length = meta.catalogue_bytes;
+    if (!Number.isSafeInteger(length) || length < 1 || length > 128 * 1024 * 1024) {
+      throw Error('Invalid table size');
+    }
+    // Some static hosts attach Content-Encoding to .gz and the browser
+    // transparently decodes it. Both routes go through the same SHA-256 check.
+    if (bytes[0] !== 31 || bytes[1] !== 139) {
+      if (bytes.byteLength !== length) throw Error('Incomplete catalogue');
+      return bytes;
+    }
+    if (bytes.byteLength !== meta.catalogue_gzip_bytes) throw Error('Incomplete compressed catalogue');
+    const output = new Uint8Array(length);
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+    let pos = 0;
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if (pos + value.byteLength > length) {
+        await reader.cancel();
+        throw Error('Oversized catalogue');
+      }
+      output.set(value, pos);
+      pos += value.byteLength;
+    }
+    if (pos !== length) throw Error('Incomplete catalogue');
+    return output;
+  }
+
   const api = { LIMIT, MULTIPLE, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal, qualified, locations };
+    csv, rank, rights, fold, decimal, qualified, locations, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

@@ -81,13 +81,17 @@ def fingerprint(row, rotation, correction=None, reconstruction=None):
     return digest(dumps(inputs).encode())
 
 
+def compressed(data):
+    # Fix gzip's OS field too, so Linux and macOS snapshots agree.
+    packed = gzip.compress(data, compresslevel=9, mtime=0)
+    return packed[:9] + b"\xff" + packed[10:]
+
+
 def write_rows(path, rows):
     path.parent.mkdir(exist_ok=True, parents=True)
     data = "".join(dumps(row) + "\n" for row in rows).encode("utf-8")
     if path.suffix == ".gz":
-        # Fix gzip's OS field too, so Linux and macOS snapshots agree.
-        packed = gzip.compress(data, compresslevel=9, mtime=0)
-        data = packed[:9] + b"\xff" + packed[10:]
+        data = compressed(data)
     path.write_bytes(data)
 
 

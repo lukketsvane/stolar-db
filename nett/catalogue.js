@@ -870,7 +870,12 @@
     const meta = info.models[row.id];
     const mesh = details(t('Modell og filer','Model and files'), facts([
       [t('Metode', 'Method'),row.model_method], [t('Eining', 'Units'),t('Meter · Y opp','Metres · Y up')],
+      [t('Terskel for overflate', 'Surface threshold'), row.reconstruction_threshold],
+      [t('Ny rekonstruksjon', 'Replacement model'), row.reconstruction_note],
+      [t('Tilpassing av modellen', 'Mesh adjustment'), row.geometry_note],
       [t('Trekantar','Triangles'), count(row.triangles)], [t('Punkt','Vertices'), count(row.vertices)],
+      [t('Farge', 'Colour'), row.vertex_colors ? t('Farge per punkt','Vertex colours') :
+        t('Nøytral modellfarge','Neutral display material')],
       [t('Modellstorleik','File size'),format(Math.round(row.model_bytes / 1000)) + ' kB'],
       ['SHA-256',row.model_sha256], [t('Fil i arkivet','Archive path'),row.model_path],
     ]), el('p','',t('Nettsida viser ein mindre modell med Draco-komprimering. Heile fila ligg i modellarkivet.',
@@ -1181,13 +1186,16 @@
   }
   async function loadCatalogue() {
     if (window.STOLAR_DATA) return window.STOLAR_DATA;
-    const [meta, bytes] = await Promise.all([
-      fetch(base + 'web.json').then(r => {
-        if (!r.ok) throw Error('HTTP ' + r.status);
-        return r.json();
-      }),
-      fetch(base + 'catalogue.jsonl').then(asBytes),
-    ]);
+    const manifest = await fetch(base + 'web.json');
+    if (!manifest.ok) throw Error('HTTP ' + manifest.status);
+    const meta = await manifest.json();
+    const file = base + 'catalogue.jsonl';
+    let bytes;
+    if (meta.catalogue_gzip_bytes && typeof DecompressionStream === 'function') {
+      const response = await fetch(file + '.gz');
+      if (response.ok) bytes = await Core.unpackTable(await asBytes(response),meta);
+    }
+    if (!bytes) bytes = await asBytes(await fetch(file));
     await verifyBytes(bytes,meta.catalogue_sha256);
     const lines = new TextDecoder('utf-8',{fatal:true}).decode(bytes).trimEnd().split('\n');
     return { rows: lines.map(line => JSON.parse(line)), info: meta };

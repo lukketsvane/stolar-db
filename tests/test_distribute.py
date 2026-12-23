@@ -1,6 +1,7 @@
 """Run the archive, transport and recovery checks without network access."""
 
 from copy import deepcopy
+import gzip
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -33,6 +34,16 @@ class Distribution(TestCase):
             distribute.archives(self.folder, self.out, self.rows, self.hashes,
                                 dict(distribute.split(self.rows)), self.web, {}, True)
         return read_json(self.out / distribute.INDEX)
+
+    def test_catalogue_compression_preserves_the_checked_bytes(self):
+        data = (self.folder / "catalogue.jsonl").read_bytes()
+        info = distribute.compress_table(self.folder)
+        small = (self.folder / "catalogue.jsonl.gz").read_bytes()
+        self.assertEqual(gzip.decompress(small), data)
+        self.assertEqual(info, dict(catalogue_sha256=digest(data), catalogue_bytes=len(data),
+                                    catalogue_gzip_bytes=len(small)))
+        with self.assertRaises(FileExistsError):
+            distribute.compress_table(self.folder)
 
     def test_bounded_parts_and_order(self):
         make = lambda k, n: dict(museum=k.split("-")[0], id=k, model_bytes=n)

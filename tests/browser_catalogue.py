@@ -13,6 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
 from pathlib import Path
+import re
 import threading
 from urllib.parse import urlsplit
 
@@ -134,9 +135,9 @@ def execute(browser, url, screenshots, mobile=False):
             capture("filters")
             element("#apply-filter").click()
             expect(element("#mobile-filters")).not_to_be_visible()
-        print(name,"filters",page.url, flush=True)
-        assert "type=armchair" in page.url and "widthMax=100" in page.url
         expect(element("#chips button")).to_have_count(2)
+        expect(page).to_have_url(re.compile(r"#(?=.*\btype=armchair\b)(?=.*\bwidthMax=100\b)"))
+        print(name, "filters", page.url, flush=True)
         expect(cards.first).to_be_visible()
         element("#home").click()
         expect(element("#chips button")).to_have_count(0)
@@ -173,7 +174,7 @@ def execute(browser, url, screenshots, mobile=False):
         cards.first.locator("a").click()
         three()
         expect(element("#panel-heading")).to_have_text(rows[0]["title"])
-        assert "id=" + keys[0] in page.url
+        expect(page).to_have_url(re.compile(r"\bid=" + re.escape(keys[0]) + r"(?:&|$)"))
         canvas = element(".surface canvas")
         canvas.press("ArrowRight")
         canvas.press("+")
@@ -239,7 +240,7 @@ def execute(browser, url, screenshots, mobile=False):
             target.click()
             expect(element("#panel-breadcrumb")).to_contain_text("O120670")
             three()
-            assert "id=O120670" in page.url
+            expect(page).to_have_url(re.compile(r"\bid=O120670(?:&|$)"))
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
             print(name, "linked objects passed", flush=True)
@@ -266,6 +267,9 @@ def fallbacks(browser, url):
     page.locator("article > a").first.click()
     expect(page.locator(".stage-label.error")).to_be_visible()
     expect(page.locator(".fallback img")).to_be_visible()
+    page.route("**/catalogue.jsonl.gz", lambda route: route.fulfill(body=b"", status=404))
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator("article > a").first).to_be_visible()
     page.route("**/catalogue.jsonl", lambda route: route.fulfill(body=b"{}", status=200))
     page.reload(wait_until="domcontentloaded")
     expect(page.locator("#empty")).to_be_visible()
