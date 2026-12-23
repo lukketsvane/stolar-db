@@ -9,7 +9,7 @@ import math
 import re
 
 from .common import FACTS, clean
-from .inputs import read_json
+from .inputs import archive_ids, read_json
 
 DEFAULT_THRESHOLD = 25
 ARCHIVE_METHOD = "Hunyuan3D-2"
@@ -84,7 +84,7 @@ def component_note(review, components, model_sha256):
 
 
 def archived_mesh(row, review):
-    return row["museum"] in ("VA", "NM") and review is None
+    return review is None and row["museum"] in ("VA", "NM") and row["id"] in archive_ids()
 
 
 def threshold(review):
@@ -106,7 +106,7 @@ def validate_review(row, review, *, mesh_sha256=None):
         raise ValueError("Invalid surface threshold for " + key)
     if not isinstance(review["reason"], str) or not clean(review["reason"]):
         raise ValueError("Missing review reason for " + key)
-    if row["archived_image_url"] and row["museum"] not in ("VA", "NM"):
+    if row["archived_image_url"] and not archived_mesh(row, None):
         raise ValueError("Unexpected archive reference for " + key)
     reference = "archive" if row["archived_image_url"] else "museum"
     if (review["reference"] != reference or review["image_sha256"] != row["image_sha256"]

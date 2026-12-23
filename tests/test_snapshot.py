@@ -8,7 +8,7 @@ import unittest
 
 from katalog.catalogue import normalize, reasons
 from katalog.common import FACTS, ROOT, by_id, clean, read_rows
-from katalog.inputs import archive_references, legacy_sources, read_json, restore, select_snapshot
+from katalog.inputs import archive_ids, archive_references, legacy_sources, read_json, restore, select_snapshot
 from katalog.provenance import archived_mesh, component_note, component_reviews, reviews, validate_review
 from katalog.selection import history_fields, model_issues, photo_groups, remove_repeats
 from katalog.schema import SEATS, json_schema
@@ -132,7 +132,8 @@ class Snapshot(unittest.TestCase):
 
     def test_model_inputs(self):
         original = legacy_sources()
-        archive = {k for k, r in self.chairs.items() if r["museum"] in ("NM", "VA")}
+        archive = self.chairs.keys() & archive_ids()
+        self.assertEqual(len(archive_ids()), 2048)
         self.assertLessEqual(original.keys(), archive)
         reviewed = reviews()
         for key in archive - original.keys():
@@ -172,6 +173,23 @@ class Snapshot(unittest.TestCase):
                     self.assertNotEqual(decision["source_mesh_sha256"], self.originals[key]["sha256"])
         self.assertTrue(archived_mesh(self.chairs["O118736"], None))
         self.assertFalse(archived_mesh(self.chairs["NMK.2011.0142"], reviewed["NMK.2011.0142"]))
+
+    def test_new_victoria_acquisition_is_independent_of_v1(self):
+        key = "O999999999"
+        fresh = dict(self.chairs["O118736"], id=key, source_id=key, archived_image_url=None)
+        self.assertNotIn(key, archive_ids())
+        self.assertFalse(archived_mesh(fresh, None))
+        validate_review(fresh, None)
+        self.assertEqual(list(archive_references({key: fresh}, {}, {})), [])
+        with self.assertRaisesRegex(ValueError, "Unexpected archive"):
+            list(archive_references({key: fresh}, {key: self.originals["O118736"]}, {}))
+        wrong = dict(fresh, archived_image_url=self.chairs["O118736"]["archived_image_url"])
+        with self.assertRaisesRegex(ValueError, "Unexpected photo"):
+            validate_review(wrong, None)
+        with self.assertRaisesRegex(ValueError, "Unexpected archive"):
+            validate_review(wrong, dict(method="TripoSR", threshold=11, reference="archive",
+                                        reason="Rebuild", image_sha256=wrong["image_sha256"],
+                                        source_mesh_sha256="a" * 64))
 
     def test_first_mesh_needs_verified_museum_photo(self):
         key = "O118736"

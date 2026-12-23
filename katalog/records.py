@@ -93,10 +93,10 @@ def check_row(row, *, parts=None, corrections=None):
     expect(row["weight_kg"] is None or row["weight_kg"] > 0, "Invalid weight")
     expect(row["weight_label"] == weight_label(row), "Weight evidence does not match the source")
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
-    legacy = row["museum"] in ("NM", "VA")
+    old = originals().get(key)
+    legacy = old is not None
     if legacy:
-        old = originals().get(key)
-        expect(old and old["legacy_page_url"] == row["legacy_page_url"] and
+        expect(row["museum"] in ("NM", "VA") and old["legacy_page_url"] == row["legacy_page_url"] and
                old["museum_url"].rstrip("/") == row["museum_url"].rstrip("/"), "Wrong legacy page")
     else:
         expect(row["legacy_page_url"] is None, "Unexpected legacy page")
@@ -211,7 +211,7 @@ def summary(rows):
         "triangles": sum(row["triangles"] for row in rows),
         "model_vertex_colors": sum(row["vertex_colors"] for row in rows),
         "frame_repairs": histogram(edit["kind"] for row in rows for edit in row["frame_repairs"]),
-        "rebuilt_archive_models": sum(r["museum"] in ("VA", "NM") and r["model_method"] != ARCHIVE_METHOD
+        "rebuilt_archive_models": sum(bool(r["legacy_page_url"]) and r["model_method"] != ARCHIVE_METHOD
                                       for r in rows),
         "historical_comparisons": count("met_history_dating"),
         "catalogue_groups": groups.counts(rows),

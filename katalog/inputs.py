@@ -7,6 +7,7 @@ object, image or measurement checks are traceable without counting as entries.
 import argparse
 import json
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 from .catalogue import select
@@ -38,13 +39,24 @@ def legacy_sources(directory=FACTS):
     return {key: {k: v for k, v in obj.items() if k != "id"} for key, obj in sources.items()}
 
 
+@lru_cache(maxsize=1)
+def archive_ids():
+    """The v1 inventory is independent of the current museums and photo choices."""
+    table = csv_rows(ROOT / "STOLAR" / "STOLAR.csv")
+    return frozenset(by_id(table, key="Objekt-ID"))
+
+
 def archive_references(rows, original, reviewed):
     """Retain every original reference, including for replaced archive meshes."""
     from .provenance import validate_review
 
     for key, row in rows.items():
-        if row["museum"] not in {"NM", "VA"}:
+        if key not in archive_ids():
+            if key in original or row.get("archived_image_url"):
+                raise ValueError("Unexpected archive reference for " + key)
             continue
+        if row["museum"] not in {"NM", "VA"}:
+            raise ValueError("Wrong museum for archive item " + key)
         if key in original:
             yield dict(id=key, **original[key])
             continue
@@ -92,7 +104,7 @@ def restore(cache, directory=FACTS):
     write_rows(cache / "model_inputs.jsonl", (r for k, r in rows.items() if k not in excluded))
     write_json(cache / "legacy-manifest.json", legacy_sources(directory))
     write_json(cache / "current_exclusions.json", withheld)
-    missing = {r["Objekt-ID"] for r in csv_rows(ROOT / "STOLAR" / "STOLAR.csv")} - rows.keys() - withheld.keys()
+    missing = archive_ids() - rows.keys() - withheld.keys()
     print(f"{len(rows)} candidates, {len(withheld)} withheld, {len(missing)} archive-only source records")
     print(dict(Counter(row["museum"] for row in rows.values())))
 
