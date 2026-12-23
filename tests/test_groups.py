@@ -57,6 +57,23 @@ class CatalogueGroups(unittest.TestCase):
         self.assertFalse(groups.memberships([item("A", "RM", "BK-1959-12"),
                                             item("B", "RM", "BK-1959-13")], [])["A"])
 
+    def test_kerava_series_retains_nested_numbers(self):
+        def kerava(key, number):
+            return dict(item(key, "FI", number), source_id="kerava_mui.mui-" + key)
+
+        rows = [kerava("A", "KM245_201708_002_001"), kerava("B", "KM245_201708_002_003"),
+                kerava("C", "KM245_201708_003_001"), kerava("D", "KM245_201708_002_01"),
+                item("E", "FI", "KM245_201708_002_005"), kerava("F", "KM245_201708_002"),
+                kerava("G", "KM245_201708_004")]
+        result = groups.memberships(rows, [])
+        self.assertEqual(result["A"], result["B"])
+        self.assertEqual(result["A"][0]["reference"], "KM245_201708_002")
+        self.assertEqual(result["A"][0]["members"], 2)
+        self.assertEqual(result["A"][0]["kind"], "inventory")
+        self.assertEqual(result["F"], result["G"])
+        self.assertEqual(result["F"][0]["reference"], "KM245_201708")
+        self.assertFalse(result["C"] or result["D"] or result["E"])
+
     def test_common_parent_keeps_external_record(self):
         members = [item(k, "RM", links=[("007", "Part of"), ("X", "related object")]) for k in "AB"]
         result = groups.memberships(members, [])

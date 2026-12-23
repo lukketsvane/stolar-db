@@ -16,6 +16,21 @@ TITLE_WORDS = {"pair": r"\bpair\b|\([12] of 2\)",
 SUFFIX = {"MNF": r"/[0-9]{3}", "RM": r"-[A-Z]", "NM": r"[A-Z]", "FI": r":[0-9]+"}
 
 
+def inventory_stem(row):
+    """Identify a literal accession series within one holding institution."""
+    code, accession = row["museum"], row["accession"]
+    if (code == "FI" and row["source_id"].startswith("kerava_mui.mui-")
+            and re.fullmatch(r"KM245_[0-9]{6}(?:_[0-9]{3})+", accession)):
+        # Kerava can have two levels, e.g. KM245_201708_002_001.
+        # Preserve the immediate parent so sibling branches remain distinct.
+        return accession.rsplit("_", 1)[0]
+    if code in SUFFIX:
+        stem, n = re.subn(r"(?<=[0-9])" + SUFFIX[code] + "$", "", accession)
+        if n:
+            return stem
+    return None
+
+
 def components(graph):
     """An incoming link can establish membership even if it has no inverse."""
     seen = set()
@@ -64,10 +79,8 @@ def memberships(rows, reviewed=None):
                 graph[other].add(key)
             if code == "RM" and term == "Part of" and target != row["source_id"]:
                 parents[scope[key], target].add(key)
-        if code in SUFFIX:
-            stem, n = re.subn(r"(?<=[0-9])" + SUFFIX[code] + "$", "", row["accession"])
-            if n:
-                numbers[scope[key], stem].add(key)
+        if stem := inventory_stem(row):
+            numbers[scope[key], stem].add(key)
     for pair, graph in links.items():
         for keys in components(graph):
             add(RELATIONS[pair], "museum_link", keys, pair[1])

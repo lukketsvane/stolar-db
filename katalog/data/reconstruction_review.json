@@ -247,6 +247,54 @@
     "source_mesh_sha256": "75cf4a10c0bc7a3003b9a53628d40b7173326db922cd219bb4cddc5ccd2c5fa0",
     "threshold": 11
   },
+  "FI-kerava_mui.mui-103590": {
+    "image_sha256": "13c5336444f3f1948f439e52d6ca080f20de28ad1538675e793e82a5150c433a",
+    "method": "TripoSR",
+    "reason": "Keep the turned front legs and recover the low stretcher between the side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "6d4bad69b7fcf441d90cdbeb036ccde164d955a9c3fd461cb6685f785555d7ce",
+    "threshold": 6
+  },
+  "FI-kerava_mui.mui-103674": {
+    "image_sha256": "5680e127500cb3a4c7b6a95f4f3cfdc422c886a59d5307b739a969ff7bae2153",
+    "method": "TripoSR",
+    "reason": "Rejoin the rear stretcher to both legs below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4e391edd59f7ae85efe000dde4621a567dabd18f1dc9d573020e1398965c5a73",
+    "threshold": 6
+  },
+  "FI-kerava_mui.mui-103880": {
+    "image_sha256": "b78cf12fb6dc3d7aaf8f62414fdc6f527a645ec578d969cdd868ebff0720c2c4",
+    "method": "TripoSR",
+    "reason": "Recover the slender arm supports and the side rails beneath the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "891c507f8d8404cd5a6e12e2cdf3f2fde4caa00900285a819fd57a17aba3ba2d",
+    "threshold": 6
+  },
+  "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1": {
+    "image_sha256": "c72e2268f27d90b5d3844401a43ab2c6ae4d7723bdff8b726d6195a4f0978c66",
+    "method": "TripoSR",
+    "reason": "Reattach the turned finial at the top of the back",
+    "reference": "museum",
+    "source_mesh_sha256": "b46e731f875c3b3b457da60b45ac897124ded088059da6be6b5d8b8c99a4a31e",
+    "threshold": 11
+  },
+  "FI-lappeenrannanmuseot.1FDA7908-3346-4D63-8427-C46F96297DB4": {
+    "image_sha256": "7443642d13ff389242761caa6b724b82867f6a7a18ca1697be2cc8675837eed1",
+    "method": "TripoSR",
+    "reason": "Recover the short vertical supports between the two narrow back rails",
+    "reference": "museum",
+    "source_mesh_sha256": "d508b33615c80719b7036c47543147a89fbf15580de3aa20a0e008b160e06244",
+    "threshold": 11
+  },
+  "FI-lappeenrannanmuseot.A49E8B9A-14B7-451B-A7EB-F8D74C6303FB": {
+    "image_sha256": "626e6a061c30dd1bd461c1eb717a49974b00f8e6ae2e3c996d63f2b7dcc3cb1d",
+    "method": "TripoSR",
+    "reason": "Preserve the turned finials and rejoin the side stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "97e170ec3ecd64d209fa15ef9a82a0388206ee88471f61e7a12f84fed751ef5e",
+    "threshold": 6
+  },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
     "method": "TripoSR",
