@@ -353,6 +353,7 @@ dialog[open] { display: flex; flex-direction: column; }
 .export-option:first-of-type { border-top: 1px solid var(--line); }
 .export-option small { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; font-weight: 400; }
 .export-option svg { color: var(--accent); }
+.export-command { display: block; margin-top: 10px; padding: 12px; border: 1px solid var(--line); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; user-select: all; }
 #notice { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: 14px; max-width: 84vw; border-radius: 3px; width: max-content; padding: 12px 19px; z-index: 11; }
 .compare-bar { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 8; background: var(--paper); padding: 10px 14px; gap: 14px; box-shadow: 0 4px 28px #17191228; border: 1px solid var(--line); border-radius: 5px; }
 #compare-stack { gap: 7px; }

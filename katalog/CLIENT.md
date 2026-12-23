@@ -25,6 +25,20 @@ python3 -m katalog.download chairs --id O120564 O120670
 
 All modes keep the entire catalogue, terms and manifest. Filters apply to the preview and model files. For small selections the downloader requests only the relevant bytes of each archive and checks each file against the release manifest. It falls back to downloading a complete archive when the server ignores range requests. Only your selected models are extracted.
 
+### Get the chairs you selected in the gallery
+
+Filter the gallery or open your saved chairs. Choose **Download** to export all matching records across every page. The **3D models ZIP** includes lightweight Draco GLBs for viewing, `models.csv` with their paths and hashes, `TERMS.md` and the complete records in `stolar.jsonl`. The **JSONL** button gives you the same records on their own.
+
+To get the full models and previews, place `stolar.jsonl` beside the extracted `katalog` folder. In a terminal in that directory, run
+
+```sh
+python3 -m katalog.download chairs --selection stolar.jsonl
+```
+
+The downloader checks each record against this release before fetching assets. It rejects empty, edited, unknown or repeated records. You can also add `--previews` to get just the matching previews. The paths and hashes in `stolar.jsonl` describe the complete release. Use `models.csv` to find the lightweight GLBs in the gallery ZIP.
+
+### Use existing archives
+
 If you already downloaded the ZIP files from GitHub Releases, place them together in a folder. For instance, with the archives in `downloads`, run the following.
 
 ```sh

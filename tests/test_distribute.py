@@ -1,6 +1,7 @@
 """Run the archive, transport and recovery checks without network access."""
 
 from copy import deepcopy
+import functools
 import gzip
 from io import BytesIO
 from pathlib import Path
@@ -11,7 +12,7 @@ from unittest import TestCase, mock
 from zipfile import ZipFile
 
 from katalog import distribute, download, guide, notebooks, publish
-from katalog.common import by_id, digest, hashfile, read_rows
+from katalog.common import by_id, digest, hashfile, read_rows, write_rows
 from katalog.inputs import read_json
 from test_publish import small_release, tree
 
@@ -137,6 +138,34 @@ class Distribution(TestCase):
         with self.assertRaisesRegex(ValueError, "Existing file differs"):
             download.recover(index, self.dest, source=self.out, pilot=True)
         self.assertEqual(existing.read_bytes(), b"local notes")
+
+    def test_gallery_selection_is_bound_to_the_release(self):
+        index = self.example()
+        filename = self.root / "stolar.jsonl"
+        row = self.rows[0]
+        write_rows(filename, [row])
+        self.assertEqual(download.selection_ids(filename, by_id(self.rows)), {"CH-42"})
+        get = functools.partial(download.recover, index, self.dest, source=self.out, pilot=True, selection=filename)
+        with self.assertRaisesRegex(ValueError, "selection alone"):
+            get(metadata=True)
+        with self.assertRaisesRegex(ValueError, "selection alone"):
+            get(ids=["CH-42"])
+        self.assertEqual(get(previews=True), 1)
+        self.assertFalse((self.dest / "models").exists())
+        for items, error in [
+            ([], "Empty gallery"), ([row, row], "Repeated ID"), ([dict(row, id="CH-17")], "Unknown ID"),
+            ([dict(row, model_path="../file.glb")], "differs"), ([dict(row, model_sha256="0"*64)], "differs"),
+        ]:
+            write_rows(filename, items)
+            with self.assertRaisesRegex(ValueError, error):
+                get()
+        filename.write_text("id,title\n", encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "Invalid gallery JSONL"):
+            get()
+        self.assertFalse((self.dest / "models").exists())
+        write_rows(filename, [row])
+        self.assertEqual(get(), 1)
+        self.assertEqual(publish.verify(self.dest, minimum=1), (self.hashes, 1))
 
     def test_damaged_release(self):
         index = self.example()
@@ -304,6 +333,8 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         self.assertTrue(assets["data.js"].startswith(b"window.STOLAR_DATA="))
         self.assertEqual(assets["web/CH/CH-42.js"], b'window.StolarGeometry("CH-42","Z2xURg==");\n')
         self.assertIn("assets/viewer.min.js", assets)
+        self.assertIn("assets/selection.min.js", assets)
+        self.assertIn("assets/fflate-LICENSE.txt", assets)
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
                    seat_height_cm=None, seat_height_label=None, weight_kg=None, weight_label=None,
                    measurement_source="Met · dimensions", model_method="TripoSR", makers=[], places=[], culture=None,

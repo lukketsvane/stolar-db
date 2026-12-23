@@ -25,6 +25,14 @@ async function bundle() {
     fs.copyFileSync(path.join(libs, dir, 'LICENSE'), path.join(out, family + '-LICENSE.txt'));
   }
   fs.copyFileSync(path.join(libs, 'three', 'LICENSE'), path.join(out, 'three-LICENSE.txt'));
+  fs.copyFileSync(path.join(libs, 'fflate', 'LICENSE'), path.join(out, 'fflate-LICENSE.txt'));
+  await esbuild.build({
+    entryPoints: [path.join(root, 'selection-zip.js')],
+    outfile: path.join(out, 'selection.min.js'),
+    format: 'iife', bundle: true, globalName: 'StolarZip', minify: true,
+    legalComments: 'inline', target: 'es2021', charset: 'utf8',
+    banner: {js: '/*! STOLAR · fflate (MIT). See fflate-LICENSE.txt. */'},
+  });
   await esbuild.build({
     entryPoints: [path.join(root, 'viewer-3d.js')],
     outfile: path.join(out, 'viewer.min.js'),

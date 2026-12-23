@@ -1,7 +1,7 @@
 """Recover a verified STOLAR dataset from GitHub Releases using only Python.
 
 The default command reconstructs the Hub file tree. A smaller download may
-limit asset extraction by museum or object ID. All modes retain the catalogue,
+limit asset extraction by museum, object ID or a gallery selection. All modes retain the catalogue,
 rights, validator report and file checksums. No archive can supply a URL or
 a path outside the expected catalogue layout.
 """
@@ -254,8 +254,29 @@ def catalogue(target, files, source, index):
         return hashes
 
 
-def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, previews=False, pilot=False):
+def selection_ids(path, rows):
+    """Accept unmodified JSONL exports. Never follow paths or URLs from a selection."""
+    selected = set()
+    with path.open(encoding="utf-8-sig") as stream:
+        for number, line in enumerate(stream, 1):
+            try:
+                item = json.loads(line)
+            except ValueError as exc:
+                raise ValueError(f"Invalid gallery JSONL at line {number}") from exc
+            key = item.get("id") if isinstance(item, dict) else None
+            check(isinstance(key, str) and key in rows, f"Unknown ID in selection at line {number}")
+            check(key not in selected, "Repeated ID in selection: " + key)
+            check(item == rows[key], "Selection differs from this release: " + key)
+            selected.add(key)
+    check(selected, "Empty gallery selection")
+    return selected
+
+
+def recover(index, target, *, source=None, ids=(), museums=(), selection=None,
+            metadata=False, previews=False, pilot=False):
     files = index_files(index, pilot=pilot)
+    if selection is not None:
+        check(not (ids or museums or metadata), "Use a gallery selection alone or with --previews")
     target = target.resolve()
     target.mkdir(parents=True, exist_ok=True)
     names = ROOT_FILES | {MANIFEST}
@@ -266,7 +287,8 @@ def recover(index, target, *, source=None, ids=(), museums=(), metadata=False, p
     check(set(ids).issubset(rows), "Unknown ID in request")
     check(set(museums).issubset(index["sources"]), "Unknown museum code")
     all_previews, all_models, wanted, sizes = set(), set(), set(), {}
-    id_set, codes = set(ids), set(museums)
+    id_set = selection_ids(selection, rows) if selection is not None else set(ids)
+    codes = set(museums)
     for key, row in rows.items():
         safe_id(key)
         code = row["museum"]
@@ -319,10 +341,13 @@ def main():
     objects = parser.add_mutually_exclusive_group()
     objects.add_argument("--museum", nargs="+", help="Limit asset downloads by source code, e.g. MET VA")
     objects.add_argument("--id", nargs="+", help="Extract assets for specific object IDs")
+    objects.add_argument("--selection", type=Path, help="Use a stolar.jsonl selection from the gallery")
     args = parser.parse_args()
+    if args.selection is not None and args.metadata:
+        parser.error("--selection limits asset downloads and cannot be used with --metadata")
     index = json.loads(args.index.read_bytes())
     count = recover(index, args.destination, source=args.from_dir, ids=args.id or (), museums=args.museum or (),
-                    metadata=args.metadata, previews=args.previews)
+                    selection=args.selection, metadata=args.metadata, previews=args.previews)
     print(f"Verified {count} objects in {args.destination}")
 
 

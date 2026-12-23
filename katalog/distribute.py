@@ -235,7 +235,8 @@ def web_tree(cache, folder, web, rows, parts, report, hub):
     for name, batch in parts.items():
         for row in batch:
             variants[row["id"]]["archive"] = name
-    info = dict(version=VERSION, entries=len(rows), models=variants, **compress_table(web))
+    info = dict(version=VERSION, entries=len(rows), models=variants,
+                terms=(web / "TERMS.md").read_text(encoding="utf8"), **compress_table(web))
     if hub:
         info["hub"] = hub
     # Compact JSON reduces the cost of opening the gallery in a browser.
@@ -256,7 +257,8 @@ def offline_files(web, rows, info):
     for name in WEB:
         yield name, site / name
     for path in sorted((site / "assets").iterdir()):
-        check(not path.is_symlink() and path.is_file() and path.name.endswith((".woff2", "-LICENSE.txt", "viewer.min.js")),
+        check(not path.is_symlink() and path.is_file() and (
+              path.name.endswith((".woff2", "-LICENSE.txt")) or path.name in {"viewer.min.js", "selection.min.js"}),
               "Unexpected gallery asset " + path.name)
         yield "assets/" + path.name, path
     for name in (*TABLES, "catalogue.parquet"):

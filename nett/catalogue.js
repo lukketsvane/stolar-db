@@ -102,8 +102,8 @@
   const saved = new Set();
   let compared = [], records = [], searchIndex = [], byID = new Map(), info = {}, facets = {};
   let bySource = new Map(), makerIndex = new Map(), publications = new Map();
-  let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, abortModel;
-  let toastTimer, import3D, lastFocus, updating = false, seq = 0;
+  let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, panelController;
+  let toastTimer, import3D, importZip, lastFocus, updating = false, seq = 0;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
   const el = (tag, cls, text) => {
     const node = d.createElement(tag);
@@ -719,6 +719,49 @@
       saveAs(row.id + '-web.glb', await loadModel(row), 'model/gltf-binary');
     } catch { notice(t('Klarte ikkje å hente modellen.', 'Could not fetch the model.')); }
   }
+  function selectionZip(rows) {
+    const total = rows.reduce((bytes, row) => bytes + info.models[row.id].bytes, 0);
+    const size = total < 1e6 ? count(Math.ceil(total / 1000)) + ' kB' : format((total / 1e6).toFixed(1)) + ' MB';
+    const title = span('', t('ZIP med 3D-modellar', '3D models ZIP') + ' · ' + size);
+    const hint = el('small', '',t('Lette GLB-filer med Draco, fullstendige postar og bruksvilkår. Storleiken gjeld modellane.',
+      'Lightweight Draco GLBs, complete records and reuse terms. Size refers to models.'));
+    const cancel = t('Avbryt', 'Cancel');
+    const action = button('export-option','', async () => {
+      if (panelController) {
+        panelController.abort();
+        return;
+      }
+      const controller = new AbortController();
+      panelController = controller;
+      const progress = n => {
+        status.textContent = t('Pakkar modellar', 'Packing models') + ' · ' + count(n) + ' / ' + count(rows.length);
+      };
+      const status = el('small');
+      const activeTitle = span('', cancel);
+      activeTitle.append(status);
+      action.replaceChildren(activeTitle, icon('close'));
+      progress(0);
+      try {
+        if (!importZip) importZip = script('assets/selection.min.js').catch(err => { importZip = null; throw err; });
+        await importZip;
+        const data = await window.StolarZip.build(rows, info, {
+          signal:controller.signal, load:loadModel, csv:Core.csv, progress,
+        });
+        if (!controller.signal.aborted) saveAs('stolar.zip', data);
+      } catch {
+        if (!controller.signal.aborted) notice(t('Klarte ikkje å pakke alle modellane. Prøv på nytt.',
+          'Could not pack all models. Please try again.'));
+      } finally {
+        if (panelController === controller) {
+          panelController = null;
+          action.replaceChildren(title, icon('download'));
+        }
+      }
+    });
+    title.append(hint);
+    action.append(title, icon('download'));
+    return action;
+  }
   function viewer(rows) {
     const box = div('inspect'), stage = div('stage'), tools = div('scene-tools');
     const surface = div('surface'), still = div('fallback'), status = div('stage-label', t('Hentar 3D …','Loading 3D …'));
@@ -731,7 +774,7 @@
         t('Dra for å rotere · Knip for å zoome', 'Drag to rotate · Pinch to zoom') :
         t('Dra for å rotere · Rull for å zoome', 'Drag to rotate · Scroll to zoom');
     const controller = new AbortController();
-    abortModel = controller;
+    panelController = controller;
     let api, measured = false, mode = 'original';
     for (const row of rows) {
       const img = preview(row);
@@ -1322,7 +1365,7 @@
     const observer = new ResizeObserver(sync);
     observer.observe(scroll);
     observer.observe(sheet);
-    abortModel.signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+    panelController.signal.addEventListener('abort', () => observer.disconnect(), {once:true});
     const head = div('compare-line');
     for (const r of rows) {
       const cell = div();
@@ -1385,10 +1428,19 @@
     if (page === 'download') {
       title('Dette utvalet · ' + count(result.rows.length), 'Current selection · ' + count(result.rows.length));
       if (result.rows.length) {
+        if (info.terms) box.append(selectionZip(result.rows));
         download('CSV',t('Alle felt og treff, i same rekkjefølgje som i katalogen.', 'All fields and matches in their current order.'),
           () => saveAs('stolar.csv',Core.csv(result.rows),'text/csv;charset=utf-8'));
         download('JSONL',t('Éin komplett post per linje.', 'One complete record per line.'),
           () => saveAs('stolar.jsonl',result.rows.map(r => JSON.stringify(r)).join('\n') + '\n','application/x-ndjson'));
+        title('Heile modellar for utvalet','Full models for this selection');
+        const instructions = el('p','',t('Last ned JSONL-fila. Legg henne i same mappe som ',
+          'Download the JSONL file. Place it beside the '));
+        instructions.append(link(t('dei utpakka verktøya','extracted download tools'),
+          site + '/releases/download/' + tag + '/stolar-tools.zip'),
+          t(' og køyr denne kommandoen der.', ' and run this command there.'),
+          el('code','export-command','python3 -m katalog.download chairs --selection stolar.jsonl'));
+        box.append(instructions);
       } else para('Ingen treff å laste ned.', 'There are no matching records to download.');
       title('Heile samlinga','Complete collection');
       if (info.hub) download('Hugging Face',t('Datasett med individuelle 3D-filer.', 'Dataset with individual 3D files.'),info.hub);
@@ -1398,8 +1450,6 @@
       download('SQLite',t('Database med fulltekstsøk og relasjonar.', 'Relational database with full-text search.'),
         site + '/releases/download/' + tag + '/stolar.sqlite');
       download('JSON Schema',t('Definisjonar for alle felt.', 'Definitions for every field.'),base + 'schema.json');
-      para('CSV og JSONL inneheld metadata, filstiar og lenkjer. Last ned modellarkiva for sjølve 3D-filene.',
-        'CSV and JSONL contain metadata, paths and links. Download the model archives for the 3D files.');
     } else {
       para('Katalogen samlar stolar, krakkar og andre einskildsete frå museum. Kvar post viser til ein konkret gjenstand med eige inventarnummer. Fleire gjenstandar kan ha same design.',
         'This collection brings together chairs, stools and other single seats from museums. Each entry represents one accessioned object. Several objects can share a design.');
@@ -1450,8 +1500,8 @@
     if (!records.length || (page === 'chair' && !byID.has(id)) || (page === 'compare' && compared.length < 2)) return;
     if (!panel.open) lastFocus = d.activeElement;
     const initial = !active;
-    abortModel?.abort();
-    abortModel = null;
+    panelController?.abort();
+    panelController = null;
     active = {page,id};
     panel.dataset.page = page;
     nav.replaceChildren();
@@ -1487,7 +1537,7 @@
     if (!active) return;
     const old = active;
     active = null;
-    abortModel?.abort(); abortModel = null;
+    panelController?.abort(); panelController = null;
     $('panel').close();
     $('content').replaceChildren();
     $('notice').hidden = true;

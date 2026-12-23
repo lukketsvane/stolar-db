@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import threading
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -200,6 +201,25 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         downloaded = export(panel.get_by_role("button", name="JSONL"), "stolar.jsonl")
         rows = [json.loads(line) for line in downloaded.splitlines()]
         assert [r["id"] for r in rows] == keys[:2]
+        with ZipFile(io.BytesIO(export(panel.get_by_role("button", name="3D models ZIP"), "stolar.zip"))) as archive:
+            assert archive.testzip() is None
+            assert archive.read("stolar.jsonl") == downloaded
+            assert b"TERMS.md" in archive.read("README.md")
+            assert b"TripoSR" in archive.read("TERMS.md")
+            models = list(csv.DictReader(io.StringIO(archive.read("models.csv").decode("utf-8-sig"))))
+            assert [m["id"] for m in models] == keys[:2]
+            assert set(archive.namelist()) == {"models.csv", "stolar.jsonl", "README.md", "TERMS.md",
+                                              *(m["web_path"] for m in models)}
+            for r, m in zip(rows, models, strict=True):
+                assert m["web_path"] == f"web/{r['museum']}/{r['id']}.glb"
+                payload = archive.read(m["web_path"])
+                assert payload[:4] == b"glTF" and len(payload) == int(m["web_bytes"])
+                assert hashlib.sha256(payload).hexdigest() == m["web_sha256"]
+                assert m["web_sha256"] != r["model_sha256"]
+            print(name, "verified selection ZIP", len(models), flush=True)
+        expect(panel.locator(".export-command")).to_contain_text("--selection stolar.jsonl")
+        capture("downloads")
+        fit()
         data = export(panel.get_by_role("button", name="CSV"), "stolar.csv")
         csv_rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
         assert [r["id"] for r in csv_rows] == keys[:2]

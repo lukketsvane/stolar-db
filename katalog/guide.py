@@ -102,6 +102,12 @@ python3 -m katalog.download stolar --id {key}
 
 Du finn modellen i `stolar/{example['model_path']}` og biletet i `stolar/{example['preview_path']}`. Last ned fleire ved å skrive ID-ane etter kvarandre. Sjå [rettleiinga](../../katalog/CLIENT.md) for heile samlinga og kontroll av filene.
 
+Du kan òg velje stolar i galleriet. Trykk på «Last ned» og vel «ZIP med 3D-modellar» for å få lette GLB-filer, metadata og bruksvilkår. I `models.csv` står filstiane og kontrollsummane for dei lette modellane. Vil du ha dei fullstendige modellane, legg du `stolar.jsonl` frå utvalet i same mappe som `katalog/` og køyrer
+
+```sh
+python3 -m katalog.download stolar --selection stolar.jsonl
+```
+
 Den som forvaltar samlinga, kan òg [overføre utgåva til Hugging Face i Colab]({COLAB}{PUBLISH}). Notatboka startar med lokal kontroll. Opplasting krev ei eiga handling og skrivetilgang.
 
 ## Fullstendige 3D-modellar etter kjelde
