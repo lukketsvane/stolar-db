@@ -27,7 +27,7 @@ from .guide import DOWNLOAD, RAW, write as write_guide
 from .inputs import read_json, write_json
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
 from .release import hardlink
-from .schema import TAG, VERSION
+from .schema import SEATS, TAG, VERSION
 
 CATALOGUE = "catalogue.zip"
 PREVIEWS = "previews.zip"
@@ -180,7 +180,8 @@ def api(rows, info):
         chair = {k: row[k] for k in (
             "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
             "source_id", "record_url", "archived_image_url", "legacy_page_url",
-            "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "seat_height_label",
+            "maker_status", "height_cm", "width_cm", "depth_cm",
+            *(key + suffix for key in SEATS for suffix in ("_cm", "_label")),
             "measurement_source", "dimension_checks", "catalogue_groups", "marks", "weight_kg", "weight_label",
             "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",

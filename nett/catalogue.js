@@ -60,6 +60,7 @@
     rights: ['Rettar til kjeldebiletet', 'Reference photo terms'], year: ['Datering', 'Date'],
     dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
     width: ['Breidd', 'Width'], depth: ['Djupn', 'Depth'], seatHeight: ['Setehøgd', 'Seat height'],
+    seatWidth: ['Setebreidd', 'Seat width'], seatDepth: ['Setedjupn', 'Seat depth'],
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
@@ -1233,7 +1234,7 @@
         if (kind === 'inventory') section.append(el('p','',t(
           'Ein nummerserie kan innehalde møblar frå ulike sett.',
           'An inventory series can contain pieces from different sets.')));
-        for (const target of members.filter(r => r.id !== row.id).slice(0, 5)) {
+        for (const target of Core.relatedMembers(members, row.id)) {
           const line = div('shape-row');
           const item = button('related-item group-hit', '', () => openSheet('chair', target.id));
           item.dataset.id = target.id;
@@ -1395,7 +1396,7 @@
     if (row.bibliography?.length) infoSide.append(bibliography(row));
     const seat = [
       ['seat_height', label('seatHeight')], ['seat_rail_height', t('Setesarg','Seat rail height')],
-      ['seat_width',t('Setebreidd','Seat width')], ['seat_depth',t('Setedjupn','Seat depth')],
+      ['seat_width',label('seatWidth')], ['seat_depth',label('seatDepth')],
       ['seat_front_width',t('Sete framme','Front seat width')], ['seat_back_width',t('Sete bak','Rear seat width')],
     ].filter(([k]) => row[k+'_cm'] != null).map(([k,name]) =>
       [name, cm(row[k+'_cm']) + ' · ' + row[k+'_label']]);
@@ -1510,6 +1511,10 @@
     const fields = [
       [label('height'), r => r.height_cm, true], [label('width'), r => r.width_cm, true],
       [label('depth'), r => r.depth_cm, true], [label('seatHeight'),r => r.seat_height_cm,true],
+      [label('seatWidth'),r => r.seat_width_cm,true], [label('seatDepth'),r => r.seat_depth_cm,true],
+      [t('Sete framme','Front seat width'),r => r.seat_front_width_cm,true],
+      [t('Sete bak','Rear seat width'),r => r.seat_back_width_cm,true],
+      [t('Setesarg','Seat rail height'),r => r.seat_rail_height_cm,true],
       [label('year'),readDate], [label('type'),type],
       [t('Opphavspersonar','Makers'),r => r.makers.map(m => Core.qualified(m, en)).join(', ')],
       [label('material'),r => r.medium], [t('Opphav','Origin'),r => Core.locations(r, en).join(', ') || r.culture],
@@ -1518,7 +1523,8 @@
     ];
     for (const [title, get, measurement] of fields) {
       const line = div('compare-line');
-      const max = measurement ? Math.max(...rows.map(get)) : 0;
+      if (measurement && rows.every(row => get(row) == null)) continue;
+      const max = measurement ? Math.max(...rows.map(row => get(row) ?? 0)) : 0;
       for (const row of rows) {
         const value = get(row), cell = div();
         cell.append(span('metric',title),span(measurement ? 'measure' : '',measurement ? cm(value) : value || '—'));

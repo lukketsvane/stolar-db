@@ -7,7 +7,11 @@
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
   const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
-  const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
+  const MEASUREMENTS = {
+    height: 'height_cm', width: 'width_cm', depth: 'depth_cm',
+    seatHeight: 'seat_height_cm', seatWidth: 'seat_width_cm', seatDepth: 'seat_depth_cm',
+  };
+  const RANGES = ['year', ...Object.keys(MEASUREMENTS)];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
     'O144553', 'RM-20054829', 'NMK.2018.0423', 'RM-20054874', 'O120564',
@@ -76,6 +80,7 @@
     if (row.museum === 'MNF' && url === 'https://collection.mobilier-national.fr/info') return 'Licence Ouverte 2.0';
     if (url.includes('/publicdomain/zero/')) return 'CC0';
     if (url.includes('/licenses/by/4.0/')) return 'CC BY 4.0';
+    if (url === 'https://creativecommons.org/licenses/by/3.0/de/') return 'CC BY 3.0 DE';
     if (url.includes('/publicdomain/mark/')) return 'PDM';
     return 'museum';
   }
@@ -209,6 +214,15 @@
     return directory;
   }
 
+  function relatedMembers(rows, current, limit = 5) {
+    // The directory is in natural accession order. Centre long lists on the
+    // current object so late accessions still show their immediate neighbours.
+    const index = rows.findIndex(row => row.id === current);
+    if (index < 0) return [];
+    const start = Math.max(0, Math.min(index - Math.floor(limit / 2), rows.length - limit - 1));
+    return rows.slice(start, start + limit + 1).filter(row => row.id !== current);
+  }
+
   function indexed(row) {
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
@@ -338,7 +352,7 @@
       if (flags.some(k => k === 'saved' ? !saved.has(row.id) : !item.flags[k])) continue;
       if (!within(state.yearMin, state.yearMax, row.year_from, row.year_to)) continue;
       if (measures.some(k => {
-        const value = row[(k === 'seatHeight' ? 'seat_height' : k) + '_cm'];
+        const value = row[MEASUREMENTS[k]];
         return !within(state[k+'Min'], state[k+'Max'], value, value);
       })) continue;
       // Counts ignore the current facet, so alternatives stay selectable.
@@ -417,7 +431,7 @@
   const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
-    publicationDirectory, groupDirectory, markDirectory, conceptGroups, unpackTable };
+    publicationDirectory, groupDirectory, relatedMembers, markDirectory, conceptGroups, unpackTable };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

@@ -24,6 +24,7 @@ FACETS = {
     "makers": "Maker",
     "places": "Place",
     "seat_height_cm": "Seat height",
+    "seat_width_cm": "Seat width",
     "seat_depth_cm": "Seat depth",
     "dimension_checks": "Paired units",
     "weight_kg": "Weight",

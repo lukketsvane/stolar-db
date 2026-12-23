@@ -7,7 +7,7 @@ from . import concordance, context, getty, groups, hamburg, history, kanto, mark
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
-from .contact import weight_label
+from .contact import seat_plan, weight_label
 from .index_terms import search_terms
 from .inputs import read_json
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews, frame_repairs
@@ -81,6 +81,8 @@ def check_row(row, *, parts=None, corrections=None):
             expect(value == value.strip() and "\x00" not in value, "Unclean text in " + name)
         elif isinstance(value, list) and value and isinstance(value[0], str):
             expect(len(value) == len(set(value)), "Duplicate terms in " + name)
+    expect(all(row[key] == value for key, value in seat_plan(row).items()),
+           "Seat dimensions differ from the source measurements")
     for part in SEATS:
         value = row[part + "_cm"]
         label = row[part + "_label"]

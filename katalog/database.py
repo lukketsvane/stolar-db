@@ -99,10 +99,13 @@ def create(db):
         CHECK(seat_height_cm < height_cm),
         CHECK(seat_rail_height_cm < height_cm),
         CHECK(seat_width_cm <= width_cm),
+        CHECK(seat_front_width_cm <= width_cm),
+        CHECK(seat_back_width_cm <= width_cm),
         CHECK(seat_depth_cm <= depth_cm)
     ) STRICT""")
     for key in ["museum", "type_en", "institution", "accession", "year_from", "year_to", "height_cm",
-                "width_cm", "depth_cm", "seat_height_cm", "photo_group_id", "maker_status", "model_method"]:
+                "width_cm", "depth_cm", "seat_height_cm", "seat_width_cm", "seat_depth_cm",
+                "photo_group_id", "maker_status", "model_method"]:
         db.execute(f"CREATE INDEX chairs_{key} ON chairs({key})")
     for table, (field, attributes) in RELATIONS.items():
         fields = COLUMNS[field]["items"]["properties"]
@@ -176,7 +179,7 @@ def create(db):
     )""")
     db.execute("""CREATE VIEW catalogue AS
         SELECT id, title, type, type_en, institution, accession, dating, year_from, year_to,
-               height_cm, width_cm, depth_cm, seat_height_cm, medium,
+               height_cm, width_cm, depth_cm, seat_height_cm, seat_width_cm, seat_depth_cm, medium,
                museum_url, model_path, preview_path FROM chairs""")
     db.execute("""CREATE VIEW linked_chairs AS
         SELECT DISTINCT a.chair_id AS id, target.id AS related_id, a.relation
@@ -185,6 +188,7 @@ def create(db):
         JOIN chairs target ON target.museum = origin.museum AND target.source_id = a.source_id""")
     db.execute("""CREATE VIEW source_summary AS
         SELECT museum, institution, COUNT(*) AS objects, COUNT(seat_height_cm) AS seat_heights,
+               COUNT(seat_width_cm) AS seat_widths, COUNT(seat_depth_cm) AS seat_depths,
                SUM(maker_status='named') AS named_makers, MIN(year_from) AS first_year,
                MAX(year_to) AS last_year, SUM(model_bytes) AS model_bytes
         FROM chairs GROUP BY museum, institution""")

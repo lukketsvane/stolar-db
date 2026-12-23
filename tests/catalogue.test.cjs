@@ -8,6 +8,8 @@ test('French photo terms and scoped vocabulary links', () => {
   const row = {museum:'MNF', image_rights:'https://collection.mobilier-national.fr/info'};
   assert.equal(core.rights(row), 'Licence Ouverte 2.0');
   assert.equal(core.rights({...row, museum:'NM'}), 'museum');
+  assert.equal(core.rights({museum:'MKG', image_rights:'https://creativecommons.org/licenses/by/3.0/de/'}),
+    'CC BY 3.0 DE');
   const prefix = 'https://collection.mobilier-national.fr/recherche?';
   assert.equal(core.mobilierTermUrl({kind:'object_type', authority:'object_type-12'}),
     prefix + 'product_type_ids%5B%5D=12');
@@ -325,6 +327,38 @@ test('wood and technique filters combine, count and share a bilingual index', ()
   assert.deepEqual(core.fromQuery(core.toQuery(state).toString()),state);
   assert.deepEqual(core.filters(chairs,{...core.blank(),q:'eik forgylling'}).rows.map(r=>r.id),['X']);
   assert.deepEqual(core.filters(chairs,{...core.blank(),q:'oak'}).rows.map(r=>r.id).sort(),['X','Y']);
+});
+
+test('seat widths and depths filter independently of the whole chair and tapered edges', () => {
+  const examples = [
+    item('A', 1900, {seat_width_cm:40.5, seat_depth_cm:38, seat_height_cm:44}),
+    item('B', 1900, {seat_width_cm:40.5, seat_depth_cm:40}),
+    item('C', 1900, {seat_front_width_cm:40.5, width_cm:40.5, depth_cm:38}),
+  ];
+  function ids(query) {
+    const state = {...core.blank(), ...query};
+    assert.deepEqual(core.fromQuery(core.toQuery(state)), state);
+    return core.filters(examples, state).rows.map(r => r.id).sort();
+  }
+  assert.deepEqual(ids({seatWidthMin:40.5, seatWidthMax:40.5}), ['A','B']);
+  assert.deepEqual(ids({seatWidthMin:40, seatDepthMax:38}), ['A']);
+  assert.deepEqual(ids({seatDepthMin:39.8}), ['B']);
+  assert.deepEqual(ids({seatHeightMin:42, seatWidthMin:40}), ['A']);
+  assert.deepEqual(ids({seatDepthMax:37}), []);
+});
+
+test('long inventory series show neighbouring accessions for every member', () => {
+  const series = {kind:'inventory', group_id:'inventory-X', reference:'H2016008', members:10};
+  const rows = [97,100,96,94,92,99,95,93,98,91].map(n =>
+    item('C'+n, 1910, {accession:'H2016008:'+n, catalogue_groups:[series]}).row);
+  const members = core.groupDirectory(rows).get(series.group_id).rows;
+  const get = id => core.relatedMembers(members,id).map(r => r.id);
+  assert.deepEqual(get('C100'), ['C95','C96','C97','C98','C99']);
+  assert.deepEqual(get('C91'), ['C92','C93','C94','C95','C96']);
+  assert.deepEqual(get('C96'), ['C94','C95','C97','C98','C99']);
+  assert.deepEqual(get('missing'), []);
+  assert.equal(members.length, 10);
+  assert.deepEqual(core.relatedMembers(members.slice(0,2),'C91'), [members[1]]);
 });
 
 test('catalogue groups retain explicit sets, distinguish number series and compare exact keys', () => {

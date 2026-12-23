@@ -336,17 +336,21 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         self.assertIn("assets/selection.min.js", assets)
         self.assertIn("assets/fflate-LICENSE.txt", assets)
         row.update(type="Stol", type_en="chair", year_from=1900, year_to=1900, maker_status="unrecorded",
-                   seat_height_cm=None, seat_height_label=None, weight_kg=None, weight_label=None,
+                   **{key + suffix: None for key in distribute.SEATS for suffix in ("_cm", "_label")},
+                   weight_kg=None, weight_label=None,
                    measurement_source="Met · dimensions", dimension_checks=[], catalogue_groups=[], marks=[], model_method="TripoSR", makers=[], places=[], culture=None,
                    source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
                    place_relations=[],
                    materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],
                    object_rights="CC0", object_rights_holders=[], image_url="https://example.org/image")
+        row.update(seat_depth_cm=36.5, seat_depth_label="Depth 36.5 cm of seat")
         for hub in (None, "https://huggingface.co/datasets/sample/stolar-db"):
             api = distribute.api([row], dict(meta, hub=hub))["chairs"][0]
             self.assertEqual(api["glb_sha256"], hashfile(model))
             self.assertEqual(api["model_sha256"], row["model_sha256"])
             self.assertEqual(api["dimension_checks"], row["dimension_checks"])
+            self.assertEqual(api["seat_depth_cm"], 36.5)
+            self.assertEqual(api["seat_depth_label"], "Depth 36.5 cm of seat")
             self.assertIn("web/CH/CH-42.glb", api["glb_url"])
             self.assertTrue(api["archive_url"].endswith("/models-CH-01.zip"))
             self.assertEqual("full_glb_url" in api, bool(hub))
