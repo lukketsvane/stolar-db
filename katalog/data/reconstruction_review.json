@@ -1511,6 +1511,14 @@
     "source_mesh_sha256": "3c5c66e7b148ff86e2fb7302202a77247120e3585297ae942d50edc908a88557",
     "threshold": 11
   },
+  "MKG-dc00002045": {
+    "image_sha256": "4b3c8b6e7202545fd277bb8de61f1ac40a446d79dce0b49adb1889af2cb69c79",
+    "method": "TripoSR",
+    "reason": "Reconstruct the ladder back and retain its thin crossbars and paired lower stretchers from a tighter crop",
+    "reference": "museum",
+    "source_mesh_sha256": "6d58082ac5629fe8b9e122dea83f43b2c77d0f085852ec7f8d43b3bccc7375c1",
+    "threshold": 11
+  },
   "MKG-dc00002179": {
     "image_sha256": "0ff430a2262d1437cce902cee1a8c4c8038da6465518e00f3e8815f617eb2ba1",
     "method": "TripoSR",
