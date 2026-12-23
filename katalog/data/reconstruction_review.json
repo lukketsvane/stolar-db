@@ -375,6 +375,14 @@
     "source_mesh_sha256": "90f90f7ba750c87dc0646975b0181a486de8feb609701f3c731c405c55e34668",
     "threshold": 6
   },
+  "FI-museovirasto.7352C9DE98E6F29ADA02692DA5B0811E": {
+    "image_sha256": "44e2021f05dca03e9ed4e0f88e675e5529696d04afae08259c560105d4116b8f",
+    "method": "TripoSR",
+    "reason": "Recover the continuous curved arm, corner uprights and lower rails in a closer framing",
+    "reference": "museum",
+    "source_mesh_sha256": "8afcae84a9b225dff50053de52db0fcd29c7165aba90fb96e2888b96834b4dec",
+    "threshold": 6
+  },
   "FI-museovirasto.95ED8FDAA62C1604E5EE053AD1D48161": {
     "image_sha256": "34583c10b0ac8efdae9a8d0253a6ee20b665e61a7d6ca52dc65c9d07de987e9e",
     "method": "TripoSR",
@@ -397,6 +405,14 @@
     "reason": "Keep both side stretchers and the slender central rail",
     "reference": "museum",
     "source_mesh_sha256": "5699602dbe86df7b9fd359c7a0e1c76f43ef1e5b36be8a0e80322ddfb21e1cb9",
+    "threshold": 6
+  },
+  "FI-museovirasto.CB0C0CCA155D8EF0E5703AAC97082166": {
+    "image_sha256": "12fdf35d44884a5109181bda78c0b855780907e7b916d11694ecc4e7374f380e",
+    "method": "TripoSR",
+    "reason": "Connect the thin uprights and low rails of the painted corner chair in a tighter framing",
+    "reference": "museum",
+    "source_mesh_sha256": "640d3db38e8973353220bf082fb6724c78228f93d59b6c52cae6d322c08dbf44",
     "threshold": 6
   },
   "JPGM-103RKR": {
@@ -1399,6 +1415,14 @@
     "source_mesh_sha256": "3c5c66e7b148ff86e2fb7302202a77247120e3585297ae942d50edc908a88557",
     "threshold": 11
   },
+  "MKG-dc00002179": {
+    "image_sha256": "0ff430a2262d1437cce902cee1a8c4c8038da6465518e00f3e8815f617eb2ba1",
+    "method": "TripoSR",
+    "reason": "Close the small gap in the diagonal brace of the chair isolated beside the desk",
+    "reference": "museum",
+    "source_mesh_sha256": "7dddf7252509fc0856e18f25ecd21a955d48ddd829bfe77c3a2622f74d4f2885",
+    "threshold": 11
+  },
   "MNF-GME-1676-005": {
     "image_sha256": "f02c46cfc690a2d6d543980404d9784d3c508b66417b6a6f1a6e23b511d278c4",
     "method": "TripoSR",
@@ -1550,6 +1574,14 @@
     "reference": "archive",
     "source_mesh_sha256": "ec6c47cc1e5814f792f97b1d8153675dfc4e39a019ced7037303af891c7c3451",
     "threshold": 25
+  },
+  "NMK.2018.0468": {
+    "image_sha256": "73beb19d553632882aba19e70aa16aadae79c40ad4f92c34c77efc35375eb473",
+    "method": "TripoSR",
+    "reason": "Use a second credited view of Knut and mask the loose toys to isolate the four legs and woven sling",
+    "reference": "museum",
+    "source_mesh_sha256": "38ffa6a1d3cce8e35807e09a6c6cf9c9b9af6bef5b81f2cdc7af8f9e381fe7ca",
+    "threshold": 11
   },
   "O1156228": {
     "image_sha256": "ab776a2c5c188deb5258a8c32a2049b7ed2bfdb85334736e9c9e97d6597e9d99",
