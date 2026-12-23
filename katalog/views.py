@@ -7,13 +7,17 @@ images within the object, even when the reconstruction reference has changed.
 
 from functools import lru_cache
 import re
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote_plus, unquote, urlsplit
 
 from .common import FACTS, by_id, clean, join, read_rows, unique
 from .sources import CC0, PDM, smithsonian_number
 
 BY = "https://creativecommons.org/licenses/by/4.0/"
 VA_TERMS = "https://www.vam.ac.uk/info/va-websites-terms-conditions"
+NM_TERMS = "https://www.nasjonalmuseet.no/samlingen/"
+NM_IIIF = "https://ms01.nasjonalmuseet.no/iip/?iiif=/tif/"
+NM_FILE = r"[A-Za-z0-9][A-Za-z0-9_ .-]{0,119}\.tif"
+NM_SIZE = "/full/1024,/0/default.jpg"
 VA_ASSET = r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}"
 TERMS = {"CC BY 4.0": BY, "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}
 # Source record unit and the separate prefix used in Smithsonian image IDs.
@@ -36,6 +40,10 @@ def matches(row, image):
         return (parts.netloc == "framemark.vam.ac.uk" and not parts.query
                 and bool(re.fullmatch(r"/collections/" + VA_ASSET + r"/full/!800,800/0/default\.jpg", parts.path))
                 and source == "VA · images" and rights == row["image_rights"] == VA_TERMS)
+    if row["museum"] == "NM":
+        return (source == "NM · images" and rights == row["image_rights"] == NM_TERMS
+                and ".." not in parts.query
+                and bool(re.fullmatch(re.escape(NM_IIIF) + NM_FILE + re.escape(NM_SIZE), url.replace("+", " "))))
     if row["museum"] == "FI":
         query = parse_qs(parts.query, keep_blank_values=True)
         indexes = query.pop("index", [])
@@ -48,6 +56,11 @@ def matches(row, image):
         return (source == row["museum"] + " · online_media"
                 and rights == row["image_rights"] == CC0 and credit == row["image_credit"]
                 and bool(re.fullmatch(re.escape(SI_IMAGES + prefix) + r"-[A-Za-z0-9_-]{1,100}&max=950", url)))
+    if row["museum"] == "MKG":
+        return (source == "MKG · resourceSet" and rights == row["image_rights"] == CC0
+                and credit == row["image_credit"] and not parts.query
+                and parts.netloc == "resources.digicult-museen.net"
+                and bool(re.fullmatch(r"/dam/provided_image/m[a-z0-9]+", parts.path)))
     if parts.query or rights != CC0 or credit != row["image_credit"]:
         return False
     if row["museum"] == "MET":
@@ -89,6 +102,30 @@ def candidates(row, raw):
                 continue
             yield link(f"https://framemark.vam.ac.uk/collections/{asset}/full/!800,800/0/default.jpg",
                        "images", VA_TERMS, credit)
+    elif row["museum"] == "MKG":
+        from . import hamburg
+        # The LIDO export lists the thumbnail under the same resource.
+        # Check the object, accession and photo credit before taking a detail.
+        identity(hamburg.one(raw, ".//recordID"), hamburg.one(raw, ".//workID"))
+        for resource in raw.findall(".//resourceSet"):
+            if resource.get(hamburg.NS + "sortorder") == "1":
+                continue
+            url, terms, credit = hamburg.photo(resource)
+            if terms == CC0 and credit == row["image_credit"] and terms == row["image_rights"]:
+                yield link(url, "resourceSet", terms, credit)
+    elif row["museum"] == "NM":
+        identity(row["id"], raw["attrs"]["Inventarnr."]["value"])
+        page = NM_TERMS + "objekt/" + row["id"]
+        if raw["info"]["@id"] != page or row["museum_url"] != page:
+            raise ValueError("Wrong Nasjonalmuseet object page for " + row["id"])
+        for item in raw.get("images") or []:
+            name = item.get("originalFile")
+            credit = join(item.get("photocredit") or [])
+            if (not credit or any(item.get(k) is not False for k in ("is360", "panorama", "isGigapixel"))
+                    or not isinstance(name, str) or ".." in name or not re.fullmatch(NM_FILE, name)
+                    or item.get("manifestUrl") != NM_IIIF + name + "/info.json"):
+                continue
+            yield link(NM_IIIF + quote_plus(name) + NM_SIZE, "images", NM_TERMS, credit)
     elif row["museum"] in SI_UNITS:
         content = raw["content"]
         details = content["descriptiveNonRepeating"]

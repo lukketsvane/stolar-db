@@ -309,11 +309,11 @@ COLUMNS.update({
     "other_images": array("Additional images linked by the museum. May include details or sets.", record({
         "image_url": link("Museum image link, external to this distribution."),
         "image_credit": string("Credit for this particular photograph."),
-        "image_rights": link("Reuse terms supplied by the museum for this photograph."),
+        "image_rights": link("Link to reuse terms or to the collection for individual photo credit checks."),
         "source": choice("Museum and source record field.",
                          ["MET · primaryImageSmall", "MET · additionalImages", "CMA · images", "CMA · alternate_images",
                           "FI · imagesExtended", "VA · images", "CH · online_media", "NMAH · online_media",
-                          "NMAAHC · online_media"]),
+                          "NMAAHC · online_media", "NM · images", "MKG · resourceSet"]),
         "sha256": checksum("SHA-256 of the linked image at verification time."),
         "pixel_sha256": checksum("SHA-256 of little-endian dimensions and EXIF-oriented RGB pixels."),
         "phash": string("64-bit perceptual hash for repeat detection.", pattern="^[a-f0-9]{16}$"),

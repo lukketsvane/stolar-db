@@ -53,6 +53,8 @@ Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då 
 
 `katalog.views` knyter foto til gjenstanden med både post-ID og inventarnummer. Met gjev oss `primaryImageSmall` og `additionalImages`, Cleveland `images` og `alternate_images` og Finna `imagesExtended`. For Finna sjekkar vi biletnummer og rettar for kvart einskilt foto. Ved Met brukar vi storleiken `web-large`. Vi har kontrollert at bileta kan lesast, og lagra storleiken og SHA-256 for den versjonen vi fekk. Musea kan seinare byte ut filene.
 
+For Nasjonalmuseet samanliknar vi nettadressa til gjenstanden og inventarnummeret med museumsposten. Vi følgjer `images` når filnamnet stemmer med IIIF-manifestet, og lagrar krediteringa frå kvart foto. Vi tek ikkje med panorama, gigapikselbilete eller 360-gradarsvisingar. Lenkja i `image_rights` viser til samlinga. Sjekk alltid vilkåra for kvart foto hos museet.
+
 Ved Smithsonian les vi `online_media.media` i Open Access-posten. Cooper Hewitt brukar `CHNDM` som museumskode og `CHSDM` i biletnummeret. National Museum of American History og National Museum of African American History and Culture brukar høvesvis `NMAH` og `NMAAHC` begge stader. Vi krev `type = Images` og `usage.access = CC0` for kvart einaste bilete. Nummeret i `media.id` må svare til lenkja frå museet. Vi kontrollerer versjonen med høgst 950 pikslar på lengste side.
 
 Ved V&A må biletnummeret stå både i `record.images` og i `_images_meta`. Vi krev eiga kreditering for kvart bilete og at museet har sett `sensitiveImage` til `false`. Vi brukar den offentlege IIIF-tenesta med inntil 800 pikslar på lengste side. Museet sine [vilkår for bilete](https://www.vam.ac.uk/info/va-websites-terms-conditions) gjeld òg når du finn biletet gjennom STOLAR.
@@ -103,6 +105,12 @@ Vi henta sitjemøblar frå [den opne samlinga til Getty](https://data.getty.edu/
 Vi kontrollerte CC0 for både data og foto og såg etter nedlastingsløyve på biletposten. Fotoet må vise til same gjenstand, biletnummer og IIIF-teneste som hovudbiletet på gjenstandsposten. To foto av tomme rammer er haldne utanfor.
 
 Vi samanlikna høgd, breidd og djupn med målteksten frå museet, avrunda til éin desimal i centimeter. Vi tok vare på atterhald om opphav, til dømes «Attributed to» og «possibly London». Opplysningar om personar er knytte til identifikatoren i produksjonshendinga. Eldre attribusjonar står i kjeldeposten.
+
+## Museum für Kunst und Gewerbe Hamburg
+
+Dei fem stolane frå Hamburg har kjeldekode `MKG`. [LIDO-utdraget frå museet](https://github.com/MKGHamburg/MKGCollectionOnlineLIDO_XML/tree/1343646f3e4209960cce5770b2574ab7483fdff0) gir både inventarnummer og lokal ID. Vi har kontrollert begge mot kvar gjenstandsside. Søk etter `source_id` i XML-fila som `record_url` peikar på. `katalog.hamburg.chair` les eitt LIDO-element og skil mellom lisensane for opplysningane og for bileta.
+
+`Entwurf` er utforming. `Ausführung` og `Herstellung` gjeld framstilling. For stol 1992.271 har vi difor teke vare på både året Otto Wagner forma stolen (1904) og året Gebrüder Thonet laga han (1906). Årstalet i søk er 1906. Dei andre postane med berre år for utforminga er merkte med `design_date_only`. Personar og verksemder er knytte til GND-nummera i LIDO. For Carlo Bugatti sin stol 1982.015 brukar modellen berre venstre del av biletet. Skrivebordet til høgre ligg utanfor utsnittet.
 
 ## Mobilier national
 

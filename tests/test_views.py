@@ -1,6 +1,7 @@
 """Provenance, image eligibility and the distinction between photos and objects."""
 
 import unittest
+from xml.etree import ElementTree
 
 from katalog import views
 from katalog.common import FACTS, by_id, read_rows
@@ -21,6 +22,55 @@ def met():
 
 
 class MuseumPhotos(unittest.TestCase):
+    def test_hamburg_detail_is_distinct_and_bound_to_same_object_and_credit(self):
+        from katalog import hamburg
+        row = dict(sample(), id="MKG-mkg-e00120899", museum="MKG", accession="2014.462",
+                   source_id="mkg-e00120899", image_credit=hamburg.MUSEUMS["MKG"])
+        fragment = f"""<resourceSet lido:sortorder="2"><resourceRepresentation lido:type="thumbnail">
+            <linkResource>http://example.org/thumb</linkResource></resourceRepresentation>
+            <resourceRepresentation lido:type="provided_image">
+              <linkResource>http://resources.digicult-museen.net/dam/provided_image/m123</linkResource>
+            </resourceRepresentation>
+            <rightsResource><rightsType><conceptID>{views.CC0}</conceptID></rightsType></rightsResource>
+          </resourceSet>"""
+        raw = ElementTree.fromstring(f"""<row xmlns:lido="http://www.lido-schema.org">
+           <recordID>mkg-e00120899</recordID><workID>2014.462</workID>
+           {fragment.replace('sortorder="2"', 'sortorder="1"')}{fragment}</row>""")
+        link, = views.candidates(row, raw)
+        self.assertEqual(link["source"], "MKG · resourceSet")
+        self.assertEqual(link["image_url"], "https://resources.digicult-museen.net/dam/provided_image/m123")
+        self.assertTrue(views.matches(row, link))
+        self.assertFalse(views.matches(row, dict(link, image_url=link["image_url"] + "?x=1")))
+        self.assertFalse(views.matches(row, dict(link, image_url=link["image_url"].replace("net/", "net.test/"))))
+        for change in (dict(image_credit="Other"), dict(image_rights=hamburg.BY)):
+            self.assertFalse(list(views.candidates(dict(row, **change), raw)))
+        for change in (dict(source_id="mkg-other"), dict(accession="B")):
+            with self.assertRaises(ValueError):
+                list(views.candidates(dict(row, **change), raw))
+
+    def test_national_museum_links_require_manifest_and_individual_credit(self):
+        key = "OK-00042"
+        page = "https://www.nasjonalmuseet.no/samlingen/objekt/" + key
+        row = dict(sample(), id=key, museum="NM", source_id=key, accession=key,
+                   museum_url=page, image_rights=views.NM_TERMS, image_credit="First photo")
+        original = key + " 02.tif"
+        image = dict(originalFile=original, photocredit=["Museum / Photographer"], panorama=False,
+                     is360=False, isGigapixel=False, manifestUrl=views.NM_IIIF + original + "/info.json")
+        bad = [dict(image, is360=True), dict(image, isGigapixel=True), dict(image, panorama=True),
+               dict(image, originalFile="other.tif"), dict(image, photocredit=[]),
+               dict(image, manifestUrl=None), dict(image, manifestUrl="https://example.org/info.json")]
+        raw = dict(info={"@id": page}, attrs={"Inventarnr.": {"value": key}}, images=[*bad, image])
+        link, = views.candidates(row, raw)
+        self.assertEqual(link["image_credit"], "Museum / Photographer")
+        self.assertEqual(link["source"], "NM · images")
+        self.assertEqual(link["image_url"], views.NM_IIIF + "OK-00042+02.tif/full/1024,/0/default.jpg")
+        for name in ["../01.tif", "%2f01.tif", "01.jpg", "01.tif&other=2", "01..tif", "other/01.tif"]:
+            self.assertFalse(views.matches(row, dict(link, image_url=views.NM_IIIF + name + views.NM_SIZE)))
+        self.assertFalse(views.matches(row, dict(link, image_rights=views.CC0)))
+        for change in [dict(source_id="A"), dict(museum_url=page + "1"), dict(accession="B")]:
+            with self.assertRaises(ValueError):
+                list(views.candidates(dict(row, **change), raw))
+
     def test_smithsonian_media_requires_individual_cc0_and_matching_assets(self):
         for museum, (unit, prefix) in views.SI_UNITS.items():
             row = dict(sample(), museum=museum, source_id=unit.lower() + "_12", image_credit="Collection")
