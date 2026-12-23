@@ -46,6 +46,8 @@ Nokre arkivmodellar syner to møblar i same fotografi. Der vi kan kjenne att den
 
 På lagerfoto kan inventarlappar, trådar og underlag følgje med inn i modellen. Når vi kan skilje dei frå møbelet, registrerer vi området vi skjer bort i `remove_box_m` eller fleire slike område i `remove_boxes_m`. Koordinatane er i meter og gjeld modellen før første snitt. For `O1153451` har vi mellom anna fjerna dei kvite platene under føtene. Kvart snitt må fjerne noko, og til saman må snitta ta bort mindre enn seks prosent av volumet. Etter siste snitt tilpassar vi modellen til måla frå museet på nytt.
 
+Nokre fotografi av firkanta krakkar gir ei skeiv sitjeflate i modellen. Vi brukar berre `level_top` etter å ha kontrollert krakken frå fleire vinklar. Med `seat` reknar vi ut eit plan frå den flate delen av setet og justerer høgda over golvet. Med `seat_and_legs` rettar vi òg opp ei felles helling på fire bein. Området som støttar planet, må utgjere minst 45 prosent av rektangelet rundt krakken sett ovanfrå. Yttermåla og talet på trekantar er uendra.
+
 Vi fyller berre eit brot i ein modell når fotografiet og delane som står att, viser kvar stykket høyrer heime. I `geometry_review.json` gjeld `stretchers_mm` sprosser mellom beina og `back_rails_mm` korte brot i tverrsprosser i ryggen. Ein boge eller ein utskoren detalj kan bli enklare enn på fotografiet. Kvar reparasjon har to endepunkt og ein radius i millimeter. Tala er anslag i koordinatsystemet til den ferdige modellen. Dei er ikkje mål frå museet.
 
 For bøygde ryggsprosser har `back_rails_mm` to ekstra tal etter radiusen. Dei viser kor langt midtpunktet er flytta langs Y- og Z-aksen frå den rette linja mellom festepunkta. Vi anslår bogen ut frå fotografiet og tilsvarande sprosser i same rygg. For å finne eit punkt på bogen startar du med eit punkt på den rette linja, ein brøkdel `t` av vegen frå start til slutt. Legg til `4t(1−t)` gonger forskyvinga langs kvar av aksane. I `frame_repairs` heiter desse forskyvingane `arc_y_mm` og `arc_z_mm`.
@@ -57,6 +59,10 @@ For `RM-20063052` ser ein til dømes ei tynn tverrsprosse mellom sidene. Modelle
 ## Slik les du måla
 
 Høgd, breidd og djupn gjeld heile møbelet. Mål av setet, framkanten, bakkanten og sargen har eigne felt. I `measurement_text` finn du måla slik museet skreiv dei, eller ei avskrift av verdiane med einingar og merknader. `measurement_source` viser kva kjeldefelt vi har brukt.
+
+Når museet oppgir dei same måla i både tommar og metriske einingar, samanliknar vi tala i `dimension_checks`. Vi tek vare på brøkane i tommemåla og rekkjefølgja i kjelda. Vi godtek eit avrundingsavvik på inntil 0,37 cm. `unit_conflict` viser at dei to einingane gir ulike mål. `overall_differs` viser at teksten og dei eigne målfelta hos museet er usamde. `axis_order` viser at breidda står før høgda. Med `axis_inferred` merker vi eit tolka målepunkt. For `CH-1938-58-1092` les vi lengda som høgda på stolen. På krakken `NMAAHC-2010.19.2` har museet oppgitt tre mål, men berre merkt dei to første. Vi les det tredje som djupna.
+
+For `MET-42746` står det både 29 15/16 tommar og 53,2 cm. Modellen følgjer djupna i det eigne målfeltet hos museet, 53,2 cm.
 
 V&A oppgir enkelte mål i fot og tommar. Til dømes svarar 1 fot og 11½ tommar til 59,69 cm. Når museet gir alle tre måla i metriske einingar i tillegg til eldre mål i tommar, brukar vi det samla metriske settet. Du kan samanlikne begge seriane i avskrifta. Eit omrekna mål kan ha fleire desimalar enn presisjonen i kjelda tilseier.
 

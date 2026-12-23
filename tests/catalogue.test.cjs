@@ -54,6 +54,18 @@ test('filter by full mesh connectivity independently of colour and model source'
   assert.equal(core.toQuery(params).get('connected'), '1');
 });
 
+test('measurement filters distinguish paired readings and interpreted or conflicting values', () => {
+  const rows = [item('A', 1950, {dimension_checks:[{status:'consistent'}]}),
+    item('B', 1951, {dimension_checks:[{status:'consistent'},{status:'unit_conflict'}]}),
+    item('C', 1952, {dimension_checks:[]}), item('D', 1953),
+    item('E', 1954, {dimension_checks:[{status:'axis_inferred'}]})];
+  const state = core.fromQuery('pairedUnits=1&sort=old');
+  assert.deepEqual(core.filters(rows, state).rows.map(r => r.id), ['A','B','E']);
+  state.dimensionNotes = true;
+  assert.deepEqual(core.filters(rows, state).rows.map(r => r.id), ['B','E']);
+  assert.equal(core.toQuery(state).get('dimensionNotes'), '1');
+});
+
 test('the repaired frame filter ignores orientation changes and unrelated mesh cleanups', () => {
   const rows = [item('A', 1950, {geometry_note:'Rotation', frame_repairs:[]}),
     item('B', 1951, {frame_repairs:[{kind:'stretcher'}]}), item('C', 1961)];

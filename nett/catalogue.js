@@ -62,6 +62,8 @@
     seat: ['Med oppgjeven setehøgd', 'Seat height recorded'], named: ['Namngjeven opphavsperson', 'Named maker'],
     colours: ['3D-modell med fargar', 'Colour 3D model'], official: ['3D-fil frå museet', 'Museum 3D file'],
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
+    pairedUnits: ['Mål i både tommar og cm', 'Inch and metric readings'],
+    dimensionNotes: ['Merknad om mål', 'Measurements with notes'],
     repaired: ['Modell med utfylte mellomrom i ramma', 'Model with repaired frame gaps'],
     cited: ['Med litteraturtilvisingar', 'With references'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
@@ -403,11 +405,12 @@
         options.append(histogram(), rangeFields('year'));
       } else if (key === 'dimensions') {
         for (const k of Core.RANGES.slice(1)) options.append(span('range-title', label(k)), rangeFields(k));
+        for (const k of Core.DIMENSION_FLAGS) options.append(control(k, 'yes', label(k)));
       } else if (key === 'maker') {
         makerPicker(group, options);
       } else {
         for (const k of Core.FLAGS) {
-          if (k !== 'saved') options.append(control(k, 'yes', label(k)));
+          if (k !== 'saved' && !Core.DIMENSION_FLAGS.includes(k)) options.append(control(k, 'yes', label(k)));
         }
       }
       $('groups').append(group);
@@ -1212,6 +1215,34 @@
       el('p', '', t('Museet kan òg vise detaljar eller fleire gjenstandar i same bilete.',
         'The museum may also show details or several objects together.')), list);
   }
+  function measurementNote(checks, evidence) {
+    const note = div('measurement-note');
+    if (checks.some(c => c.status === 'axis_order')) {
+      note.append(t('Museet oppgir breidda før høgda. Vi følgjer dei merkte måla i registeret.',
+        'The museum lists width before height. We use the labelled dimensions in its register.'));
+    } else if (checks.some(c => c.status === 'axis_inferred')) {
+      note.append(checks.find(c => c.status === 'axis_inferred').axis === 'height' ?
+        t('Vi tolkar lengda i museumsteksten som høgda på stolen.',
+          'We interpret the length in the museum caption as the height of the chair.') :
+        t('Museet har berre merkt høgda og breidda. Vi tolkar det tredje målet som djupna.',
+          'The museum labels only height and width. We interpret the third measurement as depth.'));
+    } else {
+      const conflicts = checks.filter(c => c.status === 'unit_conflict');
+      const affected = (conflicts.length ? conflicts : checks.filter(c => c.status === 'overall_differs'))
+        .map(c => label(c.axis)).join(' · ');
+      note.append(el('strong','',affected), document.createTextNode(conflicts.length ?
+        t('Tommane og dei metriske måla i kjelda gir ulike verdiar. Modellen følgjer dei metriske måla.',
+          'The imperial and metric values disagree. The model uses the metric measurements.') :
+        t('Teksten og målfelta hos museet er usamde. Modellen følgjer målfelta.',
+          'The caption differs from the museum’s overall measurements. The model uses the overall measurements.')));
+    }
+    note.append(button('plain-link', t('Samanlikn måla','Compare measurements'), () => {
+      evidence.open = true;
+      evidence.querySelector('summary').focus({preventScroll:true});
+      evidence.scrollIntoView({block:'start'});
+    }));
+    return note;
+  }
   function objectSheet(row) {
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
@@ -1282,9 +1313,20 @@
       ['seat_front_width',t('Sete framme','Front seat width')], ['seat_back_width',t('Sete bak','Rear seat width')],
     ].filter(([k]) => row[k+'_cm'] != null).map(([k,name]) =>
       [name, cm(row[k+'_cm']) + ' · ' + row[k+'_label']]);
-    infoSide.append(details(t('Mål og målepunkt','Measurements and evidence'),
+    const checks = row.dimension_checks || [];
+    const evidence = details(t('Mål og målepunkt','Measurements and evidence'),
       facts([...seat, [t('Vekt','Weight'),row.weight_label], [t('Kjelde','Source'),row.measurement_source]]),
-      el('p','',row.measurement_text)));
+      el('p','',row.measurement_text));
+    if (checks.length) {
+      const list = facts(checks.map(c => [label(c.axis),
+        c.inches_text + '″ ≈ ' + cm(c.converted_cm) + '\n' +
+        t('Kjelde ', 'Source ') + cm(c.printed_cm) +
+        (c.printed_cm !== row[c.axis + '_cm'] ? ' · ' + t('Modell ', 'Model ') + cm(row[c.axis + '_cm']) : '')]));
+      list.classList.add('unit-pairs');
+      evidence.lastElementChild.append(list);
+      if (checks.some(c => c.status !== 'consistent')) dims.after(measurementNote(checks, evidence));
+    }
+    infoSide.append(evidence);
     const credit = [row.title, row.institution, row.accession, row.museum_url,
       row.object_rights, ...(row.object_rights_holders || []), row.image_credit, row.image_url, row.image_rights,
       'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.']

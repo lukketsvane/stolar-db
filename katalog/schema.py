@@ -238,6 +238,18 @@ COLUMNS = {
     "depth_cm": numeric("Catalogued overall depth in centimetres.", minimum=20, maximum=210),
     "measurement_source": string("Source measurement field and any axis selection rule."),
     "measurement_text": string("Source measurements or their labelled transcription, including part qualifiers."),
+    "dimension_checks": array(
+        "Paired inches and metric values in source order, only for identifiable overall measurements. "
+        "The model follows height_cm, width_cm and depth_cm.",
+        record({
+            "axis": choice("Axis of the overall dimension.", ["height", "width", "depth"]),
+            "inches_text": string("Inch reading with the source fraction or decimal, without unit."),
+            "converted_cm": numeric("Inches multiplied by 2.54 and rounded to three decimal places in cm."),
+            "printed_cm": numeric("Metric reading in the source, expressed in centimetres."),
+            "status": choice("Consistent within 0.37 cm, conflicting printed units, separate overall field "
+                             "differs from the caption, unusual axis order or an interpreted axis label.",
+                             ["consistent", "unit_conflict", "overall_differs", "axis_order", "axis_inferred"]),
+        })),
     "weight_kg": numeric("Recorded weight converted to kilograms.", optional=True),
     "weight_label": string("Source statement supporting weight_kg, including any approximation or part qualifier.",
                            optional=True),

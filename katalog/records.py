@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import concordance, context, getty, history, kanto, mobilier, views, vocabulary
+from . import concordance, context, getty, history, kanto, mobilier, unit_pairs, views, vocabulary
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import FACTS, safe_id
@@ -63,6 +63,7 @@ def check_row(row, *, parts=None, corrections=None):
     history.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
+    expect(row["dimension_checks"] == unit_pairs.compare(row), "Dimension checks differ from the source measurements")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
     for link in row["related_objects"]:
         expect(link["source_id"] != row["source_id"], "Object links to itself")
@@ -187,6 +188,8 @@ def summary(rows):
         "maker_groups": len({m["group_id"] for r in rows for m in r["maker_matches"]}),
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
+        "dimension_checks": histogram(c["status"] for r in rows for c in r["dimension_checks"]),
+        "dimension_notes": sum(any(c["status"] != "consistent" for c in r["dimension_checks"]) for r in rows),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
                                          if t["kind"] == kind)
            for kind in SEARCH_KINDS},

@@ -44,6 +44,21 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_paired_dimensions_keep_fractions_and_unique_axes(self):
+        row = sample("MET-4", "R4", "ACC 04")
+        row["dimension_checks"] = [
+            dict(axis="height", inches_text="16 3/16", converted_cm=41.116, printed_cm=41.1, status="consistent"),
+            dict(axis="depth", inches_text="29 15/16", converted_cm=76.041, printed_cm=53.2, status="unit_conflict"),
+        ]
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute(
+            "SELECT chair_id, axis, inches_text, converted_cm, printed_cm "
+            "FROM dimension_checks WHERE status='unit_conflict'"
+        ).fetchall(), [("MET-4", "depth", "29 15/16", 76.041, 53.2)])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE dimension_checks SET axis='height' WHERE axis='depth'")
+
     def test_repair_anchors_remain_signed_and_ordered(self):
         chair = sample("CH-3", "R3", "ACC 03")
         chair["frame_repairs"] = [

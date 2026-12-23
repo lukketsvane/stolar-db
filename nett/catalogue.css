@@ -306,6 +306,10 @@ dialog[open] { display: flex; flex-direction: column; }
 .inline-actions svg { width: 17px; }
 .inline-actions [aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 .dimensions { display: grid; grid-template-columns: repeat(3,1fr); padding: 17px 0 18px; margin: 22px 0 17px; border-block: 1px solid var(--line); gap: 15px; }
+.measurement-note { font-size: 14px; line-height: 1.5; border-left: 2px solid var(--accent); padding-left: 13px; margin: 0 0 19px; }
+.measurement-note strong, .measurement-note .plain-link { display: block; }
+.measurement-note .plain-link { margin-top: 5px; }
+.unit-pairs { margin-top: 15px; font-variant-numeric: tabular-nums; }
 .dimensions dt { color: var(--muted); font-size: 13px; }
 .dimensions dd { font: 465 clamp(19px, 1.6vw, 25px) var(--serif); letter-spacing: -.035em; }
 .dimensions dd small { font: 13px var(--sans); margin-left: 3px; color: var(--muted); }

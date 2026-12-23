@@ -5,7 +5,8 @@
   const LIMIT = 48;
   const INDEXED = ['feature', 'wood', 'substance', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
-  const FLAGS = ['seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
+  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
   const selected = [
@@ -219,6 +220,8 @@
         useDates: !!row.history_events?.some(e => e.kind === 'use'),
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
         photos: !!row.other_images?.length,
+        pairedUnits: !!row.dimension_checks?.length,
+        dimensionNotes: !!row.dimension_checks?.some(c => c.status !== 'consistent'),
         colours: row.vertex_colors, connected: row.components === 1,
         repaired: !!row.frame_repairs?.length,
         cited: !!row.bibliography?.length, official: !!row.museum_model_url},
@@ -379,7 +382,7 @@
     return output;
   }
 
-  const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
+  const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
     publicationDirectory, conceptGroups, unpackTable };

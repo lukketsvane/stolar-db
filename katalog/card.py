@@ -191,6 +191,17 @@ WHERE s.kind = 'wood' AND s.label_en = 'birch'
 ORDER BY c.museum, c.id;
 ```
 
+To see why a catalogue measurement may differ from the caption, compare the two printed units and the measurement used for the 3D model.
+
+```sql
+SELECT c.id, d.axis, d.inches_text, d.converted_cm, d.printed_cm,
+       CASE d.axis WHEN 'width' THEN c.width_cm WHEN 'height' THEN c.height_cm
+                   ELSE c.depth_cm END AS model_cm, d.status, c.museum_url
+FROM dimension_checks AS d JOIN chairs AS c ON d.chair_id = c.id
+WHERE d.status <> 'consistent'
+ORDER BY c.id, d.position;
+```
+
 ## Coverage and provenance
 
 | Code | Collection or service | Objects |
@@ -214,6 +225,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * {filled["places"]:,} records have production places. Another {stats["location_status"].get("culture_only", 0):,} have a cultural attribution alone. A holding institution's address is never used to fill a missing place of production.
 * {filled["seat_height_cm"]:,} have a documented seat height. {filled["seat_rail_height_cm"]:,} have a separate rail height. A missing seat measurement is never inferred from a model. Part-specific measurements include their evidence labels.
 * {filled["weight_kg"]:,} have a recorded weight. Read `weight_label` for the source units and qualifications. `measurement_source` records the choice between complete measurement sets and flags shared or unchecked dimensions where identified.
+* {filled["dimension_checks"]:,} objects have paired imperial and metric readings in `dimension_checks`. For {stats["dimension_notes"]:,} objects, the printed units disagree (`unit_conflict`), the caption differs from the separate overall measurements (`overall_differs`), the caption gives width before height (`axis_order`), or an axis label needs interpretation (`axis_inferred`). The 0.37 cm tolerance allows for rounding to a quarter inch and one decimal place in centimetres. The comparison never overrides the catalogued dimensions. An empty array means no comparable readings were identified. An individual V&A dimension can have a pair even when the other axes have a single unit.
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection.
 * {filled["legacy_page_url"]:,} entries link to an earlier STOLAR record through `legacy_page_url`. The [v1 lookup table]({REPOSITORY}/blob/{TAG}/STOLAR/v2/v1-crosswalk.csv) covers all original IDs, including the reasons for exclusions. Use the new catalogue for current measurements and model files.
 * {stats["historical_comparisons"]:,} records are linked to an earlier Met catalogue by object ID and accession. Values from a more recent source take priority.
@@ -227,6 +239,8 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 {stats["method"].get("Hunyuan3D-2", 0):,} models use geometry from the earlier Hunyuan3D-2 archive. {stats["method"].get("TripoSR", 0):,} were reconstructed with TripoSR. The processing removes minute disconnected islands, reduces the mesh, estimates its orientation, fits all three measured extents and embeds provenance. Models with vertex colours retain an approximate colour interpretation. The other objects use a neutral display material. When an official museum model was available, its separate link and SHA-256 are included.
 
 The TripoSR count includes {stats["rebuilt_archive_models"]:,} records from the earlier catalogue given a new model from an identified photograph. Their museum IDs and accessions are unchanged. `reconstruction_note` explains why we created a new model, `reconstruction_threshold` identifies the density level used for surface extraction, and `geometry_note` documents individual changes to the mesh. The photograph digest refers to `archived_image_url` when present and otherwise to `image_url`.
+
+Some oblique photos lead to a sloping top in the reconstruction of a square stool. In reviewed cases we estimated a plane from the flat central part of the seat and levelled the surface while preserving the overall dimensions. Where all four straight legs lean in the same direction we can also remove their common tilt. See `geometry_note` and the [review decisions]({REPOSITORY}/blob/{TAG}/katalog/data/geometry_review.json).
 
 A stretcher, back rail, spindle, leg or ornament can appear broken in the initial reconstruction. The `frame_repairs` array records {sum(stats["frame_repairs"].values()):,} estimated spans across {filled["frame_repairs"]:,} models. Each segment joins two existing sections and preserves the outer dimensions. It may simplify a curve or carved detail. For bowed back rails, `arc_y_mm` and `arc_z_mm` describe the signed offsets of the centre from a straight line between the anchors. These values are zero for straight segments. The two anchor points lie inside the original mesh. Their positions and the radius are estimates in millimetres, relative to the centre of the model footprint at floor level. Divide by 1,000 for GLB coordinates. The gallery can highlight the spans. Read `geometry_note` for the reason behind each change.
 

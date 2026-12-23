@@ -21,6 +21,7 @@ RELATIONS = {
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
     "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
+    "dimension_checks": ("dimension_checks", ("axis", "inches_text", "converted_cm", "printed_cm", "status")),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
                                       "pixel_sha256", "phash", "width_px", "height_px")),
     "associated_entities": ("associated_entities", ("name", "kind", "role", "authority")),
@@ -122,6 +123,8 @@ def create(db):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
+    db.execute("CREATE UNIQUE INDEX dimension_checks_object ON dimension_checks(chair_id, axis)")
+    db.execute("CREATE INDEX dimension_checks_status ON dimension_checks(status)")
     db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")
     db.execute("CREATE INDEX shared_images ON other_images(sha256)")
     db.execute("CREATE INDEX exhibition_ids ON history_events(source, source_id) WHERE source_id IS NOT NULL")
