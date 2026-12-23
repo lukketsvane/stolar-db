@@ -375,6 +375,14 @@
     "source_mesh_sha256": "24ac09713472f5b63bc2ee76e4c0e1b9bd78fa10aa89e4f356224cf94c883e43",
     "threshold": 11
   },
+  "FI-museovirasto.429767FF3B5CE3A23346D34D74F5D041": {
+    "image_sha256": "7cea404fb71b083e68e3e6b9ef533019ddb4a2028df71fd608b1745332c7b093",
+    "method": "TripoSR",
+    "reason": "Retain the continuous curved top rail and centre the three panel supports under the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "0f99b0b8380efa25a2c243999417a2d958288fea12a3da8f136757d431f826c7",
+    "threshold": 6
+  },
   "FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69": {
     "image_sha256": "00d6a76d5caf3ff66745c9e8e3f57f2d881e3f00fc58ffd596f6e8ec900dcb81",
     "method": "TripoSR",
@@ -439,6 +447,30 @@
     "source_mesh_sha256": "1a08a529c774db14b99caf6b7eb05dbcf0edd3d5fa7ab0eb2b84c2682653eb16",
     "threshold": 6
   },
+  "FI-museovirasto.F070AE60CFB7D42F9672DF5F6C0EC4CF": {
+    "image_sha256": "5311a8f75917ef03599730f503ac1a208a84bf9304d499b2b429fa0a37fa768b",
+    "method": "TripoSR",
+    "reason": "Keep the bent arm rail intact and recover the triangular cutout above the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "86b6349e765cd2faa170baf3845d535d25fe813253c41df0403f0f7868e715bb",
+    "threshold": 6
+  },
+  "FI-museovirasto.FB0F82C9A902D92175053B0B1393B382": {
+    "image_sha256": "fed062cfee0270e4af161dd9c2e67cbd237b6c741ffd550ec8995e9071399031",
+    "method": "TripoSR",
+    "reason": "Recover the open sides and the continuous upper arm rail with the lighter background removed",
+    "reference": "museum",
+    "source_mesh_sha256": "7b4406d99c1e4c5481e54ce9e397cecfec3ffb049b5be113daf1ea3ab58280e9",
+    "threshold": 6
+  },
+  "FI-porvoonmuseo.27C20A0A-FD96-4220-9359-57F75C93E0C9": {
+    "image_sha256": "0e91ed68b6ac0b9eb626b6f58e7a5e49fa04d18559116234dbb18c267b85fb16",
+    "method": "TripoSR",
+    "reason": "Preserve the open diamond back, the shaped crest and all four slender legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ae613674bd94644c68e96d87e19f519b5b92e5149acd666703ce319167298243",
+    "threshold": 6
+  },
   "FI-porvoonmuseo.5F1ED28E-420E-4A37-9A34-6200CAEFBA5E": {
     "image_sha256": "cf59eadccd33b3c7be757147908411fdd8764367ecd334ba8c8c7107bdea8fae",
     "method": "TripoSR",
@@ -471,6 +503,14 @@
     "source_mesh_sha256": "fd98359f9c89e315228286cbcc743028a225422909a6515b0cc06f6bc6d2aa4f",
     "threshold": 6
   },
+  "FI-raumanmuseo.rkm-11281": {
+    "image_sha256": "d173ae6cb939e648a6879ba7d197340a6ab1062a2fe54e26f35d14af4c6cc8fb",
+    "method": "TripoSR",
+    "reason": "Retain both arms and the full length of the front stretcher under the curved seat",
+    "reference": "museum",
+    "source_mesh_sha256": "396ef33e7faca0dd5538f61ac58342051c370c84b8ea8859b800829598908913",
+    "threshold": 6
+  },
   "FI-satakunnanmuseo.365D307D-20DA-40CA-AA6C-2EDC93F6915E": {
     "image_sha256": "c09a3598d3778d5d21b184b65fc79b3cedb6d27990c0c4dbfbe0357ecd58422d",
     "method": "TripoSR",
@@ -486,6 +526,14 @@
     "reference": "museum",
     "source_mesh_sha256": "b4f78926b9c2c37df4d812ce736eb200c750c326e6b61dc106b7a9e33afcfeee",
     "threshold": 6
+  },
+  "FI-skm.158567319792900": {
+    "image_sha256": "5b025462d4e3f2de2e679bd4b073bd757e3b686d25222cd7a5ac89d7c1eb0864",
+    "method": "TripoSR",
+    "reason": "Separate the turned front legs from the rear uprights and preserve the shaped crest of the back",
+    "reference": "museum",
+    "source_mesh_sha256": "c5461828d7bef255a5a6fad7093c64581a793ff1f2f1e76a222f1c742c667383",
+    "threshold": 11
   },
   "FI-tmk.160988065469000": {
     "image_sha256": "3cb340584443264d302b2ba63c9346f9afeda4aba000eb768f98d110ccbc768d",
