@@ -735,6 +735,14 @@
     "source_mesh_sha256": "9e1c329758a24b20cf7dd5bb95fd64a99715dd151b73bfd061c579fae4eeccb0",
     "threshold": 11
   },
+  "RM-200410465": {
+    "image_sha256": "276de8f44101acd2d332104fc64e9947dbdd18edfe4955c7326c1f39f66a4624",
+    "method": "TripoSR",
+    "reason": "Connect the loose central finial to the crest of the backrest",
+    "reference": "museum",
+    "source_mesh_sha256": "6deb4232f9920a38f06e3822c971f17c0d0e88d14042f926a2f43a8b794a310c",
+    "threshold": 17
+  },
   "RM-20042227": {
     "image_sha256": "338df32bab2505f2e01c0b7c39d33e871adf4238eb481b38824b65e879a60b6d",
     "method": "TripoSR",
