@@ -50,6 +50,27 @@ class Snapshot(unittest.TestCase):
         original = dict(self.all["O118736"], image_url="https://example.org/test chair%20photo.jpg")
         self.assertEqual(normalize(original)["image_url"], "https://example.org/test%20chair%20photo.jpg")
 
+    def test_linked_rijksmuseum_terms(self):
+        attributed = self.chairs["RM-200391151"]["makers"][0]
+        self.assertEqual((attributed["name"], attributed["qualifier"]), ("Jan Ermans", "attributed to"))
+        place = self.chairs["RM-200107102"]["place_relations"][0]
+        self.assertEqual((place["name"], place["qualifier"]), ("Northern Netherlands", "possibly"))
+        self.assertEqual(place["authority"], "https://id.rijksmuseum.nl/230143")
+        item = self.chairs["RM-200143800"]
+        self.assertIn(("200143804", "BK-KOG-602"),
+                      [(v["source_id"], v["accession"]) for v in item["related_objects"]])
+        for row in self.chairs.values():
+            if row["museum"] != "RM":
+                continue
+            for link in row["related_objects"]:
+                linked = self.chairs.get("RM-" + link["source_id"])
+                if linked:
+                    self.assertEqual((linked["accession"], linked["museum_url"]), (link["accession"], link["url"]))
+
+    def test_current_museum_links_follow_archive_view(self):
+        self.assertIn("/tif/95732.tif/", self.chairs["NMK.2014.0078"]["image_url"])
+        self.assertIn("/collections/2006AM9611/", self.chairs["O112075"]["image_url"])
+
     def test_minneapolis(self):
         for r in self.chairs.values():
             if r["museum"] == "MIA":

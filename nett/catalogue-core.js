@@ -21,6 +21,29 @@
       .replace(/œ/g, 'oe').replace(/ł/g, 'l').replace(/\s+/g, ' ').trim();
   }
 
+  const uncertainty = new Map([
+    ['possibly', 'Kanskje'], ['probably', 'Truleg'], ['possibly by', 'Kanskje av'],
+    ['after', 'Etter'], ['attributed to', 'Tilskriven'], ['circle of', 'Krinsen rundt'],
+    ['workshop of', 'Verkstaden til'], ['attributed to workshop of', 'Tilskriven verkstaden til'],
+  ]);
+
+  function qualified({name, qualifier}, english) {
+    if (!qualifier || fold(name).startsWith(fold(qualifier) + ' ')) return name;
+    const key = qualifier.toLowerCase();
+    if (key === 'mentioned on object') {
+      return name + (english ? ' (mentioned on object)' : ' (nemnd på gjenstanden)');
+    }
+    const label = (!english && uncertainty.get(key)) || qualifier[0].toUpperCase() + qualifier.slice(1);
+    return label + ' ' + name;
+  }
+
+  function locations(row, english) {
+    return row.places.flatMap(name => {
+      const links = (row.place_relations || []).filter(link => link.name === name);
+      return links.length ? [...new Set(links.map(link => qualified(link, english)))] : [name];
+    });
+  }
+
   function rank(id) {
     if (featured.has(id)) return featured.get(id);
     // A fixed, reproducible mix avoids presenting whole suites consecutively.
@@ -43,7 +66,9 @@
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
       row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
       ...(row.part_numbers || []), ...(row.part_types || []), ...(row.other_numbers || []).map(item => item.number),
-      ...row.makers.flatMap(m => [m.name, m.role, m.authority]), ...row.places,
+      ...row.makers.flatMap(m => [m.name, m.role, m.authority, m.qualifier]), ...row.places,
+      ...(row.place_relations || []).flatMap(p => [p.authority, p.qualifier]),
+      ...(row.related_objects || []).map(r => r.relation),
       ...(row.date_events || []).map(e => e.label), ...(row.material_authorities || []).map(a => a.authority),
       ...row.materials, ...row.material_groups, ...row.keywords, ...row.styles, ...row.techniques,
       ...row.alternative_titles, ...row.geographic_terms, ...row.collections, ...row.object_authorities];
@@ -177,7 +202,7 @@
   }
 
   const api = { LIMIT, MULTIPLE, FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
-    csv, rank, rights, fold, decimal };
+    csv, rank, rights, fold, decimal, qualified, locations };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else global.StolarCore = api;
 })(globalThis);

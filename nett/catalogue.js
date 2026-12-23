@@ -446,7 +446,7 @@
     const title = div('item-name', rowName(row));
     title.title = row.title;
     const text = div('item-text'), subtitle = div('item-secondary');
-    const who = row.makers[0]?.name || museum(row);
+    const who = row.makers.length ? Core.qualified(row.makers[0], en) : museum(row);
     const secondary = span('item-sub', who);
     secondary.title = who;
     const date = span('item-date', readDate(row));
@@ -789,7 +789,7 @@
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
     title.id = 'panel-heading';
-    const fields = row.makers.length ? row.makers.map(m => m.name).join(' · ') : row.institution;
+    const fields = row.makers.length ? row.makers.map(m => Core.qualified(m, en)).join(' · ') : row.institution;
     infoSide.append(div('eyebrow', type(row) + ' / ' + readDate(row)),
       title, el('p', 'byline', fields), link(t('Sjå posten hos ', 'View record at ') + museum(row), row.museum_url, 'source-link'));
     const actions = div('inline-actions');
@@ -808,7 +808,7 @@
     infoSide.append(actions, dims);
     infoSide.append(facts([
       [label('material'), row.medium],
-      [t('Opphav', 'Origin'), row.places.length ? row.places : row.culture],
+      [t('Opphav', 'Origin'), row.places.length ? Core.locations(row, en) : row.culture],
       [t('Stil og periode', 'Style and period'), row.styles],
       [t('Teknikk', 'Technique'), row.techniques],
       [label('seatHeight'), row.seat_height_cm != null ? cm(row.seat_height_cm) : null],
@@ -938,8 +938,8 @@
       [label('height'), r => r.height_cm, true], [label('width'), r => r.width_cm, true],
       [label('depth'), r => r.depth_cm, true], [label('seatHeight'),r => r.seat_height_cm,true],
       [label('year'),readDate], [label('type'),type],
-      [t('Opphavspersonar','Makers'),r => r.makers.map(m => m.name).join(', ')],
-      [label('material'),r => r.medium], [t('Opphav','Origin'),r => r.places.join(', ') || r.culture],
+      [t('Opphavspersonar','Makers'),r => r.makers.map(m => Core.qualified(m, en)).join(', ')],
+      [label('material'),r => r.medium], [t('Opphav','Origin'),r => Core.locations(r, en).join(', ') || r.culture],
       [label('institution'),r => r.institution], [t('Inventarnr.', 'Accession'), r => r.accession],
       [t('Metode','Method'),r => r.model_method],
     ];

@@ -50,6 +50,8 @@ class Database(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM associations").fetchone(), (2,))
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'cushion'").fetchone(), (2,))
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'Øyvind'").fetchone(), (2,))
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM search WHERE search MATCH 'designer'").fetchone(), (2,))
+        self.assertEqual(self.db.execute("SELECT id FROM search WHERE search MATCH 'Set'").fetchall(), [("CH-1",)])
 
     def test_changed_child_row_or_fulltext_document(self):
         for query, message in [

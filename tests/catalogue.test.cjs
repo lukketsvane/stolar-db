@@ -31,6 +31,18 @@ test('search retains museum inventory and finds accents', () => {
   assert.deepEqual(ids({q: 'a.00 metal'}), ['C','B']);
 });
 
+test('condensed labels preserve qualified maker and place attributions', () => {
+  const person = {name: 'Jan Ermans', qualifier: 'attributed to'};
+  assert.equal(core.qualified(person, true), 'Attributed to Jan Ermans');
+  assert.equal(core.qualified(person, false), 'Tilskriven Jan Ermans');
+  const loc = {name:'Amsterdam', qualifier:'possibly'};
+  const row = {places:['Amsterdam','Netherlands'], place_relations:[loc, loc]};
+  assert.deepEqual(core.locations(row, true), ['Possibly Amsterdam','Netherlands']);
+  assert.deepEqual(core.locations(row, false), ['Kanskje Amsterdam','Netherlands']);
+  assert.equal(core.qualified({name:'Possibly France', qualifier:'possibly'}, true), 'Possibly France');
+  assert.equal(core.qualified({name:'B', qualifier:'mentioned on object'}, true), 'B (mentioned on object)');
+});
+
 test('dates overlap, including BCE and one-sided bounds', () => {
   assert.deepEqual(ids({yearMin: 1905, yearMax: 1950}), ['A']);
   assert.deepEqual(ids({yearMin: 2004}), ['B']);

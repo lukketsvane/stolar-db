@@ -114,13 +114,16 @@ def search_values(row):
     return (
         row["id"], join([row["title"], row["object_type"], row["type"], row["type_en"],
                          *row["alternative_titles"]], " "),
-        join([m["name"] for m in row["makers"]] + [row["attribution"]], " "),
-        join(row["places"] + [row["culture"]] + row["geographic_terms"], " "),
+        join([*(m[k] for m in row["makers"] for k in ("name", "role", "qualifier", "authority")),
+              row["attribution"]], " "),
+        join([*row["places"], row["culture"], *row["geographic_terms"],
+              *(p[k] for p in row["place_relations"] for k in ("qualifier", "authority"))], " "),
         join([row["medium"], *row["materials"], *row["material_groups"]], " "),
         join([row["id"], row["accession"], row["source_id"], *row["object_authorities"],
               *row["part_numbers"], *(item["number"] for item in row["other_numbers"])], " "),
         join([row["institution"], row["museum"], row["dating"], row["legacy_style"], row["production_type"],
-              *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"]], " "),
+              *row["collections"], *row["keywords"], *row["styles"], *row["techniques"], *row["part_types"],
+              *(item["relation"] for item in row["related_objects"])], " "),
     )
 
 

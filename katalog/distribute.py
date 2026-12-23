@@ -128,6 +128,24 @@ def web_report(cache, web, rows):
     return variants
 
 
+def qualified(item):
+    """Keep attribution caveats even in the flattened, v1-style fields."""
+    name, term = item["name"], item.get("qualifier")
+    if not term or name.casefold().startswith(term.casefold() + " "):
+        return name
+    if term == "mentioned on object":
+        return f"{name} ({term})"
+    return term + " " + name
+
+
+def compact_origin(row):
+    names = []
+    for name in row["places"]:
+        found = [qualified(p) for p in row["place_relations"] if p["name"] == name]
+        names.extend(found or [name])
+    return " · ".join(dict.fromkeys(names)) or row["culture"]
+
+
 def api(rows, info):
     """Small, link-oriented index. The canonical table is catalogue.jsonl."""
     entries = []
@@ -136,13 +154,14 @@ def api(rows, info):
         web = info["models"][key]
         chair = {k: row[k] for k in (
             "id", "museum", "institution", "accession", "type", "type_en", "dating", "year_from", "year_to",
+            "source_id", "record_url", "archived_image_url",
             "maker_status", "height_cm", "width_cm", "depth_cm", "seat_height_cm", "weight_kg",
             "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",
         )}
         chair.update(
-            name=row["title"], designer=" · ".join(dict.fromkeys(m["name"] for m in row["makers"])) or None,
-            origin=" · ".join(row["places"]) or row["culture"], materials=", ".join(row["materials"]),
+            name=row["title"], designer=" · ".join(dict.fromkeys(map(qualified, row["makers"]))) or None,
+            origin=compact_origin(row), materials=", ".join(row["materials"]),
             materials_desc=row["medium"], technique=", ".join(row["techniques"]) or None,
             keywords=", ".join(row["keywords"]) or None, acquisition=row["credit_line"],
             style=", ".join(row["styles"]) or None, source_image_url=row["image_url"],

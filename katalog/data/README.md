@@ -17,6 +17,12 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 
 Køyr `python -m katalog.inputs arbeidsmappe` frå rota av prosjektet for å lese kjeldene utan nett. Programmet skriv kandidatane til `working.jsonl` og grunnane til å utelate andre postar til `current_exclusions.json`. Den endelege kontrollen av bilete og modellar skjer i `katalog.selection`.
 
+## Rijksmuseum
+
+Utgangspunktet er [Linked Art-tenesta til Rijksmuseum](https://data.rijksmuseum.nl/). Vi følgde lenkjer frå kvar objektpost til stadnamn, opphavspersonar, samlingar og andre gjenstandar. For å kople inn nye opplysningar må både museums-ID og inventarnummer stemme. `related_objects` tek vare på tilhøvet slik museet omtalar det. Eit anna eksemplar av same modell kan ha sitt eige inventarnummer.
+
+Vi skil den som laga gjenstanden frå den som kan ha inspirert utforminga. Namn på moglege opphavspersonar og stader får ein merknad i `qualifier`. Til dømes er Jan Ermans knytt til `RM-200391151` med atterhald. Samlingstilhøyrsle i «Entire Public Domain Set» står i `collections`. Vilkåra for akkurat det biletet vi brukte, står i `image_rights`.
+
 ## Minneapolis Institute of Art
 
 Vi fann objekt gjennom [det opne samlingsuttrekket](https://github.com/artsmia/collection/tree/790eb625934680f2eeccb262391618d2ca948486) og kontrollerte ID og inventarnummer mot [den levande katalogen](https://collections.artsmia.org/). Det finst fleire kopiar av mange postar i uttrekket. Vi brukte berre éin post per museums-ID. Datering, namngjeven opphavsperson, avdeling, stil og mål kjem frå posten i `record_url`.
