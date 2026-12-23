@@ -6,7 +6,7 @@ more part terms than numbers, and even matching lengths do not prove a pairing.
 import re
 
 from . import context
-from .common import clean, join, unique
+from .common import BRIEF_DATE, clean, join, unique
 
 # Only retain the short seating term in the opening noun phrase. A later
 # reference to another item in the set is not a designation of this object.
@@ -37,6 +37,20 @@ def short_medium(medium, materials):
     if len(text) > 200 and materials:
         return join(materials, ", ")
     return text or None
+
+
+def reviewed_date(record, source, label):
+    """Keep a manually checked conflicting date as a quote, without inferring a range."""
+    text = context.text(source.get("briefDescription"))
+    events = record["date_events"]
+    if (record["museum"] != "VA" or source["systemNumber"] != record["id"]
+            or clean(source["accessionNumber"]) != record["accession"]
+            or not label or label != clean(label) or not re.search(r"\d", label)
+            or not re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", text)
+            or any(e["label"] == label or e["role"] == BRIEF_DATE for e in events)
+            or not any(e["role"] == "made" and e["label"] == record["dating"] for e in events)):
+        raise ValueError("Check the V&A date comparison for " + record["id"])
+    return dict(role=BRIEF_DATE, label=label, qualifier=None, year_from=None, year_to=None)
 
 
 def enrich(record, source):

@@ -14,6 +14,7 @@ DATA = ROOT / "STOLAR" / "v2"
 FACTS = Path(__file__).parent / "data"
 V1 = "a21e4b2f4844f026f80ba475bd8d24c788970d27"
 PIPELINE = "stolar-mesh-2.0"
+BRIEF_DATE = "V&A · briefDescription"
 MUSEUMS = {
     "NM": "Nasjonalmuseet",
     "VA": "Victoria and Albert Museum",

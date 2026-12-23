@@ -190,9 +190,10 @@ COLUMNS = {
     "source_year_from": year("Lower year in the source extract before reconciliation, including v1 for NM."),
     "source_year_to": year("Upper year in the source extract before reconciliation, including v1 for NM."),
     "date_note": string("Explicit rule used to resolve conflicting dates, if any.", optional=True),
-    "date_events": array("Dated production and design events. Finna's valmistus is production and suunnittelu design.",
+    "date_events": array("Production and design dates. Finna's valmistus means production and suunnittelu design. "
+                         "V&A · briefDescription quotes a differing date without assigning year bounds.",
                          record(dict(label=string("Source date text."),
-                                     role=string("Event such as made or designed.", optional=True),
+                                     role=string("Event or source of the quoted date.", optional=True),
                                      year_from=year("Earliest event year."), year_to=year("Latest event year."),
                                      qualifier=string("Source uncertainty.", optional=True)))),
     "makers": array("Named contributors only. Names can identify people or organizations. "

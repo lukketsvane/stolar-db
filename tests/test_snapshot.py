@@ -224,6 +224,15 @@ class Snapshot(unittest.TestCase):
                              {k: r for k, r in self.chairs.items() if k not in reviewed_out})
             self.assertEqual(read_json(Path(folder) / "legacy-manifest.json"), legacy_sources())
 
+    def test_short_description_does_not_replace_production_date(self):
+        stool = self.chairs["O372124"]
+        self.assertEqual(stool["date_note"], "structured_date_preferred")
+        self.assertEqual((stool["dating"], stool["year_from"], stool["year_to"]), ("ca. 1750", 1745, 1754))
+        self.assertEqual([(e["role"], e["label"]) for e in stool["date_events"]],
+                         [("made", "ca. 1750"), ("V&A · briefDescription", "ca.1850")])
+        # A design date may legitimately precede the year this example was made.
+        self.assertIsNone(self.chairs["O1160555"]["date_note"])
+
     def test_ambiguous_dates_and_origin(self):
         fi = self.chairs["FI-heinolanmuseo.hkm-102427"]
         self.assertEqual((fi["dating"], fi["source_dating"], fi["date_note"]),

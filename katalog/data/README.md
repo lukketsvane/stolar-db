@@ -47,7 +47,7 @@ Dette er eit utval. Vi knyter utdraget til post, samling, kjelde-ID, inventarnum
 
 `katalog.groups` tek med minst to godkjende postar frå same museum og institusjon. Ved V&A følgjer vi lenkjer merkte «Pair», «Set» og «Ensemble». Ved Rijksmuseum følgjer vi «pendant». Lenkja kan gå berre éin veg. Vi følgjer lenkjer av same slag vidare i utvalet. Eit par må ha nøyaktig to medlemmer. For oppføringane i `seating_groups.json` kontrollerer vi at inventarnummeret framleis stemmer og at museet framleis omtalar paret, settet eller møblementet i tittelen. Vi tek vare på tittelen til kvar gjenstand som belegg.
 
-Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då får gruppa typen `parent`, og `reference` viser til nummeret på hovudposten. Gruppetypen `inventory` byggjer berre på inventarnummer. Etter siste felles siffer skil vi ut éin stor bokstav ved Nasjonalmuseet, bindestrek og éin stor bokstav ved Rijksmuseum, skråstrek og tre siffer ved Mobilier national eller kolon og siffer ved Finna. Ein slik serie kan romme ulike typar og design. Vi slår aldri saman sjølve gjenstandane på dette grunnlaget.
+Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då får gruppa typen `parent`, og `reference` viser til nummeret på hovudposten. Gruppetypen `inventory` byggjer berre på inventarnummer. Etter siste felles siffer skil vi ut éin stor bokstav ved Nasjonalmuseet, bindestrek og éin stor bokstav ved Rijksmuseum, skråstrek og tre siffer ved Mobilier national eller kolon og siffer ved Finna. I serien `KM245` frå Kerava skil vi ut den siste gruppa med tre siffer etter understrek. Til dømes høyrer `KM245_201708_002_001` og `KM245_201708_002_003` til `KM245_201708_002`. Ein slik serie kan romme ulike typar og design. Vi slår aldri saman sjølve gjenstandane på dette grunnlaget.
 
 ## Fleire foto av ein gjenstand
 
@@ -112,9 +112,15 @@ Museet oppgir tre mål i centimeter i rekkjefølgja *h × l × L*. For sitjemøb
 
 Tidsrommet for ein stilperiode kan vere lengre enn perioden som er registrert på gjenstanden. Vi tek vare på namnet på perioden og brukar årstala frå gjenstandsposten. Årstal for utforming står i `date_events` med rolla `conception`. Namngjevne verkstader i `production_origin` står under opphav, med eigne identifikatorar. Kvar av dei franske termlistene for materiale, stil og møbeltype har si eiga nummerrekkje.
 
+## Ulike dateringar hos V&A
+
+For nokre gjenstandar oppgir kortomtalen ei anna datering enn produksjonsfeltet hos V&A. For krakken [W.7-1952](https://collections.vam.ac.uk/item/O372124/) står det «ca.1850» i kortomtalen og «ca. 1750» i produksjonsfeltet. Vi tek vare på begge lesemåtane. Vi brukar produksjonsfeltet i søk og sortering.
+
+`date_note` får verdien `structured_date_preferred` i desse tilfella. Den korte teksten i `date_events` med rolle `V&A · briefDescription` er eit kontrollert utdrag frå kortomtalen. Vi reknar ikkje ut noko årsspenn for utdraget. Årstal som gjeld utforming, erverv eller konservering er haldne utanfor samanlikninga.
+
 ## Bruk og utstillingar
 
-`date_events` gjeld formgjeving og produksjon. I `history_events` finn du tidsrom for bruk og utstillingar som musea har knytt til stolen. Opplysningane der påverkar ikkje dateringa av møbelet. Finna brukar `käyttö` for bruk og `näyttely` for utstilling. Vi tek vare på usikre bruksperiodar som tekst. Datoar i utstillingstitlar og opningsdatoar utan sluttdato gir ingen sluttdato i registeret.
+`date_events` gjeld formgjeving, produksjon og merkte utdrag frå kortomtalar. I `history_events` finn du tidsrom for bruk og utstillingar som musea har knytt til stolen. Opplysningane der påverkar ikkje dateringa av møbelet. Finna brukar `käyttö` for bruk og `näyttely` for utstilling. Vi tek vare på usikre bruksperiodar som tekst. Datoar i utstillingstitlar og opningsdatoar utan sluttdato gir ingen sluttdato i registeret.
 
 I SQLite kan du finne stolane museet oppgir var i bruk i 1958. Spørjinga avgrensar seg til tidsrom med to kjende grenser.
 

@@ -1153,12 +1153,15 @@
         'The date follows the museum’s production event. A separate date may refer to the design.'),
       design_date_only: t('Årstalet gjeld utforminga. Produksjonsåret er ukjent.',
         'The year refers to the design. The production date is unknown.'),
+      structured_date_preferred: t('Kortomtalen frå V&A oppgir ei anna datering. Katalogen følgjer produksjonsåra i museumsposten.',
+        'The V&A short description gives a different date. The catalogue uses the museum’s production dates.'),
       woodwork_from_century_label: t('Dateringa gjeld treverket.', 'The date refers to the woodwork.'),
     };
     return messages[key] || key;
   }
   function dateEvent(event) {
     const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design'),
+      'V&A · briefDescription':t('V&A · kortomtale','V&A · short description'),
       conception:t('Utforming','Design')}[event.role] || event.role;
     return [role,event.label,event.qualifier && !event.label.includes(event.qualifier) ? event.qualifier : '']
       .filter(Boolean).join(' · ');
@@ -1370,7 +1373,7 @@
       [t('Emne','Subjects'),row.keywords], [t('Materialord','Material terms'),row.materials],
       [t('Datert av kjelda','Source date'),row.source_dating],
       [t('Datofelt','Date source'),row.date_source],
-      [t('Hendingar','Events'),row.date_events.map(dateEvent).join('\n')],
+      [t('Dateringar','Recorded dates'),row.date_events.map(dateEvent).join('\n')],
       [t('Årsintervall','Year interval'), (row.year_from ?? '…') + ' – ' + (row.year_to ?? '…')],
       [t('År for innkomst','Accession year'),row.accession_year],
       [t('Kreditering','Credit'),row.credit_line],

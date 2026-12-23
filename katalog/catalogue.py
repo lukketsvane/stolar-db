@@ -3,7 +3,7 @@
 import re
 from urllib.parse import urlsplit
 
-from .common import MUSEUMS, clean, join, safe_id, unique
+from .common import BRIEF_DATE, MUSEUMS, clean, join, safe_id, unique
 
 TYPES = {
     "armchair": "Armstol", "stool": "Krakk", "child's chair": "Barnestol",
@@ -181,6 +181,9 @@ def reconcile_date(row):
     row["source_dating"] = row["dating"]
     row["source_year_from"], row["source_year_to"] = row["year_from"], row["year_to"]
     row["date_note"] = None
+    if row["museum"] == "VA" and any(e["role"] == BRIEF_DATE for e in row["date_events"]):
+        # A second reading from the description is for comparison only.
+        row["date_note"] = "structured_date_preferred"
     if row["museum"] == "NM":
         row["year_from"], row["year_to"] = nm_dates(row["dating"])
         row["date_source"] = "Nasjonalmuseet · Datering"
