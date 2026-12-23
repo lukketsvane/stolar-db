@@ -17,7 +17,7 @@ WOODS = (
     ("applewood", "eple", "applewood|apple wood|epletre"),
     ("ash", "ask", "ash|ashwood|ask|asketre|saarni|frêne"),
     ("beech", "bøk", "beech|beechwood|bøk|bøketre|pyökki|hêtre"),
-    ("birch", "bjørk", "birch|birchwood|bjørk|bjørketre|koivu|koivupuu|visakoivu|koivuvaneri|koivuviilu"),
+    ("birch", "bjørk", "birch|birchwood|bjørk|bjørketre|koivu|koivupuu|visakoivu|loimukoivu|koivuvaneri|koivuviilu"),
     ("boxwood", "buksbom", "boxwood|buksbom"),
     ("cedar", "sedertre", "cedar|cedarwood|sedertre"),
     ("cherry", "kirsebær", "cherry|cherrywood|kirsebær|kirsebærtre|kirsikkapuu|merisier|cerisier"),
@@ -44,10 +44,88 @@ WOODS = (
     ("spruce", "gran", "spruce|gran|kuusi"),
     ("teak", "teak", "teak|teakwood|tiikki|djatihout"),
     ("tulip tree", "tulipantre", "tulip poplar|tulipwood (American)|tulip tree"),
-    ("walnut", "valnøtt", "walnut|walnutwood|valnøtt|valnøttre|valnøtt-tre|pähkinäpuu|noyer"),
+    ("walnut", "valnøtt", "walnut|walnutwood|valnøtt|valnøttre|valnøtt-tre|pähkinäpuu|noyer|wortelnotenhout"),
     ("willow", "pil", "willow|willow wood|piletre"),
     ("yew", "barlind", "yew|yew wood|barlind"),
     ("zebrawood", "zebrano", "zebrano|zebrawood"),
+)
+
+# Specific names complement the broad material_groups. Include only the terms
+# a museum actually uses, so e.g. 'velvet' implies neither silk nor cotton.
+SUBSTANCES = (
+    ("aluminium", "aluminium", "aluminium|aluminum|alumiini"),
+    ("brass", "messing", "brass|messing|messinki|laiton"),
+    ("bronze", "bronse", "bronze|bronse|pronssi"),
+    ("chromium", "krom", "chromium|chrome|krom|kromi"),
+    ("copper", "kopar", "copper|kopar|kobber|kupari|cuivre"),
+    ("gold leaf", "bladgull", "gold leaf|gold-leaf|bladgull|gullblad"),
+    ("iron", "jern", "iron|jern|ijzer|rauta|støypejern|støpejern|smijern|valurauta"),
+    ("metal thread", "metalltråd", "metal thread|metal threads|metalltråd"),
+    ("steel", "stål", "steel|stål|stålrør|ståltråd|stålrøyr|teräs|teräsputki|staal|stahl|acier"),
+    ("tin", "tinn", "tin (metal)"),
+    ("zinc", "sink", "zinc|zink|sinkki"),
+    ("artificial silk", "kunstsilke", "artificial silk|kunstsilke"),
+    ("brocade", "brokade", "brocade|brokade|brokadi"),
+    ("canvas", "lerret", "canvas|lerret"),
+    ("cotton", "bomull", "cotton|bomull|bomullsstoff|bomullstrekk|puuvilla|puuvillakangas|coton"),
+    ("damask", "damask", "damask|damaskvev|damas|damasti"),
+    ("felt", "filt", "felt|huopa|filt"),
+    ("lampas", "lampas", "lampas"),
+    ("linen", "lin", "linen|lin|linstoff|lintrekk|pellava|pellavakangas"),
+    ("mockado", "mockado", "mockado"),
+    ("moquette", "mokett", "moquette|mokett"),
+    ("plush", "plysj", "plush|plysj|plyysi"),
+    ("rep weave", "rips", "ripsi|reps|rips"),
+    ("satin", "sateng", "satin|sateng|satiini"),
+    ("serge", "sers", "serge"),
+    ("silk", "silke", "silk|silke|silketrekk|silkestoff|silkedamask|silkki|silkkikangas|soie"),
+    ("tapestry", "biletvev", "tapestry|tapestries|bildevev|billedvev|tapisserie"),
+    ("terry cloth", "frotté", "terry cloth|terrycloth|frotté|frotee"),
+    ("velvet", "fløyel", "velvet|fløyel|fløyelstrekk|sametti|samettikangas|velours"),
+    ("wool", "ull", "wool|woollen|woolen|ull|ullstoff|ulltrekk|ullgarn|villa|villakangas|villakankaat|laine"),
+    ("horsehair", "hestetagl", "horsehair|horse hair|horse-hair|hestetagl|hestehår|hestehårstrekk|jouhi"),
+    ("leather", "lêr", "leather|lær|lêr|læret|lærtrekk|nahka|leer|runderleer|cuir"),
+    ("imitation leather", "kunstlêr", "leatherette|artificial leather|imitation leather|faux leather|"
+                                      "synthetic leather|leather-cloth|leather cloth|tekonahka|keinonahka|"
+                                      "kunstlær|naugahyde|skaï|skai"),
+    ("parchment", "pergament", "parchment|pergament"),
+    ("bamboo", "bambus", "bamboo|bambus|bambu"),
+    ("cane", "røyrfletting", "cane|cane work|caning|caned|canework"),
+    ("flax", "linfiber", "flax"),
+    ("hemp", "hamp", "hemp|hamp"),
+    ("rattan", "rotting", "rattan|rotting|rottingfletting|rottinki|rottinkipunos"),
+    ("reed", "røyr", "reed|reeds|riet|ruoko"),
+    ("rush", "siv", "rush|rushes|rushwork|siv"),
+    ("seagrass", "sjøgras", "seagrass|sea grass|sjøgress|sjøgras"),
+    ("sisal", "sisal", "sisal"),
+    ("straw", "halm", "straw|halm|olki|strå"),
+    ("wicker", "flettverk", "wicker|wickerwork|wicker work"),
+    ("paper", "papir", "paper|papir|paperi"),
+    ("papier-mâché", "papirmasjé", "papier-mâché|papier mâché|papier mache|papier-mache|papirmasjé|pappmasjé"),
+    ("plywood", "kryssfiner", "plywood|kryssfiner|kryssfinér|vaneri|koivuvaneri"),
+    ("MDF", "MDF", "mdf|medium-density fibreboard|medium-density fiberboard"),
+    ("ABS", "ABS", "abs|acrylonitrile-butadiene-styrene copolymer"),
+    ("Bakelite", "bakelitt", "bakelite|bakelitt"),
+    ("epoxy", "epoksy", "epoxy|epoksy"),
+    ("fibreglass", "glasfiber", "fibreglass|fiberglass|glass fibre|glass fiber|glassfiber|lasikuitu"),
+    ("foam", "skum", "foam|skum|skumplast|vaahtomuovi"),
+    ("latex", "lateks", "latex|lateks"),
+    ("nylon", "nylon", "nylon"),
+    ("polycarbonate", "polykarbonat", "polycarbonate|polykarbonat|polykarbonaatti"),
+    ("polyester", "polyester", "polyester|polyesteri"),
+    ("polyethylene", "polyetylen", "polyethylene|polythene|polyetylen|polyeteeni"),
+    ("polypropylene", "polypropylen", "polypropylene|polypropylen|polypropeeni"),
+    ("polyurethane", "polyuretan", "polyurethane|polyurethan|polyuretan|polyuretaani|polyuretanskum"),
+    ("PVC", "PVC", "pvc|polyvinyl chloride|polyvinylklorid"),
+    ("rubber", "gummi", "rubber|gummi|kumi"),
+    ("vinyl", "vinyl", "vinyl|vinyyli"),
+    ("bone", "beinvev", "bone (material)|bone inlay"),
+    ("gesso", "gesso", "gesso"),
+    ("ivory", "elfenbein", "ivory|elfenbein|elfenben|norsunluu"),
+    ("marble", "marmor", "marble|marmor"),
+    ("mother-of-pearl", "perlemor", "mother-of-pearl|mother of pearl|perlemor"),
+    ("porcelain", "porselen", "porcelain|porselen|posliini"),
+    ("tortoiseshell", "skjelpaddeskal", "tortoiseshell|tortoise shell|tortoise-shell"),
 )
 METHODS = (
     ("bending", "bøying", "bending|steam-bending|bentwood|formbøying|dampbøying|taivutettu"),
@@ -100,24 +178,29 @@ def compile_terms(groups):
 
 
 WOOD = compile_terms(WOODS)
+SUBSTANCE = compile_terms(SUBSTANCES)
 TECHNIQUE = compile_terms(METHODS)
-IMITATION = re.compile(r"(?:imitat(?:ion|ing|e)|simulat(?:ed|ing|e)|faux|to resemble|in the manner of) +$", re.I)
-COLOUR = re.compile(r"^(?:[- ](?:colou?r|stain|effect|finish|imit)|imita)", re.I)
+IMITATION = re.compile(r"\b(?:imitat(?:ion|ing|e)|simulat(?:ed|ing|e)|faux|to resemble|in the manner of|"
+                       r"mock|artificial|synthetic|plastic imitation of|imitation of|painted to look like)[ -]+$", re.I)
+COLOUR = re.compile(r"^(?:[- ](?:colou?r|effect|imit)|imita|[- ]like\b)", re.I)
+WOOD_FINISH = re.compile(r"^[- ](?:stain|finish)", re.I)
 
 
 def search_terms(row):
     """One exact example per search label, preferring explicit museum indexing."""
     result = {}
     indexed = row["materials"] if row["materials_source"] == "indexed" else []
-    for kind, (pattern, lookup) in (("wood", WOOD), ("technique", TECHNIQUE)):
+    for kind, (pattern, lookup) in (("wood", WOOD), ("substance", SUBSTANCE), ("technique", TECHNIQUE)):
         sources = [("materials", indexed), ("medium", [row["medium"]])]
         if kind == "technique":
             sources.insert(0, ("techniques", row["techniques"]))
         for field, phrases in sources:
             for phrase in phrases:
                 for match in pattern.finditer(phrase):
-                    if kind == "wood" and (IMITATION.search(phrase[:match.start()])
-                                          or COLOUR.match(phrase[match.end():])):
+                    before, after = phrase[:match.start()], phrase[match.end():]
+                    if kind != "technique" and (IMITATION.search(before) or COLOUR.match(after)):
+                        continue
+                    if kind == "wood" and WOOD_FINISH.match(after):
                         continue
                     en, nn = lookup[match[0].casefold()]
                     result.setdefault((kind, en), dict(kind=kind, label_en=en, label_nn=nn,

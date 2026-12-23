@@ -285,6 +285,20 @@ test('construction filters preserve a museum phrase alongside both translations'
   }
 });
 
+test('specific material filters can be combined with a wood type and a material group', () => {
+  const terms = [{kind:'wood',label_en:'birch',label_nn:'bjørk'},
+    {kind:'substance',label_en:'plywood',label_nn:'kryssfiner',matched_text:'koivuvaneri'}];
+  const rows = [item('A',1950,{search_terms:terms}),item('B',1940,{search_terms:terms.slice(0,1)}),
+    item('C',1955,{search_terms:terms.slice(1)})];
+  const state = {...core.blank(),wood:['birch'],material:['wood'],substance:['plywood']};
+  assert.deepEqual(core.fromQuery(core.toQuery(state).toString()), state);
+  for (const q of ['plywood','kryssfiner','koivuvaneri']) {
+    const result = core.filters(rows,{...state,q});
+    assert.deepEqual(result.rows.map(r=>r.id),['A']);
+    assert.equal(result.counts.substance.get('plywood'),1);
+  }
+});
+
 test('wood and technique filters combine, count and share a bilingual index', () => {
   const terms = [
     {kind:'wood',label_en:'oak',label_nn:'eik'},

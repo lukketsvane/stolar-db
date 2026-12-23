@@ -11,6 +11,7 @@ RELEASE = REPOSITORY + "/releases/tag/" + TAG
 SHA256 = r"^[0-9a-f]{64}$"
 IDENTIFIER = r"^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$"
 MATCH_BASES = ("identifier", "name_dates", "name_context", "date_variants")
+SEARCH_KINDS = ("wood", "substance", "technique", "style", "place", "feature")
 GROUP_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
 
@@ -217,9 +218,9 @@ COLUMNS = {
                              choice("Material group.", MATERIALS), required=True),
     "techniques": array("Techniques explicitly indexed by the source."),
     "search_terms": array(
-        "Bilingual index of wood, technique, style, place and furniture feature mentions. A mention can "
+        "Bilingual index of wood species, other materials, techniques, styles, places and furniture features. A mention can "
         "describe one part, a repair, a design location or an uncertain attribution. Check the source field.",
-        record(dict(kind=choice("Index category.", ["wood", "technique", "style", "place", "feature"]),
+        record(dict(kind=choice("Index category.", SEARCH_KINDS),
                     label_en=string("English search label."),
                     label_nn=string("Norwegian Nynorsk search label."),
                     source_field=choice("Catalogue or museum description field containing the match.",

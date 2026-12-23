@@ -50,7 +50,8 @@
   };
   const labels = {
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
-    wood: ['Treslag', 'Wood type'], technique: ['Teknikk', 'Technique'],
+    wood: ['Treslag', 'Wood type'], substance: ['Materialnamn', 'Specific materials'],
+    technique: ['Teknikk', 'Technique'],
     maker: ['Opphavspersonar og firma', 'Linked makers'],
     feature: ['Byggjemåte og detaljar', 'Construction and details'],
     style: ['Stil', 'Style'], place: ['Stad', 'Place'],

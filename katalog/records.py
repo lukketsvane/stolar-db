@@ -11,7 +11,7 @@ from .contact import weight_label
 from .index_terms import search_terms
 from .inputs import read_json
 from .provenance import ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews, frame_repairs
-from .schema import COLUMNS, SEATS, VERSION, json_schema
+from .schema import COLUMNS, SEARCH_KINDS, SEATS, VERSION, json_schema
 
 
 @lru_cache(maxsize=1)
@@ -189,7 +189,7 @@ def summary(rows):
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]
                                          if t["kind"] == kind)
-           for kind in ("wood", "technique", "style", "place", "feature")},
+           for kind in SEARCH_KINDS},
         "associations_by_role": histogram(t["role"] for r in rows for t in r["associated_entities"]),
         "history_events": histogram(t["kind"] for r in rows for t in r["history_events"]),
         "citations": sum(len(r["bibliography"]) for r in rows),

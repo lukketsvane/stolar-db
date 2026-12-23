@@ -3,7 +3,7 @@
   'use strict';
 
   const LIMIT = 48;
-  const INDEXED = ['feature', 'wood', 'technique', 'style', 'place'];
+  const INDEXED = ['feature', 'wood', 'substance', 'technique', 'style', 'place'];
   const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
   const FLAGS = ['seat', 'named', 'colours', 'connected', 'repaired', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const RANGES = ['year', 'height', 'width', 'depth', 'seatHeight'];

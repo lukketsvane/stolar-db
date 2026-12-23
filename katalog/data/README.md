@@ -148,6 +148,21 @@ STOLAR har laga eit eige søkjeregister på nynorsk og engelsk. Søk etter *bjø
 
 Sjå alltid på samanhengen. Det nemnde treverket kan høyre til ein liten del av stolen, og trekket kan ha kome til seinare. Eit museum kan òg oppgje fleire moglege materiale. Når kjelda berre oppgjev «tre», får stolen plass i materialgruppa for tre utan at vi vel eit treslag. [Ordlista og reglane](../index_terms.py) viser kva nemningar vi kjenner att.
 
+I «Materialnamn» kan du velje til dømes *messing*, *fløyel* eller *kryssfiner*. Kombiner med «Treslag» for å finne stolar med både bjørk og kryssfiner. Ei kjelde kan nemne desse kvar for seg. Når du vil finne nettopp kryssfiner av bjørk, kan du sjå etter eit uttrykk som *koivuvaneri* i `matched_text`.
+
+```sql
+SELECT c.id, c.institution, c.medium, s.matched_text, s.source_field
+FROM chairs AS c JOIN search_terms AS s ON s.chair_id = c.id
+WHERE s.kind = 'substance' AND s.label_en = 'plywood'
+  AND EXISTS (
+    SELECT 1 FROM search_terms AS w
+    WHERE w.chair_id = c.id AND w.kind = 'wood' AND w.label_en = 'birch'
+  )
+ORDER BY c.institution, c.id;
+```
+
+Ord som *fløyel* seier ikkje kva fibrar stoffet er vove av. Vi tek med silke eller bomull når kjelda nemner det. Hald òg auge med skilnader mellom emneord og skildring. For [O122351](https://collections.vam.ac.uk/item/O122351/) står det «leather» i materiallista og «Faux leather» i skildringa. Begge uttrykka er søkbare, med kvar si tilvising.
+
 [Stil- og stadnamna](../names.py) kjem frå `styles` og `places`. Vi samlar til dømes *rokokoo*, *Rokokko* og *Rococo* under rokokko. Stilperioden i det gamle STOLAR-registeret står for seg i `legacy_style`. Registeret brukar ikkje alder, nasjonalitet eller utsjånad til å fastsetje ein stil.
 
 Søk på *Wien* gir òg treff på *Vienna*. Ein post med «Wien, Itävalta» gir treff på både Wien og Austerrike. Når berre byen er oppgjeven, legg vi ikkje til land. England, Storbritannia og Det sameinte kongeriket har kvart sitt oppslag. Sjå `place_relations` for å skilje staden der ein stol vart teikna frå staden han vart laga. Hald på atterhalda når du brukar slike opplysningar vidare.

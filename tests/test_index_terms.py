@@ -35,8 +35,30 @@ class BilingualSearch(unittest.TestCase):
         terms = matches("Beechwood, stained to imitate rosewood, with mahogany-colour stain")
         self.assertEqual(set(terms), {"beech", "staining"})
         self.assertFalse(matches("faux oak, walnut effect, pine-coloured, imitation ebony"))
-        self.assertFalse(matches("turntable, splashed finish, deal or plywood, oakum, spine, wooden seat"))
+        self.assertFalse(matches("turntable, splashed finish, deal, oakum, spine, wooden seat"))
+        self.assertEqual(set(matches("deal or plywood")), {"plywood"})
         self.assertEqual(set(matches("tulip poplar, ebonized beech")), {"tulip tree", "ebonising", "beech"})
+
+    def test_specific_materials_retain_a_witness_and_avoid_inferred_fibres(self):
+        terms = matches("plywood, brass, velvet upholstery", ["Koivuvaneri", "Messinki", "Sametti"])
+        self.assertEqual(terms["plywood"], dict(kind="substance", label_en="plywood", label_nn="kryssfiner",
+                                                source_field="materials", matched_text="Koivuvaneri"))
+        self.assertEqual(terms["birch"]["matched_text"], "Koivuvaneri")
+        self.assertEqual(terms["brass"]["matched_text"], "Messinki")
+        self.assertEqual(terms["velvet"]["label_nn"], "fløyel")
+        self.assertNotIn("silk", terms)
+        self.assertNotIn("cotton", terms)
+        self.assertEqual(set(matches("Polyurethan Foam and aluminium")), {"polyurethane", "foam", "aluminium"})
+
+    def test_material_names_distinguish_lookalikes_and_preserve_source_disagreements(self):
+        terms = matches("satinwood, paper, artificial silk, imitation leather, ivory-coloured thread")
+        self.assertEqual(set(terms), {"satinwood", "paper", "artificial silk", "imitation leather"})
+        self.assertFalse(matches("cottonwood, mock silk, faux brass, wool-like, iron-coloured"))
+        self.assertEqual(set(matches("Mahogany and horse hair with satin")), {"mahogany", "horsehair", "satin"})
+        # A broad material heading can co-exist with a more specific description.
+        evidence = matches("Faux leather made from a kaolin filled resin", ["leather"])
+        self.assertEqual(evidence["leather"]["source_field"], "materials")
+        self.assertEqual(evidence["imitation leather"]["matched_text"], "Faux leather")
 
     def test_snapshot_witnesses_are_present_and_unique(self):
         rows, _ = select_snapshot()
@@ -56,6 +78,11 @@ class BilingualSearch(unittest.TestCase):
                 if item["kind"] == "wood":
                     self.assertIn("wood", row["material_groups"], row["id"])
         self.assertIn("gilding", {p["label_en"] for p in search_terms(rows["RM-200318392"])})
+        self.assertIn(("substance", "silk", "silke", "silk"),
+                      {(t["kind"], t["label_en"], t["label_nn"], t["matched_text"])
+                       for t in search_terms(rows["RM-200318392"])})
+        self.assertEqual({p["label_en"] for p in search_terms(rows["NMK.2005.0638"]) if p["kind"] == "substance"},
+                         {"plywood", "leather"})
         self.assertTrue(set(features.index()) <= rows.keys())
         found = features.for_chair(rows["RM-200320655"])
         self.assertIn(("H-stretcher", "H-vormig kruis"), {(p["label_en"], p["matched_text"]) for p in found})
