@@ -236,6 +236,17 @@ HAVING count(DISTINCT m.chair_id) > 1
 ORDER BY objects DESC, m.text;
 ```
 
+The reference photo for each object has one to four colour swatches. To find chairs where blue takes up at least a quarter of the sampled area, add all the blue shades within each photo.
+
+```sql
+SELECT c.id, c.title, c.museum_url, SUM(p.share_pct) AS blue_pct
+FROM chairs AS c JOIN photo_palette AS p ON c.id = p.chair_id
+WHERE p.family = 'blue'
+GROUP BY c.id, c.title, c.museum_url
+HAVING SUM(p.share_pct) >= 25
+ORDER BY blue_pct DESC, c.id;
+```
+
 To compare members of a museum pair, set or suite, use the group table. Each chair keeps its own accession number, measurements and model.
 
 ```sql
@@ -276,6 +287,7 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection. For `structured_date_preferred`, the V&A production record determines the search years. A different reading in the short description appears in `date_events` with the role `V&A · briefDescription` and no year bounds.
 * {filled["legacy_page_url"]:,} entries link to an earlier STOLAR record through `legacy_page_url`. The [v1 lookup table]({REPOSITORY}/blob/{TAG}/STOLAR/v2/v1-crosswalk.csv) covers all original IDs, including the reasons for exclusions. Use the new catalogue for current measurements and model files.
 * {stats["historical_comparisons"]:,} records are linked to an earlier Met catalogue by object ID and accession. Values from a more recent source take priority.
+* `photo_palette` gives {stats["photo_swatches"]:,} swatches across the catalogue. [The extractor]({REPOSITORY}/blob/{TAG}/katalog/colours.py) samples the foreground away from uncertain edges, groups similar pixels in OKLab and reports mean sRGB hex values, broad colour families and rounded percentages. Shares sum to 100 for each object. A swatch can reflect lighting, a shadow, a leftover patch of background or the age of the photograph. Check the museum record for evidence of the original finish.
 * {filled["other_images"]:,} objects have {stats["other_images"]:,} additional museum photo links covering {stats["other_image_files"]:,} distinct files. The `other_images` array and SQLite table give the credit, reuse terms, pixel dimensions and checksum of each one. A picture may show a detail or a complete set. Follow the top-level `image_url` or `archived_image_url` for the reconstruction reference.
 * Records with shared accession numbers at the same institution, identical reference files, identical decoded pixels or repeated mesh fingerprints are excluded. Reviewed image variants are consolidated. `photo_group_id` connects visually similar photos by perceptual hash and thumbnail difference. It can help avoid leakage across data splits. It does not establish identity of design or ownership.
 

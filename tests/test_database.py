@@ -44,6 +44,25 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_photo_palette_search_order_and_constraints(self):
+        row = sample("CH-3", "R3", "ACC 03")
+        row["photo_palette"] = [
+            dict(hex="#0000FF", family="blue", share_pct=72.8),
+            dict(hex="#1946A2", family="blue", share_pct=27.2),
+        ]
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute(
+            "SELECT chair_id, SUM(share_pct) FROM photo_palette WHERE family='blue' GROUP BY chair_id"
+        ).fetchall(), [("CH-3", 100.0)])
+        self.assertEqual(self.db.execute(
+            "SELECT id FROM search WHERE search MATCH 'blue AND 1946A2'"
+        ).fetchall(), [("CH-3",)])
+        for change in ("hex='#0000FF'", "hex='#00ZZ00'", "hex='1234567'", "position=4",
+                       "family='indigo'", "share_pct=101", "share_pct=0"):
+            with self.subTest(change=change), self.assertRaises(sqlite3.IntegrityError):
+                self.db.execute("UPDATE photo_palette SET " + change + " WHERE position=1")
+
     def test_secondary_types_are_searchable_and_bound_to_one_object(self):
         row = sample("CH-3", "R3", "ACC 03")
         row["title"] = "Folding armchair"

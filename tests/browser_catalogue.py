@@ -238,6 +238,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         downloaded = export(panel.get_by_role("button", name="JSONL"), "stolar.jsonl")
         rows = [json.loads(line) for line in downloaded.splitlines()]
         assert [r["id"] for r in rows] == keys[:2]
+        assert all(sum(round(s["share_pct"] * 100) for s in r["photo_palette"]) == 10000 for r in rows)
         with ZipFile(io.BytesIO(export(panel.get_by_role("button", name="3D models ZIP"), "stolar.zip"))) as archive:
             assert archive.testzip() is None
             assert archive.read("stolar.jsonl") == downloaded
@@ -298,6 +299,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         three()
         assert element("#content").evaluate("n=>n.scrollTop === 0")
         expect(element(".compare-name")).to_have_count(4)
+        expect(element(".comparison .colour-strip")).to_have_count(4)
         capture("comparison")
         if mobile:
             next_column = element("button[aria-label='Show next column']")
@@ -583,6 +585,39 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             element("#chips button").first.click()
             expect(element("#chips")).not_to_contain_text("Other museum photos")
             print(name, "museum photo credits, terms and filter passed", flush=True)
+            page.goto(url + "#lang=en&id=" + photo_record["id"])
+            expect(element("#panel-breadcrumb")).to_contain_text(photo_record["id"])
+            palette = photo_record["photo_palette"]
+            heading = panel.locator("summary").filter(has_text="Photo colours")
+            expect(heading.locator(".colour-sample")).to_have_count(len(palette))
+            heading.click()
+            swatches = element(".palette-list li")
+            expect(swatches).to_have_count(len(palette))
+            for i, swatch in enumerate(palette):
+                expect(swatches.nth(i).locator("code")).to_have_text(swatch["hex"])
+                expect(swatches.nth(i).locator(".share")).to_have_text(f'{swatch["share_pct"]:g}%')
+            swatches.last.scroll_into_view_if_needed()
+            fit()
+            capture("palette")
+            family = palette[0]["family"]
+            swatches.first.locator(".authority-link").click()
+            expect(panel).to_be_hidden()
+            expect(page).to_have_url(re.compile(r"\bcolour=" + family + r"\b"))
+            expect(element("#chips")).to_contain_text(family.capitalize())
+            expect(cards.first).to_be_visible()
+            if mobile:
+                element("#open-filter").click()
+            box = element(f'[data-group=colour] input[value="{family}"]')
+            expect(box).to_be_checked()
+            if not box.is_visible():
+                element("[data-group=colour] summary").click()
+            box.scroll_into_view_if_needed()
+            capture("colour-filter")
+            box.uncheck()
+            if mobile:
+                element("#apply-filter").click()
+            expect(element("#chips button")).to_have_count(0)
+            print(name, "photo swatches, percentages and colour navigation passed", flush=True)
         if repaired_record:
             page.goto(url + "#lang=en&repaired=1&id=" + repaired_record["id"])
             expect(element("#panel-breadcrumb")).to_contain_text(repaired_record["id"])

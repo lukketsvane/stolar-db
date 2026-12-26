@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import (concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier,
+from . import (colours, concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier,
                unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, reasons
@@ -75,6 +75,8 @@ def check_row(row, *, parts=None, corrections=None):
     context.validate(row)
     history.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)
+    colours.validate(row["photo_palette"])
+    expect(row["photo_palette"] == colours.for_chair(row), "Palette differs from the reference photograph")
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
     expect(row["dimension_checks"] == unit_pairs.compare(row), "Dimension checks differ from the source measurements")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
@@ -203,6 +205,9 @@ def summary(rows):
         "type_terms": histogram(t["label_en"] for row in rows for t in row["type_terms"]),
         "multiple_types": sum(len(row["type_terms"]) > 1 for row in rows),
         "material_groups": histogram(m for r in rows for m in r["material_groups"]),
+        "photo_colours": histogram(label for row in rows
+                                   for label in {s["family"] for s in row["photo_palette"]}),
+        "photo_swatches": sum(len(row["photo_palette"]) for row in rows),
         "rights": distribution("image_rights"), "maker_status": distribution("maker_status"),
         "maker_authorities": len({(row["museum"], p["authority"]) for row in rows for p in row["maker_profiles"]}),
         "maker_groups": len({m["group_id"] for r in rows for m in r["maker_matches"]}),

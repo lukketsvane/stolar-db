@@ -54,6 +54,7 @@
   };
   const labels = {
     type: ['Stoltype', 'Chair type'], material: ['Materiale', 'Material'],
+    colour: ['Fargar i fotoet', 'Photo colours'],
     wood: ['Treslag', 'Wood type'], substance: ['Materialnamn', 'Specific materials'],
     technique: ['Teknikk', 'Technique'],
     maker: ['Opphavspersonar og firma', 'Linked makers'],
@@ -277,6 +278,7 @@
     return bars;
   }
   function term(key, value) {
+    if (key === 'colour') return en ? capital(value) : Core.COLOURS[value]?.[0] || value;
     if (key === 'material') return en ? capital(value) : (materialNN[value] || value);
     if (Core.INDEXED.includes(key)) return capital(en ? value : facets.translations.get(key + '/' + value) || value);
     if (key === 'type') return en ? capital(value) : facets.typeNames.get(value) || value;
@@ -292,7 +294,9 @@
       else state[name] = input.checked;
       refresh();
     });
-    box.append(input, span('term', text));
+    box.append(input);
+    if (name === 'colour') box.append(colourSample(Core.COLOURS[value][1]));
+    box.append(span('term', text));
     if (counted) box.append(span('num'));
     return box;
   }
@@ -376,7 +380,7 @@
   }
   function setupFilters() {
     $('groups').replaceChildren();
-    for (const key of ['type', 'material', 'year', 'dimensions', 'maker', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
+    for (const key of ['type', 'material', 'year', 'colour', 'dimensions', 'maker', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
       if (Core.MULTIPLE.includes(key) && !facets.values[key].length) continue;
       if (key === 'maker' && !facets.makers.length) continue;
       const group = el('details');
@@ -390,7 +394,11 @@
       const options = div('options');
       group.append(el('summary', '', label(key)), options);
       if (Core.MULTIPLE.includes(key)) {
-        const limit = key === 'type' ? 6 : 5;
+        if (key === 'colour') {
+          options.append(el('p', 'colour-hint', t('Fargar målte på stolen i kjeldefotoet. Lys og skugge påverkar resultata.',
+            'Colours sampled from the chair in the reference photo. Light and shadow affect the results.')));
+        }
+        const limit = key === 'type' ? 6 : key === 'colour' ? 13 : 5;
         const terms = facets.values[key];
         const searchable = (key === 'type' || Core.INDEXED.includes(key)) && terms.length > 12;
         const list = searchable ? searchableOptions(key, group, options) : options;
@@ -1286,6 +1294,40 @@
     });
     return group;
   }
+  function colourSample(hex) {
+    const sample = span('colour-sample');
+    sample.style.backgroundColor = hex;
+    sample.setAttribute('aria-hidden', 'true');
+    return sample;
+  }
+  function colourStrip(row) {
+    const strip = span('colour-strip');
+    strip.setAttribute('aria-hidden', 'true');
+    for (const s of row.photo_palette) {
+      const sample = colourSample(s.hex);
+      sample.style.flexGrow = s.share_pct;
+      strip.append(sample);
+    }
+    return strip;
+  }
+  function paletteDetails(row) {
+    const list = el('ul', 'palette-list');
+    for (const s of row.photo_palette) {
+      const entry = el('li'), name = term('colour', s.family);
+      const action = filterLink({colour:[s.family]}, name,
+        t('Vis fleire stolar i fargegruppa ', 'Show chairs in the colour family ') + name, 'authority-link');
+      entry.append(colourSample(s.hex), action, el('code', '', s.hex),
+        span('share', format(s.share_pct) + t(' %','%')));
+      list.append(entry);
+    }
+    const section = details(label('colour'), list, el('p', 'maker-description', t(
+      'Del av biletpunkta vi målte på stolen i kjeldefotoet. Lys, skugge og bakgrunn kan påverke fargane.',
+      'Share of the pixels sampled from the chair in the reference photo. Lighting, shadows and background can shift these colours.')),
+      link(t('Sjå kjeldefotoet','View reference photo'), row.archived_image_url || row.image_url));
+    const heading = section.querySelector('summary');
+    heading.append(colourStrip(row));
+    return section;
+  }
   function otherPhotos(row) {
     const list = el('ul', 'other-photos');
     row.other_images.forEach((photo, i) => {
@@ -1390,6 +1432,7 @@
     ];
     if (row.date_note) origin.push([t('Datomerknad','Date note'), dateNote(row.date_note)]);
     infoSide.append(details(t('Om gjenstanden','Object record'), facts(origin)));
+    if (row.photo_palette?.length) infoSide.append(paletteDetails(row));
     if (row.other_images?.length) infoSide.append(otherPhotos(row));
     if (row.catalogue_groups?.length) infoSide.append(catalogueGroups(row));
     if (row.shape_neighbors?.length) infoSide.append(shapeNeighbors(row));
@@ -1523,17 +1566,21 @@
       [t('Setesarg','Seat rail height'),r => r.seat_rail_height_cm,true],
       [label('year'),readDate], [label('type'),type],
       [t('Opphavspersonar','Makers'),r => r.makers.map(m => Core.qualified(m, en)).join(', ')],
-      [label('material'),r => r.medium], [t('Opphav','Origin'),r => Core.locations(r, en).join(', ') || r.culture],
+      [label('material'),r => r.medium],
+      ...(rows.every(r => r.photo_palette?.length) ? [[label('colour'), r =>
+        [...new Set(r.photo_palette.map(s => term('colour', s.family)))].join(', '), false, true]] : []),
+      [t('Opphav','Origin'),r => Core.locations(r, en).join(', ') || r.culture],
       [label('institution'),r => r.institution], [t('Inventarnr.', 'Accession'), r => r.accession],
       [t('Metode','Method'),r => r.model_method],
     ];
-    for (const [title, get, measurement] of fields) {
+    for (const [title, get, measurement, palette] of fields) {
       const line = div('compare-line');
       if (measurement && rows.every(row => get(row) == null)) continue;
       const max = measurement ? Math.max(...rows.map(row => get(row) ?? 0)) : 0;
       for (const row of rows) {
         const value = get(row), cell = div();
         cell.append(span('metric',title),span(measurement ? 'measure' : '',measurement ? cm(value) : value || '—'));
+        if (palette) cell.append(colourStrip(row));
         if (measurement && value != null) {
           const bar = span('measure-meter'), fill = el('i');
           fill.style.width = value / max * 100 + '%';
@@ -1797,6 +1844,9 @@
       r.preview_path === 'preview/' + r.museum + '/' + r.id + '.webp' &&
       r.model_path === 'models/' + r.museum + '/' + r.id + '.glb' &&
       data.models[r.id]?.bytes > 0 &&
+      (r.photo_palette == null || (Array.isArray(r.photo_palette) && r.photo_palette.length <= 4 &&
+        r.photo_palette.every(s => Object.hasOwn(Core.COLOURS, s.family) &&
+          /^#[A-F0-9]{6}$/.test(s.hex) && Number.isFinite(s.share_pct) && s.share_pct > 0 && s.share_pct <= 100))) &&
       [r.museum_url,r.record_url,r.image_url,r.archived_image_url,r.image_rights,r.source_mesh_url,r.museum_model_url,
         r.legacy_page_url]
         .every(url => url == null || /^https:\/\/\S+$/.test(url));

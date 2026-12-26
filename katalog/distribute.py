@@ -183,7 +183,7 @@ def api(rows, info):
             "maker_status", "height_cm", "width_cm", "depth_cm",
             *(key + suffix for key in SEATS for suffix in ("_cm", "_label")),
             "measurement_source", "dimension_checks", "catalogue_groups", "marks", "weight_kg", "weight_label",
-            "museum_url", "image_rights", "image_credit", "object_rights", "object_rights_holders",
+            "museum_url", "image_rights", "image_credit", "photo_palette", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",
         )}
         chair.update(

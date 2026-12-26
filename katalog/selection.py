@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from . import concordance, kanto, marks, unit_pairs, views
+from . import colours, concordance, kanto, marks, unit_pairs, views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -243,8 +243,10 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
         row["photo_group_id"], row["photo_group_size"] = groups[key]
     seating = memberships(chosen.values(), read_json(directory / "seating_groups.json"))
     neighbors = similarity.compute(chosen.values(), cache, pilot=allow_pending)
+    palettes = colours.index(directory)
     ordered = []
     for key, row in sorted(chosen.items()):
+        row["photo_palette"] = colours.for_chair(row, palettes)
         row["shape_neighbors"] = neighbors[key]
         row["catalogue_groups"] = seating[key]
         if row.keys() != COLUMNS.keys():

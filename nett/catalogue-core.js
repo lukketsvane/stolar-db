@@ -4,7 +4,14 @@
 
   const LIMIT = 48;
   const INDEXED = ['feature', 'wood', 'substance', 'technique', 'style', 'place'];
-  const MULTIPLE = ['type', 'material', ...INDEXED, 'institution', 'source', 'rights'];
+  const COLOURS = {
+    black: ['Svart','#242424'], grey: ['Grå','#8E9093'], white: ['Kvit','#FAFAF6'],
+    brown: ['Brun','#865332'], beige: ['Beige','#D3BA91'], red: ['Raud','#C24434'],
+    orange: ['Oransje','#DF762D'], yellow: ['Gul','#E0B339'], green: ['Grøn','#528059'],
+    teal: ['Blågrøn','#307E80'], blue: ['Blå','#3D6099'], purple: ['Lilla','#895491'],
+    pink: ['Rosa','#DC8A9F'],
+  };
+  const MULTIPLE = ['type', 'material', 'colour', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
   const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
   const MEASUREMENTS = {
@@ -224,6 +231,8 @@
   }
 
   function indexed(row) {
+    const palette = row.photo_palette || [];
+    const families = [...new Set(palette.map(s => s.family))];
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
       row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
@@ -239,7 +248,8 @@
       ...(row.search_terms || []).flatMap(p => [p.label_en, p.label_nn, p.matched_text]),
       ...(row.associated_entities || []).flatMap(p => [p.name, p.role, p.authority]),
       ...(row.history_events || []).flatMap(e => [e.title, e.source, e.date_label]),
-      row.image_credit, ...(row.other_images || []).map(p => p.image_credit),
+      ...families.flatMap(f => [f, COLOURS[f]?.[0], f === 'grey' ? 'gray' : '']),
+      ...palette.map(s => s.hex), ...(row.other_images || []).map(p => p.image_credit),
       ...(row.bibliography || []).flatMap(p => [p.citation, p.locator, p.authority]),
       ...(row.marks || []).flatMap(m => [m.text, m.kind, m.location, m.method, m.language, m.note]),
       ...(row.related_objects || []).map(r => r.relation),
@@ -254,7 +264,7 @@
       groups: (row.catalogue_groups || []).map(g => g.group_id),
       publications: (row.bibliography || []).map(p => publicationKey(row, p)).filter(Boolean),
       facets: {type: [...new Set([row.type_en, ...(row.type_terms || []).map(t => t.label_en)])],
-        material: row.material_groups, institution: [row.institution],
+        material: row.material_groups, colour: families, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
           (row.search_terms || []).filter(p => p.kind === kind).map(p => p.label_en)])),
         source: [row.museum], rights: [rights(row)]},
@@ -430,7 +440,7 @@
     return output;
   }
 
-  const api = { LIMIT, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
+  const api = { LIMIT, COLOURS, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
     publicationDirectory, groupDirectory, relatedMembers, markDirectory, conceptGroups, unpackTable };

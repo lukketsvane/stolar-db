@@ -417,3 +417,26 @@ test('inscriptions have exact links and free text search covers the attached evi
   assert.deepEqual(find({marks:true}), ['A','B','C']);
   assert.deepEqual(find({inscription:'CARL'}), []);
 });
+
+test('photo colours count each chair once and are independent of vertex colours', () => {
+  const rows = [
+    item('A', 1890, {photo_palette: [
+      {hex:'#6D4631', family:'brown', share_pct:64}, {hex:'#4F3120', family:'brown', share_pct:36}]}),
+    item('B', 1950, {photo_palette: [
+      {hex:'#436DAD', family:'blue', share_pct:73}, {hex:'#86603F', family:'brown', share_pct:27}],
+      vertex_colors:true}),
+    item('C', 1985),
+  ];
+  const state = core.fromQuery('colour=brown&sort=old');
+  const result = core.filters(rows, state);
+  assert.deepEqual(result.rows.map(r => r.id), ['A','B']);
+  assert.equal(result.counts.colour.get('brown'), 2);
+  assert.equal(result.counts.colour.get('blue'), 1);
+  assert.deepEqual(core.filters(rows, {...state, colours:true}).rows.map(r => r.id), ['B']);
+  assert.deepEqual(core.fromQuery(core.toQuery(state)).colour, ['brown']);
+  for (const q of ['Blå', 'blue', '#436DAD']) {
+    assert.deepEqual(core.filters(rows, {...core.blank(), q}).rows.map(r => r.id), ['B']);
+  }
+  assert.equal(Object.keys(core.COLOURS).length, 13);
+  assert.match(core.csv(result.rows), /photo_palette/);
+});

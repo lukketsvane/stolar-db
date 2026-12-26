@@ -43,6 +43,8 @@ Nett-tenesta kan komprimere det same fotoet ulikt ved neste nedlasting. I [walte
 | `maker_matches.json` | Kontrollerte koplingar mellom samlingar. Kvar kreditering har ei liste over gjenstandane ho gjeld. |
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
+| `photo_palettes.jsonl.gz` | Fargeprøver, tal på biletpunkt og kontrollsummar for foto, innstillingar og maske. |
+| `palette_review.json` | Kontrollerte utsnitt av eldre foto der fleire møblar står saman. |
 | `other_images.jsonl.gz` | Fleire museumsfoto med lenkje, kreditering, rettar, biletstorleik og kontrollsummar for kvart foto. |
 | `feature_evidence.jsonl.gz` | Korte uttrykk frå museumsskildringane med post-ID, inventarnummer og kjeldefelt. Sjå ordlista for form og konstruksjon nedanfor. |
 | `photo_pairs.jsonl.gz` | Par av foto som liknar kvarandre. Vi brukar lista til å velje ut motiv for nærare samanlikning. |
@@ -77,6 +79,14 @@ Dette er eit utval. Vi knyter utdraget til post, samling, kjelde-ID, inventarnum
 `katalog.groups` tek med minst to godkjende postar frå same museum og institusjon. Ved V&A følgjer vi lenkjer merkte «Pair», «Set» og «Ensemble». Ved Rijksmuseum følgjer vi «pendant». Lenkja kan gå berre éin veg. Vi følgjer lenkjer av same slag vidare i utvalet. Eit par må ha nøyaktig to medlemmer. For oppføringane i `seating_groups.json` kontrollerer vi at inventarnummeret framleis stemmer og at museet framleis omtalar paret, settet eller møblementet i tittelen. Vi tek vare på tittelen til kvar gjenstand som belegg.
 
 Rijksmuseum opplyser òg om gjenstandar som er del av ein felles hovudpost. Då får gruppa typen `parent`, og `reference` viser til nummeret på hovudposten. Gruppetypen `inventory` byggjer berre på inventarnummer. Etter siste felles siffer skil vi ut éin stor bokstav ved Nasjonalmuseet, bindestrek og éin stor bokstav ved Rijksmuseum, skråstrek og tre siffer ved Mobilier national eller kolon og siffer ved Finna. I serien `KM245` frå Kerava skil vi ut den siste gruppa med tre siffer etter understrek. Til dømes høyrer `KM245_201708_002_001` og `KM245_201708_002_003` til `KM245_201708_002`. Ein slik serie kan romme ulike typar og design. Vi slår aldri saman sjølve gjenstandane på dette grunnlaget.
+
+## Fargar i museumsfotoa
+
+For kvart objekt brukar vi fotografiet med kontrollsummen `image_sha256`. Når eit arkivfoto finst, gjeld kontrollsummen den fila. Vi skil ut stolen med IS-Net og dei kontrollerte utsnitta i `foreground_review.json` og `palette_review.json`. Vi tek berre med biletpunkt med ein maskeverdi på minst 230 av 255 og fjernar eitt biletpunkt langs kanten.
+
+[Programmet](../colours.py) grupperer biletpunkta i fargerommet OKLab. Det slår saman små eller nærståande grupper og reknar ut ein gjennomsnittsfarge i sRGB for kvar av dei. `family` er ei grov inndeling ut frå lysleik, kulør og fargestyrke. Kvar prosentdel gjeld utvalet av biletpunkt. Lyssetjing, skugge, falming og restar av bakgrunnen kan påverke målinga. Bruk kjelda når du skal vurdere den opphavlege overflatebehandlinga.
+
+Køyr `python -m katalog.colours arbeidsmappe --verify` med kjeldebileta og modellvektene i arbeidsmappa for å kontrollere fargeprøvene. Med `--ids` kan du avgrense kontrollen til enkelte objekt. Med `--reuse` kan du bruke masker frå ein kontrollert byggjeprosess.
 
 ## Fleire foto av ein gjenstand
 

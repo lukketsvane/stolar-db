@@ -6,7 +6,7 @@ from itertools import zip_longest
 
 from .common import dumps, join
 from .provenance import FRAME_FIELDS
-from .schema import COLUMNS, types
+from .schema import COLUMNS, COLOUR_FAMILIES, MAX_COLOURS, types
 
 # Main records retain every field. The child tables let SQLite clients query
 # relationships without requiring JSON path expressions.
@@ -21,6 +21,7 @@ RELATIONS = {
     "catalogue_groups": ("catalogue_groups", ("group_id", "kind", "basis", "members", "reference")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
+    "photo_palette": ("photo_palette", ("hex", "family", "share_pct")),
     "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
     "dimension_checks": ("dimension_checks", ("axis", "inches_text", "converted_cm", "printed_cm", "status")),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
@@ -117,6 +118,12 @@ def create(db):
         if table == "shape_neighbors":
             definition = """target_id TEXT NOT NULL REFERENCES chairs(id) CHECK(target_id != chair_id),
                 distance REAL NOT NULL CHECK(distance >= 0), UNIQUE(chair_id, target_id)"""
+        if table == "photo_palette":
+            definition = f"""hex TEXT NOT NULL CHECK(length(hex) = 7 AND substr(hex, 1, 1) = '#'
+                    AND substr(hex, 2) NOT GLOB '*[^0-9A-F]*'),
+                family TEXT NOT NULL CHECK(family IN {COLOUR_FAMILIES}),
+                share_pct REAL NOT NULL CHECK(share_pct > 0 AND share_pct <= 100),
+                CHECK(position BETWEEN 0 AND {MAX_COLOURS - 1}), UNIQUE(chair_id, hex)"""
         if table == "maker_matches":
             definition += """, UNIQUE(chair_id, credit_position),
                 FOREIGN KEY(chair_id, credit_position) REFERENCES makers(chair_id, position)"""
@@ -139,6 +146,7 @@ def create(db):
     db.execute("CREATE INDEX dimension_checks_status ON dimension_checks(status)")
     db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")
     db.execute("CREATE INDEX shared_images ON other_images(sha256)")
+    db.execute("CREATE INDEX photo_colours ON photo_palette(family, chair_id, share_pct)")
     db.execute("CREATE INDEX exhibition_ids ON history_events(source, source_id) WHERE source_id IS NOT NULL")
     db.execute("CREATE INDEX type_terms_label_nn ON type_terms(label_nn COLLATE NOCASE)")
     db.execute("CREATE UNIQUE INDEX type_terms_object ON type_terms(label_en, chair_id)")
@@ -221,6 +229,7 @@ def search_values(row):
               *(item["relation"] for item in row["related_objects"]),
               *(item[f] for item in row["catalogue_groups"] for f in ("group_id", "kind", "reference")),
               row["image_credit"], *(item["image_credit"] for item in row["other_images"]),
+              *(s[f] for s in row["photo_palette"] for f in ("family", "hex")),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),
               *(item[f] for item in row["history_events"] for f in ("kind", "title", "source", "date_label")),
               *(item[f] for item in row["bibliography"] for f in ("citation", "locator", "authority")),

@@ -62,6 +62,21 @@ Under «Opphavspersonar og firma» i galleriet kan du søkje på ulike namneform
 
 Under «Byggjemåte og detaljar» kan du avgrense utvalet til stolar med til dømes kabriolbein eller svingunderstell. I «Søkjeord frå museumsposten» på kvar stol kan du lese uttrykket museet har brukt. [Kjeldeoversikta](data/README.md#byggjemåte-og-detaljar) viser korleis du kan gjere det same i SQLite.
 
+## Finn stolar etter farge i museumsfotoet
+
+Fargeprøvene ligg i `photo_palette`, med éi til fire prøver per stol. Summen av `share_pct` er 100. Fleire nyansar kan høyre til same fargegruppe. Denne spørringa finn stolar der minst ein firedel av dei utvalde biletpunkta er blå.
+
+```sql
+SELECT c.id, c.title, c.museum_url, SUM(p.share_pct) AS blue_pct
+FROM chairs AS c JOIN photo_palette AS p ON c.id = p.chair_id
+WHERE p.family = 'blue'
+GROUP BY c.id, c.title, c.museum_url
+HAVING SUM(p.share_pct) >= 25
+ORDER BY blue_pct DESC, c.id;
+```
+
+Lys, skugge og bakgrunn kan påverke fargane. Sjå [metoden og kjeldene](data/README.md#fargar-i-museumsfotoa) for fleire detaljar.
+
 ## Vel modellar etter korleis dei heng saman
 
 I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane». I SQLite, Parquet eller CSV brukar du `components = 1`. Talet gjeld den fullstendige GLB-fila før komprimering for nettvising.
@@ -156,6 +171,7 @@ Du kan kontrollere sjølve kjeldebileta i tillegg til dei lagra fingeravtrykka. 
 ```sh
 python -m katalog.fetch "$W" --photos --archived-photos
 python -m katalog.photo_audit "$W"
+python -m katalog.colours "$W" --verify
 ```
 
 Originalmodellane i Git LFS er knytte til [den historiske utgåva](https://github.com/lukketsvane/stolar-db/tree/a21e4b2f4844f026f80ba475bd8d24c788970d27/STOLAR). For nye rekonstruksjonar skil IS-Net ut stolen frå bakgrunnen. Vi brukar [denne versjonen av TripoSR](https://github.com/VAST-AI-Research/TripoSR/tree/107cefdc244c39106fa830359024f6a2f1c78871) på CPU. Programmet les kjeldekoden frå Git-objektet. Modellvektene er låste med kontrollsummar i [fetch.py](fetch.py).

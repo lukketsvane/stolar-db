@@ -36,7 +36,7 @@ def render(rows, index, stats, hub=None):
 {image_table}
 ## Bla i samlinga
 
-Pakk ut heile galleriet og opne `index.html` i nettlesaren. Du kan søkje på namn, materiale eller inventarnummer, snu modellane og samanlikne opptil fire stolar. Under «Næraste 3D-former» finn du stolar med liknande form og mål. Sjølve galleriet fungerer utan nettilgang.
+Pakk ut heile galleriet og opne `index.html` i nettlesaren. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Du kan snu modellane og samanlikne opptil fire stolar. Under «Næraste 3D-former» finn du stolar med liknande form og mål. Sjølve galleriet fungerer utan nettilgang.
 
 ## Bruk dataa
 

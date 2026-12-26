@@ -15,6 +15,9 @@ CATALOGUE_KINDS = (*SEATING, "parent", "inventory")
 CATALOGUE_BASES = ("museum_link", "title", "shared_parent", "accession")
 MATCH_BASES = ("identifier", "name_dates", "name_context", "date_variants")
 SEARCH_KINDS = ("wood", "substance", "technique", "style", "place", "feature")
+COLOUR_FAMILIES = ("black", "grey", "white", "brown", "beige", "red", "orange", "yellow",
+                   "green", "teal", "blue", "purple", "pink")
+MAX_COLOURS = 4
 GROUP_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 
 
@@ -314,6 +317,16 @@ COLUMNS.update({
     "phash": string("64-bit perceptual image hash in hexadecimal.", pattern="^[a-f0-9]{16}$"),
     "image_width_px": numeric("Reference photograph width after EXIF orientation.", integer=True, minimum=1),
     "image_height_px": numeric("Reference photograph height after EXIF orientation.", integer=True, minimum=1),
+    "photo_palette": dict(array(
+        "Estimated foreground colours in the reference photograph, largest share first. "
+        "Lighting, ageing, shadows and monochrome reproduction can affect these values. "
+        "They describe the photo and cannot establish the original finish.",
+        record(dict(
+            hex=string("Mean sRGB colour in #RRGGBB notation.", pattern="^#[0-9A-F]{6}$"),
+            family=choice("Broad search category derived from the swatch.", COLOUR_FAMILIES),
+            share_pct=numeric("Percentage of sampled foreground pixels. Shares total 100.",
+                              minimum=.01, maximum=100),
+        )), required=True), maxItems=MAX_COLOURS),
     "other_images": array("Additional images linked by the museum. May include details or sets.", record({
         "image_url": link("Museum image link, external to this distribution."),
         "image_credit": string("Credit for this particular photograph."),
