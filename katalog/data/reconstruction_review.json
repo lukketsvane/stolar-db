@@ -655,6 +655,14 @@
     "source_mesh_sha256": "45dec1fca6d48ec3831cdfcf6ddc8ee0a7818e51a5b3c7a57f3cf6c035afb1c0",
     "threshold": 25
   },
+  "FI-tmk.161008266560900": {
+    "image_sha256": "30e6dd4c03c154c7ba7027966e69c7c7ce8004bb468ddc697d3fd70064c2f31a",
+    "method": "TripoSR",
+    "reason": "Trace the openings in the oval back and recover the four-way foot brace",
+    "reference": "museum",
+    "source_mesh_sha256": "94355635a944bba2e2478ff1dc22f7e7f1c2d05c5912dd42e5ca67c70e0b8cf9",
+    "threshold": 6
+  },
   "FI-tmk.161008268662600": {
     "image_sha256": "7a232fe4eac66fa08aa306f0fe4bfa0db1f2752e90dc01d1aad9db4092f97afc",
     "method": "TripoSR",
@@ -677,6 +685,22 @@
     "reason": "Recover the pale back splat and reconnect the lower rails at all four legs",
     "reference": "museum",
     "source_mesh_sha256": "dbe166d96229be6c232da1e0ba3df63d4c19741d8dd303482dc8b7aca0a82a99",
+    "threshold": 11
+  },
+  "FI-tmk.161008270306600": {
+    "image_sha256": "7f50d0a3e0f8ebfb4737ae9a729cb064bcd8b090fde6636989f8911c3e30877c",
+    "method": "TripoSR",
+    "reason": "Recover the pale openwork back and central stretcher against the light background",
+    "reference": "museum",
+    "source_mesh_sha256": "6f73a9d40f0f33db91bd342d2f2f73cd0e13d8f5df2dae53a31e959e54a73f4d",
+    "threshold": 25
+  },
+  "FI-tmk.161008271181000": {
+    "image_sha256": "2a16ada981160a5379e5a1e5bc4ab6629f51878a01718e1a3e5aa499e59e4e5e",
+    "method": "TripoSR",
+    "reason": "Separate the light back rails from the background and join the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "ee5a2aa336ae7fab1b5ea397d2cba23dc8f834605b4faa5dbba4d1ef450650ba",
     "threshold": 11
   },
   "FI-tmk.161008272110600": {
@@ -711,6 +735,38 @@
     "source_mesh_sha256": "3478768fc26e41fa477a3a217281fcd0cfdc756e121cbd38f43e730230796864",
     "threshold": 6
   },
+  "FI-tmk.161016158673800": {
+    "image_sha256": "983fd52490cfe1156adbd8005e0aae37abf1b9e0916a20aecb653a9a017ce1be",
+    "method": "TripoSR",
+    "reason": "Exclude the paper inventory label and retain the lattice back and lower rails",
+    "reference": "museum",
+    "source_mesh_sha256": "b375cf8464ed980947d9aba01eb4ed2953bfe9ae4bcd86d130133c0afa27e986",
+    "threshold": 25
+  },
+  "FI-tmk.161016325604000": {
+    "image_sha256": "cac83a60d372d8bd561e20bbc84bc5098accb92fd63af6023e1dea047015e29b",
+    "method": "TripoSR",
+    "reason": "Recover both pale rear posts and keep the space between the legs open",
+    "reference": "museum",
+    "source_mesh_sha256": "aa4b8c36b7daab776a1d5fb6a5091a2cf60c4d29669bf5749cb41b9b609aa5b2",
+    "threshold": 6
+  },
+  "FI-tmk.161016326398200": {
+    "image_sha256": "24650579ec5bb0f2ae683c92334f6f64abf8186bd22f05af75debbbbb1874490",
+    "method": "TripoSR",
+    "reason": "Restore the top rail and remove the wall between the rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "3ad9f4ad09cc2116c6f034f7bb34ac7f2a2807778c55137461137a9e70f24d27",
+    "threshold": 6
+  },
+  "FI-tmk.161016652806300": {
+    "image_sha256": "11a4ed75b71d6fdc25de81f989ba715b1608834a9b9dcf66c2c0110f9338c6d2",
+    "method": "TripoSR",
+    "reason": "Recover the pierced top rail and the narrow spindles from the patterned background",
+    "reference": "museum",
+    "source_mesh_sha256": "e5c360a067a73f5a141b9ee78e55457ae85e54ce684c7a4848f2fd7ad79fe5e2",
+    "threshold": 25
+  },
   "FI-tmk.161020063558600": {
     "image_sha256": "daa93d2919bddbc21204bb030b173c016ad5705d01c524dc8feb6c9fdba918f8",
     "method": "TripoSR",
@@ -742,6 +798,246 @@
     "reference": "museum",
     "source_mesh_sha256": "83dfc66df59e97d283c4f2298136e1c383ad1ef921a6178ee472eba653a97247",
     "threshold": 11
+  },
+  "FI-tmk.161026623441500": {
+    "image_sha256": "2e8123d4f4d5f91d4c3737dd11b2a33f3b7995c4a6861bd40af4af692d689810",
+    "method": "TripoSR",
+    "reason": "Recover the upper finial and reconnect it to the crest",
+    "reference": "museum",
+    "source_mesh_sha256": "dce220cedf3fba12d9bb6c567389cc54166e30942cad7a5f1ae14fa8d7f30352",
+    "threshold": 11
+  },
+  "FI-tmk.161026682203900": {
+    "image_sha256": "079a07db6d72b17e5286d4e1acc5ee722f57d2cc3835dd11c0f243579090634f",
+    "method": "TripoSR",
+    "reason": "Restore the complete lower stretcher between the side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "19fc5742dad59c69b045bd872d58afbeb7818d00ddf24e3798c8e1692a928d12",
+    "threshold": 6
+  },
+  "FI-tmk.161026700766000": {
+    "image_sha256": "550915f025abe84af6e31d0ba5c9871fc9a76a7eccef789b5924c8dc119f3768",
+    "method": "TripoSR",
+    "reason": "Restore the upper ornament as part of the curved crest",
+    "reference": "museum",
+    "source_mesh_sha256": "89c838416246e8f9873dc0b921af0d25d197ac8da8bbcc1c9da642cfdef3289d",
+    "threshold": 11
+  },
+  "FI-tmk.161026707804200": {
+    "image_sha256": "277d2b37f6fae6c99356814ebbff95d029757a94f9e079b42edec070209b0223",
+    "method": "TripoSR",
+    "reason": "Reconnect the finial to the centre of the back rail",
+    "reference": "museum",
+    "source_mesh_sha256": "68d348f01b6631b2b84ab4e47f87f646cf9723868f5ab34fc85c20db636a4f24",
+    "threshold": 11
+  },
+  "FI-tmk.161026771996500": {
+    "image_sha256": "50996aedf30bd83c53e171b211fbe756a846d9ec3f59279ce3af2531af772aca",
+    "method": "TripoSR",
+    "reason": "Preserve the thin return along the lower side frame",
+    "reference": "museum",
+    "source_mesh_sha256": "0b77c539823d52734a2e5518f1dc3e997d6ffe558037a8f3dcdb5751475e09db",
+    "threshold": 6
+  },
+  "FI-tmk.161026940912600": {
+    "image_sha256": "ae902abaf692ca47dc836f44f6a4eea60e95d8d30b1336d36e3737dbc9db0338",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ff865f948b9f10f411bd7b23c3833547e35bfe2876cf941ed99ccb6226c85e35",
+    "threshold": 11
+  },
+  "FI-tmk.161026941819800": {
+    "image_sha256": "f8c33b2011c39fa23167407ec73e4ae883137eee31caca0108ac40e1d58c8244",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ae8746213156895ac7c857faa9ce73770396c50a2f6a6ba00b710d9d7c89c28f",
+    "threshold": 11
+  },
+  "FI-tmk.161026944518600": {
+    "image_sha256": "fea0cceb352f164e0c61375ddbda595f3690959efccfa04c08a9d79f63bbea63",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "8ef8e29142564f7651db083815feea247284a56ebb32b1a14e7678687244f881",
+    "threshold": 6
+  },
+  "FI-tmk.161026967638900": {
+    "image_sha256": "fd2b87064c59cf22d9e98202d277159dd30fe8528c75f5f7f59edbe733eba942",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "569131c62663913ce7f1a6e988d6b2cd1db24c9b90cced768941a4c1e994a333",
+    "threshold": 6
+  },
+  "FI-tmk.161027009133900": {
+    "image_sha256": "44be4ba9c43d317646797098f38d676adddeaab3e51c206d3b2367057f64d84e",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "b95eee7e6cf0db206cd9dfafd0561bafb52b583eb5db0302686e31907b69e26e",
+    "threshold": 11
+  },
+  "FI-tmk.161027010274600": {
+    "image_sha256": "d689df004efae207b79fb8cd8070d24b8b50911bddc72baf4d592f692c438cb1",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "6b9423afab8a0eda45eed429258d58d0671b842a86ef4c35c9eb59b07296b75f",
+    "threshold": 6
+  },
+  "FI-tmk.161027012496400": {
+    "image_sha256": "2b78bd1a553589a07e3d51a56eb89d6b0ae777c2c45d8f9814bced72593ef508",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "60cc3de0cf18657e7f2e788dfc1c3a1a4ea58320f18a6ed5ab16935c256b493a",
+    "threshold": 11
+  },
+  "FI-tmk.161027015692500": {
+    "image_sha256": "bb441110ec908b017451f54e93ebd3d7d463a710da7455e6b86cf0c390ebde5e",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "66e1def71a42673154ec832b9f10aaebdb6af5d9e381bd264ae3f5c28ca579ca",
+    "threshold": 11
+  },
+  "FI-tmk.161027016301600": {
+    "image_sha256": "03b9d8e7df7c3b8f05f9189661a70bd2ee5494c033e828d614db0ed920c8b73c",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "a234820b6971ca59cb07ffc86866aa3b63a4cff5b1adfb9e3d81094a67a48afa",
+    "threshold": 6
+  },
+  "FI-tmk.161027017023600": {
+    "image_sha256": "5374a23a9e8e887db17be4a05f00521eb3a88c5c12cb95ff99d5c880df7dc951",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "c72830ecd77faa030f441477707cea890529622279a9a960a015ced6dbb6d33c",
+    "threshold": 6
+  },
+  "FI-tmk.161027018373000": {
+    "image_sha256": "71582070ac6dcdf3285b72193ebc266c133e54031f37511c622e39b20710a55f",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "4db817287e60bdb57cc806d9f5fd3894673914665b9eb2c14c30d2ff9e8a3a8c",
+    "threshold": 11
+  },
+  "FI-tmk.161027019091900": {
+    "image_sha256": "49951cad56c0a64df3f722b50a53fbb9bb6e4111cebc76a869991ee5ac0a8301",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "62a51762eba75e1261317f4902eae3d5c637166a6a3620a76593459cc97492de",
+    "threshold": 6
+  },
+  "FI-tmk.161027019762300": {
+    "image_sha256": "0670c53adbf7f08d96d6c8684673020c30b5302c7c6b8a2bd2816ad82df1bc41",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "18ea30640f8ebd831c068c21a26d1bdcd2448b88be145966d0e036062e485af2",
+    "threshold": 6
+  },
+  "FI-tmk.161027020368800": {
+    "image_sha256": "82a62038037ed051fa896822fb8fb2e26c40a7e8f9f0899de00b4623e47c477e",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "e5780f6c48cfa8d6995d6692683c93ee263a5571c0beb3cbb7dbe4dee720430f",
+    "threshold": 6
+  },
+  "FI-tmk.161027021719000": {
+    "image_sha256": "0b7242c9508f10b633523bbf92e3a295cb37a6d40c47b0c9f49d92a61c30456d",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "b54c239827b1c399393a2618c93ff92d4b0113f506f79335c9359dca69695c5b",
+    "threshold": 6
+  },
+  "FI-tmk.161027024239800": {
+    "image_sha256": "bc229a11ffa65bd19efd4aef1b86aa405658433106e720f530c7f6852bfa7dc9",
+    "method": "TripoSR",
+    "reason": "Recover the side rails and most of the carved cross stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "386c0dc8ce880dff30238b94eb3a0ad96a2d7e78db1dc08d83d56b833c1ef921",
+    "threshold": 6
+  },
+  "FI-tmk.161027027793700": {
+    "image_sha256": "fc8d01f9b54415e737fba3a76fdad15a1520dace4826e44566c97cf523881602",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "82cde7d948370f690d6ba89f50d274d12f3bb1bdec6809d02edde164295f41a4",
+    "threshold": 11
+  },
+  "FI-tmk.161027029192700": {
+    "image_sha256": "608eb7162e5b4dfe6d9a51caf12f47675804f24dcb23fd71a2c280156a840e5e",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "f79a5aa2d446d57970a60f36376acb8bd20a3dd282baacdfbb73e3e317d28bb0",
+    "threshold": 11
+  },
+  "FI-tmk.161027029928800": {
+    "image_sha256": "426a98ff7cea4ca96ada30630d70ea7e0077e976ac1bfaec13025e0e979cb3fb",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "21cf26f008461637a80e4699331764ad867f7ea96ac1a902f6b1c2f59b38f00a",
+    "threshold": 6
+  },
+  "FI-tmk.161027030619500": {
+    "image_sha256": "c5cfbcfb433be13f6db610587305b93c0b759b950a32e82ae883db210000e7ca",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "5779949da996f001e6762e3726c5d4c88c937718ea18b3575ab39d0649092b51",
+    "threshold": 6
+  },
+  "FI-tmk.161027031378700": {
+    "image_sha256": "8048cec9e73adb73204b82528c028d868f7d3168714d3c837b022570a00e3196",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "f143409aff9f0020b8a69a0f39113fdf28c8af161913b24776101708a484947f",
+    "threshold": 6
+  },
+  "FI-tmk.161027032014100": {
+    "image_sha256": "1970c141920de970c08bf27cbc8ab8ed4aee0f9d1afc26645c6e25f5d16f4e1b",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "61fbfe686da6d5dc961bd38f2a88f6d4d7186dc874e46871b621e88793a7c26c",
+    "threshold": 6
+  },
+  "FI-tmk.161027033435300": {
+    "image_sha256": "1816e14e32e619946198ee0cada1516325992cbe3b40efae1df4a74bf8f486c1",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "ecffe8d7779b50696d3b4e7e7188ed307a59b868b541751f8d6ee85c3d921e11",
+    "threshold": 6
+  },
+  "FI-tmk.161027034048900": {
+    "image_sha256": "8dac58ab49c85b6253e6c45b6054677f5356bc0f497e785b69b39edad8847021",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "934344e06eca49d5a17e4510bf4a38f8d4c7f519941903ea8644c7853700f0a7",
+    "threshold": 6
+  },
+  "FI-tmk.161027034850500": {
+    "image_sha256": "da34ca899e43cfedcb97faad325c9d86fd438b34b910fef0ac47fe8706f57056",
+    "method": "TripoSR",
+    "reason": "Retain the two lower side rails and the surviving length of the central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "f8ca59b6d74fc855591f93469baf3f362affecd3ce8c2acbaf00f01a2d857f8f",
+    "threshold": 6
   },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
