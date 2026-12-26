@@ -78,8 +78,10 @@ TERMS = (
     ("panel back", "panelrygg", r"panel(?:led|ed)? backs?|panel-backed"),
     ("armrests", "armlene", r"arm[ -]?rests?|arm supports?|armleggers?|käsinojat|armlener|armlene"),
     ("writing arm", "skriveplate", r"writing[ -]arms?|writing[ -]tablets?|writing surfaces?"),
-    ("swivel base", "svingunderstell", r"swivel (?:base|mechanism|chair|seat)|revolving (?:seat|chair)|draaistoel"),
-    ("folding frame", "samanleggbar ramme", r"folding (?:frame|stool|armchair|chair)s?|vouwstoel|klapstoel|taittotuoli"),
+    ("swivel base", "svingunderstell", r"swivel (?:base|mechanism|chair|seat)|revolving (?:seat|chair)|draaistoel|svingstol"),
+    ("folding frame", "samanleggbar ramme", r"folding (?:frame|stool|armchair|chair)s?|vouwstoel|klapstoel|klappstol|klappkrakk|taittotuoli"),
+    ("tubular steel", "stålrøyr", r"tubular steel|steel tub(?:es?|ing)|stålr(?:ør|øyr)(?:stol)?|"
+                                   r"stahlrohr(?:stuhl)?|stalen buizen|teräsputki"),
     ("stacking chair", "stablestol", r"stack(?:ing|able) (?:arm)?chairs?|stablestol|stabelstol"),
     ("cantilever frame", "utkraga ramme", r"cantilever(?:ed)? (?:frame|base|armchair|chair)s?"),
 )

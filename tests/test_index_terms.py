@@ -134,6 +134,14 @@ class BilingualSearch(unittest.TestCase):
                                   "New England": "New England", "Stockholm": "Tukholma"})
         self.assertEqual(len(list(named_terms(dict(places=["England", "United Kingdom", "Great Britain"])))), 3)
 
+    def test_frame_construction_has_direct_evidence(self):
+        for word, label in (("Stålrørstol", "tubular steel"), ("Stahlrohrstuhl", "tubular steel"),
+                            ("Klappstol", "folding frame"), ("Svingstol", "swivel base")):
+            term, = features.for_chair(dict(object_type=word))
+            self.assertEqual(term["source_field"], "object_type")
+            self.assertEqual((term["label_en"], term["matched_text"]), (label, word))
+        self.assertFalse(features.for_chair(dict(medium="steel wire, tubular aluminium")))
+
     def test_same_term_once_across_source_spellings(self):
         row = dict(medium="wood", materials=[], materials_source="medium", techniques=[],
                    styles=["Art Nouveau", "Jugend"], places=["Norge", "Norway"])

@@ -16,7 +16,7 @@ def seating_type(row):
 MATERIALS = {
     "wood": r"wood|walnut|mahog[ao]n|cherry|maple|huang[ -]?hua[ -]?li|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
             r"plywood|cedar|teak|elm\b|\boak\b|\bash\b|hickory|timber|trevirke|treverk|kryssfiner|\bfiner|"
-            r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind|beiset or)\b|valnøtt|palisander|mahogni|"
+            r"eik(?!ä)|bøk|bjørk|furu|kirsebær(?:tre)?\b|\b(?:ask|tre|alm|gran|lind|beiset or)\b|valnøtt|palisander|mahogni|"
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"

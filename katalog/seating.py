@@ -30,14 +30,14 @@ TYPE_PATTERNS = [
     ("throne", r"\bthrone\b|tronstol|valtaistuin|troonstoel|fauteuil de trône"),
     ("sgabello", r"\bsgabell[oi]\b"),
     ("backstool", r"\bbackstool"),
-    ("stool", r"(?<!back)stool|tabouret|taboeret|taburetti|krakk|kruk|hocker\b|jakkara|palli|stol uten rygg|stol utan rygg"),
+    ("stool", r"(?<!back)stool|tabouret|taboeret|taburetti?|barstol|baarituoli|barhocker|barkruk|krakk|kruk|hocker\b|jakkara|palli|stol uten rygg|stol utan rygg"),
     ("rocking chair", r"rocking|schommelstoel|gyngestol|keinutuoli"),
     ("folding stool", r"\bfolding stool|stool, folding|tabouret pliant|klappkrakk|taittojakkara"),
     ("folding chair", r"\bfolding(?! stools?)|vouwstoel|klapstoel|klappstol|taittotuoli|"
                       r"kla(?:ffi|hvi)tuoli|\bpliante?\b"),
     ("stacking chair", r"stacking|stablestol|pinottava"),
     ("swivel chair", r"swivel|revolving chair|svingstol|draaistoel|kääntötuoli"),
-    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|työtuoli|toimistotuoli|kirjoituspöydän ?tuoli|"
+    ("desk chair", r"(?:office|desk|writing) (?:arm)?chair|bureaustoel|kontorstol|skrivebordstol|työtuoli|toimistotuoli|kirjoituspöydän ?tuoli|"
                    r"fauteuil de bureau"),
     ("Viennese chair", r"\bwieniläistuoli|wien[ae]rstol|viennese chair"),
     ("Gripsholm chair", r"\bgripsholm(?:in)?tuoli|gripsholmstol|gripsholm chair"),

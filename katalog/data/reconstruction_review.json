@@ -303,6 +303,46 @@
     "source_mesh_sha256": "75cf4a10c0bc7a3003b9a53628d40b7173326db922cd219bb4cddc5ccd2c5fa0",
     "threshold": 11
   },
+  "FI-kerava_mui.mui-103327": {
+    "image_sha256": "9cf707019f10f001de9e2d62e44d142e596a2db94d180481b12f8657fad528d3",
+    "method": "TripoSR",
+    "reason": "Reconnect the low crosspiece to both side rails of the H-frame",
+    "reference": "museum",
+    "source_mesh_sha256": "622de761134b40b2665c23ccc4b06cb7e447ae4ba27ad88b09f3593d69554ad7",
+    "threshold": 6
+  },
+  "FI-kerava_mui.mui-103328": {
+    "image_sha256": "af922884ac47dcc8315b02d81830e1d3a3c1155c43fddc4dbb57da872de0013f",
+    "method": "TripoSR",
+    "reason": "Restore the lower side stretcher and its joint below the striped seat",
+    "reference": "museum",
+    "source_mesh_sha256": "ba0aec13524f79e04d5f22b5764ea191364c5a226f3e22fffce823c4127be678",
+    "threshold": 11
+  },
+  "FI-kerava_mui.mui-103529": {
+    "image_sha256": "5fdbaa22e5f189996924f85e6876f431a930abed7ea192f5ec63ce2e70c014c4",
+    "method": "TripoSR",
+    "reason": "Retain the thin supporting rail below the upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "7806092ed4a76b3f797f0a7e01e028c67fde5516a6ef7f8bc1efd1cb78c1ab7c",
+    "threshold": 11
+  },
+  "FI-kerava_mui.mui-103533": {
+    "image_sha256": "41b37c889b56555332cf5e47f0a8f58307862b0aa06374da09eff6ab34c2c8e7",
+    "method": "TripoSR",
+    "reason": "Complete the detached stretcher beneath the round seat",
+    "reference": "museum",
+    "source_mesh_sha256": "19862e503cbdbab1cc3d46c552c0af60f073e21c380ac310559ce1f9ea0f03e5",
+    "threshold": 6
+  },
+  "FI-kerava_mui.mui-103584": {
+    "image_sha256": "c0cf92a171cd082dfaa10c67a17f513d3e43b3694126c7ad45ab4fd859b33d85",
+    "method": "TripoSR",
+    "reason": "Join the interrupted side rail between the front and rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "d4f32f5afa3904f920af3a69b169efa2c2082c0a4f62ebd5bee12eb832cd1d0a",
+    "threshold": 11
+  },
   "FI-kerava_mui.mui-103590": {
     "image_sha256": "13c5336444f3f1948f439e52d6ca080f20de28ad1538675e793e82a5150c433a",
     "method": "TripoSR",
@@ -325,6 +365,22 @@
     "reason": "Recover the slender arm supports and the side rails beneath the upholstered seat",
     "reference": "museum",
     "source_mesh_sha256": "891c507f8d8404cd5a6e12e2cdf3f2fde4caa00900285a819fd57a17aba3ba2d",
+    "threshold": 6
+  },
+  "FI-kerava_mui.mui-51059": {
+    "image_sha256": "50a5509ae9ebe4c747005a3ff15a8a2932e1fd9084360ab9046e9465bab79d55",
+    "method": "TripoSR",
+    "reason": "Complete both side rails of the frame beneath the blue upholstery",
+    "reference": "museum",
+    "source_mesh_sha256": "59467f07b7786e1658c668df36cb4e7237b3eb3512c5ec687c834537920d9439",
+    "threshold": 11
+  },
+  "FI-kerava_mui.mui-51476": {
+    "image_sha256": "e87cf78f6580d587b3805030e409768ad3591871caff463791792ee6564afcb6",
+    "method": "TripoSR",
+    "reason": "Reattach a small section along the underside of the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "67ba6c254ee6a6645d2c6e99f57772fc3fa98ea10be2012a88b2d4dce7db8ef1",
     "threshold": 6
   },
   "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1": {
@@ -511,6 +567,14 @@
     "source_mesh_sha256": "396ef33e7faca0dd5538f61ac58342051c370c84b8ea8859b800829598908913",
     "threshold": 6
   },
+  "FI-satakunnanmuseo.332E6738-AEC8-46CD-AB71-35A6DA69250F": {
+    "image_sha256": "45ff4cfe6f979befbb96a94e3bafd653de0b1dda4dd39262973baf7d40695c5c",
+    "method": "TripoSR",
+    "reason": "Recover the continuous low stretcher, including its connections to the side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "b9ec5544c29caad86a61646c09ebac3e83af2362fd1be7c6b213e710ff80889d",
+    "threshold": 6
+  },
   "FI-satakunnanmuseo.365D307D-20DA-40CA-AA6C-2EDC93F6915E": {
     "image_sha256": "c09a3598d3778d5d21b184b65fc79b3cedb6d27990c0c4dbfbe0357ecd58422d",
     "method": "TripoSR",
@@ -518,6 +582,14 @@
     "reference": "museum",
     "source_mesh_sha256": "d18b4bee2512d0eb8a732e8db6949d948060ecba4bd20b33166c923ec6882cf2",
     "threshold": 11
+  },
+  "FI-satakunnanmuseo.C50CB2E1-0B1C-44DA-80B4-6235C5F1A6D1": {
+    "image_sha256": "5d9ea94d230930f108242a87bee001efef55c76d31f84178b39004debc97f885",
+    "method": "TripoSR",
+    "reason": "Reconnect the central stretcher to the side rail below the carved arm supports",
+    "reference": "museum",
+    "source_mesh_sha256": "8e2b8139e446b1c22ea5aaa3fd5ebd1ce57aae13111e58b35bd93584f7b6bbfd",
+    "threshold": 15
   },
   "FI-satakunnanmuseo.C847EDD4-1F4A-4EEF-A794-D5576C925CB5": {
     "image_sha256": "f82bf2125b835901b07e19977130d4d0525629956d708deec61f98f561223ab9",
@@ -590,6 +662,22 @@
     "reference": "museum",
     "source_mesh_sha256": "110afd938da03534173e59720d485d40084eb8544a9c6dae86f0c94e552df4bb",
     "threshold": 25
+  },
+  "FI-tmk.160997505752900": {
+    "image_sha256": "fa8746c945721d4ba97d1292c3f3c13ebbfe93820199d161df0c23cf5897d043",
+    "method": "TripoSR",
+    "reason": "Close the circular bentwood brace just below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4754224c45793801af273be3cd2699c888aeefa22b3a187b1886df867bfa0fb4",
+    "threshold": 11
+  },
+  "FI-tmk.160997506335000": {
+    "image_sha256": "fae5964e979bb8e1ae5cf45aad61726d06dbc34ca678297310bcefaf64eec51d",
+    "method": "TripoSR",
+    "reason": "Recover the complete bentwood ring linking the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "b412fb86dd5bce80462fc364eb973f8f82d1fa5c0bf6451a18140f742890f576",
+    "threshold": 11
   },
   "FI-tmk.160997516387800": {
     "image_sha256": "79bda00d8179441e43c425a436c221decdb485257f1618481df1ce4da1e7b7bc",
@@ -798,6 +886,14 @@
     "reference": "museum",
     "source_mesh_sha256": "83dfc66df59e97d283c4f2298136e1c383ad1ef921a6178ee472eba653a97247",
     "threshold": 11
+  },
+  "FI-tmk.161025991040300": {
+    "image_sha256": "9ff8e6b0a12f3d24f7bb9b357f2abf569b6acc60fde4b56ca109ef826ba6beb6",
+    "method": "TripoSR",
+    "reason": "Reconnect the ring below the seat to all four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "c0d311c94abeb00d2120c776aaa4c7731534704a310cce324427b757e49833e4",
+    "threshold": 6
   },
   "FI-tmk.161026623441500": {
     "image_sha256": "2e8123d4f4d5f91d4c3737dd11b2a33f3b7995c4a6861bd40af4af692d689810",
@@ -1038,6 +1134,14 @@
     "reference": "museum",
     "source_mesh_sha256": "f8ca59b6d74fc855591f93469baf3f362affecd3ce8c2acbaf00f01a2d857f8f",
     "threshold": 6
+  },
+  "FI-tmk.161027037387400": {
+    "image_sha256": "4681b890d78d1adbd38ba34be5834b0b135148d1a254e5526afd7669b249eeae",
+    "method": "TripoSR",
+    "reason": "Retain the full cross stretcher beneath the patterned seat",
+    "reference": "museum",
+    "source_mesh_sha256": "7144683218ce6751b9c64b765e108c8c0244c246d7af02322a023afae8c8ab38",
+    "threshold": 11
   },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",

@@ -68,13 +68,25 @@ def victoria(record, kind):
                    aliases=[record.get("naturalName"), record.get("mainBody"), *(record.get("altNames") or [])])
 
 
-def nasjonal(record):
+NM_CREATOR = re.compile(
+    r"https://www\.nasjonalmuseet\.no/samlingen/produsent/([1-9][0-9]*)/(?:[\w'-]|%[0-9A-Fa-f]{2})+"
+)
+
+
+def nasjonal(record, *, authority=None, aliases=()):
     # The museum's schema.org data labels firms as Person too. Do not rely
     # on that field to classify them or to infer an object's maker role.
     url = record["url"]
-    if not url.startswith("https://www.nasjonalmuseet.no/samlingen/produsent/"):
+    # A revised display name can change the final path segment. Keep the
+    # object credit as the join key and link to the current profile.
+    if authority is None:
+        authority = url
+    linked = NM_CREATOR.fullmatch(authority)
+    current = NM_CREATOR.fullmatch(url)
+    if not linked or not current or linked[1] != current[1]:
         raise ValueError("Invalid Nasjonalmuseet authority")
-    return profile("NM", url, record["name"], url, nationality=record.get("nationality"),
+    return profile("NM", authority, record["name"], url, nationality=record.get("nationality"),
+                   aliases=aliases,
                    dates=period(record.get("birthDate"), record.get("deathDate")),
                    occupation=record.get("jobTitle"))
 

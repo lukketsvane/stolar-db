@@ -187,6 +187,8 @@ Vi har knytt postane frå Nasjonalmuseet, Victoria and Albert Museum, Rijksmuseu
 
 `maker_profiles` inneheld berre profilar som er knytte til stolen. I SQLite ligg namneformene i `maker_aliases`. Visninga `credits` koplar profilane til rollene og tek òg med dei som manglar profil. Årstal i ein profil gjeld personen eller verksemda. Sjå `dating` for alderen på stolen. For nokre V&A-gjenstandar har vi henta modellnamn og søkjeord frå museumsomtalen.
 
+Nasjonalmuseet kan endre namnet på ei verksemd og dermed òg slutten på nettadressa. Vi tek vare på adressa frå gjenstandsposten i `authority`. Vi brukar den nye adressa i `url` når begge lenkjene viser til same produsentnummer. Døme er dei to namneformene for Steen & Strøms Møbelfabrikk AS med nummer 35528.
+
 ### Same opphavsperson i fleire samlingar
 
 I `maker_matches` viser `credit_position` til plassen i `makers`. Den første krediteringa har nummer 0. `group_id` knyter saman ulike namneformer. Kvar kopling gjeld ei bestemt kjelde, ein gjenstand, eit namn, ei rolle og eventuelle atterhald og identifikatorar. Ei tilskriving er framleis usikker sjølv om identiteten til personen er kjend.

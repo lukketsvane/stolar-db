@@ -38,6 +38,21 @@ class Authorities(TestCase):
         with self.assertRaises(ValueError):
             makers.victoria(dict(obj, systemNumber="../A123"), "person")
 
+    def test_changed_museum_profile_link_retains_object_credit(self):
+        base = "https://www.nasjonalmuseet.no/samlingen/produsent/"
+        old = base + "35528/steen--strom-as-mobelfabrikk"
+        current = base + "35528/steen--stroms-mobelfabrikk-as"
+        label = "Steen & Strøm A/S Møbelfabrikk"
+        source = dict(url=current, name="Steen & Strøms Møbelfabrikk AS")
+        work = makers.nasjonal(source, authority=old, aliases=[label])
+        self.assertEqual((work["authority"], work["url"], work["aliases"]), (old, current, [label]))
+        for other in (base + "35529/steen--stroms-mobelfabrikk-as", old + "/another",
+                      old + "?x=1", old.replace("www.", "other.")):
+            with self.assertRaises(ValueError):
+                makers.nasjonal(source, authority=other)
+            with self.assertRaises(ValueError):
+                makers.nasjonal(dict(source, url=other), authority=old)
+
     def test_roles_only_for_matched_objects_and_contributors(self):
         actor = dict(name="Møbel Fabrikk", authority="https://www.nasjonalmuseet.no/samlingen/produsent/13/test")
         row = dict(museum="NM", museum_url="https://example.org/chair", makers=[actor])
