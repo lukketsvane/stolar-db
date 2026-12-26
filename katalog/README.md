@@ -94,6 +94,20 @@ I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane
 
 For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar for seg. Det kan vere ein stolrygg, eit understell, ein utskoren detalj eller einskilde trådar i ein fletta setevev. Ein del kan røre ved ein annan utan at dei deler punkt i modellen. Talet på delar i modellen seier difor lite om korleis stolen er bygd. Ein samanhengande modell kan òg ha feil i skøytar og ornament.
 
+## Sjå kva bein vi har justert mot golvet
+
+I nokre rekonstruksjonar enda eitt eller fleire stolbein litt over golvet. Når fotoet viser fire separate bein, kan vi justere den nedste delen av kvart bein i høgda utan å flytte setet. Breidda, djupna og totalhøgda er dei same. Vi gjer dette berre etter gjennomgang av den einskilde modellen.
+
+`foot_adjustments` inneheld fire oppføringar for kvar tilpassa modell. `corner` identifiserer beinet med forteikna til X- og Z-koordinatane. `gap_mm` er avstanden frå beinet til golvet før justeringa. `fixed_above_mm` er høgda der justeringa tek slutt. Desse måla gjeld modellen. Eit tomt felt i form av `[]` tyder at vi ikkje har gjort ei slik tilpassing.
+
+```sql
+SELECT chair_id, MAX(gap_mm) AS largest_gap_mm
+FROM foot_adjustments
+GROUP BY chair_id
+ORDER BY largest_gap_mm DESC, chair_id
+LIMIT 10;
+```
+
 ## Sjå kvar vi har fylt ut mellomrom i ein modell
 
 På nokre modellar mangla eit stykke av ei sprosse, ein tverrpinne, eit bein eller eit ornament. Der fotografiet og endane som stod att, viste kvar stykket høyrde heime, har vi fylt ut mellomrommet. Du finn desse modellane ved å velje «Modell med utfylte mellomrom i ramma» under «Meir om postane». Opne ein stol og vel «Vis utfyllingar». Markeringane følgjer modellen når du snur han. Dei er synlege også på baksida.

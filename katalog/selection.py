@@ -14,7 +14,7 @@ from .index_terms import search_terms
 from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
 from .provenance import (ARCHIVE_METHOD, NEW_METHOD, archived_mesh, component_note, component_reviews,
-                         frame_repairs, geometry_reviews, reviews, threshold, validate_review)
+                         foot_adjustments, frame_repairs, geometry_reviews, reviews, threshold, validate_review)
 from .schema import COLUMNS
 
 
@@ -80,6 +80,7 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
         "reconstruction_note": reconstruction["reason"] if reconstruction else None,
         "geometry_note": correction["reason"] if correction else None,
         "frame_repairs": frame_repairs(row, correction),
+        "foot_adjustments": foot_adjustments(row, correction),
         "model_path": f"models/{museum}/{key}.glb", "model_sha256": checked["sha256"],
         "model_bytes": checked["bytes"], "source_mesh_sha256": metric["source_mesh_sha256"],
         "source_mesh_url": metric["source_mesh_url"], "separate_parts_reviewed": bool(parts),

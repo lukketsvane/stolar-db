@@ -24,6 +24,7 @@ RELATIONS = {
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
     "photo_palette": ("photo_palette", ("hex", "family", "share_pct")),
     "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
+    "foot_adjustments": ("foot_adjustments", ("corner", "gap_mm", "fixed_above_mm")),
     "dimension_checks": ("dimension_checks", ("axis", "inches_text", "converted_cm", "printed_cm", "status")),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
                                       "pixel_sha256", "phash", "width_px", "height_px")),

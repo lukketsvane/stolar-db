@@ -6,12 +6,24 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from katalog.inputs import write_json
-from katalog.provenance import frame_repairs, geometry_reviews
+from katalog.provenance import foot_adjustments, frame_repairs, geometry_reviews
 
 
 class RepairRecords(unittest.TestCase):
     row = dict(id="example", height_cm=86, width_cm=54, depth_cm=49)
     span = [-91, 125.5, -8, 66, 127, -6, 6.5]
+
+    def test_reviewed_foot_gaps_use_the_final_orientation(self):
+        self.assertEqual(foot_adjustments(self.row, None), [])
+        edit = dict(reason="Level the feet", feet_mm=[100, 0, 5, 11.25, 4], stretchers_mm=[self.span])
+        entries = foot_adjustments(self.row, edit)
+        self.assertEqual([entry["corner"] for entry in entries], ["-X -Z", "-X +Z", "+X -Z", "+X +Z"])
+        self.assertEqual(entries[2], {"corner": "+X -Z", "gap_mm": 11.25, "fixed_above_mm": 100})
+        self.assertEqual(foot_adjustments(self.row, dict(edit, restore_handedness=True)), entries)
+        with self.assertRaisesRegex(ValueError, "overlaps"):
+            foot_adjustments(self.row, dict(edit, feet_mm=[120, 0, 5, 11.25, 4]))
+        with self.assertRaisesRegex(ValueError, "documented"):
+            foot_adjustments(self.row, dict(edit, reason=""))
 
     def test_repair_anchors_are_in_final_mesh_coordinates(self):
         rail = [-86, 720, -192, 10, 720, -192, 5, 11, -5]

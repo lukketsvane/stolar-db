@@ -76,6 +76,18 @@ test('the repaired frame filter ignores orientation changes and unrelated mesh c
   assert.equal(core.toQuery(state).get('repaired'), '1');
 });
 
+test('levelled feet have their own filter and all gap measurements survive CSV export', () => {
+  const feet = ['-X -Z', '-X +Z', '+X -Z', '+X +Z'].map((corner, i) =>
+    ({corner, gap_mm:i * 4.25, fixed_above_mm:162}));
+  const rows = [item('A', 1950, {geometry_note:'Rotation', foot_adjustments:[]}),
+    item('B', 1951, {foot_adjustments:feet}), item('C', 1961, {frame_repairs:[{}]})];
+  const state = core.fromQuery('levelled=1');
+  const filtered = core.filters(rows, state).rows;
+  assert.deepEqual(filtered.map(r => r.id), ['B']);
+  assert.equal(core.toQuery(state).get('levelled'), '1');
+  assert.ok(core.csv(filtered).includes(JSON.stringify(feet).replaceAll('"', '""')));
+});
+
 test('supplementary photographs retain credits and filter by object', () => {
   const image = {image_credit:'Kuvaaja', image_rights:'https://creativecommons.org/licenses/by/4.0/'};
   const rows = [item('A', 1900, {other_images:[image, image]}), item('B', 1912, {other_images:[]}),

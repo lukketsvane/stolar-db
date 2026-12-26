@@ -84,7 +84,8 @@ def render(rows, stats):
         f"Each of the {n:,} objects has the same {len(COLUMNS)} top-level fields. "
         "Use `id` to join tables. Keep accession numbers as text. "
         "Object measurements use centimetres. GLB coordinates use metres. "
-        "The anchor positions and radii in `frame_repairs` use millimetres.", "",
+        "The anchor positions and radii in `frame_repairs` use millimetres. "
+        "The `foot_adjustments` array gives model clearances before levelling in the same units.", "",
         "Counts show how many objects have a value. An empty list or a null means the catalogue has no value "
         "for that field. Zero, false and explicit status labels count as values. "
         "A question mark after a type means the field can be null. CSV stores lists as JSON.", "",

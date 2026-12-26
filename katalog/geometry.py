@@ -13,6 +13,7 @@ from scipy.spatial import cKDTree
 import trimesh
 
 from .common import digest, dumps, museum_attribution
+from .provenance import foot_adjustments, foot_dimensions
 
 
 def decode(blob):
@@ -364,6 +365,61 @@ def level_stool(v, f, mode):
             raise ValueError("Legs do not share a small lean")
         result[:, [0, 2]] -= (result[:, 1:2] - height * .5) * delta
     return (result - result.min(0)) * (size / np.ptp(result, axis=0)) - [width / 2, 0, depth / 2]
+
+
+def level_feet(v, f, review):
+    """Fit four reviewed, separate lower legs to the floor, leaving the seat fixed.
+
+    The measurements describe the *model* before this step, in millimetres.
+    Use the sign of X, then Z, to distinguish the four feet. A connected
+    runner or a low crosspiece must never be split by this operation.
+    """
+    width, height, depth = np.ptp(v, axis=0)
+    cap_mm, gaps = foot_dimensions(height * 1000, review)
+    cap = cap_mm / 1000
+    if abs(v[:, 1].min()) > 1e-6:
+        raise ValueError("Expected a model fitted to the floor")
+    low = v[:, 1] < cap
+    edges = f[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2)
+    a, b = edges[low[edges].all(axis=1)].T
+    graph = coo_matrix((np.ones(len(a), dtype=np.uint8), (a, b)), shape=(len(v), len(v)))
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    if count - (~low).sum() != 4:
+        raise ValueError("Expected four separate supports below the cut")
+    out = v.copy()
+    for i, (sx, sz) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
+        leg = low & (sx * v[:, 0] > 0) & (sz * v[:, 2] > 0)
+        if leg.sum() < 4 or len(np.unique(labels[leg])) != 1:
+            raise ValueError("Expected one leg per corner")
+        points = v[leg]
+        reach = points[:, [0, 2]] * [sx / width, sz / depth]
+        if (reach.min() < .08 or np.ptp(reach, axis=0).max() > .32 or
+                np.any((labels == labels[leg][0]) & ~leg)):
+            raise ValueError("Ambiguous support footprint")
+        if not np.any(leg[edges[:, 0]] & ~low[edges[:, 1]]):
+            raise ValueError("Foot is disconnected above the cut")
+        y = points[:, 1]
+        gap = y.min()
+        if abs(gap * 1000 - gaps[i]) > .01:
+            raise ValueError("Model does not match reviewed foot gaps")
+        out[leg, 1] = (y - gap) * (cap / (cap - gap))
+    # Edges that cross the cut interpolate between moved and fixed vertices.
+    # Reject any model with a folded or severely distorted boundary triangle.
+    seam = low[f].any(axis=1) & ~low[f].all(axis=1)
+
+    def vectors(p):
+        a, b, c = p[f[seam]].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    old, new = vectors(v), vectors(out)
+    before, after = np.linalg.norm(old, axis=1), np.linalg.norm(new, axis=1)
+    if (not len(old) or np.any((old * new).sum(axis=1) <= .8 * before * after) or
+            np.any(after < .8 * before) or np.any(after > 1.5 * before) or
+            not np.allclose(np.ptp(out, axis=0), [width, height, depth], atol=1e-6, rtol=0)):
+        raise ValueError("Unsafe leg boundary")
+    return out
+
+
 def single_object(v, f, choice, source_digest):
     """Select one reviewed object from a pair without cutting or joining surfaces.
 
@@ -669,7 +725,7 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     if (type(reflect) is not bool or
             reflect and (method != "TripoSR" or not reconstruction or not edit.get("reason"))):
         raise ValueError("Expected a reviewed TripoSR reconstruction for a reflected input")
-    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top",
+    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top", "feet_mm",
                       "remove_box_m", "remove_boxes_m", "fragment_box_m",
                       "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
         raise ValueError("Unsupported geometry correction")
@@ -706,7 +762,7 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     v, spatial = fit(v, row, rotation, **options)
     if "level_top" in edit:
         if (row.get("type_en") != "stool" or not edit.get("reason") or "yaw_deg" not in edit
-                or edit.keys() - {"level_top", "reason", "yaw_deg"}):
+                or edit.keys() - {"level_top", "reason", "yaw_deg", "feet_mm"}):
             raise ValueError("Seat levelling requires a separate review and a known stool orientation")
         v = level_stool(v, f, edit["level_top"])
     if "remove_box_m" in edit:
@@ -734,6 +790,9 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         # the outward direction of every triangle, including inner surfaces.
         v[:, 0] *= -1
         f = f[:, [0, 2, 1]]
+    if "feet_mm" in edit:
+        feet = foot_adjustments(row, edit)
+        v = level_feet(v, f, edit["feet_mm"])
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],
                   museum=row["museum_url"], method=method, units="metres", up="+Y",
@@ -743,6 +802,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         source.update(attribution=credit, source_photo=row["image_url"])
     if edit:
         source["geometry_review"] = edit["reason"]
+    if "feet_mm" in edit:
+        source["foot_adjustments"] = feet
     if reconstruction:
         source["reconstruction_review"] = reconstruction
     data = encode(v, f, n, colors, source)

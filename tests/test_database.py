@@ -142,6 +142,18 @@ class Database(unittest.TestCase):
         self.assertEqual(repairs, [("stretcher", -78.5, 122, 8.5, 0, 0), ("upright", 167, 310, 9, 0, 0),
                                    ("back_rail", -88, 642, 7.5, 20, -12)])
 
+    def test_foot_adjustments_preserve_corner_and_fractional_gap(self):
+        from katalog.provenance import foot_adjustments
+        chair = sample("CH-3", "R3", "ACC 03")
+        chair["foot_adjustments"] = foot_adjustments(
+            {"height_cm": 85}, {"reason": "Level feet", "feet_mm": [130, 0, 12.25, 13.1, .7]})
+        database.insert(self.db, [chair])
+        database.verify(self.db, self.rows + [chair])
+        self.assertEqual(self.db.execute(
+            "SELECT corner, gap_mm, fixed_above_mm FROM foot_adjustments WHERE chair_id=? ORDER BY position",
+            ("CH-3",)).fetchall(), [("-X -Z", 0, 130), ("-X +Z", 12.25, 130),
+                                    ("+X -Z", 13.1, 130), ("+X +Z", .7, 130)])
+
     def test_linked_objects_and_search(self):
         database.verify(self.db, self.rows)
         self.assertEqual(self.db.execute("SELECT * FROM linked_chairs").fetchall(), [("CH-1", "CH-2", "Set")])

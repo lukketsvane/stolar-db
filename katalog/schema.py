@@ -3,6 +3,7 @@
 from . import features, history
 from .catalogue import MATERIALS, TYPES
 
+FOOT_CORNERS = ("-X -Z", "-X +Z", "+X -Z", "+X +Z")
 VERSION = "2.0.0"
 REPOSITORY = "https://github.com/lukketsvane/stolar-db"
 TAG = "stolar-v" + VERSION
@@ -369,6 +370,14 @@ COLUMNS.update({
                 f"Signed {axis.upper()} offset in mm at the midpoint of a bowed back rail. "
                 "Zero on straight sections. Add 4t(1−t) times this value to the straight interpolation "
                 "at fraction t of the span.", minimum=-45, maximum=45) for axis in "yz"},
+        })), maxItems=4, uniqueItems=True),
+    "foot_adjustments": dict(array(
+        "Four model measurements before levelling separate feet, or an empty list if this step was omitted. "
+        "These describe the reconstruction in the exported orientation, in millimetres.",
+        record({
+            "corner": choice("Signs of the foot's X and Z coordinates in the GLB.", FOOT_CORNERS),
+            "gap_mm": numeric("Distance from this foot to the floor before adjustment.", maximum=50),
+            "fixed_above_mm": numeric("Height above which the geometry was left unchanged.", minimum=1),
         })), maxItems=4, uniqueItems=True),
     "model_units": choice("Unit of mesh coordinates.", ["metres"]),
     "model_up": choice("Up axis of the fitted GLB.", ["+Y"]),

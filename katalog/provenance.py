@@ -10,12 +10,42 @@ import re
 
 from .common import FACTS, clean
 from .inputs import archive_ids, read_json
+from .schema import FOOT_CORNERS
 
 DEFAULT_THRESHOLD = 25
 ARCHIVE_METHOD = "Hunyuan3D-2"
 NEW_METHOD = "TripoSR"
 FRAME_FIELDS = ("x1_mm", "y1_mm", "z1_mm", "x2_mm", "y2_mm", "z2_mm", "radius_mm",
                 "arc_y_mm", "arc_z_mm")
+
+
+def foot_dimensions(height_mm, review):
+    """Bound the length change for a short, isolated lower leg."""
+    if (not isinstance(review, list) or len(review) != 5 or
+            any(type(n) not in (int, float) or not math.isfinite(n) for n in review)):
+        raise ValueError("Expected a cut height and four reviewed gaps in millimetres")
+    cap, *gaps = review
+    if (not .06 * height_mm <= cap <= .30 * height_mm or min(gaps) != 0 or
+            not 4 <= max(gaps) <= min(50, .06 * height_mm, .21 * cap)):
+        raise ValueError("Foot adjustment exceeds review limits")
+    return cap, gaps
+
+
+def foot_adjustments(row, correction):
+    """Report the distances before levelling in the final orientation of the model."""
+    if not correction or "feet_mm" not in correction:
+        return []
+    if not clean(correction.get("reason")):
+        raise ValueError("Foot adjustments require a documented review")
+    cap, gaps = foot_dimensions(row["height_cm"] * 10, correction["feet_mm"])
+    for key in ("stretchers_mm", "uprights_mm", "back_rails_mm"):
+        for span in correction.get(key, []):
+            # Preserve all published frame anchors and the full radius of each rail.
+            rise = abs(span[7]) if len(span) == 9 else 0
+            if min(span[1], span[4]) - span[6] - rise <= cap:
+                raise ValueError("Foot adjustment overlaps a repaired section")
+    return [dict(corner=corner, gap_mm=gap, fixed_above_mm=cap)
+            for corner, gap in zip(FOOT_CORNERS, gaps, strict=True)]
 
 
 def repair_dimensions(span, *, back_rail):

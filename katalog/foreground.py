@@ -65,12 +65,20 @@ def traced_region(alpha, region):
 
 
 def prepare(image, alpha, *, ratio=.85, fill=(), mirror=False, exclude=(), include=(), fill_threshold=60,
-            panel=None, shadow=None):
+            panel=None, shadow=None, silhouette=None):
     if not 0.5 <= ratio <= .98:
         raise ValueError("Unexpected foreground ratio")
     h, w = image.shape[:2]
     alpha = cv2.resize(alpha, (w, h), interpolation=cv2.INTER_LINEAR)
     # Pixel coordinates refer to the exact source file checked in main().
+    if silhouette is not None:
+        # An exhibition label can cover most of the space behind the object.
+        # Keep the segmented pixels inside its outline, including any gaps.
+        outline = traced_region(alpha, silhouette)
+        clipped = cv2.min(alpha, outline)
+        if clipped.sum() < alpha.sum() / 3 or clipped.sum() < .8 * outline.sum():
+            raise ValueError("Tracing does not match the foreground")
+        alpha = clipped
     if panel is not None:
         # Preserve the photograph, including grain or ornament mistaken for the background.
         alpha = cv2.max(alpha, traced_region(alpha, panel))

@@ -69,8 +69,8 @@ def main():
     p.add_argument("--review", type=Path, default=FACTS / "geometry_review.json")
     p.add_argument("--force", action="store_true")
     p.add_argument("--limit", type=int)
-    p.add_argument("--ids", nargs="*")
-    p.add_argument("--museums", nargs="*")
+    p.add_argument("--ids", nargs="+")
+    p.add_argument("--museums", nargs="+")
     args = p.parse_args()
     cache = args.cache
     for name in ("models", "preview", "quality", "side"):

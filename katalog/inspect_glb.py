@@ -114,9 +114,17 @@ def inspect(blob, row):
     if credit := museum_attribution(row):
         require(extras.get("attribution") == credit and extras.get("source_photo") == row["image_url"],
                 "Missing or incorrect artist, title or photographer")
+    if "foot_adjustments" in extras:
+        require(len(extras["foot_adjustments"]) == 4, "Incomplete foot adjustment")
+        for x in (-1, 1):
+            for z in (-1, 1):
+                section = v[(v[:, 0] * x > 0) & (v[:, 2] * z > 0)]
+                require(len(section) and abs(section[:, 1].min()) < 1e-6, "Raised foot after adjustment")
     if "model_method" in row:
         require(extras["method"] == row["model_method"], "Wrong embedded reconstruction method")
         require(extras.get("geometry_review") == row["geometry_note"], "Wrong embedded geometry review")
+        require(extras.get("foot_adjustments", []) == row.get("foot_adjustments", []),
+                "Wrong embedded foot adjustment")
         review = extras.get("reconstruction_review")
         if row["reconstruction_note"] is not None:
             expected = {

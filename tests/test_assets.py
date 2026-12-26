@@ -21,6 +21,21 @@ MESH = found("numpy", "scipy", "trimesh", "manifold3d", "fast_simplification", "
 
 @unittest.skipUnless(MESH, "Install katalog/requirements.txt to test GLB processing")
 class Assets(unittest.TestCase):
+    def test_explicit_empty_mesh_filter_never_rebuilds_the_collection(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        from katalog import meshes
+
+        with TemporaryDirectory() as tmp:
+            for option in ("--ids", "--museums"):
+                args = ["meshes", tmp, "--raster", "unused.so", "--force", option]
+                with self.subTest(option=option), patch("sys.argv", args), contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as error:
+                        meshes.main()
+                    self.assertEqual(error.exception.code, 2)
+                    self.assertEqual(list(Path(tmp).iterdir()), [])
+
     @classmethod
     def setUpClass(cls):
         import numpy as np
@@ -78,6 +93,41 @@ class Assets(unittest.TestCase):
                 fit(native, row, keep_up=True, yaw_deg=angle)
         with self.assertRaisesRegex(ValueError, "reverse"):
             fit(native, row, keep_up=True, yaw_deg=0, reverse=True)
+
+    def test_feet_meet_the_floor_without_moving_the_seat_or_changing_dimensions(self):
+        from itertools import product
+
+        import numpy as np
+        import trimesh
+        from katalog.geometry import level_feet
+
+        parts = [trimesh.creation.box([.6, .05, .5]).apply_translation([0, .475, 0])]
+        gaps = [0, 14, 7, 2]
+        for (x, z), mm in zip(product([-.25, .25], [-.20, .20]), gaps):
+            part = trimesh.creation.box([.04, .45 - mm / 1000, .04])
+            parts.append(part.apply_translation([x, .225 + mm / 2000, z]))
+        shape = trimesh.util.concatenate(parts)
+        v, f = np.asarray(shape.vertices), np.asarray(shape.faces)
+        original = v.copy()
+        fixed = level_feet(v, f, [95, *gaps])
+        np.testing.assert_array_equal(v, original)
+        np.testing.assert_array_equal(fixed[:, [0, 2]], v[:, [0, 2]])
+        np.testing.assert_array_equal(fixed[v[:, 1] >= .095], v[v[:, 1] >= .095])
+        np.testing.assert_allclose(np.ptp(fixed, axis=0), [.6, .5, .5])
+        for x, z in product([-1, 1], repeat=2):
+            foot = fixed[(x * v[:, 0] > 0) & (z * v[:, 2] > 0)]
+            self.assertEqual(foot[:, 1].min(), 0)
+        for spec in (True, [], [95, 0, float("nan"), 7, 2], [95, 0, -1, 7, 2],
+                     [95, 0, 15, 7, 2], [50, *gaps], [210, *gaps]):
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+                level_feet(v, f, spec)
+        with self.assertRaisesRegex(ValueError, "four separate"):
+            level_feet(v[:-8], f[f.max(axis=1) < len(v) - 8], [95, *gaps])
+        # A horizontal link between the two left feet forms a runner.
+        low = np.where((v[:, 0] < 0) & (v[:, 1] < .02))[0]
+        link = [low[0], low[1], low[-1]]
+        with self.assertRaisesRegex(ValueError, "four separate"):
+            level_feet(v, np.vstack([f, link]), [95, *gaps])
 
     def test_level_only_a_reviewed_flat_seat_and_parallel_supports(self):
         from itertools import product
@@ -539,6 +589,23 @@ class Segmentation(unittest.TestCase):
         mask[5:55, :] = 0
         with self.assertRaisesRegex(ValueError, "too much foreground"):
             prepare(image, mask, shadow=shadow)
+
+    def test_silhouette_retains_openings_and_requires_source_overlap(self):
+        import numpy as np
+        from katalog.foreground import prepare
+        image = np.zeros((100, 120, 3), np.uint8)
+        mask = np.zeros(image.shape[:2], np.uint8)
+        mask[5:75, 10:110] = 255
+        mask[30:36, 50:60] = 0
+        outline = dict(size=[120, 100], pixels=3000, polygons=[[[30, 20], [89, 20], [89, 69], [30, 69]]])
+        _, alpha = prepare(image, mask, silhouette=outline)
+        self.assertEqual((alpha[32, 54], alpha[10, 20], alpha[24, 31]), (0, 0, 255))
+        self.assertEqual(mask[10, 20], 255)
+        for points in ([[30, 50], [89, 50], [89, 99], [30, 99]],
+                       [[30, 20], [39, 20], [39, 29], [30, 29]]):
+            with self.assertRaisesRegex(ValueError, "does not match the foreground"):
+                prepare(image, mask, silhouette={**outline, "polygons": [points],
+                                                 "pixels": 3000 if points[0][1] == 50 else 100})
 
     def test_protected_fill(self):
         import numpy as np

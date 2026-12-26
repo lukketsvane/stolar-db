@@ -303,6 +303,14 @@
     "source_mesh_sha256": "75cf4a10c0bc7a3003b9a53628d40b7173326db922cd219bb4cddc5ccd2c5fa0",
     "threshold": 11
   },
+  "FI-heinolanmuseo.hkm-92814": {
+    "image_sha256": "825c6f7ca72c16b2b013c3cc3fb95ae6fa9349c55842c68dd70d177d122c6138",
+    "method": "TripoSR",
+    "reason": "Reconstruct the slatted seat and two runners together. Some slots in the back and under the seat appear narrower or partly closed",
+    "reference": "museum",
+    "source_mesh_sha256": "58ffff13b531a242fb3acc80180ca5860a7f29506818438c0e8fb2f13430a9f8",
+    "threshold": 6
+  },
   "FI-kerava_mui.mui-103327": {
     "image_sha256": "9cf707019f10f001de9e2d62e44d142e596a2db94d180481b12f8657fad528d3",
     "method": "TripoSR",
@@ -383,6 +391,78 @@
     "source_mesh_sha256": "67ba6c254ee6a6645d2c6e99f57772fc3fa98ea10be2012a88b2d4dce7db8ef1",
     "threshold": 6
   },
+  "FI-ksm.158701648431400": {
+    "image_sha256": "0792736ba0e83ed1597273d2a2ed76eb925d76b1c487c7df106da1cf4cb5d8db",
+    "method": "TripoSR",
+    "reason": "Close the breaks in the five spindles and the central stretcher under the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "440d56d1862cc667a22032e909af7926d9a3d2cd08f1301a3f1d204f0898599f",
+    "threshold": 6
+  },
+  "FI-ksm.176494047467700": {
+    "image_sha256": "c526804feb7c891a1266291192c27dbb953734b83cef08080989bc785f38ecc7",
+    "method": "TripoSR",
+    "reason": "Join the centre stretcher below the seat without filling the ladder back",
+    "reference": "museum",
+    "source_mesh_sha256": "4bb161a91aa6f7f5ccca56e8819e9451d03c39d766f63a1f204534ab7b4b3202",
+    "threshold": 11
+  },
+  "FI-kymenlaaksonmuseot.YLEE2008048-93": {
+    "image_sha256": "3785643567c9a14f18d53e895e801c8971cf06833509a8f6c8e522efe98de4b6",
+    "method": "TripoSR",
+    "reason": "Reconnect all four caster wheels to the radiating arms of the office chair",
+    "reference": "museum",
+    "source_mesh_sha256": "0a43f20b3c301011165712972ef97e203d1d64f629f9978397e7646068ec9237",
+    "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-1084": {
+    "image_sha256": "fcf02e91968a81872a5a3f86ea670b4a26e9f0a29f2e538228c6fb9694457ac5",
+    "method": "TripoSR",
+    "reason": "Keep the side spindles joined to the arms and the green upholstered seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4b2bbe158a5b3d19d15802bedfbbd07ee7657d74d2a8be1ba2ea28fdcebd7e9d",
+    "threshold": 6
+  },
+  "FI-lahdenmuseo.lkm-1090": {
+    "image_sha256": "bfe06f972c07e4ca715c1168cb53cec4ba3895d2a1b07ba73fdafe36ee9a37b7",
+    "method": "TripoSR",
+    "reason": "Connect the rear seat support to the uprights below the upholstered cushion",
+    "reference": "museum",
+    "source_mesh_sha256": "c4d736a5d2b4236ab6a3d29ac2e3ad4ba6395463402eda914ff86d409c21bd6b",
+    "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-321": {
+    "image_sha256": "b7753d696c31394259fb0e089abd70b2ceb03f2fa994cc16b02f8255e275103d",
+    "method": "TripoSR",
+    "reason": "Reconnect the frame beneath the cushion of the yellow wing chair",
+    "reference": "museum",
+    "source_mesh_sha256": "f3640a564f4b8b68c4eff1d4c9c82abaa9e3b8098d3d028508f648ef970f3153",
+    "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-33484": {
+    "image_sha256": "56333fe88e21b1671a5026fbbf6627f556def76f285a3046f4ff2156b7a162c5",
+    "method": "TripoSR",
+    "reason": "Join the separated front leg under the oval-backed armchair",
+    "reference": "museum",
+    "source_mesh_sha256": "1cd1f1679931bc44eab6ffab9462cffb6e1fb2560e2f477f12c1821a3dbcc8fd",
+    "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-450": {
+    "image_sha256": "c61705e2a4cec1c2eb7b981d8b275fdbc6f086e0d12f4eed0a135da34567d099",
+    "method": "TripoSR",
+    "reason": "Reconnect all five thin spindles to the seat and the curved crest rail",
+    "reference": "museum",
+    "source_mesh_sha256": "e66e90844e65af03fb2c6ca5d47233e730b02a7e6ff566ff1a78e9e9fef8fda4",
+    "threshold": 6
+  },
+  "FI-lahdenmuseo.lkm-466": {
+    "image_sha256": "56fa7465a57c61a0bc875aff5a2bbd5deb0a57b51770bd050eef8f91b5297ca9",
+    "method": "TripoSR",
+    "reason": "Retain four continuous slender legs beneath the open upholstered shell",
+    "reference": "museum",
+    "source_mesh_sha256": "051bd9a74a8744a6b502390013abed5db49074c036f75341d35829d4f44f4565",
+    "threshold": 11
+  },
   "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1": {
     "image_sha256": "c72e2268f27d90b5d3844401a43ab2c6ae4d7723bdff8b726d6195a4f0978c66",
     "method": "TripoSR",
@@ -406,6 +486,14 @@
     "reference": "museum",
     "source_mesh_sha256": "97e170ec3ecd64d209fa15ef9a82a0388206ee88471f61e7a12f84fed751ef5e",
     "threshold": 6
+  },
+  "FI-lappeenrannanmuseot.CC0E90F7-F3C4-4B52-81F6-3ABA4E2E247D": {
+    "image_sha256": "bd708e9ab18ec08cfd4a9ad4ee6ab9a257ff6c2420a7d18939adec7e79cc606a",
+    "method": "TripoSR",
+    "reason": "Rejoin the two crosspieces between the solid side panels while preserving the heart cutout",
+    "reference": "museum",
+    "source_mesh_sha256": "b11f6c9b4986c35215c299cba6b9e9572161f12ca49cadd75054b078ecff40fb",
+    "threshold": 11
   },
   "FI-museovirasto.17D3D701EFAC5482A4279B7335EA1856": {
     "image_sha256": "8f2e04e579daca14f77d43af8c6880566c6c3d5ae481ebe6dbeeea018261c117",
@@ -510,6 +598,14 @@
     "reference": "museum",
     "source_mesh_sha256": "86b6349e765cd2faa170baf3845d535d25fe813253c41df0403f0f7868e715bb",
     "threshold": 6
+  },
+  "FI-museovirasto.F0FCF614E71698016CAE5BC68B9505C5": {
+    "image_sha256": "6116385928df4977d9bdc550914bd69b5733465fbfe6151db05a7c777672e56a",
+    "method": "TripoSR",
+    "reason": "Align all four legs with the corners of the square stool seat",
+    "reference": "museum",
+    "source_mesh_sha256": "512074aa5961b315147d48b84dc7485a4f37c3f15d9e67ce0be443728c8abb71",
+    "threshold": 11
   },
   "FI-museovirasto.FB0F82C9A902D92175053B0B1393B382": {
     "image_sha256": "fed062cfee0270e4af161dd9c2e67cbd237b6c741ffd550ec8995e9071399031",
@@ -647,6 +743,38 @@
     "source_mesh_sha256": "0d2b6a62f9ca38a5c3dae5dfbce709d023b2e8a527f4d8c60c2f4794b05c7a80",
     "threshold": 25
   },
+  "FI-tmk.160992942639600": {
+    "image_sha256": "80e9284341ad9ee874b6a90fdfbd260891cdf2800d7aa2643a0b5496b60bf18d",
+    "method": "TripoSR",
+    "reason": "Close the lowest stretcher at the corner below the second rail",
+    "reference": "museum",
+    "source_mesh_sha256": "c12a7a8f167e363627b0833dfdc41df6bb312858352fc0510fea015bcf548f7b",
+    "threshold": 11
+  },
+  "FI-tmk.160993051000200": {
+    "image_sha256": "ecce45cf73a47c38b72d9048d4c55ef6c22dcfac028285a19803a8e82564d5db",
+    "method": "TripoSR",
+    "reason": "Rejoin the curled arm support and the hoop below the bentwood seat",
+    "reference": "museum",
+    "source_mesh_sha256": "927550fe99eba23573a30161894bdaf5b4e4eb1473ff1b74c7faff3aac8fa5bf",
+    "threshold": 6
+  },
+  "FI-tmk.160993051337600": {
+    "image_sha256": "3c86a3b376b1b30ddaccc6ebc626ec700c7fa456f7dc195094a885e78e636b53",
+    "method": "TripoSR",
+    "reason": "Keep the scrolled arm connected to its support above the continuous hoop",
+    "reference": "museum",
+    "source_mesh_sha256": "f6aa15d8ac08ea3ac9c9ffd8473c9ccbbb0bd18c95649eb96b3dbbbcacbb6c52",
+    "threshold": 11
+  },
+  "FI-tmk.160993051692000": {
+    "image_sha256": "b412ad77950d5ccd17c95186fdbbd24dd6b7571283dcd620e0b641c5325d0a0d",
+    "method": "TripoSR",
+    "reason": "Unite the curved armrests and lower hoop with the four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "36f1eae43ec7789a0bdc2d564ae8e97b12b99a02cd94d338ed5ad8f0c7cafde1",
+    "threshold": 6
+  },
   "FI-tmk.160993227335600": {
     "image_sha256": "e4daa9fd8e010974135c98642b771d4e29eb7c3924d1a3b0294ff61b1895f5db",
     "method": "TripoSR",
@@ -703,12 +831,52 @@
     "source_mesh_sha256": "13db5068ca6ca5f42605ecc403d60b41ec638d1f02cc17fd77354317d58dc84f",
     "threshold": 11
   },
+  "FI-tmk.160999114558600": {
+    "image_sha256": "1404603b277bb2ebea5d6175067e14e4451cb56ac839838710d407e6c4ed4e27",
+    "method": "TripoSR",
+    "reason": "Join the thin upper arm rails to the sides of the back",
+    "reference": "museum",
+    "source_mesh_sha256": "66fd67fe9966cf0ee3515cce1c7bb44e6a4a92f322448948a6f2c46b70f04bf5",
+    "threshold": 11
+  },
+  "FI-tmk.161000392721900": {
+    "image_sha256": "710b904a2703343eb964af1bdd2d5804f1e2dd73c8ae4a98983d9dd06a1a2b47",
+    "method": "TripoSR",
+    "reason": "Join the curved arms and the lower upholstered edge without loose fragments",
+    "reference": "museum",
+    "source_mesh_sha256": "948d2e9d9cc2763f097f948b971adfd3a5712991ab9cda7c3d2a1cd7e2537840",
+    "threshold": 11
+  },
   "FI-tmk.161000551862500": {
     "image_sha256": "ee8cab01eebb54c7ad29be0816f214942405832ce384b000a292f050fb35bff6",
     "method": "TripoSR",
     "reason": "Reconnect both thin side stretchers and the transverse rail below the seat",
     "reference": "museum",
     "source_mesh_sha256": "66c02916fdd88117433de0b0777e269a3039bd98b641be229af2b85a77dccdec",
+    "threshold": 6
+  },
+  "FI-tmk.161001006252600": {
+    "image_sha256": "f9dff03793d77d69f73a8f9ef52977ac606a51856f7c534597f1dfea3ea5c727",
+    "method": "TripoSR",
+    "reason": "Use the angled museum view to recover all four turned legs and both rails of the corner chair",
+    "reference": "museum",
+    "source_mesh_sha256": "b8603479bf4c56a7a018cf3334ff240ae57e133a2f185c0f5373135237a652da",
+    "threshold": 11
+  },
+  "FI-tmk.161003407646300": {
+    "image_sha256": "4d5ff2d3a5f4561a5721be9cd2f3c57931c79bde6b9e95c35300f29a649cadbd",
+    "method": "TripoSR",
+    "reason": "Retain the crossed braces and the rolled arm above the woven seat",
+    "reference": "museum",
+    "source_mesh_sha256": "41c7bf1b1ea202d5b0228d3bc2cd64475a313a7f685848008dc1d4c135ab8682",
+    "threshold": 6
+  },
+  "FI-tmk.161003408117100": {
+    "image_sha256": "2c901bf2d8b8cb2e48e2970f88377efec1b794a117f55b0189b6593790842dd2",
+    "method": "TripoSR",
+    "reason": "Close the gap in the X-shaped lower stretcher and retain both rolled arms",
+    "reference": "museum",
+    "source_mesh_sha256": "b687f884bb7e0fa7b95ee7420c509632af69ddeb8e393285cd1d192a1138e383",
     "threshold": 6
   },
   "FI-tmk.161003469024400": {
@@ -791,6 +959,14 @@
     "source_mesh_sha256": "ee5a2aa336ae7fab1b5ea397d2cba23dc8f834605b4faa5dbba4d1ef450650ba",
     "threshold": 11
   },
+  "FI-tmk.161008271660400": {
+    "image_sha256": "7bcf2638362db4674c1c980bb09599467e020bbf4de0c3db51d27ea484ff2eba",
+    "method": "TripoSR",
+    "reason": "Retain the pale back rail and the stretcher across the lower frame without the background under the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "2db834e32e8a6a2b47dc419b30c11e82b14baa5a8f1db90846055b3ffb322359",
+    "threshold": 6
+  },
   "FI-tmk.161008272110600": {
     "image_sha256": "e5b74b6bbd13bfa31be4e1c7ce1b353d1fbcfe2cf79cc873750c799462777ed6",
     "method": "TripoSR",
@@ -806,6 +982,14 @@
     "reference": "museum",
     "source_mesh_sha256": "2fa1d6c0bfe204dfc01bd6290ea7cb8e04c443a23e371f0427734495fd91280d",
     "threshold": 11
+  },
+  "FI-tmk.161009862529300": {
+    "image_sha256": "4d37ed5b4906292a13ef3f0db56558fe0878e2afe82bc3aa6c472921f2aa7f00",
+    "method": "TripoSR",
+    "reason": "Use the angled view that shows the open space below the shaped back and both horizontal supports",
+    "reference": "museum",
+    "source_mesh_sha256": "7214675ce7ac9c8ec150b72fc1ae535af350fa05104d2788092d316be69be127",
+    "threshold": 25
   },
   "FI-tmk.161010618682100": {
     "image_sha256": "2041eea0a54161531993caedd1e52257b23ac412ce7e860763b176050b04d9bc",
@@ -823,6 +1007,14 @@
     "source_mesh_sha256": "3478768fc26e41fa477a3a217281fcd0cfdc756e121cbd38f43e730230796864",
     "threshold": 6
   },
+  "FI-tmk.161013381516000": {
+    "image_sha256": "ff65f0e728dcc4459a3bd5ee4df625d155ac96d87d0b1d6d901f0506c20c5d25",
+    "method": "TripoSR",
+    "reason": "Recover the continuous tubular base under both curved arms from the oblique photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "cee294977e2710ec8aa81ee34abc77b65ca843b773a1c193f5e0ae6e5dfb1e9b",
+    "threshold": 6
+  },
   "FI-tmk.161016158673800": {
     "image_sha256": "983fd52490cfe1156adbd8005e0aae37abf1b9e0916a20aecb653a9a017ce1be",
     "method": "TripoSR",
@@ -830,6 +1022,46 @@
     "reference": "museum",
     "source_mesh_sha256": "b375cf8464ed980947d9aba01eb4ed2953bfe9ae4bcd86d130133c0afa27e986",
     "threshold": 25
+  },
+  "FI-tmk.161016159388500": {
+    "image_sha256": "1e38fee6118a55a78e3f32e4ed01d0fa02793da6383a8452a483496920d2552f",
+    "method": "TripoSR",
+    "reason": "Recover both arms and the three lower stretchers from the angled view. Fine lattice openings are partly filled",
+    "reference": "museum",
+    "source_mesh_sha256": "9a17845cd7aaf507fe405298f3c0c4a22afb0c9c8eed5da8221be91c86034beb",
+    "threshold": 25
+  },
+  "FI-tmk.161016160036400": {
+    "image_sha256": "4dc767c8b5e18845b9af304cee6ac99968483a0b0b37fe5166753ef3b91932bd",
+    "method": "TripoSR",
+    "reason": "Use the view that resolves both bent arms and all three stretcher bars. The openwork back is simplified",
+    "reference": "museum",
+    "source_mesh_sha256": "b9f2dedaeb4e96523e1113a489bc4a41f693a4e76d58e74de051f1a14cb0636d",
+    "threshold": 17
+  },
+  "FI-tmk.161016160727700": {
+    "image_sha256": "4e986c1a6e7d273c746bc7b26cb5818409a8e7dac70e145b879446118a5cc93b",
+    "method": "TripoSR",
+    "reason": "Show both curved arms and keep the three lower stretchers joined without the old background attachment",
+    "reference": "museum",
+    "source_mesh_sha256": "44eb922a133bf61a68416852716a0ffb3abad71938c6c97233a8e1eceef173eb",
+    "threshold": 11
+  },
+  "FI-tmk.161016161443000": {
+    "image_sha256": "fbec07375f2c006e883d09e636c7d16285966f8caf03b836f584d4ff44dcfa7d",
+    "method": "TripoSR",
+    "reason": "Use the angled photograph to separate the lattice back from the wall and join the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "9f3fdb37508eb40a052eae2030871cb16f93429fee4d758613247e501c2addc4",
+    "threshold": 11
+  },
+  "FI-tmk.161016162134800": {
+    "image_sha256": "c98b13c929090497bdddb194765e2e118a71020362d652e0d35491261b39aec8",
+    "method": "TripoSR",
+    "reason": "Recover the lattice openings and both curved arms while removing the backdrop from the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "e3bece3f3ca540b80908e237cc6f55caf962516d9f5de5d4480dc098bafdc63e",
+    "threshold": 11
   },
   "FI-tmk.161016325604000": {
     "image_sha256": "cac83a60d372d8bd561e20bbc84bc5098accb92fd63af6023e1dea047015e29b",
@@ -935,6 +1167,14 @@
     "source_mesh_sha256": "0b77c539823d52734a2e5518f1dc3e997d6ffe558037a8f3dcdb5751475e09db",
     "threshold": 6
   },
+  "FI-tmk.161026936409000": {
+    "image_sha256": "1f606cf7080e3ed339405ba1f39da19bb505cabd104b0b5b462319f77df49bd2",
+    "method": "TripoSR",
+    "reason": "Connect the narrow front leg to the underside of the upholstered corner",
+    "reference": "museum",
+    "source_mesh_sha256": "91bf8ccbd375788eabd8e441a1ee983507f3eff620068483b625f6a5e4fd5432",
+    "threshold": 11
+  },
   "FI-tmk.161026940912600": {
     "image_sha256": "ae902abaf692ca47dc836f44f6a4eea60e95d8d30b1336d36e3737dbc9db0338",
     "method": "TripoSR",
@@ -965,6 +1205,14 @@
     "reason": "Reconnect the lower stretchers to form a continuous H-frame between the four legs",
     "reference": "museum",
     "source_mesh_sha256": "569131c62663913ce7f1a6e988d6b2cd1db24c9b90cced768941a4c1e994a333",
+    "threshold": 6
+  },
+  "FI-tmk.161026993234300": {
+    "image_sha256": "5e728932c04f1be9d305e2dd551dea6c8ea1473ea0f9ee97e5801ebcb76f72b3",
+    "method": "TripoSR",
+    "reason": "Attach the near end of the stretcher below the armchair seat",
+    "reference": "museum",
+    "source_mesh_sha256": "b87d7d94d0af9e847a2af97d89ecc5b5255ac93d3c3b09fce845c7c75ee892ba",
     "threshold": 6
   },
   "FI-tmk.161027009133900": {
@@ -1142,6 +1390,30 @@
     "reference": "museum",
     "source_mesh_sha256": "7144683218ce6751b9c64b765e108c8c0244c246d7af02322a023afae8c8ab38",
     "threshold": 11
+  },
+  "FI-tmk.164303537651900": {
+    "image_sha256": "fdc4f3f7d974f6c172c08cfce866fee49f74390b7ca98b2a3c699383d2d0f1f9",
+    "method": "TripoSR",
+    "reason": "Join all four thin metal legs to the seat frame",
+    "reference": "museum",
+    "source_mesh_sha256": "d8916fba9f02a12526772ca6f769b8ccab12a1888f6bfe7e8e078f18d2b3d271",
+    "threshold": 11
+  },
+  "FI-tmk.164303704059900": {
+    "image_sha256": "4e9b5be466023ddaf3aef40f9e50fa0b0d29d6d580573de2d6bf1d53568294a4",
+    "method": "TripoSR",
+    "reason": "Connect the four slim legs directly to the underside of the white armchair",
+    "reference": "museum",
+    "source_mesh_sha256": "b17684e424a52cbf6fd36a8970b443b92ca74eeb6e77f497901b5063cc15788c",
+    "threshold": 6
+  },
+  "FI-tmk.164303710798300": {
+    "image_sha256": "ac036f82c4d2042fbe161bcdb4a817576c95edf66729e1cadc5ed741dbe2f35b",
+    "method": "TripoSR",
+    "reason": "Restore both separated legs under the front of the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "f5b8f497f7bcc51785aa4852c937c564756719f210356af834807dd09029f3fd",
+    "threshold": 6
   },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
@@ -2302,6 +2574,78 @@
     "reference": "museum",
     "source_mesh_sha256": "020e68d7a79d41167021f32f2f979d801817ddb7e1cc059803b46f7b38781763",
     "threshold": 25
+  },
+  "NMK.2005.0578": {
+    "image_sha256": "ef77d443fd562b86346777979f1ef01c1eb822fbd3cf244a6da82f2711ede473",
+    "method": "TripoSR",
+    "reason": "Keep the headrest, back and five-spoke caster base connected on the HÅG chair",
+    "reference": "museum",
+    "source_mesh_sha256": "b504dc5cf611921467771ebaf224e17227468603636e514e068471c2ae97e71e",
+    "threshold": 6
+  },
+  "NMK.2005.0579": {
+    "image_sha256": "a1e0b6756d6559e41af133b36a309d6d408fe0bf290469618e6300efbb521bdf",
+    "method": "TripoSR",
+    "reason": "Include the pale screen above the red backrest and reconnect the loose caster to the five-spoke base",
+    "reference": "museum",
+    "source_mesh_sha256": "6142a4a78dc86662c0747681f3fdab5cd8d1fc50dfea4eaec8cbc44ee712535c",
+    "threshold": 11
+  },
+  "NMK.2005.0581": {
+    "image_sha256": "6ce1959b025bec875d52969531a05d919eca3e6194de1aa7815145d4bf054703",
+    "method": "TripoSR",
+    "reason": "Reconstruct from the angled museum view with all four metal legs visible below the green shell",
+    "reference": "museum",
+    "source_mesh_sha256": "cc60747a8ea66cd542f3e44d74e07fa7488c9fd545a1a8158669d407dab153fe",
+    "threshold": 11
+  },
+  "NMK.2005.0659": {
+    "image_sha256": "12eb4108e3b91325ab9f3a14a69824583cdb5aec61b6f5c0164e4555481a383f",
+    "method": "TripoSR",
+    "reason": "Recover both unbroken tubular sleds under the Spline seat",
+    "reference": "museum",
+    "source_mesh_sha256": "d85feaeefb9b538f7706ed017915f7809b2e2099ed9bfd8f542277d54ac97db4",
+    "threshold": 6
+  },
+  "NMK.2007.0686": {
+    "image_sha256": "06e3fb3352a6f8efa60613efc566ba03e3cebe67a232a96b23cf9405c499fdb3",
+    "method": "TripoSR",
+    "reason": "Connect each bar stool leg through the footrest to the floor",
+    "reference": "museum",
+    "source_mesh_sha256": "7afd54ba9863db7371bf8708894204b64f3800816c0180af147337ea0b4a0dcc",
+    "threshold": 6
+  },
+  "NMK.2008.0588": {
+    "image_sha256": "33c250b039ffa099f83be02ccd4217a0b114adc205cb33b1c304e4cf0acc835b",
+    "method": "TripoSR",
+    "reason": "Connect the thin red frame under the seat without filling the opening below the backrest",
+    "reference": "museum",
+    "source_mesh_sha256": "0e481bccd612b77b8d98fba8efcbde3ed037cee41572caa0e32b68c00898ba6e",
+    "threshold": 17
+  },
+  "NMK.2009.0020": {
+    "image_sha256": "5b084de301ef9ea8b0eb43a4fe744e3f4a3e20ef6cc3d392b6e6dab032f08219",
+    "method": "TripoSR",
+    "reason": "Rejoin the four radial feet to the tip of the conical seat",
+    "reference": "museum",
+    "source_mesh_sha256": "4fb0f083259a95b31a463ff76ddc8abd77da4a379ccf575ba1182778ec8c8c54",
+    "threshold": 11
+  },
+  "NMK.2009.0147": {
+    "image_sha256": "493d8c9887c8889125c6484cd8383e29cead64e8bac40d27ead23be886cdb441",
+    "method": "TripoSR",
+    "reason": "Join the slender legs to the lower edge of the patterned lounge chair",
+    "reference": "museum",
+    "source_mesh_sha256": "b95592750bd30bb255152d43c5710b53769c696ce47e3a35400ca6448088685d",
+    "threshold": 11
+  },
+  "NMK.2010.0163": {
+    "image_sha256": "a91b1fb7c8473a5870e1d2e0f4f0f826f3f706287e6871cd3677d70ab6fe2f4f",
+    "method": "TripoSR",
+    "reason": "Resolve the open ladder back and bring the diagonal stretchers together under the seat using the front view",
+    "reference": "museum",
+    "source_mesh_sha256": "b6096aaebe0bde3e2374bdec356395757136db0d2169b1ea5445d593b56c3f78",
+    "threshold": 6
   },
   "NMK.2011.0142": {
     "image_sha256": "d627358db82a484275a9adb11e65a6d700842aaa1f832992200d05961b19cc88",

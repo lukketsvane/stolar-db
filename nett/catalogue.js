@@ -70,6 +70,7 @@
     connected: ['Éi samanhengande overflate', 'Single connected mesh'],
     pairedUnits: ['Mål i både tommar og cm', 'Inch and metric readings'],
     dimensionNotes: ['Merknad om mål', 'Measurements with notes'],
+    levelled: ['Modell med justerte stolbein', 'Model with levelled feet'],
     repaired: ['Modell med utfylte mellomrom i ramma', 'Model with repaired frame gaps'],
     cited: ['Med litteraturtilvisingar', 'With references'],
     marks: ['Merke og innskrifter', 'Marks and inscriptions'],
@@ -1539,6 +1540,15 @@
     ]), el('p','',t('Nettsida viser ein mindre modell med Draco-komprimering. Heile fila ligg i modellarkivet.',
       'The viewer uses a smaller Draco-compressed model. The model archive contains the full file.')));
     const full = mesh.lastElementChild;
+    if (row.foot_adjustments?.length) {
+      const feet = row.foot_adjustments;
+      const gap = facts(feet.map(foot => [foot.corner, format(foot.gap_mm) + ' mm']));
+      gap.classList.add('foot-gaps');
+      full.append(el('p','',t(
+        'Avstand frå stolbeina til golvet i modellen før justering. Teikna viser X og Z i 3D-fila. Forma er uendra over ',
+        'Clearance above the floor in the model before levelling. Signs indicate X and Z in the 3D file. The shape is unchanged above '
+      ) + format(feet[0].fixed_above_mm) + ' mm.'), gap);
+    }
     if (info.hub) full.append(link(t('Heil 3D-modell','Full 3D model'), info.hub + '/resolve/main/' + row.model_path));
     if (meta.archive) full.append(link(t('Modellarkiv','Model archive') + ' · ' + meta.archive,
       site + '/releases/download/' + tag + '/' + meta.archive));
