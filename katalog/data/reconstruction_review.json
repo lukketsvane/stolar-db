@@ -623,12 +623,124 @@
     "source_mesh_sha256": "66c02916fdd88117433de0b0777e269a3039bd98b641be229af2b85a77dccdec",
     "threshold": 6
   },
+  "FI-tmk.161003469024400": {
+    "image_sha256": "52c2121bbdcc7e3b094ddd7cbd80650da44757d99d34f29273fa00d57b85c1cf",
+    "method": "TripoSR",
+    "reason": "Recover the four separate spindles in the gilt chair back and retain both side finials",
+    "reference": "museum",
+    "source_mesh_sha256": "60b546855a4b95464fa7bd2739061b5820e3cafbc1e2dccb6a6c347cdd8ab054",
+    "threshold": 11
+  },
   "FI-tmk.161003875472400": {
     "image_sha256": "0a24576e1c8dcd78af72a98f14822d78a9fc89e8937c6f045b31a1672deedffb",
     "method": "TripoSR",
     "reason": "Recover the rail around the upholstered back and remove an isolated fragment in the side opening",
     "reference": "museum",
     "source_mesh_sha256": "198b8eed3797ae5c3fd83c20759dd96b9d3262998cc7d97957f7d40cb63cec34",
+    "threshold": 11
+  },
+  "FI-tmk.161003877137700": {
+    "image_sha256": "b43415a1f6e12860cbc3980715cc913330b143a92574a05702fe468a92d19aac",
+    "method": "TripoSR",
+    "reason": "Exclude the museum label below the seat and recover straighter legs from the same reference",
+    "reference": "museum",
+    "source_mesh_sha256": "2dcec4ec8fd5098021516f24abd30a33f7434813cb39d1b40787115357dbc3c9",
+    "threshold": 25
+  },
+  "FI-tmk.161003878336900": {
+    "image_sha256": "faabfa4bb757bb53d5d1aa789d86ab66526a08f0e5d5ffde9556ff0f50d3d9b8",
+    "method": "TripoSR",
+    "reason": "Exclude the inventory card standing between the front legs",
+    "reference": "museum",
+    "source_mesh_sha256": "45dec1fca6d48ec3831cdfcf6ddc8ee0a7818e51a5b3c7a57f3cf6c035afb1c0",
+    "threshold": 25
+  },
+  "FI-tmk.161008268662600": {
+    "image_sha256": "7a232fe4eac66fa08aa306f0fe4bfa0db1f2752e90dc01d1aad9db4092f97afc",
+    "method": "TripoSR",
+    "reason": "Trace the pale splat and exclude the wall between the legs to recover the open lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "b3745cd8729c7204c7765e9d1187304a6ae992e45b6d14d1ae3d90fc68619e0c",
+    "threshold": 25
+  },
+  "FI-tmk.161008269455100": {
+    "image_sha256": "3081ec4845f07f8538201ffe43fcf1f68e3ee53215fdd68cc5e25a5a5c8a3110",
+    "method": "TripoSR",
+    "reason": "Restore the full back splat and separate the rear leg and lower stretcher from the wall",
+    "reference": "museum",
+    "source_mesh_sha256": "352ecf1f48c3f917549d83db4f99d88a49cba0faf683934f051ccfe4b1780786",
+    "threshold": 25
+  },
+  "FI-tmk.161008269839100": {
+    "image_sha256": "2b6f169206ee7ed87afe12abf06dbe5b8c3aaafb15f18035943f4302266983a5",
+    "method": "TripoSR",
+    "reason": "Recover the pale back splat and reconnect the lower rails at all four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "dbe166d96229be6c232da1e0ba3df63d4c19741d8dd303482dc8b7aca0a82a99",
+    "threshold": 11
+  },
+  "FI-tmk.161008272110600": {
+    "image_sha256": "e5b74b6bbd13bfa31be4e1c7ce1b353d1fbcfe2cf79cc873750c799462777ed6",
+    "method": "TripoSR",
+    "reason": "Separate the back from the wall and close the gap in the pale lower stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "a0c74eeaf6d9e4b7169768ca399aa82e45d32c3577f15e4be0dda73c90584bce",
+    "threshold": 6
+  },
+  "FI-tmk.161009186106200": {
+    "image_sha256": "bf98da3cb01148e97fc6252f0b0a87d36b3e7133992d7dc1120a5607ee3dc401",
+    "method": "TripoSR",
+    "reason": "Close the bentwood hoop around the four legs below the circular seat",
+    "reference": "museum",
+    "source_mesh_sha256": "2fa1d6c0bfe204dfc01bd6290ea7cb8e04c443a23e371f0427734495fd91280d",
+    "threshold": 11
+  },
+  "FI-tmk.161010618682100": {
+    "image_sha256": "2041eea0a54161531993caedd1e52257b23ac412ce7e860763b176050b04d9bc",
+    "method": "TripoSR",
+    "reason": "Restore the turned front feet and arch",
+    "reference": "museum",
+    "source_mesh_sha256": "a184edefc9353e769144063236cfeb959a2e64a6d23b5689db7916cdb035f857",
+    "threshold": 6
+  },
+  "FI-tmk.161010619092200": {
+    "image_sha256": "5ff0edeff03d51557c0e51556eeed50539e815a3f10c348cbcfa69b9af4e8540",
+    "method": "TripoSR",
+    "reason": "Close the break across the lower stretcher between the two side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "3478768fc26e41fa477a3a217281fcd0cfdc756e121cbd38f43e730230796864",
+    "threshold": 6
+  },
+  "FI-tmk.161020063558600": {
+    "image_sha256": "daa93d2919bddbc21204bb030b173c016ad5705d01c524dc8feb6c9fdba918f8",
+    "method": "TripoSR",
+    "reason": "Recover the outer ends of the central rail between both side stretchers",
+    "reference": "museum",
+    "source_mesh_sha256": "f5a7d3218b281ccc2e7be16ea669215b877eb60f63f58005f9c9194b3105851b",
+    "threshold": 11
+  },
+  "FI-tmk.161020065952200": {
+    "image_sha256": "243e2edc319c4f2762be4a1d4870d15909f2193a959a6599470dbfb182e3cb92",
+    "method": "TripoSR",
+    "reason": "Complete the central spindle between the two lower side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "3f8e2e5715646a3ac1e2ecd84009c86dc821269f38eb4b043245d8627f5f21cf",
+    "threshold": 11
+  },
+  "FI-tmk.161020068898000": {
+    "image_sha256": "f5f9d1f89488639012172dbb4abdf0be88075da9bc0a3790662ebbdb33b28740",
+    "method": "TripoSR",
+    "reason": "Restore the narrow turned section of the rear post below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "cc689f1cec16793d7f0a04e1e8105478a7803e257534f05e151da8478091b88a",
+    "threshold": 6
+  },
+  "FI-tmk.161025628413200": {
+    "image_sha256": "47c1b997c19fe96bb8f0f3a8039f84d93a5b179deb164e0e1eed9c19a0cbb8b7",
+    "method": "TripoSR",
+    "reason": "Reconnect the pierced back crest and turned front legs to the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "83dfc66df59e97d283c4f2298136e1c383ad1ef921a6178ee472eba653a97247",
     "threshold": 11
   },
   "JPGM-103RKR": {
@@ -2358,5 +2470,45 @@
     "reference": "museum",
     "source_mesh_sha256": "ef09af4e66e2a3e0625ff2164fedfada1d041cc0722abe018a3e7dd3a3bcf8bb",
     "threshold": 6
+  },
+  "WM-13274": {
+    "image_sha256": "55daf03dd62c0fa001213765ecd5dba0146efcaf678bf9c0cc868feaf64d3140",
+    "method": "TripoSR",
+    "reason": "Recover the detached finial on the right side of the tall red back",
+    "reference": "museum",
+    "source_mesh_sha256": "74fb3f16ccf8ba796292612d41204279f79a7a73a7634c2bcc464349093bc6dd",
+    "threshold": 6
+  },
+  "WM-24035": {
+    "image_sha256": "361f2ac1fa5fa25e16933fcd17ba086f25d0fdac32e61b176d329b9c2a144de9",
+    "method": "TripoSR",
+    "reason": "Restore continuity along the twisted uprights on both sides of the carved back",
+    "reference": "museum",
+    "source_mesh_sha256": "76cbf921851f3ccaea3a0a237bd510ec2ba2aedb1be874985edca312a782e0dd",
+    "threshold": 11
+  },
+  "WM-456": {
+    "image_sha256": "18285e4c0146e78fa83217f32695c6dc47eb8c8a5ec3236c79d5ee72646355bf",
+    "method": "TripoSR",
+    "reason": "Close the circular underseat brace and reconnect it to all four legs",
+    "reference": "museum",
+    "source_mesh_sha256": "2017f526e4fd64b1dee873fe485cc942b9c9d6e8608e2d496e51b7f742562c47",
+    "threshold": 11
+  },
+  "WM-529": {
+    "image_sha256": "86e3cffe8765917412024d66bc2c1b4a42c1b0699fe195776ba59a6e0288b36b",
+    "method": "TripoSR",
+    "reason": "Reconnect the bentwood scrolls to the outer hoop of the chair back",
+    "reference": "museum",
+    "source_mesh_sha256": "cf9a1dbe59c04d04211c62072afc5293eacf947ed23325b4142c5f286e3eeeba",
+    "threshold": 11
+  },
+  "WM-905": {
+    "image_sha256": "bef032d2867bc8442e31c3181ebdcacc8d45d11e86ab2ec76607a34a6dd99ae6",
+    "method": "TripoSR",
+    "reason": "Rejoin the two detached ornaments on the upholstered chair crest",
+    "reference": "museum",
+    "source_mesh_sha256": "fa2ae3c50bbc1ef090af72a527dde3ce3f9da2827a785d7e9c02085d0c1a7e3b",
+    "threshold": 11
   }
 }
