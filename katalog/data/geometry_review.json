@@ -211,6 +211,7 @@
   "O154305": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "O1554551": {"detail": "fine", "reason": "Preserve small relief details and folds"},
   "O157267": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
+  "O165200": {"reason": "Face the stool's rectangular footrest forward, with the raised edge at the back", "reverse": true},
   "O1655882": {"main_only": true, "reason": "Remove the isolated plate in front of the feet"},
   "O167590": {"detail": "fine", "reason": "Retain thin struts and openwork"},
   "O168535": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},

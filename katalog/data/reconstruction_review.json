@@ -567,6 +567,70 @@
     "source_mesh_sha256": "915ad2156e0d4bffabc2982771105e03d8eb935976ce9dd858400912c1b8cb1a",
     "threshold": 6
   },
+  "FI-tmk.160992941903700": {
+    "image_sha256": "2edb09e5a3fbaa999c8edd16a6a8fc237825dec2b0ba1407e55e14f70bfed8f7",
+    "method": "TripoSR",
+    "reason": "Recover the two levels of stretchers on all four sides of the ladder-back chair.",
+    "reference": "museum",
+    "source_mesh_sha256": "0d2b6a62f9ca38a5c3dae5dfbce709d023b2e8a527f4d8c60c2f4794b05c7a80",
+    "threshold": 25
+  },
+  "FI-tmk.160993227335600": {
+    "image_sha256": "e4daa9fd8e010974135c98642b771d4e29eb7c3924d1a3b0294ff61b1895f5db",
+    "method": "TripoSR",
+    "reason": "Mask the inventory card by the front foot and restore four continuous legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "72b1ace9e761495019063bea5fea2310f0821cb0ffba86d88ebe5bf658bdfd1e",
+    "threshold": 25
+  },
+  "FI-tmk.160993550646100": {
+    "image_sha256": "ada221b7ac607aa85fbfbdfc410f669534eb6393294f69dba963034263381b42",
+    "method": "TripoSR",
+    "reason": "Reconnect the centre stretcher between the side rails and preserve the curved outline of the splat.",
+    "reference": "museum",
+    "source_mesh_sha256": "110afd938da03534173e59720d485d40084eb8544a9c6dae86f0c94e552df4bb",
+    "threshold": 25
+  },
+  "FI-tmk.160997516387800": {
+    "image_sha256": "79bda00d8179441e43c425a436c221decdb485257f1618481df1ce4da1e7b7bc",
+    "method": "TripoSR",
+    "reason": "Close the circular brace below the seat and retain four separate bentwood legs",
+    "reference": "museum",
+    "source_mesh_sha256": "aac4a89e3b5a18fde4dd48faaea827ffaf7559a91b195e3df5521e94597bb1c6",
+    "threshold": 11
+  },
+  "FI-tmk.160997518566400": {
+    "image_sha256": "202e257d7038e959d190a36c3e2039a3ebdb927b5454f6aba8484507a604995b",
+    "method": "TripoSR",
+    "reason": "Restore the continuous bentwood hoop where it meets the rear leg",
+    "reference": "museum",
+    "source_mesh_sha256": "5e0ba833fd2608c34ac196d47a4ffda1af1c8c7a1337a54ce9f1c9d87c6bd210",
+    "threshold": 11
+  },
+  "FI-tmk.160997519095700": {
+    "image_sha256": "bdcc77179c2b057475685517be9562ba79098b2e1ffbde31cc5cdcd220366b12",
+    "method": "TripoSR",
+    "reason": "Rejoin the break in the hoop beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "13db5068ca6ca5f42605ecc403d60b41ec638d1f02cc17fd77354317d58dc84f",
+    "threshold": 11
+  },
+  "FI-tmk.161000551862500": {
+    "image_sha256": "ee8cab01eebb54c7ad29be0816f214942405832ce384b000a292f050fb35bff6",
+    "method": "TripoSR",
+    "reason": "Reconnect both thin side stretchers and the transverse rail below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "66c02916fdd88117433de0b0777e269a3039bd98b641be229af2b85a77dccdec",
+    "threshold": 6
+  },
+  "FI-tmk.161003875472400": {
+    "image_sha256": "0a24576e1c8dcd78af72a98f14822d78a9fc89e8937c6f045b31a1672deedffb",
+    "method": "TripoSR",
+    "reason": "Recover the rail around the upholstered back and remove an isolated fragment in the side opening",
+    "reference": "museum",
+    "source_mesh_sha256": "198b8eed3797ae5c3fd83c20759dd96b9d3262998cc7d97957f7d40cb63cec34",
+    "threshold": 11
+  },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
     "method": "TripoSR",
@@ -1927,6 +1991,14 @@
     "source_mesh_sha256": "c2255e031542ef8d9788dc8c5b08629ea7e99c6a53983c7dbc6cc6a78a1c5ed4",
     "threshold": 25
   },
+  "O165200": {
+    "image_sha256": "f3996b5cbbff1e01f973b73b37cfad3bcef5a169cbfe415c92c7684fabb84296",
+    "method": "TripoSR",
+    "reason": "Use the museum's oblique view to recover the seat, continuous tubular footrest, stem and base of the stool",
+    "reference": "museum",
+    "source_mesh_sha256": "14af2b808b1e8d068d0e56a3c706161123114cf03acb8498a64e8194b2e7f4bb",
+    "threshold": 6
+  },
   "O171525": {
     "image_sha256": "ade0f7b815a7672c69506ac50252e288efdf96c9ca8ef159795697406e5eca0c",
     "method": "TripoSR",
@@ -1950,6 +2022,14 @@
     "reference": "museum",
     "source_mesh_sha256": "521f32f3f694666c16837171ee795bd84cc66b7f4ac3eec8ec5515b860e40388",
     "threshold": 25
+  },
+  "O18891": {
+    "image_sha256": "a8bf498f24b9ca74d4ff2fcb901be65646201bac381567cd1d2748e09db3fe6b",
+    "method": "TripoSR",
+    "reason": "Recover the hanging tassels on both sides of the throne and all eight feet around the base.",
+    "reference": "museum",
+    "source_mesh_sha256": "c083300727b79421f11aae80f0ff1ec83398b2d18ac21d2f71238ff921bdc4f6",
+    "threshold": 11
   },
   "O21544": {
     "image_sha256": "11aaf9f68600b1de6eea6ea37bd3ac70fce1b6abe3846ec33abdd271b82ba94d",
@@ -2006,6 +2086,14 @@
     "reference": "museum",
     "source_mesh_sha256": "f4f3393276836a8d4010832467717b4928116806c0621b9fce35ae2871ffdda8",
     "threshold": 25
+  },
+  "O58187": {
+    "image_sha256": "be2622c0c9c2c194efe6af92be0abe79c4ab6a31b4f106bc9759599c71d94154",
+    "method": "TripoSR",
+    "reason": "Keep the handle attached to the arm and distinguish the footboard from the chair frame.",
+    "reference": "museum",
+    "source_mesh_sha256": "4af8d5b637f1fa8039432411a342324cf62a583c51e65796e0073ce1fb9b08b7",
+    "threshold": 6
   },
   "O61490": {
     "image_sha256": "c5a9ff53935de0433412968c23fe00817b8101df47ebc7ff56340f024008b1a5",

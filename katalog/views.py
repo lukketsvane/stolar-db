@@ -27,6 +27,17 @@ SI_IMAGES = "https://ids.si.edu/ids/deliveryService?id="
 MEASURED = ("sha256", "pixel_sha256", "phash", "width_px", "height_px")
 
 
+def replaced_finna_photo(row):
+    """Index zero is an additional view only after selecting another Finna image."""
+    url = urlsplit(row["image_url"])
+    query = parse_qs(url.query, keep_blank_values=True)
+    indexes = query.pop("index", [])
+    return (url.scheme == "https" and url.netloc == "www.finna.fi"
+            and url.path == "/Cover/Show" and not url.fragment
+            and query == {"source": ["Solr"], "id": [row["source_id"]], "size": ["large"]}
+            and len(indexes) == 1 and bool(re.fullmatch("[1-9][0-9]*", indexes[0])))
+
+
 def matches(row, image):
     """Check the exact image service, source field and available reuse terms."""
     url = image["image_url"]
@@ -50,7 +61,8 @@ def matches(row, image):
         indexes = query.pop("index", [])
         return (parts.netloc == "www.finna.fi" and parts.path == "/Cover/Show"
                 and query == {"source": ["Solr"], "id": [row["source_id"]], "size": ["large"]}
-                and len(indexes) == 1 and bool(re.fullmatch("[1-9][0-9]*", indexes[0]))
+                and len(indexes) == 1 and (bool(re.fullmatch("[1-9][0-9]*", indexes[0]))
+                    or indexes[0] == "0" and replaced_finna_photo(row))
                 and source == "FI · imagesExtended" and rights in TERMS.values())
     if row["museum"] in SI_UNITS:
         _, prefix = SI_UNITS[row["museum"]]
@@ -206,7 +218,9 @@ def candidates(row, raw):
             rights = item.get("rights") or {}
             terms = TERMS.get(rights.get("copyright"))
             url = item.get("url", "")
-            if not index or not terms or finna_texture(item) or not url.startswith("https://www.finna.fi/Cover/Show?"):
+            if not index and not replaced_finna_photo(row):
+                continue
+            if not terms or finna_texture(item) or not url.startswith("https://www.finna.fi/Cover/Show?"):
                 continue
             if parse_qs(urlsplit(url).query).get("index") != [str(index)]:
                 continue

@@ -92,6 +92,16 @@ def finish(numbers, basis, description, seat_label="", rail_label=""):
     return data
 
 
+def matches_record(row, measurements):
+    """Compare all measurements in either source or published field names."""
+    expected = measurements.copy()
+    if "seat_rail_height_label" in row:
+        if "seat_rail_label" in row:
+            return False
+        expected["seat_rail_height_label"] = expected.pop("seat_rail_label")
+    return all(field in row and row[field] == value for field, value in expected.items())
+
+
 def _labelled(text):
     # Only explicit heights, widths and depths. A diameter is not copied into two axes.
     match = re.search(

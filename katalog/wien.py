@@ -7,7 +7,7 @@ labels. Fail closed if an image caption, axis label or catalogue section changes
 import re
 
 from .common import clean, join, unique
-from .measurements import AXES, NUM, finish, number
+from .measurements import AXES, NUM, finish, matches_record, number
 from .sources import base, origin, person
 
 HOST = "https://sammlung.wienmuseum.at/"
@@ -168,7 +168,7 @@ def validate(row):
             or not image_matches(code, row["image_url"], row["image_credit"])):
         raise ValueError("Invalid Wien Museum identity or rights")
     expected = dimensions(row["measurement_text"].split(" · "))
-    if any(row[field] != value for field, value in expected.items()):
+    if not matches_record(row, expected):
         raise ValueError("Inconsistent Wien Museum dimensions")
     if row["date_source"] != DATE or years(row["dating"]) != (row["year_from"], row["year_to"]):
         raise ValueError("Inconsistent Wien Museum date")

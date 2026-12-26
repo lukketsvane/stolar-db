@@ -179,6 +179,24 @@ class MuseumPhotos(unittest.TestCase):
                       url.replace("/Cover/Show", "/Cover/ShowMore"), url.replace("large", "small")):
             self.assertFalse(views.matches(row, dict(item, image_url=wrong)))
 
+    def test_finna_retains_original_licence_and_credit_after_a_switch(self):
+        url = "https://www.finna.fi/Cover/Show?source=Solr&id=x.4&index=0&size=large"
+        new = url.replace("index=0", "index=2")
+        row = dict(sample(), museum="FI", id="FI-x.4", source_id="x.4", institution="Museo", image_url=new)
+        copyright = {"copyright": "CC BY 4.0", "rightsHolders": [{"name": "Studio"}]}
+        raw = dict(id="x.4", rawData={"identifier": ["X.2"]}, institutions=[{"value": "Museo"}],
+                   collections=["Esineet"], imagesExtended=[dict(url=url, rights=copyright), {},
+                                                          dict(url=new, rights={"copyright": "CC0"})])
+        first, other = views.candidates(row, raw)
+        self.assertEqual(first["image_url"], url)
+        self.assertEqual(first["image_credit"], "Studio · Museo · Esineet")
+        self.assertEqual(first["image_rights"], views.BY)
+        self.assertEqual(other["image_rights"], views.CC0)
+        for invalid in (url, new.replace("x.4", "x.5"), new + "&index=1", new + "#part",
+                        new.replace("www.finna.fi", "example.net"), new.replace("index=2", "index=02")):
+            self.assertFalse(views.matches(dict(row, image_url=invalid), first))
+        self.assertFalse(views.matches(row, dict(first, image_url=url.replace("index=0", "index=00"))))
+
     def test_deduplication_tracks_replacement_photos(self):
         row, extra = sample(), met()
         for change in (dict(image_url=row["image_url"]), dict(sha256=row["image_sha256"]),

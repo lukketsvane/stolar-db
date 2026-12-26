@@ -8,7 +8,7 @@ import re
 
 from .common import MUSEUMS, clean, join, unique
 from .context import associate
-from .measurements import converted, finish
+from .measurements import converted, finish, matches_record
 from .sources import base, modified, origin, person, place_relation
 
 SITE = "https://collections.museumsvictoria.com.au/"
@@ -96,7 +96,7 @@ def validate(row):
             or row["image_url"] not in {image_url(n) for n in review["media"]}):
         raise ValueError("Wrong Museums Victoria record or photograph")
     sizes = dimensions(source, row["measurement_text"])
-    if any(row[k] != value for k, value in sizes.items()):
+    if not matches_record(row, sizes):
         raise ValueError("Measurements differ from the Museums Victoria record")
     if (row["year_from"] != review["year"] or row["year_to"] != review["year"]
             or [p["role"] for p in row["makers"]] != [review["role"]]

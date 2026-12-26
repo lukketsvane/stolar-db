@@ -33,6 +33,15 @@ class WienMuseum(unittest.TestCase):
     def chair(self, html=None):
         return normalize(wien.observation(html or self.html, image_url=self.url))
 
+    def test_public_measurement_names(self):
+        row = self.chair()
+        row["seat_rail_height_label"] = row.pop("seat_rail_label")
+        wien.validate(row)
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            wien.validate(dict(row, seat_rail_height_label="inconsistent"))
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            wien.validate(dict(row, seat_rail_label=None))
+
     def test_labels_and_credits(self):
         row = self.chair()
         self.assertEqual(row["id"], "WM-456")

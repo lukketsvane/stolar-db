@@ -49,6 +49,14 @@ class MuseumsVictoria(unittest.TestCase):
         self.assertEqual(painted["styles"], ["Hindeloopen"])
         self.assertEqual(painted["associated_entities"][0]["kind"], "place")
 
+    def test_public_measurement_names(self):
+        row = self.tessa.copy()
+        row["seat_rail_height_label"] = row.pop("seat_rail_label")
+        victoria.validate(row)
+        del row["seat_rail_height_label"]
+        with self.assertRaisesRegex(ValueError, "Measurements"):
+            victoria.validate(row)
+
     def test_length_is_an_explicit_interpretation(self):
         self.assertIn("Length", self.tessa["measurement_source"])
         self.assertEqual(self.tessa["width_cm"], 76)
