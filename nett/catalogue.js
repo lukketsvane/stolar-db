@@ -76,6 +76,8 @@
     seating: ['Del av par, sett eller møblement', 'In a pair, set or suite'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
+    compared: ['Med eldre katalogpost', 'Earlier catalogue available'],
+    differences: ['Skilnader mellom katalogane', 'Catalogue differences'],
     photos: ['Fleire museumsfoto', 'Other museum photos'],
     more: ['Meir om postane', 'Record details'], saved: ['Lagra stolar', 'Saved chairs'],
     collection: ['Utval', 'Featured'], old: ['Eldste først', 'Oldest first'], recent: ['Nyaste først', 'Newest first'],
@@ -1087,6 +1089,37 @@
       el('p','maker-description',t('Orda kan gjelde ein del eller ei seinare endring. Ein stad kan gjelde design eller produksjon. Sjå atterhalda i museumsposten.',
       'A term may describe one part or a later alteration. Places can refer to design or production. Check the museum record for qualifications.')));
   }
+  function earlierCatalogue(row) {
+    const fields = {
+      title:t('Tittel','Title'), object_type:t('Nemning','Object type'), medium:t('Materiale og teknikk','Medium'),
+      dating:t('Datering','Date label'), year_from:t('Frå år','First year'), year_to:t('Til år','Last year'),
+      culture:t('Kultur','Culture'), credit_line:t('Kreditering','Credit'),
+      measurement_text:t('Mål','Measurement text'),
+    };
+    const previous = row.earlier_catalogue_url;
+    const source = /^https:\/\/github\.com\//.test(previous) ? link(row.earlier_catalogue, previous) : row.earlier_catalogue;
+    const changes = row.catalogue_differences || [];
+    const list = div('edition-list');
+    for (const change of changes) {
+      const missing = t('Ikkje oppgjeve','Unrecorded');
+      const entry = el('section');
+      entry.append(el('h4','',fields[change.field] || change.field), facts([
+        [t('Tidlegare','Earlier'),change.previous_value ?? missing],
+        [t('No','Current'),change.current_value ?? missing],
+      ]));
+      list.append(entry);
+    }
+    const note = changes.length ?
+      t('Skilnader kan òg kome av skrivemåte eller formatering.',
+        'Spelling or formatting alone can account for a difference.') :
+      t('Opplysningane vi samanlikna, er like i begge katalogane.',
+        'The compared fields agree in both catalogues.');
+    const section = details(t('Eldre katalogpost','Earlier catalogue'), source, list, el('p','',note));
+    if (changes.length) section.querySelector('summary').append(
+      span('edition-count', changes.length + (changes.length === 1 ? t(' skilnad',' difference') : t(' skilnader',' differences'))));
+    return section;
+  }
+
   function historyDetails(row) {
     const roles = {
       'associated with':'Tilknytt', 'client':'Kunde', 'collector':'Samlar', 'commissioned by':'Tinga av',
@@ -1177,7 +1210,13 @@
   function dateEvent(event) {
     const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design'),
       'V&A · briefDescription':t('V&A · kortomtale','V&A · short description'),
-      conception:t('Utforming','Design')}[event.role] || event.role;
+      conception:t('Utforming','Design'), design:t('Utforming','Design'), designet:t('Utforming','Design'),
+      'dette eksemplar':t('Dette eksemplaret','This example'), produksjon:t('Produksjon','Production'),
+      produskjon:t('Produksjon','Production'), produsert:t('Produksjon','Production'),
+      nyproduksjon:t('Ny produksjon','New production'), 'design og produksjon':t('Utforming og produksjon','Design and production'),
+      'lisensproduksjon i norge':t('Lisensproduksjon i Noreg','Licensed production in Norway'),
+      katalog:t('Katalog','Catalogue'), bearbeiding:t('Omarbeiding','Adaptation'),
+      vevdesign:t('Vevmønster','Weaving design'), møblement:t('Møblement','Suite')}[event.role] || event.role;
     return [role,event.label,event.qualifier && !event.label.includes(event.qualifier) ? event.qualifier : '']
       .filter(Boolean).join(' · ');
   }
@@ -1440,6 +1479,7 @@
     if (row.maker_profiles?.length || row.maker_matches?.length) infoSide.append(makerDetails(row));
     if (row.marks?.length) infoSide.append(marksDetails(row));
     if (row.associated_entities?.length || row.history_events?.length) infoSide.append(historyDetails(row));
+    if (row.earlier_catalogue) infoSide.append(earlierCatalogue(row));
     if (row.term_links?.length) infoSide.append(termDetails(row));
     if (row.related_objects?.length) infoSide.append(associations(row));
     if (row.bibliography?.length) infoSide.append(bibliography(row));

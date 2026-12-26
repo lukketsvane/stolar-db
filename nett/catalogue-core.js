@@ -13,7 +13,7 @@
   };
   const MULTIPLE = ['type', 'material', 'colour', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
-  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'official', 'saved'];
+  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'compared', 'differences', 'official', 'saved'];
   const MEASUREMENTS = {
     height: 'height_cm', width: 'width_cm', depth: 'depth_cm',
     seatHeight: 'seat_height_cm', seatWidth: 'seat_width_cm', seatDepth: 'seat_depth_cm',
@@ -271,6 +271,8 @@
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
         useDates: !!row.history_events?.some(e => e.kind === 'use'),
         exhibitions: !!row.history_events?.some(e => e.kind === 'exhibition'),
+        compared: !!row.earlier_catalogue,
+        differences: !!row.catalogue_differences?.length,
         photos: !!row.other_images?.length,
         seating: !!row.catalogue_groups?.some(g => ['pair', 'set', 'ensemble'].includes(g.kind)),
         marks: !!row.marks?.length,

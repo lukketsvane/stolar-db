@@ -53,7 +53,8 @@ def matches(row, image):
                 and bool(re.fullmatch(r"/collections/" + VA_ASSET + r"/full/!800,800/0/default\.jpg", parts.path))
                 and source == "VA · images" and rights == row["image_rights"] == VA_TERMS)
     if row["museum"] == "NM":
-        return (source == "NM · images" and rights == row["image_rights"] == NM_TERMS
+        return (source == "NM · images" and rights == row["image_rights"]
+                and (rights == NM_TERMS or (rights == BY and not row.get("object_rights")))
                 and ".." not in parts.query
                 and bool(re.fullmatch(re.escape(NM_IIIF) + NM_FILE + re.escape(NM_SIZE), url.replace("+", " "))))
     if row["museum"] == "FI":
@@ -164,6 +165,8 @@ def candidates(row, raw):
         page = NM_TERMS + "objekt/" + row["id"]
         if raw["info"]["@id"] != page or row["museum_url"] != page:
             raise ValueError("Wrong Nasjonalmuseet object page for " + row["id"])
+        if row["image_rights"] == BY and "Opphavsrett" in raw["attrs"]:
+            raise ValueError("Nasjonalmuseet copyright notice requires review")
         for item in raw.get("images") or []:
             name = item.get("originalFile")
             credit = join(item.get("photocredit") or [])
@@ -171,7 +174,7 @@ def candidates(row, raw):
                     or not isinstance(name, str) or ".." in name or not re.fullmatch(NM_FILE, name)
                     or item.get("manifestUrl") != NM_IIIF + name + "/info.json"):
                 continue
-            yield link(NM_IIIF + quote_plus(name) + NM_SIZE, "images", NM_TERMS, credit)
+            yield link(NM_IIIF + quote_plus(name) + NM_SIZE, "images", row["image_rights"], credit)
     elif row["museum"] in SI_UNITS:
         content = raw["content"]
         details = content["descriptiveNonRepeating"]

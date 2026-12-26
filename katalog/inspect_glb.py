@@ -11,6 +11,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
+from .common import museum_attribution
+
 
 def require(condition, message):
     if not condition:
@@ -109,6 +111,9 @@ def inspect(blob, row):
         ("image_terms", row["image_rights"]), ("units", "metres"), ("up", "+Y"),
     ):
         require(extras[field] == expected, f"Wrong embedded {field}")
+    if credit := museum_attribution(row):
+        require(extras.get("attribution") == credit and extras.get("source_photo") == row["image_url"],
+                "Missing or incorrect artist, title or photographer")
     if "model_method" in row:
         require(extras["method"] == row["model_method"], "Wrong embedded reconstruction method")
         require(extras.get("geometry_review") == row["geometry_note"], "Wrong embedded geometry review")

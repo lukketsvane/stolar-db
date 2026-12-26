@@ -36,6 +36,7 @@ Nett-tenesta kan komprimere det same fotoet ulikt ved neste nedlasting. I [walte
 | Fil | Innhald |
 |---|---|
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
+| `nm_history.jsonl.gz` | Historiske opplysningar frå Nasjonalmuseet med inventarnummer, datering, materiale og mål. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
 | `mark_evidence.jsonl.gz` | Korte merkeopplysningar og tidlegare nummer, med inventarnummer, post-ID, kjeldefelt og plass i kjelda. |
@@ -316,6 +317,26 @@ Berre objekt merkte `Public Domain` med full offentleg biletvising og utan særs
 Vi samanliknar bidragsytarane i objekt-API-et med [den opne tabellen](https://github.com/metmuseum/openaccess). Namna kan stå i ulik rekkjefølgje. Vi krev samsvar mellom objekt-ID og inventarnummer, den fulle namneforma med tilskriving, rolla og referansane til Wikidata og Getty ULAN. Tomme felt i tabellen beheld plassen sin. Slik blir levetida til ein designar verande knytt til designaren når museet òg nemner til dømes ein vevar eller ein oppdragsgjevar.
 
 `name` inneheld namnet. `qualifier` viser korleis museet avgrensar bidraget, til dømes «Attributed to», «Frame by» eller «Workshop of». `role` skil mellom anna oppdragsgjevar (`Patron`), produsent og designar. `attribution` tek vare på heile krediteringa. Ei tilskriving til ein verkstad skal ikkje lesast som ei sikker tilskriving til ein person.
+
+## Katalogane til Nasjonalmuseet
+
+Vi les den [opne katalogen frå 4. desember 2020](https://github.com/nasjonalmuseet/collection/tree/f5851cfbad75d2a4f4b41ed628e14beac7514bd1) og samanliknar kvar gjenstand med den norske museumsposten på nett. Det eldre uttrekket er publisert under CC0. For koplinga må `NmId`, `ObjectNumber` og inventarnummeret på nettsida vere like. Vi kontrollerer òg adressa til museumsposten.
+
+For dei nye stolane er mål med bokstavane H, B og D knytte til høgd, breidd og djupn. Rekkjefølgja varierer. Når ein bokstav manglar, krev vi at alle tre tala svarar til kvar sitt merkte `Hovedmål` i 2020-utgåva. Vi held delmål, vekt og høgd på setet utanfor denne samanlikninga. Vi bruker korkje lengd eller diameter som erstatning for eit manglande mål.
+
+I `date_events` finn du datoar som er merkte med til dømes «design», «produksjon» og «dette eksemplar». Søk etter år følgjer produksjonen når kjelda skil mellom utforming og produksjon. Den opphavlege teksten står i `source_dating`. For opphavspersonar er både namnet og lenkja til produsentregisteret kontrollerte før vi legg til rolle og eventuell uvisse.
+
+Vi brukar berre nye foto med fotografnamn og samsvar mellom filnamnet og IIIF-manifestet. Vi utelèt nye postar med merknad om opphavsrett eller ein gjeldande klausul i det eldre uttrekket. Sjå [vilkåra for bruk](../TERMS.md#nasjonalmuseet-photographs).
+
+Du kan byggje samanlikningsfila frå eit lokalt eksemplar av kjelda. Kommandoen kontrollerer SHA-256 for kvar av dei fem delane før han les dataa.
+
+```sh
+python -m katalog.nasjonal collection-f5851cf.tar.gz katalog/data/observations.jsonl.gz nm_history.jsonl.gz
+```
+
+## Kva samanliknar vi?
+
+Feltet `earlier_catalogue` fortel om vi har funne ein eldre post for den same stolen. `earlier_catalogue_url` peikar til kjelda eller til uttrekka vi har sett saman. `catalogue_differences` viser avvik i nemning, datering, materialskildring og måltekst. Hos Nasjonalmuseet ser vi bort frå særskild vekt etter målteksten. Hos The Met samanliknar vi òg tittel, første og siste år, kultur og kreditering. Årstala er henta før eventuelle redaksjonelle rettingar. Eit tomt felt i ei kjelde er markert med `null`. Ulik skrivemåte eller teiknsetjing kan gje utslag sjølv når innhaldet er likt.
 
 ## Historisk kryssjekk av The Met
 

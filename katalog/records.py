@@ -3,8 +3,8 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import (colours, concordance, context, getty, groups, hamburg, history, kanto, marks, mobilier,
-               unit_pairs, victoria, views, vocabulary, walters, wien)
+from . import (colours, concordance, context, editions, getty, groups, hamburg, history, kanto, marks,
+               mobilier, nasjonal, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, reasons
 from .common import safe_id
@@ -74,6 +74,7 @@ def check_row(row, *, parts=None, corrections=None):
     expect(row["marks"] == marks.for_chair(row), "Mark differs from its museum entry")
     context.validate(row)
     history.validate(row)
+    editions.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)
     colours.validate(row["photo_palette"])
     expect(row["photo_palette"] == colours.for_chair(row), "Palette differs from the reference photograph")
@@ -111,6 +112,8 @@ def check_row(row, *, parts=None, corrections=None):
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
     old = originals().get(key)
     legacy = old is not None
+    if row["museum"] == "NM" and not legacy:
+        nasjonal.validate(row, nasjonal.history().get(key))
     if legacy:
         expect(row["museum"] in ("NM", "VA") and old["legacy_page_url"] == row["legacy_page_url"] and
                old["museum_url"].rstrip("/") == row["museum_url"].rstrip("/"), "Wrong legacy page")
@@ -235,6 +238,8 @@ def summary(rows):
         "rebuilt_archive_models": sum(bool(r["legacy_page_url"]) and r["model_method"] != ARCHIVE_METHOD
                                       for r in rows),
         "historical_comparisons": count("met_history_dating"),
+        "earlier_catalogues": histogram(r["earlier_catalogue"] for r in rows if r["earlier_catalogue"]),
+        "catalogue_differences": histogram(d["field"] for r in rows for d in r["catalogue_differences"]),
         "catalogue_groups": groups.counts(rows),
         "seating_group_members": sum(map(groups.in_suite, rows)),
         "photo_groups": len({row["photo_group_id"] for row in rows}),

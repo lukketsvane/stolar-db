@@ -225,6 +225,15 @@ WHERE d.status <> 'consistent'
 ORDER BY c.id, d.position;
 ```
 
+To compare dates between catalogue editions, match each object to its earlier museum record. These labels can refer to the design, the production of an individual chair or both.
+
+```sql
+SELECT c.id, c.earlier_catalogue, d.previous_value, d.current_value, c.museum_url
+FROM catalogue_differences AS d JOIN chairs AS c ON d.chair_id = c.id
+WHERE d.field = 'dating'
+ORDER BY c.museum, c.id;
+```
+
 To look for repeated marks, group the exact museum wording and count distinct objects. This example includes both transcriptions and short descriptions.
 
 ```sql
@@ -286,7 +295,8 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 * {filled["dimension_checks"]:,} objects have paired imperial and metric readings in `dimension_checks`. For {stats["dimension_notes"]:,} objects, the printed units disagree (`unit_conflict`), the caption differs from the separate overall measurements (`overall_differs`), the caption gives width before height (`axis_order`), or an axis label needs interpretation (`axis_inferred`). The 0.37 cm tolerance allows for rounding to a quarter inch and one decimal place in centimetres. The comparison never overrides the catalogued dimensions. An empty array means no comparable readings were identified. An individual V&A dimension can have a pair even when the other axes have a single unit.
 * `styles` contains source vocabulary. `legacy_style` is a previous STOLAR project classification. `date_note` flags explicit reconciliation rules. Source dating remains available for inspection. For `structured_date_preferred`, the V&A production record determines the search years. A different reading in the short description appears in `date_events` with the role `V&A · briefDescription` and no year bounds.
 * {filled["legacy_page_url"]:,} entries link to an earlier STOLAR record through `legacy_page_url`. The [v1 lookup table]({REPOSITORY}/blob/{TAG}/STOLAR/v2/v1-crosswalk.csv) covers all original IDs, including the reasons for exclusions. Use the new catalogue for current measurements and model files.
-* {stats["historical_comparisons"]:,} records are linked to an earlier Met catalogue by object ID and accession. Values from a more recent source take priority.
+* {filled["earlier_catalogue"]:,} records have a matching earlier catalogue entry at The Met or Nasjonalmuseet. Of these, {filled["catalogue_differences"]:,} have one or more differences in the fields compared. `earlier_catalogue_url` links to the earlier source. A difference may reflect formatting or the scope of an extract. Current museum records determine the published values. The `met_history_dating` and `met_history_changes` fields retain the seven-field Met comparison.
+* For the Norwegian objects, `date_events` distinguishes explicitly labelled dates such as `design`, `produksjon` and `dette eksemplar` (this example). For new Norwegian accessions, three unlabelled dimensions are accepted only when all match the individually labelled whole-object measurements in the [2020 catalogue](https://github.com/nasjonalmuseet/collection/tree/f5851cfbad75d2a4f4b41ed628e14beac7514bd1).
 * `photo_palette` gives {stats["photo_swatches"]:,} swatches across the catalogue. [The extractor]({REPOSITORY}/blob/{TAG}/katalog/colours.py) samples the foreground away from uncertain edges, groups similar pixels in OKLab and reports mean sRGB hex values, broad colour families and rounded percentages. Shares sum to 100 for each object. A swatch can reflect lighting, a shadow, a leftover patch of background or the age of the photograph. Check the museum record for evidence of the original finish.
 * {filled["other_images"]:,} objects have {stats["other_images"]:,} additional museum photo links covering {stats["other_image_files"]:,} distinct files. The `other_images` array and SQLite table give the credit, reuse terms, pixel dimensions and checksum of each one. A picture may show a detail or a complete set. Follow the top-level `image_url` or `archived_image_url` for the reconstruction reference.
 * Records with shared accession numbers at the same institution, identical reference files, identical decoded pixels or repeated mesh fingerprints are excluded. Reviewed image variants are consolidated. `photo_group_id` connects visually similar photos by perceptual hash and thumbnail difference. It can help avoid leakage across data splits. It does not establish identity of design or ownership.

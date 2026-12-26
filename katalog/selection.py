@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from . import colours, concordance, kanto, marks, unit_pairs, views
+from . import colours, concordance, editions, kanto, marks, nasjonal, unit_pairs, views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -41,18 +41,9 @@ def photo_groups(keys, pairs):
 
 
 def history_fields(row, historical):
-    """Link the independent Met snapshot by both source ID and inventory number."""
-    old = historical.get(row["id"])
-    changes = []
-    if old:
-        if row["museum"] != "MET" or old["accession"] != row["accession"]:
-            raise ValueError("Cannot match historical accession: " + row["id"])
-        for field, source in [("title", "title"), ("object_type", "object_type"), ("medium", "medium"),
-                              ("dating", "source_dating"), ("year_from", "source_year_from"),
-                              ("year_to", "source_year_to"), ("culture", "culture")]:
-            if clean(old[field]) != clean(row[source]):
-                changes.append(field)
-    return {"met_history_dating": old["dating"] if old else None, "met_history_changes": changes}
+    """Keep the original Met helper and its return fields for downstream clients."""
+    fields = editions.compare(row, historical, {})
+    return {name: fields[name] for name in ("met_history_dating", "met_history_changes")}
 
 
 def model_issues(metric, parts):
@@ -101,7 +92,8 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
     }
 
 
-def merge(row, photo, model, history, v1, maker_index=None, image_index=None, kanto_index=None, matches=None):
+def merge(row, photo, model, history, v1, maker_index=None, image_index=None, kanto_index=None, matches=None,
+          norwegian=None):
     if photo["id"] != row["id"] or photo["image_sha256"] != row["image_sha256"]:
         raise ValueError("Source photograph mismatch: " + row["id"])
     old = v1.get(row["id"], {})
@@ -110,7 +102,8 @@ def merge(row, photo, model, history, v1, maker_index=None, image_index=None, ka
     else:
         credits, attached = row["makers"], for_chair(row, maker_index)
     result = {
-        **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model, **history_fields(row, history),
+        **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model,
+        **editions.compare(row, history, norwegian),
         "makers": credits, "maker_profiles": attached, "search_terms": search_terms(row),
         "dimension_checks": unit_pairs.compare(row),
         "other_images": views.for_chair(row, photo, image_index),
@@ -161,7 +154,8 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     photos = by_id(read_rows(cache / "photos.jsonl"))
     pairs = list(read_rows(cache / "photo_pairs.jsonl"))
     validate(rows, photos, pairs)
-    history = by_id(read_rows(directory / "met-history.jsonl"))
+    history = editions.met_index(directory)
+    norwegian = nasjonal.history(directory)
     maker_index = profiles(directory)
     kanto_index = kanto.index(directory)
     if kanto_index.keys() - rows.keys():
@@ -231,7 +225,8 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             if hashfile(museum_path) != row["museum_model_sha256"]:
                 raise ValueError("Official museum model digest mismatch: " + key)
         model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
-        chosen[key] = merge(row, photos[key], model, history, v1, maker_index, image_index, kanto_index, matches)
+        chosen[key] = merge(row, photos[key], model, history, v1, maker_index, image_index,
+                            kanto_index, matches, norwegian)
         chosen[key]["marks"] = marks.for_chair(row, mark_index)
 
     if pending and not allow_pending:

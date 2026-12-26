@@ -56,7 +56,7 @@ def address(root, offline, file=False):
             worker.join()
 
 
-def execute(browser, url, screenshots, available, photo_record, repaired_record, mobile=False):
+def execute(browser, url, screenshots, available, photo_record, repaired_record, edition_record, mobile=False):
     name = "mobile" if mobile else "desktop"
     page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
                             reduced_motion="reduce", color_scheme="light", has_touch=mobile)
@@ -566,6 +566,27 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
                 expect(element("#chips")).to_contain_text("In a pair, set or suite")
                 element("#home").click()
             print(name, "museum pairs, comparisons and complete set links passed", flush=True)
+        if edition_record:
+            page.goto(url + "#lang=en&compared=1&differences=1&id=" + edition_record["id"])
+            expect(element("#panel-breadcrumb")).to_contain_text(edition_record["id"])
+            section = panel.locator("details").filter(has=element(".edition-list"))
+            section.locator("summary").click()
+            expect(section.locator("a")).to_have_attribute("href", edition_record["earlier_catalogue_url"])
+            listed = section.locator(".edition-list section")
+            changes = edition_record["catalogue_differences"]
+            expect(listed).to_have_count(len(changes))
+            for i, change in enumerate(changes):
+                expect(listed.nth(i).locator("dd")).to_have_text(
+                    [change["previous_value"] or "Unrecorded", change["current_value"] or "Unrecorded"])
+            listed.first.scroll_into_view_if_needed()
+            fit()
+            capture("earlier-catalogue")
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Earlier catalogue available")
+            expect(element("#chips")).to_contain_text("Catalogue differences")
+            element("#home").click()
+            print(name, "earlier catalogue, field differences and filters passed", flush=True)
         if photo_record:
             page.goto(url + "#lang=en&photos=1&id=" + photo_record["id"])
             expect(element("#panel-breadcrumb")).to_contain_text(photo_record["id"])
@@ -744,9 +765,11 @@ def main():
         return curved, len(spans)
 
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
-        available, photo_record, repaired_record = set(), None, None
+        available, photo_record, repaired_record, edition_record = set(), None, None, None
         for record in map(json.loads, handle):
             available.add(record["id"])
+            if record.get("catalogue_differences") and (not edition_record or record["id"] == "MET-1618"):
+                edition_record = record
             if record.get("other_images") and not photo_record:
                 photo_record = record
             if record.get("frame_repairs") and (not repaired_record or coverage(record) > coverage(repaired_record)):
@@ -757,8 +780,9 @@ def main():
                                     args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
                                           "--disable-background-networking", "--disable-dev-shm-usage"])
         try:
-            execute(browser, url, args.screenshots, available, photo_record, repaired_record)
-            execute(browser, url, args.screenshots, available, photo_record, repaired_record, mobile=True)
+            for mobile in (False, True):
+                execute(browser, url, args.screenshots, available, photo_record, repaired_record,
+                        edition_record, mobile=mobile)
             if not args.offline:
                 fallbacks(browser, url)
         finally:

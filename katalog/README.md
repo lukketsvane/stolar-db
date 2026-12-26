@@ -77,6 +77,17 @@ ORDER BY blue_pct DESC, c.id;
 
 Lys, skugge og bakgrunn kan påverke fargane. Sjå [metoden og kjeldene](data/README.md#fargar-i-museumsfotoa) for fleire detaljar.
 
+## Samanlikn eldre og nyare katalogpostar
+
+Vel «Med eldre katalogpost» i galleriet for å finne stolar med historiske kjelder frå Nasjonalmuseet og The Met. Vel «Skilnader mellom katalogane» for å sjå avvik. Opne «Eldre katalogpost» på ein stol for å lese begge verdiane. Ei tom liste i `catalogue_differences` kan tyde at dei samanlikna felta er like, eller at vi manglar ein eldre post. Sjå [felta vi samanliknar](data/README.md#kva-samanliknar-vi).
+
+```sql
+SELECT c.id, c.earlier_catalogue, d.previous_value, d.current_value
+FROM catalogue_differences AS d JOIN chairs AS c ON c.id = d.chair_id
+WHERE d.field = 'medium'
+ORDER BY c.id;
+```
+
 ## Vel modellar etter korleis dei heng saman
 
 I galleriet kan du velje «Éi samanhengande overflate» under «Meir om postane». I SQLite, Parquet eller CSV brukar du `components = 1`. Talet gjeld den fullstendige GLB-fila før komprimering for nettvising.

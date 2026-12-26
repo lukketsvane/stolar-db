@@ -359,6 +359,10 @@ dialog[open] { display: flex; flex-direction: column; }
 .authority-link svg { width: 13px; height: 13px; vertical-align: middle; }
 .info > .facts { margin-bottom: 17px; }
 .info details:first-of-type { border-top: 1px solid var(--line); }
+.edition-count { margin-left: auto; font: 12px var(--mono); color: var(--muted); }
+.edition-list section { padding-top: 14px; }
+.edition-list section + section { border-top: 1px solid var(--line); }
+.edition-list h4 { font-size: 14px; font-weight: 580; margin: 0 0 7px; }
 .info details > div { padding-bottom: 17px; }
 .info details .facts { margin-bottom: 10px; }
 .info details p, .model-caption { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 13px; }

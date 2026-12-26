@@ -402,6 +402,15 @@ COLUMNS.update({
                            pattern=r"^preview/[A-Z]+/[A-Za-z0-9_.-]+\.webp$"),
     "preview_sha256": checksum("SHA-256 of the preview."),
     "preview_bytes": numeric("Size of the preview in bytes.", integer=True, minimum=1),
+    "earlier_catalogue": string("Earlier museum extract matched by object ID and inventory number.", optional=True),
+    "earlier_catalogue_url": link("Source of the earlier catalogue or its constituent extracts.", optional=True),
+    "catalogue_differences": array(
+        "Transcription differences between matched records. Formatting alone can differ. Empty if no differences "
+        "or no earlier catalogue. Dates compare source fields and ignore editorial corrections.",
+        record(dict(field=choice("Compared field.", ("title", "object_type", "medium", "dating", "year_from",
+                                                     "year_to", "culture", "credit_line", "measurement_text")),
+                    previous_value=string("Earlier value as text, if supplied.", optional=True),
+                    current_value=string("Newer value as text, if supplied.", optional=True)))),
     "met_history_dating": string("Earlier Met dating for an object matched by ID and accession.", optional=True),
     "met_history_changes": array("Fields differing from the historical Met record, when compared."),
 })

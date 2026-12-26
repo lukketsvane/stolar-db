@@ -16,7 +16,7 @@ def seating_type(row):
 MATERIALS = {
     "wood": r"wood|walnut|mahog[ao]n|cherry|maple|huang[ -]?hua[ -]?li|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
             r"plywood|cedar|teak|elm\b|\boak\b|\bash\b|hickory|timber|trevirke|treverk|kryssfiner|\bfiner|"
-            r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind)\b|valnøtt|palisander|mahogni|"
+            r"eik(?!ä)|bøk|bjørk|furu|\b(?:ask|tre|alm|gran|lind|beiset or)\b|valnøtt|palisander|mahogni|"
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
@@ -63,13 +63,48 @@ OTHER = re.compile(
     r"pienoismalli|valokuva|sohva|pöytä ja|istuinosa|tuolin osa|sarja|kalusto", re.I)
 
 
+# Keep the museum's original dates and distinguish the design from the example
+# on view. Untyped years have no implied role. "produskjon" occurs in the source.
+NM_YEAR = r"(?:mellom )?\d{4}(?:(?: og |[-–/])(?:\d{4}|\d{2}))?"
+NM_EVENT = re.compile(
+    rf"(?P<date>{NM_YEAR}) \((?P<role>design|dette eksemplar|design og produksjon|"
+    r"prod|produskjon|produksjon|produsert|nyproduksjon|lisensproduksjon i Norge|"
+    r"katalog|bearbeiding|vevdesign|møblement)\)"
+    rf"|\((?P<design>design(?:et)?) (?P<inside>{NM_YEAR})\)", re.I)
+NM_PRODUCTION = {"dette eksemplar", "prod", "produskjon", "produksjon", "produsert",
+                 "nyproduksjon", "lisensproduksjon i norge", "design og produksjon"}
+
+
+def nm_years(text):
+    years = re.findall(r"\d+", text)
+    start, end = years[0], years[-1]
+    if len(end) == 2:
+        end = start[:2] + end
+        if end < start:
+            return int(start), None
+    return int(start), int(end)
+
+
+def nm_events(label):
+    """Quote the original dated phrases, including embedded design dates."""
+    events = []
+    text = clean(label)
+    for match in NM_EVENT.finditer(text):
+        role = (match["role"] or match["design"]).lower()
+        start, end = nm_years(match["date"] or match["inside"])
+        qualifier = re.search(r"\b(?:ca\.|antagelig|antakelig|omkring)\s*$", text[:match.start()], re.I)
+        events.append(dict(label=match.group().strip("()") if match["inside"] else match.group(),
+                           role=role, year_from=start, year_to=end,
+                           qualifier=qualifier.group().strip() if qualifier else None))
+    return events
+
+
 def nm_dates(label):
     """Parse Norwegian production dates, leaving ambiguity in the display label."""
     text = clean(label).lower()
-    if "dette eksemplar" in text or re.search(r"\(prod(?:uksjon|uskjon)?\)", text):
-        sample = re.search(r"(?:mellom )?(\d{4})(?: og (\d{4}))? \((?:dette eksemplar|prod\w*)\)", text)
-        if sample:
-            return int(sample[1]), int(sample[2] or sample[1])
+    production = [e for e in nm_events(text) if e["role"] in NM_PRODUCTION]
+    if len(production) == 1:
+        return production[0]["year_from"], production[0]["year_to"]
     text = text.split("produsert ")[-1].split("(stol)")[0]
     if "1980- eller 1990-tallet" in text:
         return 1980, 1999
@@ -90,9 +125,9 @@ def nm_dates(label):
         return None, value - 1
     if text.startswith("etter "):
         return value + 1, None
-    span = re.search(r"(\d{4})\s*(?:og|–|-)\s*(\d{4})", text)
+    span = re.match(r"\d{4}(?: \(design\))?\s*(?:og|–|-)\s*(?:\d{4}|\d{2})\b", text[first.start():])
     if span:
-        return int(span[1]), int(span[2])
+        return nm_years(span[0])
     return value, value
 
 
@@ -122,6 +157,13 @@ def reconcile_date(row):
     if row["museum"] == "NM":
         row["year_from"], row["year_to"] = nm_dates(row["dating"])
         row["date_source"] = "Nasjonalmuseet · Datering"
+        events = row["date_events"] = nm_events(row["dating"])
+        if len(events) > 1 and sum(e["role"] in NM_PRODUCTION for e in events) == 1:
+            row["date_note"] = "production_event_preferred"
+        elif events and events[0]["role"] == "design" and row["dating"].startswith(events[0]["label"]):
+            if all(e["role"] in ("design", "katalog") for e in events) and (
+                    len(events) > 1 or events[0]["label"] == row["dating"]):
+                row["date_note"] = "design_date_only"
     if row["museum"] == "FI":
         # An era subject can refer to the design. creation_daterange is
         # more specific to this physical object. Retain both observations.

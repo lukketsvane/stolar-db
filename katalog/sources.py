@@ -77,8 +77,19 @@ def nm_accession_year(label):
 
 
 def nm(obj, raw, approved):
-    info, attrs = obj["info"], obj["attrs"]
+    """Reconcile the original catalogue years and reviewed seat height with the museum page."""
     key = raw["Objekt-ID"]
+    start, end = raw["Frå år"], raw["Til år"]
+    if key == "OK-1995-0136C":
+        # The second date belongs to the fabric design.
+        start, end = 1905, None
+    seat = raw["Setehøgde (cm)"] if approved["sete_ok"] == "1" else None
+    return nm_record(obj, key, start, end, "Datering · STOLAR.csv", seat)
+
+
+def nm_record(obj, key, start, end, basis, seat=None):
+    """Read a Norwegian object page using an independently verified inventory number."""
+    info, attrs = obj["info"], obj["attrs"]
 
     def links(label):
         return [x["text"] for x in attrs.get(label, {}).get("links", [])]
@@ -98,16 +109,11 @@ def nm(obj, raw, approved):
                "https://www.nasjonalmuseet.no/samlingen/", credit or "Nasjonalmuseet")
     people = [person(x["name"], "", x.get("sameAs")) for x in many(info.get("creator"))]
     date = attr("Datering") or info.get("dateCreated")
-    start, end = raw["Frå år"], raw["Til år"]
-    if key == "OK-1995-0136C":
-        # The second date belongs to the fabric design.
-        start, end = 1905, None
-    origin(rec, date, start, end, "Datering · STOLAR.csv", people, links("Produksjonssted"),
+    origin(rec, date, start, end, basis, people, links("Produksjonssted"),
            links("Materiale"), attr("Teknikk og materiale") or info.get("material"),
            techniques=links("Teknikk") + links("Dekorteknikk"), keywords=links("Emneord"),
            styles=links("Stilperiode"),
            credit=attr("Ervervelse"))
-    seat = raw["Setehøgde (cm)"] if approved["sete_ok"] == "1" else None
     rec.update(nm_dimensions(attrs, seat))
     rec["alternative_titles"] = unique([text("Alternativ betegnelse"), text("Andre titler")])
     rec["object_rights"] = text("Opphavsrett") or None

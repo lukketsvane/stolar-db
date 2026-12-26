@@ -76,11 +76,20 @@ def dumps(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
+def museum_attribution(row):
+    """Keep the museum's artist, title and photo credit together in standalone models."""
+    if row.get("museum") == "NM" and row["image_rights"] == "https://creativecommons.org/licenses/by/4.0/":
+        creators = join(join([m["name"], m.get("role"), m.get("qualifier")], " · ") for m in row["makers"])
+        return join([creators, row["title"], "Photo by " + row["image_credit"], "The National Museum"], ". ")
+
+
 def fingerprint(row, rotation, correction=None, reconstruction=None):
     """Identify the catalogue fields embedded in or used to scale the mesh."""
     keys = ["id", "accession", "title", "image_credit", "image_rights", "museum_url",
             "height_cm", "width_cm", "depth_cm"]
     inputs = [PIPELINE, [row[k] for k in keys], rotation]
+    if credit := museum_attribution(row):
+        inputs.append([credit, row["image_url"]])
     if correction:
         inputs.append(sorted(correction.items()))
     if reconstruction:

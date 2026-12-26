@@ -18,6 +18,7 @@ RELATIONS = {
     "dating_events": ("date_events", ("label", "role", "year_from", "year_to", "qualifier")),
     "history_events": ("history_events", ("kind", "title", "source", "source_id", "date_label", "date_kind",
                                           "year_from", "year_to", "start_date", "end_date")),
+    "catalogue_differences": ("catalogue_differences", ("field", "previous_value", "current_value")),
     "catalogue_groups": ("catalogue_groups", ("group_id", "kind", "basis", "members", "reference")),
     "associations": ("related_objects", ("source_id", "accession", "relation", "url")),
     "shape_neighbors": ("shape_neighbors", ("target_id", "distance")),
@@ -112,6 +113,8 @@ def create(db):
     for table, (field, attributes) in RELATIONS.items():
         fields = COLUMNS[field]["items"]["properties"]
         definition = ", ".join(f"{key} {TEXT_TYPES[types(fields[key])[0]]}" for key in attributes)
+        if table == "catalogue_differences":
+            definition += ", CHECK(previous_value IS NOT current_value), UNIQUE(chair_id, field)"
         if table == "catalogue_groups":
             definition += """, CHECK(members >= 2 AND (kind != 'pair' OR members = 2)),
                 UNIQUE(group_id, chair_id)"""
@@ -139,6 +142,7 @@ def create(db):
         db.execute(f"CREATE INDEX term_links_{field} ON term_links({field}) WHERE {field} IS NOT NULL")
     db.execute("CREATE INDEX seating_types ON catalogue_groups(kind, group_id)")
     db.execute("CREATE INDEX entities_role ON associated_entities(role COLLATE NOCASE, kind)")
+    db.execute("CREATE INDEX compared_fields ON catalogue_differences(field, chair_id)")
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
     db.execute("CREATE UNIQUE INDEX mark_entries ON marks(chair_id, source_field, source_position)")
     db.execute("CREATE INDEX mark_text ON marks(text COLLATE NOCASE)")

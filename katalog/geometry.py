@@ -12,7 +12,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 import trimesh
 
-from .common import digest, dumps
+from .common import digest, dumps, museum_attribution
 
 
 def decode(blob):
@@ -739,6 +739,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
                   museum=row["museum_url"], method=method, units="metres", up="+Y",
                   image_credit=row["image_credit"], image_terms=row["image_rights"],
                   description="AI reconstruction. Simplified and fitted to catalogue dimensions. Approximate geometry.")
+    if credit := museum_attribution(row):
+        source.update(attribution=credit, source_photo=row["image_url"])
     if edit:
         source["geometry_review"] = edit["reason"]
     if reconstruction:

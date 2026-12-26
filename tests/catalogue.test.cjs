@@ -440,3 +440,19 @@ test('photo colours count each chair once and are independent of vertex colours'
   assert.equal(Object.keys(core.COLOURS).length, 13);
   assert.match(core.csv(result.rows), /photo_palette/);
 });
+
+test('earlier catalogue and difference filters keep agreement separate from absent evidence', () => {
+  const rows = [
+    item('A', 1900, {earlier_catalogue:'Nasjonalmuseet · 2020',catalogue_differences:[]}),
+    item('B', 1901, {earlier_catalogue:'The Met · 2021–2022',catalogue_differences:[
+      {field:'dating', previous_value:'circa 1900', current_value:'1901'}]}),
+    item('C', 1902),
+  ];
+  const q = core.fromQuery('compared=1&sort=old');
+  assert.deepEqual(core.filters(rows, q).rows.map(r => r.id), ['A','B']);
+  q.differences = true;
+  assert.deepEqual(core.filters(rows, q).rows.map(r => r.id), ['B']);
+  assert.equal(core.toQuery(q).get('differences'), '1');
+  assert.equal(core.toQuery(q).get('compared'), '1');
+  assert.deepEqual(core.filters(rows, core.fromQuery('differences=1')).rows.map(r => r.id), ['B']);
+});
