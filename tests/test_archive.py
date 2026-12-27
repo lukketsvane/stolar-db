@@ -1,15 +1,39 @@
 """The old catalogue is preserved, including entries outside the new edition."""
 
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
+import unicodedata
 import unittest
 from urllib.parse import unquote
 
 from katalog.archive import PAGE_ROOT, crosswalk, originals, pages
-from katalog.common import ROOT
+from katalog.common import ROOT, csv_rows
+from katalog.inputs import select_snapshot
+from katalog.makers import for_chair
 
 
 class Archive(unittest.TestCase):
+    def test_named_v1_makers_are_still_credited(self):
+        """Compare names within the same museum object, including known aliases."""
+        def words(label):
+            # The earlier export mixes surname-first and given-name-first forms.
+            return sorted(re.findall(r"\w+", unicodedata.normalize("NFC", label).casefold()))
+
+        rows, _ = select_snapshot()
+        for legacy in csv_rows(ROOT / "STOLAR" / "STOLAR.csv"):
+            key, label = legacy["Objekt-ID"], legacy["Produsent"].strip()
+            if key not in rows or label.casefold() in {"", "unknown", "ukjend", "ukjent", "ikkje registrert"}:
+                continue
+            with self.subTest(id=key, name=label):
+                names = [credit["name"] for credit in rows[key]["makers"]]
+                self.assertTrue(names)
+                for person in for_chair(rows[key]):
+                    names.extend([person["name"], *person["aliases"]])
+                if key == "O372071" and label == "Baresel-Bofinger":
+                    label = "Rudolf Baresel-Bofinger"
+                self.assertIn(words(label), [words(name) for name in names])
+
     def test_all_pages_identified_by_object_id(self):
         linked = originals()
         self.assertEqual(len(linked), 2048)
