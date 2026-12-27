@@ -30,11 +30,37 @@ class Distribution(TestCase):
         self.hashes = tree(self.folder, small_release())
         self.rows = list(read_rows(self.folder / "catalogue.jsonl"))
 
+    def mask_fixture(self):
+        row = self.rows[0]
+        mask = self.web / distribute.projections.path(row)
+        mask.parent.mkdir(parents=True)
+        mask.write_bytes(b"mask")
+        return mask
+
     def example(self):
+        mask = self.mask_fixture()
+        (self.web / "TERMS.md").write_bytes(b"terms")
+        info = dict(models={"CH-42": dict(silhouettes_sha256=hashfile(mask))})
         with mock.patch.object(distribute, "offline_files", return_value=[("index.html", b"fixture")]):
             distribute.archives(self.folder, self.out, self.rows, self.hashes,
-                                dict(distribute.split(self.rows)), self.web, {}, True)
+                                dict(distribute.split(self.rows)), self.web, info, True)
         return read_json(self.out / distribute.INDEX)
+
+    def test_standalone_silhouettes_retain_scale_credits_and_checksums(self):
+        import csv
+
+        index = self.example()
+        name = "silhouettes.zip"
+        self.assertEqual(index["files"][name]["entries"], 1)
+        with ZipFile(self.out / name) as archive:
+            raw = archive.read("silhouettes.csv").decode("utf-8-sig")
+            row, = csv.DictReader(raw.splitlines())
+            self.assertEqual(row["file"], "silhouettes/CH/CH-42.png")
+            self.assertEqual(row["silhouettes_sha256"], digest(archive.read(row["file"])))
+            self.assertEqual(row["image_credit"], self.rows[0]["image_credit"])
+            self.assertEqual(row["projection_pixel_mm"], "3.101265823")
+            self.assertEqual(archive.read("TERMS.md"), b"terms")
+            self.assertIn(b"316 samples", archive.read("README.md"))
 
     def test_source_download_guide(self):
         index = self.example()
@@ -326,12 +352,15 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         model.write_bytes(b"glTF")
         for name in (*distribute.TABLES, "catalogue.parquet"):
             (self.web / name).write_bytes(b"table")
-        meta = dict(models={"CH-42": dict(sha256=hashfile(model), bytes=4, archive="models-CH-01.zip")},
+        mask = self.mask_fixture()
+        meta = dict(models={"CH-42": dict(sha256=hashfile(model), bytes=4, archive="models-CH-01.zip",
+                                         silhouettes_sha256=hashfile(mask))},
                     catalogue_sha256="a" * 64)
         assets = dict(distribute.offline_files(self.web, self.rows, meta))
         self.assertIn(b'<script defer src="data.js"></script>', assets["index.html"])
         self.assertTrue(assets["data.js"].startswith(b"window.STOLAR_DATA="))
         self.assertEqual(assets["web/CH/CH-42.js"], b'window.StolarGeometry("CH-42","Z2xURg==");\n')
+        self.assertEqual(assets["silhouettes/CH/CH-42.png"], mask)
         self.assertIn("assets/viewer.min.js", assets)
         self.assertIn("assets/selection.min.js", assets)
         self.assertIn("assets/fflate-LICENSE.txt", assets)
@@ -349,6 +378,9 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         row.update(seat_depth_cm=36.5, seat_depth_label="Depth 36.5 cm of seat")
         for hub in (None, "https://huggingface.co/datasets/sample/stolar-db"):
             api = distribute.api([row], dict(meta, hub=hub))["chairs"][0]
+            self.assertTrue(api["silhouettes_url"].endswith("silhouettes/CH/CH-42.png"))
+            self.assertEqual(api["silhouettes_sha256"], hashfile(mask))
+            self.assertEqual(api["top_projection_cm2"], row["top_projection_cm2"])
             self.assertEqual(api["glb_sha256"], hashfile(model))
             self.assertEqual(api["model_sha256"], row["model_sha256"])
             self.assertEqual(api["acquisition"], row["credit_line"])

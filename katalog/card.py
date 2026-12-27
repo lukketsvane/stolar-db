@@ -113,7 +113,7 @@ Both configurations cover the same {n:,} objects in the same order. Join them by
 | File | Contents |
 |---|---|
 | `{PARQUET}` | Typed records with lists and structured creator, origin and date fields |
-| `{ELEVATIONS}` | Three orthographic views per model in one embedded WebP, with dimensions, attribution and the model checksum |
+| `{ELEVATIONS}` | A WebP with three elevations and a one-bit PNG with three silhouettes, plus scale, areas, attribution and model checksum |
 | `catalogue.jsonl` | One complete UTF-8 JSON object per line |
 | `STOLAR.csv` | Same fields with arrays encoded as JSON and blank scalar values for nulls |
 | `stolar.sqlite` | Local database with full-text search, child tables, indexes and reporting views |
@@ -149,9 +149,16 @@ views = load_dataset(os.environ["STOLAR_REPO"], "elevations", split="train")
 item = views[0]
 print(item["id"], item["title"], item["model_path"])
 item["views"].save("three-views.png")
+item["silhouettes"].save("three-silhouettes.png")
+print(item["projection_pixel_mm"], "mm per pixel in the silhouettes")
+print(item["top_projection_cm2"], "cm² seen from above")
 ```
 
-Install Pillow for image decoding. You can also use `datasets.Image(decode=False)` to access the original WebP bytes and check them against `views_sha256`. For a match to the catalogue, compare both `id` and `model_sha256`.
+The `silhouettes` PNG has three 320 × 320 px squares. The first two look from +Z and +X. The third looks **from above** (+Y). The directions to the right and down are (+X, −Y), (−Z, −Y) and (+X, +Z). The centre of each square is the centre of the model's bounding box. The longest dimension spans 316 samples. Use `projection_pixel_mm` to put different chairs on the same physical grid.
+
+Each white pixel represents the projected model surface at the centre of the pixel. Overlapping parts count once. Multiply the count in a square by `(projection_pixel_mm / 10) ** 2` to recover the estimated area in cm². The top projection includes arms, backs and legs. Use it to study shape. It does not measure seat area or floor contact.
+
+Install Pillow for image decoding. Use `datasets.Image(decode=False)` to verify the original WebP and PNG bytes against `views_sha256` and `silhouettes_sha256`. Join to the catalogue on `id` and check `model_sha256`.
 
 ### Fetch a single chair
 

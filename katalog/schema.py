@@ -458,6 +458,13 @@ COLUMNS.update({
     "surface_area_m2": numeric("Surface area of the reconstruction in square metres. Model-derived."),
     "solid_fraction": numeric("Model volume divided by bounding box volume. Model-derived.", maximum=1),
     **MORPHOLOGY,
+    "projection_pixel_mm": numeric(
+        "Millimetres per pixel in the full model silhouettes. The longest dimension covers "
+        "316 pixels in a 320 px square. The three squares share this scale within one record."),
+    **{f"{name}_projection_cm2": numeric(
+        f"Estimated {name} projected area of the full mesh in cm², viewed from {axis}. "
+        "Count each occupied pixel once. Openings remain empty if there is no surface behind them.")
+       for name, axis in (("front", "+Z"), ("side", "+X"), ("top", "+Y"))},
     "preview_path": string("Relative path of the 384 px transparent WebP render.",
                            pattern=r"^preview/[A-Z]+/[A-Za-z0-9_.-]+\.webp$"),
     "preview_sha256": checksum("SHA-256 of the preview."),

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 from . import (acquisition, chicago, colours, concordance, context, editions, getty, groups, hamburg, history, kanto, makers, marks,
-               mobilier, morphology, nasjonal, readings, unit_pairs, victoria, views, vocabulary, walters, wien)
+               mobilier, morphology, nasjonal, projections, readings, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, date_kind, reasons
 from .met_dates import interpretation as met_component_dates
@@ -151,6 +151,7 @@ def check_row(row, *, parts=None, corrections=None):
     expect(.003 <= row["solid_fraction"] <= .9 and row["surface_area_m2"] > 0, "Unexpected model density")
     try:
         morphology.validate(row)
+        projections.validate(row)
     except ValueError as error:
         raise ValueError(f"{key}: {error}") from error
     if corrections is None:

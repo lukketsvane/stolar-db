@@ -22,15 +22,16 @@ from .archive import CROSSWALK, write_crosswalk
 from .card import PARQUET
 from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
 from .download import range_payload
-from . import notebooks
+from . import notebooks, projections
 from .guide import DOWNLOAD, RAW, write as write_guide
 from .inputs import read_json, write_json
-from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
+from .publish import ELEVATIONS, MANIFEST, MINIMUM, ROOT_FILES, check, verify
 from .release import hardlink
 from .schema import SEATS, TAG, VERSION
 
 CATALOGUE = "catalogue.zip"
 PREVIEWS = "previews.zip"
+SILHOUETTES = "silhouettes.zip"
 OFFLINE = "stolar-offline.zip"
 CLIENT = "stolar-tools.zip"
 INDEX = "stolar-archives.json"
@@ -70,7 +71,7 @@ def zip_files(path, files):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             data = source if isinstance(source, bytes) else source.read_bytes()
-            compressed = name.endswith((".webp", ".parquet", ".woff2"))
+            compressed = name.endswith((".webp", ".png", ".parquet", ".woff2"))
             mode = zipfile.ZIP_STORED if compressed else zipfile.ZIP_DEFLATED
             archive.writestr(info, data, compress_type=mode, compresslevel=None if compressed else 4)
             expected[name] = digest(data)
@@ -189,7 +190,7 @@ def api(rows, info):
             "measurement_source", "measurement_text", "dimension_readings", "legacy_seat_height_cm",
             "dimension_checks", "catalogue_groups", "marks", "weight_kg", "weight_label",
             "museum_url", "image_rights", "image_credit", "photo_palette", "object_rights", "object_rights_holders",
-            "model_method", "model_sha256", "model_path",
+            "model_method", "model_sha256", "model_path", *projections.FIELDS,
         )}
         chair.update(
             name=row["title"], designer=" · ".join(dict.fromkeys(map(qualified, row["makers"]))) or None,
@@ -198,6 +199,7 @@ def api(rows, info):
             keywords=", ".join(row["keywords"]) or None, acquisition=row["credit_line"],
             style=", ".join(row["styles"]) or None, source_image_url=row["image_url"],
             preview_url=RAW + row["preview_path"], preview_sha256=row["preview_sha256"],
+            silhouettes_url=RAW + projections.path(row), silhouettes_sha256=web["silhouettes_sha256"],
             glb_url=f"{RAW}web/{row['museum']}/{key}.glb", glb_sha256=web["sha256"], glb_bytes=web["bytes"],
             archive_url=DOWNLOAD + web["archive"],
         )
@@ -238,6 +240,7 @@ def web_tree(cache, folder, web, rows, parts, report, hub):
     for row in rows:
         hardlink(folder / row["preview_path"], web / row["preview_path"])
     variants = web_report(cache, web, rows)
+    projections.export(folder / ELEVATIONS, rows, web, variants)
     for name, batch in parts.items():
         for row in batch:
             variants[row["id"]]["archive"] = name
@@ -280,6 +283,9 @@ def offline_files(web, rows, info):
         check(digest(source) == info["models"][key]["sha256"], "Changed web GLB: " + key)
         yield prefix + ".js", b"window.StolarGeometry(" + dumps(key).encode() + b',"' + base64.b64encode(source) + b'");\n'
         yield row["preview_path"], web / row["preview_path"]
+        mask = projections.path(row)
+        check(hashfile(web / mask) == info["models"][key]["silhouettes_sha256"], "Changed silhouette: " + key)
+        yield mask, web / mask
 
 
 def client_files(index):
@@ -317,6 +323,8 @@ def archives(folder, output, rows, hashes, parts, web, info, pilot):
     check(covered == hashes, "Archive coverage or checksums do not match the verified dataset")
     hardlink(folder / "stolar.sqlite", output / "stolar.sqlite")
     register("stolar.sqlite", "sqlite", len(rows))
+    zip_files(output / SILHOUETTES, projections.files(web, rows, info))
+    register(SILHOUETTES, "silhouettes", len(rows))
     print(f"{OFFLINE} · {len(rows)} objects", flush=True)
     zip_files(output / OFFLINE, offline_files(web, rows, info))
     register(OFFLINE, "gallery", len(rows))

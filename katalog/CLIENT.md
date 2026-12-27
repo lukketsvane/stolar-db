@@ -90,6 +90,30 @@ Path("three-views.webp").write_bytes(image)
 print(row["id"], row["title"], row["model_path"])
 ```
 
+## Measure the silhouettes
+
+The [standalone archive](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/silhouettes.zip) has one PNG per object and a CSV with the scales, areas and credits. The same PNG bytes are in the `silhouettes` column of the Parquet file above. The three squares show the mesh from +Z, +X and +Y. The last square looks down from above. All three are centred on the bounding box.
+
+With Pillow installed, continue from the example above to count the projected area in each direction.
+
+```python
+from io import BytesIO
+from PIL import Image
+
+data = row["silhouettes"]["bytes"]
+assert hashlib.sha256(data).hexdigest() == row["silhouettes_sha256"]
+with Image.open(BytesIO(data)) as image:
+    assert image.mode == "1" and image.size == (960, 320)
+    for i, key in enumerate(("front", "side", "top")):
+        tile = image.crop((i * 320, 0, (i + 1) * 320, 320))
+        occupied = tile.convert("L").histogram()[255]
+        cm2 = occupied * row["projection_pixel_mm"] ** 2 / 100
+        assert round(cm2, 5) == row[key + "_projection_cm2"]
+        print(key, round(cm2, 1), "cm²")
+```
+
+Overlaps count once. These are raster estimates from the full GLB. The top projection includes the back and arms. A projected area cannot establish the size of the seat or the contact area of the feet.
+
 ## Optional publication to Hugging Face
 
 The maintainer can [open the publisher in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Publish.ipynb). It downloads the release from GitHub, checks the files and displays the reuse terms. Upload is off by default. Choose `stage` or `public` in the final cell and use the hidden prompt. Never paste a token into the notebook.

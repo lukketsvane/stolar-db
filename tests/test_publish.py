@@ -36,7 +36,9 @@ def small_release():
                model_sha256=sha(files[model]), preview_sha256=sha(files[image]),
                model_bytes=len(files[model]), preview_bytes=len(files[image]), museum_url="https://example.org",
                dating="1900", medium="Wood", image_rights="https://example.org/terms", image_credit="Museum",
-               height_cm=98, width_cm=46, depth_cm=45, measurement_source="Museum catalogue")
+               height_cm=98, width_cm=46, depth_cm=45, measurement_source="Museum catalogue",
+               projection_pixel_mm=3.101265823, front_projection_cm2=2211,
+               side_projection_cm2=1911, top_projection_cm2=1979)
     test = dict(id=row["id"], sha256=row["model_sha256"], bytes=row["model_bytes"],
                 errors=0, warnings=0, truncated=False)
     files["stats.json"] = b'{"entries":1}'

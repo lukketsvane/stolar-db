@@ -181,6 +181,16 @@ WHERE height_cm BETWEEN 80 AND 100
 ORDER BY model_hull_fraction, id LIMIT 5;
 ```
 
+## Mål silhuettane
+
+I galleriet kan du velje to til fire stolar, opne samanlikninga og trykkje på «Legg silhuettar over kvarandre». Stolane står på same golv og har same målestokk. Når du ser dei ovanfrå, legg vi midtpunkta i dei ytre boksane over kvarandre. Trykk på ein stol i teiknforklaringa for å skjule eller vise han utan å endre målestokken.
+
+[Silhuettarkivet](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/silhouettes.zip) inneheld éi PNG-fil per stol og mål i `silhouettes.csv`. I Parquet-fila under `views/` ligg dei same PNG-filene i kolonnen `silhouettes`. Lenkja i JSON-API-et heiter `silhouettes_url`.
+
+Kvar PNG-fil har tre ruter på 320 × 320 pikslar. Den første viser modellen frå +Z, den andre frå +X og den tredje frå +Y. Det svarar som oftast til framsida, profilen og stolen ovanfrå. I den tredje ruta går +Z nedover. Midtpunktet i kvar rute svarar til midtpunktet i den ytre boksen rundt modellen. Det lengste målet dekkjer 316 pikslar.
+
+Vi brukar den fullstendige GLB-fila. Ein piksel er kvit dersom ein stråle gjennom sentrum av pikselen treffer minst éin trekant. Kvar piksel tel berre éin gong. For å finne arealet i cm² gonger du talet på kvite pikslar med kvadratet av `projection_pixel_mm / 10`. `projection_pixel_mm` er målestokken i mm per piksel. I tabellane finn du resultata i `front_projection_cm2`, `side_projection_cm2` og `top_projection_cm2`. Kor nøyaktig talet er, kjem an på både modellen og oppløysinga. Arealet sett ovanfrå tek med både rygg, armlene og bein.
+
 ## Finn liknande former
 
 Opne «Næraste 3D-former» i galleriet for å samanlikne ein stol med opptil seks andre. Feltet `shape_neighbors` og SQLite-tabellen med same namn brukar dei store GLB-filene. Du kan finne dei næraste formene til ein bestemt stol slik i SQLite.

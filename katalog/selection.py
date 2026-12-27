@@ -146,7 +146,7 @@ def remove_repeats(records, reviewed, rejected):
 
 
 def select_release(cache, *, allow_pending=False, directory=FACTS):
-    from . import similarity
+    from . import projections, similarity
     from .photo_audit import validate
 
     expected, exclusions = select_snapshot(directory)
@@ -246,6 +246,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
         row["photo_group_id"], row["photo_group_size"] = groups[key]
     seating = memberships(chosen.values(), read_json(directory / "seating_groups.json"))
     neighbors = similarity.compute(chosen.values(), cache, pilot=allow_pending)
+    projections.attach(chosen.values(), cache)
     palettes = colours.index(directory)
     ordered = []
     for key, row in sorted(chosen.items()):

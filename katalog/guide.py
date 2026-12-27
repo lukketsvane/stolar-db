@@ -74,9 +74,10 @@ Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og dju
 | [JSONL]({RAW}catalogue.jsonl) · [gzip]({RAW}catalogue.jsonl.gz) | Éin fullstendig post per linje. |
 | [JSON-API]({RAW}api.json) | Kompakt indeks med direkte lenkjer til små 3D-modellar og førehandsvisingar. |
 | [Alle førehandsvisingar]({DOWNLOAD}previews.zip) | Eitt WebP-bilete av kvar modell. |
+| [Silhuettar]({DOWNLOAD}silhouettes.zip) ({size(files['silhouettes.zip']['bytes'])}) | PNG av kvar modell framfrå, frå sida og ovanfrå. CSV med målestokk, areal og kjelder. |
 | [Kopling til første utgåve](v1-crosswalk.csv) | Alle dei 2 048 eldre ID-ane med status og grunngjeving for eventuelle utelatingar. |
 
-I `catalogue.zip` ligg òg `views/train-00000-of-00001.parquet`. Kvar rad har eit bilete med tre oppriss av éin modell, frå framsida, sida og baksida. Alle tre brukar same målestokk. [Sjå korleis du hentar ut bileta](../../katalog/CLIENT.md#compare-models-from-three-angles), eller samanlikn dei i [Colab]({COLAB}{EXPLORE}).
+I `catalogue.zip` ligg òg `views/train-00000-of-00001.parquet`. Kvar rad har eit bilete med tre oppriss av éin modell, frå framsida, sida og baksida. Alle tre brukar same målestokk. Ein eigen kolonne med silhuettar viser stolen ovanfrå i den tredje ruta. [Sjå korleis du hentar ut bileta](../../katalog/CLIENT.md#compare-models-from-three-angles), eller samanlikn dei i [Colab]({COLAB}{EXPLORE}).
 
 Vi skil mellom totalhøgd, setehøgd og høgd til setesargen. Når eit sete har eit eige mål, kan du lese målepunktet i feltet med endinga `_label`. Uoppgjevne mål står tomme. Dei er aldri rekna ut frå modellen.
 

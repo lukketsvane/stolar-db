@@ -102,7 +102,7 @@ def explore(example):
             print(*match, sep=" · ")
     ''', code=True)
     yield cell("angles", '''
-        ## Compare silhouettes
+        ## Compare the front, side and back
 
         With PyArrow installed, the next cell shows the selected chair and its closest shapes.
         The three views use the same scale within each row. Check the measurements to compare
@@ -138,6 +138,59 @@ def explore(example):
                              f'<img src="data:image/webp;base64,{source}" width="672" '
                              'style="width:100%;height:auto" alt="Front, side and back projections"></figure>')
             display(HTML("".join(cards)))
+    ''', code=True)
+    yield cell("masks", '''
+        ## Overlay two chairs at the same physical scale
+
+        Compare your chair in red with its closest shape in blue. Change `other_id` to any
+        catalogue ID. The three panels show the front, the side and the view from above.
+        The floor lines up in the first two panels. The third aligns the centres of the
+        bounding boxes. All panels share one scale.
+
+        The table above the images gives the area of each silhouette. Parts that overlap in
+        a view count once. These areas describe the model and depend on the viewing direction.
+    ''')
+    yield cell("overlay", '''
+        other_id = matches[0][0]
+
+        try:
+            from PIL import Image
+            import pyarrow.parquet as pq
+        except ImportError:
+            print("Install Pillow and pyarrow to use the overlay.")
+        else:
+            from io import BytesIO
+
+            pair = [chair_id, other_id]
+            source = pq.read_table(chairs / "views/train-00000-of-00001.parquet",
+                                   columns=["id", "silhouettes", "silhouettes_sha256", "model_sha256"],
+                                   filters=[("id", "in", pair)])
+            masks = {row["id"]: row for row in source.to_pylist()}
+            longest = max(catalogue[k][d + "_cm"] for k in pair for d in ("width", "height", "depth"))
+            px_per_cm = 296 / longest
+            overlay = Image.new("RGB", (960, 320), "#f7f6f2")
+            print("ID · front, side, top in cm²")
+            for key, tone in zip(pair, ("#c94720", "#166887")):
+                r, result = catalogue[key], masks[key]
+                data = result["silhouettes"]["bytes"]
+                if (hashlib.sha256(data).hexdigest() != result["silhouettes_sha256"]
+                        or r["model_sha256"] != result["model_sha256"]):
+                    raise ValueError("Wrong silhouette for " + key)
+                png = Image.open(BytesIO(data)).convert("L")
+                mm = r["projection_pixel_mm"]
+                n = round(320 * mm * px_per_cm / 10)
+                areas = []
+                for i, direction in enumerate(("front", "side", "top")):
+                    tile = png.crop((320 * i, 0, 320 * (i + 1), 320))
+                    area = tile.histogram()[255] * mm ** 2 / 100
+                    assert round(area, 5) == r[direction + "_projection_cm2"]
+                    areas.append(round(area, 1))
+                    centre = 160 if i == 2 else 308 - px_per_cm * r["height_cm"] / 2
+                    alpha = tile.resize((n, n), Image.Resampling.BILINEAR).point(lambda p: p * .62)
+                    x, y = i * 320 + (320 - n) // 2, round(centre - n / 2)
+                    overlay.paste(Image.new("RGB", (n, n), tone), (x, y), alpha)
+                print(key, *areas, sep=" · ")
+            display(overlay)
     ''', code=True)
     yield cell("more", '''
         # Remove the leading # from one line to download more files into the same folder.

@@ -1668,6 +1668,7 @@
         'Keep the credit, links and description of changes with the work. Check the terms for each object.')),
       button('link',t('Kopier kreditering','Copy attribution'),() => copyText(credit,t('Kreditering kopiert','Attribution copied')))));
     const meta = info.models[row.id];
+    if (row.projection_pixel_mm > 0) infoSide.append(maskDetails(row));
     const mesh = details(t('Modell og filer','Model and files'), facts([
       [t('Metode', 'Method'),row.model_method], [t('Eining', 'Units'),t('Meter · Y opp','Metres · Y up')],
       [t('Terskel for overflate', 'Surface threshold'), row.reconstruction_threshold],
@@ -1715,6 +1716,114 @@
     content.append(viewer([row],shapePanel),infoSide);
     return content;
   }
+  const maskPath = row => base + 'silhouettes/' + row.museum + '/' + row.id + '.png';
+  const angles = () => [
+    ['front', t('Framside','Front')], ['side', t('Profil','Side')], ['top', t('Ovanfrå','Top')],
+  ];
+  const projected = (row, side) => count(Math.round(row[side + '_projection_cm2'])) + ' cm²';
+  function maskDetails(row) {
+    const pic = el('img', 'mask-strip');
+    pic.alt = t('Silhuettar framfrå, frå sida og ovanfrå', 'Front, side and top silhouettes');
+    const download = link(t('Last ned silhuettane', 'Download silhouettes') + ' · PNG', maskPath(row), 'plain-link', false);
+    download.download = row.id + '.png';
+    download.append(icon('download'));
+    const group = details(t('Silhuettar og areal', 'Silhouettes and area'), pic,
+      facts(angles().map(([side, label]) => [label, projected(row, side)])),
+      el('p','',t('Kvar rute viser omrisset av heile 3D-modellen. Kvite felt i PNG-fila blir talde éin gong. ',
+        'Each square shows the full model projected onto a plane. White pixels in the PNG count once. ') +
+        rounded(row.projection_pixel_mm, 3) + t(' mm per piksel.', ' mm per pixel.')), download);
+    group.addEventListener('toggle', () => {
+      if (group.open && !pic.hasAttribute('src')) pic.src = maskPath(row);
+    });
+    return group;
+  }
+  function overlay(rows) {
+    const svg = (tag, attrs) => {
+      const node = d.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      return node;
+    };
+    const panel = div('overlay-panel'), rail = div('overlay-rail'), picks = div('overlay-picks');
+    const chart = svg('svg', {viewBox:'-25 -18 390 368', role:'img', class:'overlay-chart'});
+    const legend = div('overlay-legend');
+    const note = el('p','overlay-note');
+    const entries = rows.map((row, i) => {
+      const label = div('overlay-label');
+      label.append(span('',row.title), span('',row.id));
+      const area = span('overlay-area');
+      const toggle = button('overlay-choice', '', () => {
+        item.on = !item.on;
+        update();
+      });
+      toggle.dataset.layer = i;
+      toggle.append(icon('tick'), label, area);
+      legend.append(toggle);
+      const item = {row, toggle, area, on:true};
+      return item;
+    });
+    function update() {
+      const visible = entries.filter(item => item.on);
+      for (const item of entries) {
+        press(item.toggle, item.on);
+        item.toggle.disabled = item.on && visible.length === 1;
+        item.layer.setAttribute('opacity', item.on ? (visible.length === 1 ? .92 : .59) : 0);
+      }
+      chart.setAttribute('aria-label', note.textContent + ' ' + visible.map(item => item.row.title).join(', '));
+    }
+    function draw(index) {
+      const [side, label] = angles()[index];
+      const {frames, scale, step, units} = Core.overlayScale(rows, side);
+      const gap = scale * step;
+      for (const [i, btn] of Array.from(picks.children).entries()) press(btn, i === index);
+      const grid = svg('g', {class:'overlay-grid'});
+      // Front and side measure up from the floor. In plan, depth increases
+      // down the page from the centre of the bounding box (+Z in the GLB).
+      const plan = side === 'top', base = plan ? 160 : 320;
+      const half = Math.floor(units / 2);
+      for (let i = plan ? -half : 0; i <= (plan ? half : units); i++) {
+        const y = base + (plan ? i : -i) * gap;
+        grid.append(svg('line', {x1:16, x2:344, y1:y, y2:y}));
+        const number = svg('text', {x:6, y:y+4, 'text-anchor':'end'});
+        number.textContent = i * step;
+        grid.append(number);
+      }
+      for (let i = -half; i <= half; i++) {
+        const x = 180 + i * gap;
+        grid.append(svg('line', {x1:x, x2:x, y1:0, y2:320}));
+      }
+      grid.append(svg('line', {class:'overlay-base', x1:16, x2:344, y1:base, y2:base}));
+      const unit = svg('text', {x:6,y:339,'text-anchor':'end'});
+      unit.textContent = 'cm';
+      grid.append(unit);
+      chart.replaceChildren(grid);
+      note.textContent = label + (plan ? ' · +Z ↓' : '') + ' · ' + step + ' × ' + step + t(' cm per rute', ' cm per square');
+      for (const [i, item] of entries.entries()) {
+        const {x,y,size} = frames[i];
+        const id = 'mask-' + i;
+        const group = svg('g', {'data-layer':i, transform:'translate(' + x + ' ' + y + ') scale(' + size / 320 + ')'});
+        const square = {x:0, y:0, width:320, height:320};
+        const mask = svg('mask', {id, maskUnits:'userSpaceOnUse', ...square});
+        const image = svg('image', {href:maskPath(item.row), x:-320*index, y:0, width:960, height:320});
+        image.addEventListener('error', () => {
+          if (image.isConnected) note.textContent = t('Fekk ikkje henta silhuettane.', 'Could not load silhouettes.');
+        });
+        mask.append(image);
+        group.append(mask, svg('rect', {...square, fill:'currentColor', mask:'url(#' + id + ')'}));
+        chart.append(group);
+        item.layer = group;
+        item.area.textContent = projected(item.row, side);
+      }
+      update();
+    }
+    for (const [i, [, label]] of angles().entries()) picks.append(button('', label, () => draw(i)));
+    note.setAttribute('aria-live','polite');
+    rail.append(picks, note, legend, el('p','overlay-help',t(
+      'Vel kva stolar du vil sjå. Minst éin må vere synleg. Tala viser arealet av silhuetten i den valde vinkelen.',
+      'Choose which chairs to show. At least one stays visible. Each area is measured from the silhouette in this view.')));
+    panel.append(chart,rail);
+    draw(0);
+    return panel;
+  }
   function comparison() {
     const rows = compared.map(id => byID.get(id));
     const box = div('comparison'), title = el('h2','',t('Samanlikn stolar','Compare chairs'));
@@ -1741,7 +1850,22 @@
     scroll.tabIndex = 0;
     scroll.addEventListener('scroll',sync,{passive:true});
     sheet.style.setProperty('--count',rows.length);
-    sheet.append(viewer(rows));
+    const scene = viewer(rows);
+    sheet.append(scene);
+    const figures = div();
+    if (rows.every(row => row.projection_pixel_mm > 0)) {
+      const modes = div('compare-modes');
+      const show = active => {
+        for (const [i, b] of Array.from(modes.children).entries()) press(b, i === active);
+        if (active && !figures.childElementCount) figures.append(overlay(rows));
+        scene.hidden = active === 1;
+        figures.hidden = !scene.hidden;
+      };
+      modes.append(button('', t('3D-modellar', '3D models'), () => show(0)),
+                   button('', t('Legg silhuettar over kvarandre', 'Overlay silhouettes'), () => show(1)));
+      header.insertBefore(modes, navigation);
+      show(0);
+    }
     const observer = new ResizeObserver(sync);
     observer.observe(scroll);
     observer.observe(sheet);
@@ -1797,7 +1921,7 @@
       sheet.append(line);
     }
     scroll.append(sheet);
-    box.append(header,scroll,el('p','model-caption',t(
+    box.append(header,figures,scroll,el('p','model-caption',t(
       'Alle 3D-modellane har same målestokk. Målestrekane i kvar rad viser forholdet til den største verdien i rada.',
       'The 3D models share one scale. Each bar shows the measurement relative to the largest value in its row.')));
     return box;
@@ -1841,6 +1965,9 @@
       download('GitHub Releases',t('Modellarkiv, førehandsbilete og katalogen for fråkopla bruk.',
         'Model archives, previews and the offline catalogue.'),release);
       download('Parquet',t('Strukturerte data med typar og lister.', 'Typed data including structured lists.'),base + 'catalogue.parquet');
+      download(t('Silhuettar','Silhouettes') + ' · PNG',t(
+        'Tre vinklar per stol, med målestokk og areal i CSV.', 'Three angles per chair with scale and projected areas in CSV.'),
+        site + '/releases/download/' + tag + '/silhouettes.zip');
       download('SQLite',t('Database med fulltekstsøk og relasjonar.', 'Relational database with full-text search.'),
         site + '/releases/download/' + tag + '/stolar.sqlite');
       download('JSON Schema',t('Definisjonar for alle felt.', 'Definitions for every field.'),base + 'schema.json');

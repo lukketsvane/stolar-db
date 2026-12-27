@@ -37,3 +37,34 @@ extern "C" void raster(int size, int count, const float *positions, const int *f
         }
     }
 }
+
+// Binary orthographic union of projected triangles. Sample pixel centres and
+// include edges, so adjacent faces and reversed windings give the same mask.
+// Overlapping surfaces count once, regardless of their distance from the eye.
+extern "C" void silhouette(int size, int count, const double *xy, const int *faces,
+                           unsigned char *pixels) {
+    for (int t = 0; t < 3 * count; t += 3) {
+        const double *a = xy + 2 * faces[t];
+        const double *b = xy + 2 * faces[t + 1];
+        const double *c = xy + 2 * faces[t + 2];
+        const double abx = b[0] - a[0], aby = b[1] - a[1];
+        const double acx = c[0] - a[0], acy = c[1] - a[1];
+        const double det = abx * acy - aby * acx;
+        if (std::abs(det) < 1e-12) continue;
+        const double sign = det < 0 ? -1 : 1;
+        int xmin = std::max(0, int(std::min({a[0], b[0], c[0]})));
+        int xmax = std::min(size - 1, int(std::max({a[0], b[0], c[0]})));
+        int ymin = std::max(0, int(std::min({a[1], b[1], c[1]})));
+        int ymax = std::min(size - 1, int(std::max({a[1], b[1], c[1]})));
+        for (int y = ymin; y <= ymax; ++y) {
+            for (int x = xmin; x <= xmax; ++x) {
+                if (pixels[y * size + x]) continue;
+                const double dx = x + .5 - a[0], dy = y + .5 - a[1];
+                const double u = sign * (dx * acy - dy * acx);
+                const double v = sign * (abx * dy - aby * dx);
+                if (u >= -1e-10 && v >= -1e-10 && u + v <= std::abs(det) + 1e-10)
+                    pixels[y * size + x] = 255;
+            }
+        }
+    }
+}

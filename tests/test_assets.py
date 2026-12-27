@@ -595,7 +595,7 @@ class Assets(unittest.TestCase):
         import numpy as np
         import pyarrow.parquet as pq
         from PIL import Image
-        from katalog import elevations
+        from katalog import elevations, projections
         from katalog.common import digest
         from katalog.preview import renderer
         from test_database import sample
@@ -608,8 +608,13 @@ class Assets(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "shared scale"):
                 renderer(lib)(self.arrays, span=.001)
             row = sample(self.row["id"], "A", "001")
-            row.update(model_path="object.glb", model_sha256=digest(self.blob))
+            row["model_sha256"] = digest(self.blob)
+            models = folder / "models"
+            models.mkdir()
+            row["model_path"] = "models/" + row["id"] + ".glb"
             (folder / row["model_path"]).write_bytes(self.blob)
+            projections.attach([row], folder)
+            projections.validate(row)
             path = folder / "views" / "train.parquet"
             hashes = elevations.write(folder, [row], path, lib)
             elevations.check(path, [row], hashes)
@@ -617,6 +622,12 @@ class Assets(unittest.TestCase):
             self.assertIn(b'"_type":"Image"', table.schema.metadata[b"huggingface"])
             value, = table.to_pylist()
             self.assertEqual(value["views_sha256"], digest(value["views"]["bytes"]))
+            self.assertEqual(value["silhouettes_sha256"], digest(value["silhouettes"]["bytes"]))
+            projections.check(value["silhouettes"]["bytes"], row)
+            with self.assertRaisesRegex(ValueError, "disagree"):
+                projections.check(value["silhouettes"]["bytes"], dict(row, front_projection_cm2=0))
+            with self.assertRaisesRegex(ValueError, "format"):
+                projections.check(value["views"]["bytes"], row)
             with Image.open(BytesIO(value["views"]["bytes"])) as im:
                 self.assertEqual(im.size, (3 * elevations.SIZE, elevations.SIZE))
                 mask = np.asarray(im).min(axis=2) < 205

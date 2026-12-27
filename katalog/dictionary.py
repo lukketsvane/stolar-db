@@ -88,6 +88,9 @@ def render(rows, stats):
         "The anchor positions and radii in `frame_repairs` use millimetres. "
         "The `foot_adjustments` array gives model clearances before levelling in the same units. "
         "Check `foot_fit` to distinguish separate legs from a frame with low rails.", "",
+        "The three projected areas are measured from the one-bit PNG in `silhouettes` in the elevations table. "
+        "Multiply the count of white pixels in one square by `(projection_pixel_mm / 10) ** 2`. "
+        "This gives an estimate of projected area in cm². It includes all visible parts of the model.", "",
         "Counts show how many objects have a value. An empty list or a null means the catalogue has no value "
         "for that field. Zero, false and explicit status labels count as values. "
         "A question mark after a type means the field can be null. CSV stores lists as JSON.", "",

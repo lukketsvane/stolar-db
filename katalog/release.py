@@ -156,7 +156,7 @@ def stage(cache, folder, *, pilot=False):
     write_json(folder / "stats.json", stats)
     write_tables(folder, rows)
     check_tables(folder, rows)
-    print("Rendering and checking three elevations per object", flush=True)
+    print("Rendering and checking three elevations and three silhouettes per object", flush=True)
     write_elevations(folder, rows, cache / "raster.so")
     example = next((r for r in rows if r["id"] == "NMK.2005.0638"), rows[0])
     (folder / "README.md").write_text(card.render(stats, example, pilot=pilot, rows=rows), encoding="utf-8")

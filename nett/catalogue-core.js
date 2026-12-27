@@ -460,7 +460,26 @@
     return output;
   }
 
-  const api = { LIMIT, COLOURS, ACQUISITIONS, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
+  // A physical grid for the binary projections. Keep the same scale across
+  // switches and visibility changes. The top view aligns the box centres.
+  function overlayScale(rows, view) {
+    if (!['front', 'side', 'top'].includes(view) || !rows.length) throw Error('Missing projection');
+    const sizes = rows.flatMap(r => [r.width_cm, r.height_cm, r.depth_cm]);
+    if (sizes.some(n => !Number.isFinite(n) || n <= 0)) throw Error('Invalid object dimensions');
+    const extent = Math.max(...sizes);
+    const step = [1, 2, 5, 10, 20, 25, 50, 100].find(n => extent <= 12 * n) || 100;
+    const units = Math.ceil(extent / step);
+    const scale = 320 / (units * step);
+    const frames = rows.map(r => {
+      const size = 320 * r.projection_pixel_mm * scale / 10;
+      if (!(size > 0 && size < 326)) throw Error('Invalid projection scale');
+      const centre = view === 'top' ? 160 : 320 - r.height_cm * scale / 2;
+      return { x: 180 - size / 2, y: centre - size / 2, size };
+    });
+    return {frames, scale, step, units};
+  }
+
+  const api = { overlayScale, LIMIT, COLOURS, ACQUISITIONS, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
     publicationDirectory, groupDirectory, relatedMembers, markDirectory, conceptGroups, unpackTable };

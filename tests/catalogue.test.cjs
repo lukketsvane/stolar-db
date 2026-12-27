@@ -506,3 +506,23 @@ test('model outline contains extreme points and ignores duplicates and intermedi
   assert.deepEqual(outline([[2,2],[2,2]]), [[2,2]]);
   assert.deepEqual(outline([]), []);
 });
+
+test('silhouette overlays preserve absolute scale, floor level and top centres', () => {
+  const rows = [
+    {height_cm:104, width_cm:60, depth_cm:75, projection_pixel_mm:1040/316},
+    {height_cm:36, width_cm:52, depth_cm:42, projection_pixel_mm:520/316},
+  ];
+  for (const view of ['front','side','top']) {
+    const {frames, scale, step, units} = core.overlayScale(rows, view);
+    assert.equal(step * units * scale, 320);
+    assert.equal(frames[0].size / frames[1].size, 2);
+    for (const [i, frame] of frames.entries()) {
+      assert.equal(frame.x + frame.size / 2, 180);
+      const base = frame.y + frame.size / 2;
+      if (view === 'top') assert.equal(base, 160);
+      else assert.ok(Math.abs(base + rows[i].height_cm * scale / 2 - 320) < 1e-9);
+    }
+  }
+  assert.throws(() => core.overlayScale([], 'front'));
+  assert.throws(() => core.overlayScale([{...rows[0], height_cm:NaN}], 'front'));
+});
