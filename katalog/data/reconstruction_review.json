@@ -383,6 +383,14 @@
     "source_mesh_sha256": "59467f07b7786e1658c668df36cb4e7237b3eb3512c5ec687c834537920d9439",
     "threshold": 11
   },
+  "FI-kerava_mui.mui-51072": {
+    "image_sha256": "699dab053f4d9c518d10c0a5ed98275308180db418e40bdb5908b20d413053fb",
+    "method": "TripoSR",
+    "reason": "Recover the striped back and retain both bent arms in one piece with the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "0b16ff46a185cc78d39a8789103dbd5881e7e1aff6812f9aee2830996ed1bcaf",
+    "threshold": 11
+  },
   "FI-kerava_mui.mui-51476": {
     "image_sha256": "e87cf78f6580d587b3805030e409768ad3591871caff463791792ee6564afcb6",
     "method": "TripoSR",
@@ -447,6 +455,14 @@
     "source_mesh_sha256": "1cd1f1679931bc44eab6ffab9462cffb6e1fb2560e2f477f12c1821a3dbcc8fd",
     "threshold": 11
   },
+  "FI-lahdenmuseo.lkm-431": {
+    "image_sha256": "6b1a9bbed38447f031dcf4355731efc11ef259844f8c0a80af16e9a7b31f9cf6",
+    "method": "TripoSR",
+    "reason": "Recover the patchwork cushions and the four slab legs without a hole in the backrest.",
+    "reference": "museum",
+    "source_mesh_sha256": "64ecc5d66d78232d795331c387096f0b3f98a89312898e8f4d9ae68b58577122",
+    "threshold": 11
+  },
   "FI-lahdenmuseo.lkm-450": {
     "image_sha256": "c61705e2a4cec1c2eb7b981d8b275fdbc6f086e0d12f4eed0a135da34567d099",
     "method": "TripoSR",
@@ -501,6 +517,14 @@
     "reason": "Connect the strap-like arm supports to both rectangular runners and retain the suspended seat and head cushion",
     "reference": "museum",
     "source_mesh_sha256": "c9fbe670e0f0f90ec50419744ddd1d009d8fe22169284f1347905a13fb003a8d",
+    "threshold": 6
+  },
+  "FI-lappeenrannanmuseot.1435FD55-7F36-46BD-B08C-032CD5C7B27C": {
+    "image_sha256": "b3a82acbac1e6d99e21c1390617b2e1ef749b0819a871adfdb344a4c7b4f4759",
+    "method": "TripoSR",
+    "reason": "Keep the crossed ornament, both arms and the tapered feet connected to the frame.",
+    "reference": "museum",
+    "source_mesh_sha256": "682ce57b054efae737bacc5c64d77c9988be7f1bf348959e9a4df53dd924f66c",
     "threshold": 6
   },
   "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1": {
@@ -622,6 +646,14 @@
     "reference": "museum",
     "source_mesh_sha256": "3780e24cc2cde170cdc7567754ef613155471f2e9be630d472dc91e3e7125a2b",
     "threshold": 6
+  },
+  "FI-museovirasto.B24277E58C459278373FA5C75BBBDE35": {
+    "image_sha256": "921d65657864616b4c8b640d89170abd891f490528bd163ccf0c9246996cea51",
+    "method": "TripoSR",
+    "reason": "Exclude the museum scale card from the reconstruction and retain all three lower stretchers.",
+    "reference": "museum",
+    "source_mesh_sha256": "a919c3538db22dccdadf2ca772a93c31eb6d2c081342a8c516f93b45424ecfcc",
+    "threshold": 25
   },
   "FI-museovirasto.B96CE0653BC7118979151B2E76553BF1": {
     "image_sha256": "c9ecce75cca882a7dbd1b6f1ecf9a1bf447158484e9c52b6d09957577b272a54",
@@ -1007,6 +1039,14 @@
     "source_mesh_sha256": "332f79e8b37fd0688c0903d49b5dfa28c2faab5ad5a9dad1946f869c03f87198",
     "threshold": 11
   },
+  "FI-tmk.161006636527600": {
+    "image_sha256": "05c3c409a65d589e9cb149bafa2e1d3b73d2dec4f8f2bdd4557fa8c04556a01f",
+    "method": "TripoSR",
+    "reason": "Keep the three lower stretchers on the four legs. The narrow splats form one panel in the model.",
+    "reference": "museum",
+    "source_mesh_sha256": "a97dd917cdcc7da128104ce8063b6c717fe39ce47cb9879167e998947722b8e9",
+    "threshold": 11
+  },
   "FI-tmk.161006637142300": {
     "image_sha256": "d8e53fbd502f4c7384d3cde29f1e5def845b18ff665527fc19ba80da12272677",
     "method": "TripoSR",
@@ -1110,6 +1150,14 @@
     "reference": "museum",
     "source_mesh_sha256": "7214675ce7ac9c8ec150b72fc1ae535af350fa05104d2788092d316be69be127",
     "threshold": 25
+  },
+  "FI-tmk.161010614088800": {
+    "image_sha256": "fb2249decffde1ffec79a9041f7fab144cecf43a80182c2685bbc4373860de7a",
+    "method": "TripoSR",
+    "reason": "Exclude the temporary wooden support below the back foot and retain the H-shaped stretcher.",
+    "reference": "museum",
+    "source_mesh_sha256": "bea1b69d5c131c1274f703ee056179c3acf38ad4ee264ab0f9c718b57d1108cd",
+    "threshold": 11
   },
   "FI-tmk.161010618682100": {
     "image_sha256": "2041eea0a54161531993caedd1e52257b23ac412ce7e860763b176050b04d9bc",
@@ -2783,6 +2831,14 @@
     "source_mesh_sha256": "c96fb6a2b068e6b4de0aa91c57b89b58f5ce6623283789544fbb7e009f1b6ab6",
     "threshold": 11
   },
+  "NMK.2011.0276": {
+    "image_sha256": "53c86c07e0f3b479aa239174303e4fcb11178eb1a81060ef45a60d5d03c2741f",
+    "method": "TripoSR",
+    "reason": "Recover both continuous steel sled runners and their narrow open-ended armrests.",
+    "reference": "museum",
+    "source_mesh_sha256": "c78baf844b91f97b0df4fcb227287b3621366136cbe77ad20a0679ceb9336b61",
+    "threshold": 11
+  },
   "NMK.2017.0171": {
     "image_sha256": "3e736349986ed6d8f4e29ef0b6826b64c140da3f015ff116a26bd01bc99038e8",
     "method": "TripoSR",
@@ -3183,6 +3239,22 @@
     "source_mesh_sha256": "7e3943f452cccd0b15bed0432f82422a71a3903801daed23126c3280646fa81a",
     "threshold": 11
   },
+  "OK-07352": {
+    "image_sha256": "193d124f9ca32efcd89666c67b0de27bcea369454d975daa027d73fb03b37367",
+    "method": "TripoSR",
+    "reason": "Join the side rails to the four turned legs below the curved front stretcher.",
+    "reference": "museum",
+    "source_mesh_sha256": "dadbb1ec07a2c7dc303d5e2253c0556546732fef322a66fea26b8724f18637f7",
+    "threshold": 11
+  },
+  "OK-07353": {
+    "image_sha256": "fca70519cef16ca1f9ad391573870394d973a96926e961c97b1d389f16257bbc",
+    "method": "TripoSR",
+    "reason": "Restore the lower H-shaped stretcher beneath the carved front rail.",
+    "reference": "museum",
+    "source_mesh_sha256": "7ea3dc387fa50897f6ce1502a2575203087a5a035ba289ca62e9042cd92cd8ac",
+    "threshold": 6
+  },
   "OK-07456": {
     "image_sha256": "e7d294cac6aa06c0366a1839a8a0e0651fb6903184e05fb8f12175e2075f6caf",
     "method": "TripoSR",
@@ -3191,6 +3263,30 @@
     "source_mesh_sha256": "6fff0d6cd20b28591f6ae5072fc57b922fe4a26b24b839f86a1403f9f1c2f822",
     "threshold": 25
   },
+  "OK-09933": {
+    "image_sha256": "35d03ca8411c97fd53bbac8f73952e3203140c0f8699ed1ea73c60bc168284d2",
+    "method": "TripoSR",
+    "reason": "Keep the crossed stretchers and the carved apron on the frame without a loose piece below the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "496e6b3448f2a85d112e410325b422c716b57fbe8ca94a7cba77b38743904c0f",
+    "threshold": 11
+  },
+  "OK-10061": {
+    "image_sha256": "5ed45b16688349b084647517ece94bd574aa627cb73995273ddfaa0d91d1bbda",
+    "method": "TripoSR",
+    "reason": "Recover the turned posts and the stretchers beneath the woven seat as one continuous frame.",
+    "reference": "museum",
+    "source_mesh_sha256": "ac1f0995bf6df440edd166781c3ca0aca6209ecbc3029301fae03729a374776d",
+    "threshold": 6
+  },
+  "OK-10117": {
+    "image_sha256": "85dfb035de6d81776caed66d93cd176158269138e6d88f101aecc6386b04c8f9",
+    "method": "TripoSR",
+    "reason": "Connect the carved lower rail and the side stretchers to the turned legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "2027292e643b3ab85ad8378bc205d2d8b154f0df9bd09472806b33eb9011a60e",
+    "threshold": 6
+  },
   "OK-10330D": {
     "image_sha256": "07cb5cfad724aa76cb7e9c0fe88fb178c57913de5fd2bb631fe6e23b4d534fab",
     "method": "TripoSR",
@@ -3198,6 +3294,30 @@
     "reference": "museum",
     "source_mesh_sha256": "63673371b8dd81d4230bcbf661aef9a28021aa7631a78031a389f210b7c15620",
     "threshold": 25
+  },
+  "OK-10342B": {
+    "image_sha256": "68c262221ad4bfcfdcbd7f59a4dfb1586905e8ac38b566b0e2bb6dfacdcd1860",
+    "method": "TripoSR",
+    "reason": "Keep the triangular seat, the single visible diagonal brace and the continuous rails between the three legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "2ad99ac2c50b63a68c310a79bcfea7a1416bd3ce2228c358e5345280d411fca0",
+    "threshold": 6
+  },
+  "OK-10862G": {
+    "image_sha256": "b144719aa4aad344f5613f4b940ec4962e8bfbc6557c4bb0acf4549209b1a8bf",
+    "method": "TripoSR",
+    "reason": "Connect the central stretcher to both side rails and retain the turned arm supports.",
+    "reference": "museum",
+    "source_mesh_sha256": "fcebb840eac1fc698ca442825fd756cf93d058b9aa532e52145b39b01fd075d8",
+    "threshold": 6
+  },
+  "OK-11120A": {
+    "image_sha256": "2e10ec5e56c000576a2d44af884be03dd36bcb7155d99a584fa8c771f60808ad",
+    "method": "TripoSR",
+    "reason": "Retain the upholstered sides and all four feet in one piece with the patterned back.",
+    "reference": "museum",
+    "source_mesh_sha256": "dbcd846be9bceaa6fad5d4c83a3784bcec56df2edeb636b96abf9d8ce3f10462",
+    "threshold": 6
   },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",

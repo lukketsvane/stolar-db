@@ -270,6 +270,7 @@
   "NMAAHC-2013.158": {"feet_mm": [245, 0.0, 19.95, 19.38, 0.0], "reason": "Bring the four feet to floor level below 245 mm. The largest gap in the reconstruction was 19.9 mm."},
   "NMK.2006.0076": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
   "NMK.2011.0134": {"feet_mm": [145, 0.0, 14.43, 14.34, 0.14], "reason": "Bring the four feet to floor level below 145 mm. The largest gap in the reconstruction was 14.4 mm."},
+  "NMK.2011.0276": {"reason": "Remove the short extension of the floor shadow beyond the bend in the steel runner.", "remove_box_m": [[-0.246, -0.005, 0.229], [-0.151, 0.065, 0.31]]},
   "NMK.2012.0240.001": {"feet_mm": [127, 21.59, 0.0, 0.0, 21.27], "reason": "Bring the four feet to floor level below 127 mm. The largest gap in the reconstruction was 21.6 mm."},
   "NMK.2016.0141": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "NMK.2016.0142": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
