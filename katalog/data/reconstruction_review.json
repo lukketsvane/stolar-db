@@ -3503,6 +3503,38 @@
     "source_mesh_sha256": "1d40563e09b1daf03d53a851ae9df45b8d0fa336f69d4a2b600f8118846289a8",
     "threshold": 6
   },
+  "OK-1980-0042": {
+    "image_sha256": "f5151c8129a69fa173065466dc6e10a972cc0febc09095ecead4f3e2192a3db6",
+    "method": "TripoSR",
+    "reason": "Join the two kneeling pads to the curved frame while preserving the separate space between them",
+    "reference": "museum",
+    "source_mesh_sha256": "82bb28a2aade6619682a0ffc70c9d16234ecad21050a868c337862139dce7535",
+    "threshold": 11
+  },
+  "OK-1981-0122": {
+    "image_sha256": "4de7af98b5092152c75fa3662df7ccebf8a233a01a0a22dd5937877039ab166a",
+    "method": "TripoSR",
+    "reason": "Reconnect both carved crosspieces to the side rails and keep each foot continuous through the lower frame",
+    "reference": "museum",
+    "source_mesh_sha256": "d37a70a223904c2ac3ed153171d9ca5fe9120ff553e973bc99b2e50c72af56eb",
+    "threshold": 6
+  },
+  "OK-1984-0062": {
+    "image_sha256": "1dab263cf06f15f48acae810d46b1d13c40cd9e982c4cb9e825ec9fe302a3a76",
+    "method": "TripoSR",
+    "reason": "Keep the pierced front stretcher and the carving on the four supports",
+    "reference": "museum",
+    "source_mesh_sha256": "6b203ac22e3e42d6e134925d96f7030a7aea013559a080115ec4e7119a690d0b",
+    "threshold": 6
+  },
+  "OK-1990-0043": {
+    "image_sha256": "a24ae8dc4d402cf27bfcf4ef0fce4dc62a5e4d186f37007dcc760978fc3ea7e1",
+    "method": "TripoSR",
+    "reason": "Retain the curved brace below the seat and the full loop of the tubular base",
+    "reference": "museum",
+    "source_mesh_sha256": "bc76553714e719971b4f4e6dea456912df0f17982adecc4b93c8dd57b80190b2",
+    "threshold": 6
+  },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",
     "method": "TripoSR",
