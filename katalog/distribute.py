@@ -27,12 +27,14 @@ from .guide import DOWNLOAD, RAW, write as write_guide
 from .inputs import read_json, write_json
 from .publish import ELEVATIONS, MANIFEST, MINIMUM, ROOT_FILES, check, verify
 from .release import hardlink
-from .schema import SEATS, TAG, VERSION
+from .schema import GALLERY, SEATS, TAG, VERSION
 
 CATALOGUE = "catalogue.zip"
 PREVIEWS = "previews.zip"
 SILHOUETTES = "silhouettes.zip"
 OFFLINE = "stolar-offline.zip"
+GALLERY_SUMS = "gallery.sha256"
+COMPACT = "stolar-compact.zip"
 CLIENT = "stolar-tools.zip"
 INDEX = "stolar-archives.json"
 PART_SIZE = 90 * (1 << 20)
@@ -325,15 +327,20 @@ def archives(folder, output, rows, hashes, parts, web, info, pilot):
     register("stolar.sqlite", "sqlite", len(rows))
     zip_files(output / SILHOUETTES, projections.files(web, rows, info))
     register(SILHOUETTES, "silhouettes", len(rows))
-    print(f"{portable.NAME} · {len(rows)} objects", flush=True)
-    (output / portable.NAME).write_bytes(portable.render(web, rows, info))
-    register(portable.NAME, "compact", len(rows))
+    print(f"{COMPACT} · {len(rows)} objects", flush=True)
+    zip_files(output / COMPACT, [(portable.NAME, portable.render(web, rows, info))])
+    register(COMPACT, "compact", len(rows))
     print(f"{OFFLINE} · {len(rows)} objects", flush=True)
-    zip_files(output / OFFLINE, offline_files(web, rows, info))
-    register(OFFLINE, "gallery", len(rows))
+    # GitHub packages the independent gallery tag on demand. Its compression
+    # and root directory may vary, so verify each extracted file instead.
+    gallery = zip_files(output / OFFLINE, offline_files(web, rows, info))
+    with (output / GALLERY_SUMS).open("x", encoding="ascii", newline="\n") as f:
+        for name, sha in sorted(gallery.items()):
+            f.write(f"{sha}  {name}\n")
+    register(GALLERY_SUMS, "gallery-manifest", len(rows))
     manifest = dict(version=VERSION, tag=TAG, entries=len(rows), sources=dict(Counter(row["museum"] for row in rows)),
                     manifest_sha256=hashes[MANIFEST], catalogue_sha256=hashes["catalogue.jsonl"], files=files,
-                    pilot=pilot)
+                    gallery_url=GALLERY, gallery_files=len(gallery), pilot=pilot)
     write_json(output / INDEX, manifest)
     hardlink(output / INDEX, web / INDEX)
     # The tools contain the index, so cover them in the external checksums.

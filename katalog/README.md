@@ -6,6 +6,13 @@ Resten av denne sida er for deg som vil etterprøve utvalet eller byggje ei ny u
 
 ## Kontroller kjeldene utan å hente modellane
 
+Til vanleg bruk treng du ikkje klone prosjektet. Vil du arbeide med koden og kjeldene, kan du avgrense klonen til den valde utgåva og hoppe over LFS-innhaldet.
+
+```sh
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --single-branch --branch stolar-v2.0.0 https://github.com/lukketsvane/stolar-db.git
+cd stolar-db
+```
+
 Vi har testa med Linux, Python 3.12 og SQLite med FTS5. Set opp eit virtuelt miljø og vel ei eiga arbeidsmappe. Du kan hoppe over nedlastinga av dei store LFS-filene når du klonar Git-prosjektet med `GIT_LFS_SKIP_SMUDGE=1`.
 
 ```sh
@@ -185,7 +192,7 @@ ORDER BY model_hull_fraction, id LIMIT 5;
 
 I galleriet kan du velje to til fire stolar, opne samanlikninga og trykkje på «Legg silhuettar over kvarandre». Stolane står på same golv og har same målestokk. Når du ser dei ovanfrå, legg vi midtpunkta i dei ytre boksane over kvarandre. Trykk på ein stol i teiknforklaringa for å skjule eller vise han utan å endre målestokken.
 
-[Silhuettarkivet](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/silhouettes.zip) inneheld éi PNG-fil per stol og mål i `silhouettes.csv`. I Parquet-fila under `views/` ligg dei same PNG-filene i kolonnen `silhouettes`. Lenkja i JSON-API-et heiter `silhouettes_url`.
+[Silhuettarkivet](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/silhouettes.zip) inneheld éi PNG-fil per stol og mål i `silhouettes.csv`. I Parquet-fila under `views/` ligg dei same PNG-filene i kolonnen `silhouettes`. Lenkja i JSON-API-et heiter `silhouettes_url`.
 
 Kvar PNG-fil har tre ruter på 320 × 320 pikslar. Den første viser modellen frå +Z, den andre frå +X og den tredje frå +Y. Det svarar som oftast til framsida, profilen og stolen ovanfrå. I den tredje ruta går +Z nedover. Midtpunktet i kvar rute svarar til midtpunktet i den ytre boksen rundt modellen. Det lengste målet dekkjer 316 pikslar.
 
@@ -272,7 +279,9 @@ python -m katalog.distribute "$W" "$W/utgaave" "$W/nettdata" "$W/arkiv"
 
 `katalog.release` køyrer glTF-kontrollen frå Khronos og samanliknar alle felt i JSONL, CSV, SQLite og Parquet. Frå kvar GLB lagar vi òg eit bilete med tre oppriss i same målestokk. Vi les tilbake kvart bilete frå den ekstra Parquet-fila i `views/` og sjekkar koplinga til modellen. `katalog.publish` utan ekstra val kontrollerer filene lokalt. Sjå [rettleiinga for publisering](CLIENT.md#optional-publication-to-hugging-face) for opplasting til Hugging Face.
 
-`katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub Releases. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
+`katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
+
+Filene i `SHA256SUMS` og sjølve kontrollsumfila ligg på ei eiga grein, `stolar-v2.0.0-files`. Den lokale fila `stolar-offline.zip` er grunnlaget for eit eige Git-merke, `stolar-v2.0.0-gallery`, med dei utpakka filene i rota. GitHub pakkar dei på nytt ved nedlasting. Bruk `gallery.sha256` til å kontrollere innhaldet frå mappa med `index.html`. Bruk nye versjonsnamn ved neste utgåve.
 
 `stolar.html` har den same tabellen i gzip-format, 216 × 216 pikslars førehandsvisingar og dei fullstendige silhuettane. Fila inneheld òg skrift, programkode og lisensar. Du kan søkje og samanlikne silhuettar utan nett. Visaren hentar berre modellane du ber om frå GitHub. I den utpakka utgåva av `stolar-offline.zip` er modellane lokale og førehandsvisingane 384 × 384 pikslar.
 

@@ -4,7 +4,7 @@ Extract the entire archive and open the extracted folder in a terminal. Python 3
 
 ## Get the collection
 
-To browse without Python, download [stolar.html](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar.html) and open it in a recent browser. Search, thumbnails, silhouette comparisons and text exports work offline. Choose **Load 3D** to fetch a compressed model from GitHub. For offline rotation, extract [the gallery ZIP](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar-offline.zip) and open `index.html`.
+To browse without Python, download the [compact ZIP](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar-compact.zip), extract `stolar.html` and open it in a recent browser. Search, thumbnails, silhouette comparisons and text exports work offline. Choose **Load 3D** to fetch a compressed model from GitHub. For offline rotation, extract [the gallery ZIP](https://github.com/lukketsvane/stolar-db/archive/refs/tags/stolar-v2.0.0-gallery.zip) and open `index.html`.
 
 [Open the example in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) to try one chair, see its preview and look up the six closest 3D forms. For a local copy, use the commands below.
 
@@ -41,7 +41,7 @@ The downloader checks each record against this release before fetching assets. I
 
 ### Use existing archives
 
-If you already downloaded the ZIP files from GitHub Releases, place them together in a folder. For instance, with the archives in `downloads`, run the following.
+The [download guide](https://github.com/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/README.md) lists each archive on the versioned `stolar-v2.0.0-files` branch. The index in these tools pins the size and SHA-256 of each download. If you already have the ZIP files in `downloads`, you can read them locally.
 
 ```sh
 python3 -m katalog.download chairs --from-dir downloads
@@ -94,7 +94,7 @@ print(row["id"], row["title"], row["model_path"])
 
 ## Measure the silhouettes
 
-The [standalone archive](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/silhouettes.zip) has one PNG per object and a CSV with the scales, areas and credits. The same PNG bytes are in the `silhouettes` column of the Parquet file above. The three squares show the mesh from +Z, +X and +Y. The last square looks down from above. All three are centred on the bounding box.
+The [standalone archive](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/silhouettes.zip) has one PNG per object and a CSV with the scales, areas and credits. The same PNG bytes are in the `silhouettes` column of the Parquet file above. The three squares show the mesh from +Z, +X and +Y. The last square looks down from above. All three are centred on the bounding box.
 
 With Pillow installed, continue from the example above to count the projected area in each direction.
 

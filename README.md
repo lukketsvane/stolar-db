@@ -2,7 +2,7 @@
 
 **4 241 sitjemøblar frå 39 institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
-[Opne katalogen i éi fil · 45,2 MiB](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar.html) · [Galleri med alle modellane · 393,1 MiB](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar-offline.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve 2.0.0](https://github.com/lukketsvane/stolar-db/releases/tag/stolar-v2.0.0)
+[Katalogen i éi fil · 33,0 MiB](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar-compact.zip) · [Galleri med alle modellane](https://github.com/lukketsvane/stolar-db/archive/refs/tags/stolar-v2.0.0-gallery.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve 2.0.0](https://github.com/lukketsvane/stolar-db/releases/tag/stolar-v2.0.0)
 
 [English download guide](katalog/CLIENT.md) · [Field definitions and coverage](STOLAR/v2/FIELDS.md) · [Rights and credits](STOLAR/v2/TERMS.md)
 
@@ -17,7 +17,7 @@ Trykk på eit bilete for å opne museumsposten. Namna under bileta viser til vil
 
 ## Bla i samlinga
 
-Last ned `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
+Pakk ut `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
 
 Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet og opne `index.html`. Under «Næraste 3D-former» finn du stolar med liknande form og mål i begge utgåvene. [Sjå eit døme med fire stolar](katalog/gallery/README.md).
 
@@ -26,9 +26,9 @@ Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet 
 | Eg vil | Fil eller rettleiing |
 |---|---|
 | Undersøkje ein stol i Python | [Opne i Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) · [Last ned for Jupyter](STOLAR/v2/Explore.ipynb) |
-| Søkje og analysere lokalt | [SQLite med fritekstsøk · 66,5 MiB](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar.sqlite) |
-| Opne tabellen i eit rekneark | [CSV og dei andre tabellformata](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/catalogue.zip) |
-| Leggje silhuettar i same målestokk over kvarandre | [Framside, profil og ovanfrå · PNG og CSV](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/silhouettes.zip) |
+| Søkje og analysere lokalt | [SQLite med fritekstsøk · 66,5 MiB](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar.sqlite) |
+| Opne tabellen i eit rekneark | [CSV og dei andre tabellformata](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/catalogue.zip) |
+| Leggje silhuettar i same målestokk over kvarandre | [Framside, profil og ovanfrå · PNG og CSV](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/silhouettes.zip) |
 | Samanlikne oppriss av stolane | [Tre vinklar per modell](katalog/CLIENT.md#compare-models-from-three-angles) · [Vis i Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) |
 | Lese heile postar i kode | [Parquet](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0/STOLAR/v2/catalogue.parquet) · [JSONL](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0/STOLAR/v2/catalogue.jsonl) · [JSON Schema](STOLAR/v2/schema.json) |
 | Byggje ei nettvising | [JSON-indeks med lenkjer til komprimerte modellar](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0/STOLAR/v2/api.json) |

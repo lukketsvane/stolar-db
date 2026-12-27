@@ -5,9 +5,8 @@ import re
 
 from .common import MUSEUMS, hashfile
 from .notebooks import COLAB, EXPLORE, PUBLISH
-from .schema import RELEASE, REPOSITORY, TAG, VERSION
+from .schema import DOWNLOAD, GALLERY, RELEASE, TAG, VERSION
 
-DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
 RAW = f"https://raw.githubusercontent.com/lukketsvane/stolar-db/{TAG}/STOLAR/v2/"
 
 
@@ -62,9 +61,11 @@ Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og dju
 
 ## Bla i samlinga
 
-[Last ned katalogen i éi fil]({DOWNLOAD}stolar.html) ({size(files['stolar.html']['bytes'])}). Opne `stolar.html` i ein nyare nettlesar. Du kan søkje, sjå små bilete, samanlikne silhuettar og eksportere postar utan nettilgang. Vel «Hent 3D» for å hente lette modellar frå GitHub etter behov.
+[Last ned katalogen i éi fil]({DOWNLOAD}stolar-compact.zip) ({size(files['stolar-compact.zip']['bytes'])}). Pakk ut `stolar.html` og opne fila i ein nyare nettlesar. Du kan søkje, sjå små bilete, samanlikne silhuettar og eksportere postar utan nettilgang. Vel «Hent 3D» for å hente lette modellar frå GitHub etter behov.
 
-[Last ned galleriet]({DOWNLOAD}stolar-offline.zip) ({size(files['stolar-offline.zip']['bytes'])}). Pakk ut heile mappa og opne `index.html`. Du kan søkje, samanlikne opptil fire stolar og snu modellane utan nettilgang. Vel «Fargar i fotoet» for å finne til dømes blå stolar. På kvar objektside ser du fargeprøver frå museumsfotoet og kor stor del av dei utvalde biletpunkta kvar farge dekkjer. Lys og skugge påverkar resultata. Lenkjene til musea krev nett.
+[Last ned galleriet]({GALLERY}). Pakk ut heile mappa og opne `index.html`. Du kan søkje, samanlikne opptil fire stolar og snu modellane utan nettilgang. Vel «Fargar i fotoet» for å finne til dømes blå stolar. På kvar objektside ser du fargeprøver frå museumsfotoet og kor stor del av dei utvalde biletpunkta kvar farge dekkjer. Lys og skugge påverkar resultata. Lenkjene til musea krev nett.
+
+GitHub pakkar galleriet ved nedlasting. [Kontrollsummane for innhaldet]({DOWNLOAD}gallery.sha256) gjeld filene i mappa med `index.html`.
 
 ## Vel dataformat
 

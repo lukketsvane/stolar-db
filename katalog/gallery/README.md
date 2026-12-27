@@ -2,7 +2,7 @@
 
 The Swan and Scandia Jr. differ in overall height by just **2 mm**. The Swan is **27.43 cm wider**. The catalogue lets you check how measurements like these relate to a chair’s shape.
 
-[Download the single HTML file](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar.html) and open it in a recent browser. For offline 3D, extract [the full gallery](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar-offline.zip) and open `index.html`.
+[Download the compact ZIP](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar-compact.zip), extract `stolar.html` and open it in a recent browser. For offline 3D, extract [the full gallery](https://github.com/lukketsvane/stolar-db/archive/refs/tags/stolar-v2.0.0-gallery.zip) and open `index.html`.
 
 1. Choose **EN** for English or **NN** for Nynorsk. Select **Compare** on two to four chairs. You can search for the next ID without losing the chairs you have selected.
 2. Open **Compare** at the bottom of the screen. In the single HTML file, select **Load 3D** to retrieve the models from GitHub. Drag to turn all chairs together. On a narrow screen, use the arrows to move between columns.

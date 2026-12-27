@@ -5,7 +5,7 @@ from textwrap import dedent
 
 from .common import hashfile
 from .inputs import write_json
-from .schema import REPOSITORY, TAG, VERSION
+from .schema import DOWNLOAD, REPOSITORY, TAG, VERSION
 
 COLAB = f"https://colab.research.google.com/github/lukketsvane/stolar-db/blob/{TAG}/STOLAR/v2/"
 EXPLORE = "Explore.ipynb"
@@ -28,7 +28,7 @@ def setup(kit):
         from urllib.request import Request, urlopen
         from zipfile import ZipFile
 
-        url = "{REPOSITORY}/releases/download/{TAG}/{kit.name}"
+        url = "{DOWNLOAD}{kit.name}"
         with urlopen(Request(url, headers={{"User-Agent": "stolar/{VERSION}"}}), timeout=120) as response:
             payload = response.read({kit.stat().st_size + 1})
         if hashlib.sha256(payload).hexdigest() != "{hashfile(kit)}":

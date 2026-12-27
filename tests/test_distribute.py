@@ -73,8 +73,9 @@ class Distribution(TestCase):
         page = (self.web / "README.md").read_text()
         self.assertIn("models/CH/CH-42.glb", page)
         self.assertIn(guide.DOWNLOAD + "models-CH-01.zip", page)
-        self.assertIn(guide.DOWNLOAD + "stolar-offline.zip", page)
-        self.assertIn(guide.DOWNLOAD + "stolar.html", page)
+        self.assertIn(guide.GALLERY, page)
+        self.assertIn(guide.DOWNLOAD + "stolar-compact.zip", page)
+        self.assertIn(guide.DOWNLOAD + "gallery.sha256", page)
         self.assertIn(guide.RAW + "catalogue.parquet", page)
         self.assertIn('load_dataset("parquet", data_files=url, split="train")', page)
         self.assertNotIn("huggingface.co", page)
@@ -308,6 +309,23 @@ assert download.recover(index, target, source=source, pilot=True) == 1
 assert publish.verify(target, minimum=1)[1] == 1"""
         subprocess.run([sys.executable, "-E", "-S", "-c", code, self.dest, self.out],
                        cwd=client, check=True, capture_output=True)
+
+    def test_git_distribution_links_and_member_checksums(self):
+        index = self.example()
+        self.assertEqual(index["gallery_files"], 1)
+        self.assertEqual(index["gallery_url"], guide.GALLERY)
+        self.assertEqual(guide.DOWNLOAD, download.DOWNLOAD)
+        self.assertIn("/stolar-v2.0.0-files/", download.DOWNLOAD)
+        self.assertIn("stolar-v2.0.0-gallery.zip", guide.GALLERY)
+        with ZipFile(self.out / "stolar-compact.zip") as compact:
+            self.assertEqual(compact.namelist(), ["stolar.html"])
+            self.assertEqual(compact.read("stolar.html"), b"compact")
+        with ZipFile(self.out / "stolar-offline.zip") as gallery:
+            sums = (self.out / "gallery.sha256").read_text().splitlines()
+            self.assertEqual(sums, [digest(gallery.read("index.html")) + "  index.html"])
+        files = {s[66:] for s in (self.out / "SHA256SUMS").read_text().splitlines()}
+        self.assertIn("gallery.sha256", files)
+        self.assertNotIn("stolar-offline.zip", files)
 
     def test_deterministic_archives(self):
         files = [("a.txt", b"sample"), ("preview/VA/A.webp", b"payload")]

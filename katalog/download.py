@@ -1,4 +1,4 @@
-"""Recover a verified STOLAR dataset from GitHub Releases using only Python.
+"""Recover a verified STOLAR dataset from versioned GitHub files using only Python.
 
 The default command reconstructs the Hub file tree. A smaller download may
 limit asset extraction by museum, object ID or a gallery selection. All modes retain the catalogue,
@@ -24,13 +24,12 @@ import zlib
 
 from .common import DATA, by_id, hashfile, read_rows, safe_id
 from .publish import MANIFEST, MINIMUM, ROOT_FILES, check, verify
-from .schema import REPOSITORY, TAG, VERSION
+from .schema import DOWNLOAD, TAG, VERSION
 
 INDEX = "stolar-archives.json"
-DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
 MODEL_ARCHIVE = re.compile(r"models-([A-Z]{2,8})-[0-9]{2,4}\.zip")
 EXPECTED = {"catalogue.zip": "metadata", "previews.zip": "previews", "silhouettes.zip": "silhouettes",
-            "stolar.sqlite": "sqlite", "stolar-offline.zip": "gallery", "stolar.html": "compact"}
+            "stolar.sqlite": "sqlite", "gallery.sha256": "gallery-manifest", "stolar-compact.zip": "compact"}
 
 
 def transfer(name, fetch, *args):

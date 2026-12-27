@@ -8,7 +8,7 @@ from .guide import DOWNLOAD, RAW, amount, partition_table, size
 from .inputs import read_json
 from .notebooks import COLAB, EXPLORE
 from .publish import MINIMUM
-from .schema import RELEASE, REPOSITORY, TAG, VERSION
+from .schema import GALLERY, RELEASE, REPOSITORY, TAG, VERSION
 
 
 def render(rows, index, stats, hub=None):
@@ -24,8 +24,7 @@ def render(rows, index, stats, hub=None):
     example = next(key for key in FEATURED if any(r["id"] == key for r in featured))
     image_table = gallery(featured, prefix="STOLAR/v2/", note=(
         "Trykk på eit bilete for å opne museumsposten. Namna under bileta viser til vilkåra for kjeldefotoa."))
-    gallery_size = size(index["files"]["stolar-offline.zip"]["bytes"])
-    compact_size = size(index["files"]["stolar.html"]["bytes"])
+    compact_size = size(index["files"]["stolar-compact.zip"]["bytes"])
     db_size = size(index["files"]["stolar.sqlite"]["bytes"])
     extra = f" · [Hugging Face]({hub})" if hub else ""
     counted = stats["populated"]
@@ -34,13 +33,13 @@ def render(rows, index, stats, hub=None):
 
 **{amount(n)} sitjemøblar frå {len(stats['institutions'])} institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
-[Opne katalogen i éi fil · {compact_size}]({DOWNLOAD}stolar.html) · [Galleri med alle modellane · {gallery_size}]({DOWNLOAD}stolar-offline.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
+[Katalogen i éi fil · {compact_size}]({DOWNLOAD}stolar-compact.zip) · [Galleri med alle modellane]({GALLERY}) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
 
 [English download guide](katalog/CLIENT.md) · [Field definitions and coverage](STOLAR/v2/FIELDS.md) · [Rights and credits](STOLAR/v2/TERMS.md)
 {image_table}
 ## Bla i samlinga
 
-Last ned `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
+Pakk ut `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
 
 Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet og opne `index.html`. Under «Næraste 3D-former» finn du stolar med liknande form og mål i begge utgåvene. [Sjå eit døme med fire stolar](katalog/gallery/README.md).
 

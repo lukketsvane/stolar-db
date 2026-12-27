@@ -8,6 +8,12 @@
       "kind": "metadata",
       "sha256": "4bdfa5810f44b114cf1188f4b8d0437a9b6711731fe0e8f1470f3a2be1f00573"
     },
+    "gallery.sha256": {
+      "bytes": 1214888,
+      "entries": 4241,
+      "kind": "gallery-manifest",
+      "sha256": "7949ac10a3da72fd5f45f6e0159878921f508efec9146a7f0df4a39691180794"
+    },
     "models-AIC-01.zip": {
       "bytes": 1123921,
       "entries": 2,
@@ -34286,17 +34292,11 @@
       "kind": "silhouettes",
       "sha256": "c6d76a5d6d1a239b3ef02ce68602a7b6e3b23369250b06c39399d4912876daa0"
     },
-    "stolar-offline.zip": {
-      "bytes": 412175482,
-      "entries": 4241,
-      "kind": "gallery",
-      "sha256": "90b434401a85850105178484b46bc787ae024c4c6c79792fa83c9b71fcad0bde"
-    },
-    "stolar.html": {
-      "bytes": 47396218,
+    "stolar-compact.zip": {
+      "bytes": 34581446,
       "entries": 4241,
       "kind": "compact",
-      "sha256": "c792f0262f6ce010e5e90c9722d803019313c90d76cdebc7ff298fafd0876138"
+      "sha256": "f5672fe55f917bc5f5a962de9bc56ce73cac274225831c6fb517bdbc825ab0aa"
     },
     "stolar.sqlite": {
       "bytes": 69750784,
@@ -34305,6 +34305,8 @@
       "sha256": "ed5bf0fa069c12143c6e683a62b80a7462650423441033ffa427591042f9da57"
     }
   },
+  "gallery_files": 12752,
+  "gallery_url": "https://github.com/lukketsvane/stolar-db/archive/refs/tags/stolar-v2.0.0-gallery.zip",
   "manifest_sha256": "d57b2cf8e52eadaa8972df5768fa76b91e2de112cbc9f5714fa8cf8edab17ca7",
   "pilot": false,
   "sources": {

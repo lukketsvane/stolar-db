@@ -7,6 +7,7 @@
   const tag = 'stolar-v2.0.0';
   const release = site + '/releases/tag/' + tag;
   const remote = 'https://raw.githubusercontent.com/lukketsvane/stolar-db/' + tag + '/STOLAR/v2/';
+  const downloads = 'https://raw.githubusercontent.com/lukketsvane/stolar-db/' + tag + '-files/';
   const compact = !!document.getElementById('stolar-compact');
   const base = window.STOLAR_DATA ? '' : compact || location.protocol === 'file:' ? remote : '../STOLAR/v2/';
   const mobile = matchMedia('(max-width: 1000px)');
@@ -1738,7 +1739,7 @@
     }
     if (info.hub) full.append(link(t('Heil 3D-modell','Full 3D model'), info.hub + '/resolve/main/' + row.model_path));
     if (meta.archive) full.append(link(t('Modellarkiv','Model archive') + ' · ' + meta.archive,
-      site + '/releases/download/' + tag + '/' + meta.archive));
+      downloads + meta.archive));
     if (row.museum_model_url) full.append(link(t('Museet sin eigen 3D-modell','Museum-provided 3D model'),row.museum_model_url));
     if (row.source_mesh_url) full.append(link(t('Historisk modell','Original STOLAR model'),row.source_mesh_url));
     const shapePanel = shapeDetails(row);
@@ -1993,7 +1994,7 @@
         const instructions = el('p','',t('Last ned JSONL-fila. Legg henne i same mappe som ',
           'Download the JSONL file. Place it beside the '));
         instructions.append(link(t('dei utpakka verktøya','extracted download tools'),
-          site + '/releases/download/' + tag + '/stolar-tools.zip'),
+          downloads + 'stolar-tools.zip'),
           t(' og køyr denne kommandoen der.', ' and run this command there.'),
           el('code','export-command','python3 -m katalog.download chairs --selection stolar.jsonl'));
         box.append(instructions);
@@ -2005,9 +2006,9 @@
       download('Parquet',t('Strukturerte data med typar og lister.', 'Typed data including structured lists.'),base + 'catalogue.parquet');
       download(t('Silhuettar','Silhouettes') + ' · PNG',t(
         'Tre vinklar per stol, med målestokk og areal i CSV.', 'Three angles per chair with scale and projected areas in CSV.'),
-        site + '/releases/download/' + tag + '/silhouettes.zip');
+        downloads + 'silhouettes.zip');
       download('SQLite',t('Database med fulltekstsøk og relasjonar.', 'Relational database with full-text search.'),
-        site + '/releases/download/' + tag + '/stolar.sqlite');
+        downloads + 'stolar.sqlite');
       download('JSON Schema',t('Definisjonar for alle felt.', 'Definitions for every field.'),base + 'schema.json');
     } else {
       para('Katalogen samlar stolar, krakkar og andre einskildsete frå museum. Kvar post viser til ein konkret gjenstand med eige inventarnummer. Fleire gjenstandar kan ha same design.',
