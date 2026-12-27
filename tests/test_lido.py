@@ -40,6 +40,43 @@ def date(value):
 
 
 class MuseumEvents(TestCase):
+    def test_production_materials_match_local_index_in_every_language(self):
+        term = """<eventMaterialsTech><materialsTech><termMaterialsTech>
+          <conceptID type="URI">http://www.yso.fi/onto/koko/p35524</conceptID>
+          <term lang="fi">materiaali, puu</term><term lang="en">material: wood</term>
+          </termMaterialsTech></materialsTech></eventMaterialsTech>"""
+        item = observation()
+        record = xml(("valmistus", term * 2))
+        record["fullRecord"] = record["fullRecord"].replace(
+            "</eventType>", '<term lang="en">Creation</term></eventType>')
+        self.assertEqual(lido.enrich(item, record)["term_links"], [])
+        item["materials"].append("wood")
+        result = lido.enrich(item, record)
+        self.assertEqual([(v["label"], v["language"], v["kind"]) for v in result["term_links"]],
+                         [("puu", "fi", "material"), ("wood", "en", "material")])
+        self.assertEqual([v["name"] for v in result["material_authorities"]], ["puu", "wood"])
+        ambiguous = term.replace("<term lang=", '<conceptID type="URI">http://www.yso.fi/onto/koko/p34345'
+                                 '</conceptID><term lang=', 1)
+        colour = term.replace("<termMaterialsTech>", '<termMaterialsTech type="color name">')
+        for omitted in (xml(("käyttö", term)), xml(("valmistus", colour)), xml(("valmistus", ambiguous))):
+            self.assertFalse(lido.enrich(item, omitted)["material_authorities"])
+
+    def test_publication_references_exclude_other_related_works(self):
+        def note(role, label, value):
+            return f"""<relatedWorkSet><relatedWork>
+                <displayObject label="{label}">{value}</displayObject></relatedWork>
+                <relatedWorkRelType><term>{role}</term></relatedWorkRelType></relatedWorkSet>"""
+
+        books = note("julkaisu", "julkaisu", "Moderne Bauformen 4, 1907.") * 2
+        books += note("kirjallisuus", "lähdeviite", "Catalogue 1996, s. 208")
+        other = note("paikka", "kohde", "Place") + note("Kokoelma", "julkaisu", "Collection")
+        other += note("julkaisu", "kohde", "Different field")
+        record = xml()
+        record["fullRecord"] = record["fullRecord"].replace("</lido>", books + other + "</lido>")
+        refs = lido.enrich(observation(), record)["bibliography"]
+        self.assertEqual([v["citation"] for v in refs], ["Moderne Bauformen 4, 1907.", "Catalogue 1996, s. 208"])
+        self.assertTrue(all(v["url"] is None and v["authority"] is None for v in refs))
+
     def test_manufacture_and_design(self):
         record = xml(
             ("käyttö", date("1985") + actors("Owner", "tekijä") +

@@ -468,8 +468,7 @@ def finna(r):
     for name in raw.get("manufacturer_str_mv", []):
         if not any(name == p["name"] for p in people):
             people.append(person(name, "valmistaja"))
-    mats = unique(re.sub(r"^(?:materiaali,|(?:base )?material:)\s*", "", m, flags=re.I)
-                  for m in raw.get("material", []))
+    mats = unique(vocabulary.material_label(m) for m in raw.get("material", []))
     # Finna's geographic index also includes places of use and acquisition.
     places = [re.sub(r"^v?almistuspaikka\s+", "", s, flags=re.I)
               for s in raw.get("geographic", []) if re.match(r"^v?almistuspaikka\s+", s, re.I)]

@@ -88,7 +88,7 @@ def rijks(record):
 
 
 def finnish(root):
-    """Use the subject vocabulary only. Other LIDO concept IDs include licences."""
+    """Look within each subject. Unscoped LIDO concept IDs also include licences."""
     terms = []
     for subject in root.findall(".//subjectConcept"):
         ids = {clean(n.text) for n in subject.findall("conceptID") if FINNISH.fullmatch(clean(n.text))}
@@ -100,9 +100,45 @@ def finnish(root):
     return terms
 
 
+def material_label(value):
+    """Remove only the field labels used in the Finna material index."""
+    return re.sub(r"^(?:materiaali,|(?:base )?material:)\s*", "", clean(value), flags=re.I)
+
+
+def finnish_materials(root, materials):
+    """Join multilingual terms to indexed material names inside production events."""
+    terms, links = [], []
+    for event in root.findall(".//event"):
+        roles = {(t.get("lang"), clean(t.text).casefold()) for t in event.findall("eventType/term")}
+        roles.discard(("en", "creation"))
+        if not roles or not roles <= {(None, "valmistus"), ("fi", "valmistus")}:
+            continue
+        for node in event.findall("eventMaterialsTech/materialsTech/termMaterialsTech"):
+            # This element may instead describe a colour, technique or finish.
+            if node.get("type") not in (None, "materiaali"):
+                continue
+            codes = {clean(t.text) for t in node.findall("conceptID") if t.get("type") == "URI"}
+            if len(codes) != 1 or not FINNISH.fullmatch(authority := codes.pop()):
+                continue
+            labels = [(material_label(t.text), t.get("lang")) for t in node.findall("term")]
+            if not labels or any(label not in materials for label, _ in labels):
+                continue
+            for label, language in labels:
+                add(terms, label, "material", language=language, authority=authority)
+                pair = dict(name=label, authority=authority)
+                if pair not in links:
+                    links.append(pair)
+    return terms, links
+
+
 def validate(row):
     """Detect copied terms from another source and orphaned identifiers."""
     seen = set()
+    if row["museum"] == "FI":
+        attached = {(v["name"], v["authority"]) for v in row.get("material_authorities", [])}
+        expected = {(v["label"], v["authority"]) for v in row["term_links"] if v["kind"] == "material"}
+        if attached != expected or any(name not in row["materials"] for name, _ in attached):
+            raise ValueError("Unlinked Finna material on " + row["id"])
     for term in row["term_links"]:
         key = tuple(sorted(term.items()))
         authority = term["authority"]

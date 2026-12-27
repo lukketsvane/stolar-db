@@ -85,6 +85,14 @@ class Vocabulary(unittest.TestCase):
                 roles = {t["label"] for t in row["term_links"] if t["kind"] == "maker_role"}
                 self.assertLessEqual(set(row["techniques"]), methods)
                 self.assertFalse(set(row["techniques"]) & roles)
+        chair = rows["FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69"]
+        zinc = "http://www.yso.fi/onto/koko/p36770"
+        self.assertEqual({(v["language"], v["label"]) for v in chair["term_links"]
+                          if v["authority"] == zinc and v["kind"] == "material"},
+                         {("fi", "sinkki (metallit)"), ("en", "zinc"), ("sv", "zink")})
+        self.assertEqual(len(chair["bibliography"]), 2)
+        with self.assertRaises(ValueError):
+            vocabulary.validate(dict(chair, material_authorities=[]))
         self.assertTrue(any(row["museum"] == "RM" and "gild" in row["techniques"] for row in rows.values()))
         self.assertEqual({k["language"] for row in rows.values() for k in row["term_links"] if k["language"]},
                          {"fi", "sv", "se", "nl", "en", "fr"})

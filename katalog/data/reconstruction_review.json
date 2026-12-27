@@ -3415,6 +3415,94 @@
     "source_mesh_sha256": "67436d058c3299de472309617a426279d34be30e079d623a729cf566ac66ad10",
     "threshold": 3
   },
+  "OK-17292": {
+    "image_sha256": "c118c7133e4a9f0e5912cd00fd1e12f10196a20e9ea972f9a839df05ea61625c",
+    "method": "TripoSR",
+    "reason": "Join the split rear cross member of the laminated frame while retaining the swept arms and the open space below the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "7df8b49ffd7d8bde1fec37efdea8a4862130c7a3adf384a0b65300e4adf2bbd0",
+    "threshold": 6
+  },
+  "OK-17396": {
+    "image_sha256": "f7ea1480ebad0f646d67c2c60b52be8acf3cc6b4a3c3a8cbb0256467b9923b6f",
+    "method": "TripoSR",
+    "reason": "Connect the bent rear runner and back upright at the seat without the detached corner fragment",
+    "reference": "museum",
+    "source_mesh_sha256": "e4aa4b2772bf464e792ba46b5cdc98aec973cf0a82324e5774f23851803f863b",
+    "threshold": 11
+  },
+  "OK-1966-0110A": {
+    "image_sha256": "ecfa3e94f01772018b523e46d847304feed7fd721026e71d47550cc32894c33b",
+    "method": "TripoSR",
+    "reason": "Join the folding support between the seat and low crossbar to the rest of the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "24d8cada68e1d285439945ffe60ebfbdb1fa56e83c5f709488161f3fc5322b18",
+    "threshold": 11
+  },
+  "OK-1978-0222B": {
+    "image_sha256": "99e850e0073a1e3eab709f2be704f3327c29f7e77ea25148c0bef73db80f2142",
+    "method": "TripoSR",
+    "reason": "Restore the four slender tubular legs and their small pads under the red sling seat",
+    "reference": "museum",
+    "source_mesh_sha256": "1cc585aa7ebcb721ba4deba2e320894a607c3e5269d3207222eb8b1f502e7e12",
+    "threshold": 11
+  },
+  "OK-1978-0222C": {
+    "image_sha256": "843d9d42248f7072598357ac047d9973ab51378db443e14136b6fadc37cff87e",
+    "method": "TripoSR",
+    "reason": "Reconnect the separated rear upright to the cream sling and retain all four floor contacts",
+    "reference": "museum",
+    "source_mesh_sha256": "a7f50c80e3cf52e7bbf644e19aa6e54d93ead4f150ef38f9a2a9cb182f522ac7",
+    "threshold": 11
+  },
+  "OK-1978-0223A": {
+    "image_sha256": "e018d9f0a9519a6cc262d2aa5ccbeee8e2e58768410d1df67b76078b20d9923b",
+    "method": "TripoSR",
+    "reason": "Recover all three narrow metal legs of the first Myren chair and check them through the lower half of the model",
+    "reference": "museum",
+    "source_mesh_sha256": "f9233af29cfd7628abd6891c4d56525f915b8f76cbc56ae87bcd67b9213a2f2d",
+    "threshold": 11
+  },
+  "OK-1978-0223B": {
+    "image_sha256": "ff1a78074132d520deadcf90c278d355a93f99b1528a2ef1a588be2fad3bf955",
+    "method": "TripoSR",
+    "reason": "Join the two splayed legs and single central leg to the moulded seat of Myren B",
+    "reference": "museum",
+    "source_mesh_sha256": "f2555a9930d25c6a2ab61fcaa54ad856513809cbf1feaa37854ecdfbf67ea7c5",
+    "threshold": 11
+  },
+  "OK-1978-0223C": {
+    "image_sha256": "60a8261eda7091cc1871172de257c87d4846116ee590ec73b5176496661fb94e",
+    "method": "TripoSR",
+    "reason": "Reconstruct three continuous supports for Myren C from its own museum photograph",
+    "reference": "museum",
+    "source_mesh_sha256": "79619bafcd56aef6062673b5531b3f83ec76bf7e982fb98b29128bd0783a5af9",
+    "threshold": 11
+  },
+  "OK-1978-0223D": {
+    "image_sha256": "b39572b3c62c79c6fc91233d67e5a1623a9e1fb12b6d28075c11a0515481787f",
+    "method": "TripoSR",
+    "reason": "Reconnect the detached outer leg of Myren D and verify the three-legged stance",
+    "reference": "museum",
+    "source_mesh_sha256": "c562919aa51e0e818787280a2600a79611b506f52af8edba2cc2c7bd3657d69c",
+    "threshold": 11
+  },
+  "OK-1978-0224A": {
+    "image_sha256": "2ede8de532fe57265632e5b95b720db5ca23d29221eac4a17dd1c5f785f31dcb",
+    "method": "TripoSR",
+    "reason": "Join both sculpted arms and all four slender supports of the Liljen chair to the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "372ee80e0889cbee356678d63a70c11e38336c940c41c8732a8fc5892b7bed38",
+    "threshold": 6
+  },
+  "OK-1980-0025": {
+    "image_sha256": "b8037f996c11ad6d67a4fce9e42ca5c41d1b647d526d703fff222f11ce0c5b6a",
+    "method": "TripoSR",
+    "reason": "Follow both curved runners and the arm supports from seat to back in the museum view",
+    "reference": "museum",
+    "source_mesh_sha256": "1d40563e09b1daf03d53a851ae9df45b8d0fa336f69d4a2b600f8118846289a8",
+    "threshold": 6
+  },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",
     "method": "TripoSR",

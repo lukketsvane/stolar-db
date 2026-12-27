@@ -152,9 +152,11 @@ def enrich(row, payload):
     events.sort(key=lambda e: EVENTS.index(e["role"]))
     people.sort(key=lambda a: a["role"] not in {"suunnittelija", "muotoilija"})
     rights = values(root, ".//rightsWorkSet/rightsHolder/legalBodyName/appellationValue")
+    terms_by_material, links = vocabulary.finnish_materials(root, row["materials"])
     return dict(row, record_url=query([row["source_id"]]), makers=people, associated_entities=context.finnish(root),
+                bibliography=context.finnish_references(root), material_authorities=links,
                 history_events=history.finnish(root), places=unique(p["name"] for p in places), place_relations=places,
                 place_roles=unique(p["role"] for p in places), date_events=events,
-                object_rights_holders=rights, term_links=vocabulary.finnish(root),
+                object_rights_holders=rights, term_links=vocabulary.finnish(root) + terms_by_material,
                 techniques=unique(techniques), styles=unique(styles), alternative_titles=unique(labels),
                 keywords=unique([*row["keywords"], *terms]))

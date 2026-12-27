@@ -60,6 +60,19 @@ def finnish(root):
     return entries
 
 
+def finnish_references(root):
+    """Take publication entries only, leaving collection and use notes out."""
+    result = []
+    for item in root.findall(".//relatedWorkSet"):
+        roles = {clean(t.text).casefold() for t in item.findall("relatedWorkRelType/term")}
+        if len(roles) != 1 or not roles <= {"julkaisu", "kirjallisuus"}:
+            continue
+        for line in item.findall("relatedWork/displayObject"):
+            if line.get("label") in (None, "julkaisu", "lähdeviite"):
+                result.append((text(line.text), "", None, None))
+    return bibliography(result)
+
+
 def victoria(source):
     entries = []
     for suffix, kind in VA_FIELDS.items():
