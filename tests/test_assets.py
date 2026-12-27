@@ -163,6 +163,16 @@ class Assets(unittest.TestCase):
             level_stool(v[:-20], f, "seat_and_legs")
         with self.assertRaisesRegex(ValueError, "reviewed square"):
             level_stool(v * [1, 1, .8], f, "seat")
+        rectangular = v * [1, 1, .8]
+        table = level_stool(rectangular, f, "rectangular_seat")
+        np.testing.assert_allclose(table[:441, 1], .5, atol=1e-10)
+        np.testing.assert_allclose(table[:, [0, 2]], rectangular[:, [0, 2]], atol=1e-10)
+        both = level_stool(rectangular, f, "rectangular_seat_and_legs")
+        np.testing.assert_allclose(both[441::20, 1], 0.)
+        np.testing.assert_allclose(both[441::20, 0], both[457::20, 0], atol=1e-10)
+        np.testing.assert_allclose(np.ptp(both, 0), [.5, .5, .4])
+        with self.assertRaisesRegex(ValueError, "reviewed rectangular"):
+            level_stool(v * [1, 1, .15], f, "rectangular_seat")
         with self.assertRaisesRegex(ValueError, "reviewed square"):
             level_stool(v, f, True)
         shifted = v.copy()

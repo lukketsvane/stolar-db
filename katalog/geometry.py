@@ -315,14 +315,18 @@ def fit(v, row, rotation=None, *, keep_up=False, reverse=False, yaw_deg=None):
 
 
 def level_stool(v, f, mode):
-    """Straighten the flat seat of a reviewed square stool, preserving the floor.
+    """Straighten the flat seat of a reviewed stool, preserving the floor.
 
     Fit an area-weighted plane to the middle of the seat. Correct the vertical
     scale at each horizontal position. Only a stool with four matching straight
     legs is eligible for the optional common shear.
     """
     width, height, depth = size = np.ptp(v, axis=0)
-    if mode not in ("seat", "seat_and_legs") or abs(width - depth) > .001:
+    rectangular = mode in ("rectangular_seat", "rectangular_seat_and_legs")
+    if rectangular:
+        if min(width, depth) < .35 * max(width, depth):
+            raise ValueError("Expected a reviewed rectangular stool")
+    elif mode not in ("seat", "seat_and_legs") or abs(width - depth) > .001:
         raise ValueError("Expected a reviewed square stool")
     a, b, c = v[f].transpose(1, 0, 2)
     points = (a + b + c) / 3
@@ -348,14 +352,15 @@ def level_stool(v, f, mode):
     result = np.array(v, dtype=float, copy=True)
     result[:, 1] *= height / top
     result[:, 1] *= height / result[:, 1].max()
-    if mode == "seat_and_legs":
+    if mode in ("seat_and_legs", "rectangular_seat_and_legs"):
+        limits = .23 * size[[0, 2]] if rectangular else .23 * width
         drift = []
         for sx, sz in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
             corner = (sx * result[:, 0] > .21 * width) & (sz * result[:, 2] > .21 * depth)
             centres = []
             for h in (.11, .24, .37, .50):
                 band = result[corner & (abs(result[:, 1] / height - h) < .05)]
-                if len(band) < 4 or np.max(np.ptp(band[:, [0, 2]], axis=0)) > .23 * width:
+                if len(band) < 4 or np.any(np.ptp(band[:, [0, 2]], axis=0) > limits):
                     raise ValueError("Expected four narrow stool legs")
                 centres.append((band.max(0) + band.min(0)) * .5)
             centres = np.asarray(centres)
@@ -760,11 +765,18 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         if colors is not None:
             colors = colors[keep]
     v, spatial = fit(v, row, rotation, **options)
+    level_after_cleanup = False
     if "level_top" in edit:
         if (row.get("type_en") != "stool" or not edit.get("reason") or "yaw_deg" not in edit
-                or edit.keys() - {"level_top", "reason", "yaw_deg", "feet_mm"}):
+                or edit.keys() - {"level_top", "reason", "yaw_deg", "feet_mm", "shells"}):
             raise ValueError("Seat levelling requires a separate review and a known stool orientation")
-        v = level_stool(v, f, edit["level_top"])
+        # Retain the original processing order for the earlier square stools.
+        # Rectangular seats are reviewed against the final, cleaned surface.
+        level_after_cleanup = edit["level_top"] in ("rectangular_seat", "rectangular_seat_and_legs")
+        if not level_after_cleanup:
+            if "shells" in edit:
+                raise ValueError("Only level the reviewed surface after removing inner shells")
+            v = level_stool(v, f, edit["level_top"])
     if "remove_box_m" in edit:
         if "remove_boxes_m" in edit:
             raise ValueError("Use one set of cut coordinates")
@@ -779,6 +791,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     if "shells" in edit:
         v, f, colors = retain_body(v, f, colors, edit["shells"])
         comp.update(components=1, largest_component_fraction=1.0)
+    if level_after_cleanup:
+        v = level_stool(v, f, edit["level_top"])
     if rails:
         v, f, colors = restore_stretchers(v, f, colors, edit.get("stretchers_mm", []),
                                          back_rails=edit.get("back_rails_mm"), uprights=edit.get("uprights_mm"))
