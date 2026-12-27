@@ -442,7 +442,52 @@ class Assets(unittest.TestCase):
         self.assertEqual(doc["asset"]["extras"]["archival_sha256"], self.inspected["sha256"])
         self.assertLessEqual(check["triangles"], self.inspected["triangles"])
         self.assertEqual(check["zero_area_triangles"], 0)
+        self.assertEqual(check["components"], self.inspected["components"])
         self.assertNotEqual(check["sha256"], self.inspected["sha256"])
+
+    def test_web_derivative_retries_even_a_small_detached_piece(self):
+        from unittest.mock import patch
+        from katalog.lod import prepare
+        from katalog.inspect_glb import inspect
+
+        def detached(blob, row):
+            report = inspect(blob, row)
+            if report["triangles"] <= 1700:
+                report.update(components=2, largest_component_fraction=.999)
+            return report
+
+        with patch("katalog.lod.inspect", side_effect=detached) as inspected:
+            _, check, level = prepare(self.blob, self.row, self.inspected, target=1700)
+        self.assertGreaterEqual(inspected.call_count, 2)
+        self.assertNotEqual(level, "1700")
+        self.assertEqual(check["components"], 1)
+
+    def test_draco_preserves_touching_surfaces_and_small_triangles(self):
+        if not shutil.which("node") or not (ROOT / "katalog/node_modules/draco3dgltf").is_dir():
+            self.skipTest("Install katalog/package-lock.json for Draco tests")
+        import json
+        import numpy as np
+        import struct
+        from katalog.geometry import encode
+
+        # Two closed tetrahedra share a point. One edge is shorter than
+        # the quantization step of the default 14-bit position encoder.
+        v = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [0., 0., 1.],
+                      [-.000004, 0., 0.], [0., -.5, 0.], [0., 0., -.5]])
+        f = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
+        faces = np.vstack([f, np.array([0, 4, 5, 6])[f[:, ::-1]]])
+        data = encode(v, faces, np.tile([0., 1., 0.], (len(v), 1)), None, {"id": "T1"})
+        with TemporaryDirectory() as folder:
+            src, dst = Path(folder) / "source", Path(folder) / "web"
+            src.mkdir()
+            (src / "T1.glb").write_bytes(data)
+            command = ["node", ROOT / "katalog/web-model.cjs", src, dst]
+            report = json.loads(subprocess.run(command, capture_output=True, check=True).stdout)
+            self.assertEqual(report["components"], 1)
+            blob = (dst / "T1.glb").read_bytes()
+            doc = json.loads(blob[20:20 + struct.unpack_from("<I", blob, 12)[0]])
+            self.assertEqual(doc["accessors"][0]["count"], len(v))
+            self.assertEqual(doc["accessors"][-1]["count"], faces.size)
 
     def test_draco_round_trip_and_reuse(self):
         if not shutil.which("node") or not (ROOT / "katalog/node_modules/draco3dgltf").is_dir():

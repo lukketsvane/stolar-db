@@ -463,6 +463,14 @@
     "source_mesh_sha256": "051bd9a74a8744a6b502390013abed5db49074c036f75341d35829d4f44f4565",
     "threshold": 11
   },
+  "FI-lahdenmuseo.lkm-467637": {
+    "image_sha256": "db73d31f2b6e2935f8b729e625c3e85c3ad71221034020a9aa6d3086e3ae00dc",
+    "method": "TripoSR",
+    "reason": "Recover the pale fabric back panel that was removed with the white backdrop.",
+    "reference": "museum",
+    "source_mesh_sha256": "e952abbe0f7fdaf68b5ea7294cc4990d671394b6076c4e776f750d61ff020f58",
+    "threshold": 25
+  },
   "FI-lahdenmuseo.lkm-502": {
     "image_sha256": "5a1c20979f4ef7a0ddee3c16682ea19ff2c5a15bb2d584020f0e0c25c1a615a4",
     "method": "TripoSR",
@@ -478,6 +486,14 @@
     "reference": "museum",
     "source_mesh_sha256": "e1a5c4d8fbe003167f0c9332530c1bd92780e86e4f4c8f994975295dae2c0712",
     "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-83457": {
+    "image_sha256": "7ccd2a395c8d729ff536e07c369b58cc334b041e3e6ab8f11009f0297e5fc438",
+    "method": "TripoSR",
+    "reason": "Include the five-lobed white foot and pedestal visible below the red shell.",
+    "reference": "museum",
+    "source_mesh_sha256": "aca62f6827b762d27d66cfadaaf753e49f5d311846096f4b9bc081bc7c45eaab",
+    "threshold": 25
   },
   "FI-lahdenmuseo.lkm-865": {
     "image_sha256": "e4eed68bcf167d7463833e8216185114f22a1b025a4c13bbb35a5744763409e8",
@@ -551,6 +567,14 @@
     "source_mesh_sha256": "1b1201fa5885b9ece48804a7b8b6ddfea36de56f296edff664f3a33b0751fc52",
     "threshold": 11
   },
+  "FI-museovirasto.1C61AA85408BA4BAD93F0D759C1BE29F": {
+    "image_sha256": "79493868dbb86638432e1ec4c9f0eea0afd30ede9909fc3145566cd32adaeeeb",
+    "method": "TripoSR",
+    "reason": "Use the frontal museum photograph to keep the slender back spindles apart.",
+    "reference": "museum",
+    "source_mesh_sha256": "b71f439ffcb13134584fe03b917be4d1ad6bb6c32db284afadef7eea3dc894ca",
+    "threshold": 25
+  },
   "FI-museovirasto.231D2D588F05A7A14CE393707D8AD5D7": {
     "image_sha256": "9d033b5f242140b7f3b4f45a0edcdd9fb15ad2ebddbd750ee9d6cace5954b39a",
     "method": "TripoSR",
@@ -598,6 +622,14 @@
     "reference": "museum",
     "source_mesh_sha256": "3780e24cc2cde170cdc7567754ef613155471f2e9be630d472dc91e3e7125a2b",
     "threshold": 6
+  },
+  "FI-museovirasto.B96CE0653BC7118979151B2E76553BF1": {
+    "image_sha256": "c9ecce75cca882a7dbd1b6f1ecf9a1bf447158484e9c52b6d09957577b272a54",
+    "method": "TripoSR",
+    "reason": "Preserve the four separate feet and the opening in the worn wooden top.",
+    "reference": "museum",
+    "source_mesh_sha256": "a872bfbb38b87c6670fb6a6024d4911e9edd9ab61c9852b9d9f28ae6a9dac3a7",
+    "threshold": 25
   },
   "FI-museovirasto.CAF8C6A4D900EFA74D77DA25A41F006C": {
     "image_sha256": "833cda73cf18c0af3c068b65c342210ededec70b0d2224ad4cfde2474060cf84",
@@ -2743,6 +2775,30 @@
     "source_mesh_sha256": "ec6c47cc1e5814f792f97b1d8153675dfc4e39a019ced7037303af891c7c3451",
     "threshold": 25
   },
+  "NMK.2011.0275": {
+    "image_sha256": "f2fc07216ba9806942d8c2054ed82691e8829a5b398f8dd0d01d767658dfefc9",
+    "method": "TripoSR",
+    "reason": "Keep the slender, separate front and rear legs on the yellow stacking chair.",
+    "reference": "museum",
+    "source_mesh_sha256": "c96fb6a2b068e6b4de0aa91c57b89b58f5ce6623283789544fbb7e009f1b6ab6",
+    "threshold": 11
+  },
+  "NMK.2017.0171": {
+    "image_sha256": "3e736349986ed6d8f4e29ef0b6826b64c140da3f015ff116a26bd01bc99038e8",
+    "method": "TripoSR",
+    "reason": "Connect the low cross stretcher between the beaded side rails.",
+    "reference": "museum",
+    "source_mesh_sha256": "c51cabe12745b42fb7d581d27f6f220be51c24859659e8a1a80938565973f804",
+    "threshold": 11
+  },
+  "NMK.2017.0172": {
+    "image_sha256": "b20f70d253239b073d4c461c4b5ea322d0746ba6a25df4e4a030efd5f201ddda",
+    "method": "TripoSR",
+    "reason": "Retain the two turned back posts and join the stretcher at the base.",
+    "reference": "museum",
+    "source_mesh_sha256": "b101287d5849efd1bd6a6bf7bf65bb79d9c3e8f0da0cf27acb5c0d2c62d441be",
+    "threshold": 11
+  },
   "NMK.2018.0468": {
     "image_sha256": "73beb19d553632882aba19e70aa16aadae79c40ad4f92c34c77efc35375eb473",
     "method": "TripoSR",
@@ -3102,6 +3158,30 @@
     "reference": "museum",
     "source_mesh_sha256": "169b346089d38e975ecfccbb725876cc06d935ed9b3ada32e8212918b447ac31",
     "threshold": 25
+  },
+  "OK-06346": {
+    "image_sha256": "5831a3134929c002632f30660126027b0a1e972def293a05eee4ce134e2c79ba",
+    "method": "TripoSR",
+    "reason": "Recover the lower rails of the folding frame and keep the slotted back open.",
+    "reference": "museum",
+    "source_mesh_sha256": "0ec1cd0dcf41242b921312cb3729fd29b42798c4862191eed557702e947e302f",
+    "threshold": 11
+  },
+  "OK-06498": {
+    "image_sha256": "66ff8e741463842050e7d37a2fb92840b26567722e2ebc1fbdb0706c15e7b9f0",
+    "method": "TripoSR",
+    "reason": "Close the gap between the low curved stretcher and the chair leg.",
+    "reference": "museum",
+    "source_mesh_sha256": "9010cd7a1805e9a3cb53b3b7021fa623d22b05842143d7ff49e359edf25d672c",
+    "threshold": 11
+  },
+  "OK-06563": {
+    "image_sha256": "8666913daf66f34535a835b0866620eebc30bd0e02302179e6218929197a21bd",
+    "method": "TripoSR",
+    "reason": "Reconstruct the narrow stretchers below the upholstered seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "7e3943f452cccd0b15bed0432f82422a71a3903801daed23126c3280646fa81a",
+    "threshold": 11
   },
   "OK-07456": {
     "image_sha256": "e7d294cac6aa06c0366a1839a8a0e0651fb6903184e05fb8f12175e2075f6caf",

@@ -49,19 +49,23 @@ def prepare(model, row, full, target=11000):
     doc, v, n, f, color = unpack(model)
     require(doc["asset"]["extras"]["id"] == row["id"], "Wrong parent asset")
     # The full-resolution fallback is re-encoded with the same provenance info.
-    for k in dict.fromkeys([target, target * 2, len(f)]):
+    for k in dict.fromkeys([target, target * 2, target * 4, len(f)]):
         if k >= len(f):
             attrs = dict(doc["asset"]["extras"], archival_sha256=full["sha256"], purpose="Web preview")
             data = encode(v, f, n, srgb(color), attrs)
             result = inspect(data, row)
             require(result["zero_area_triangles"] == 0, "Degenerate parent")
+            require(result["components"] == full["components"], "Parent connectivity mismatch")
             return data, result, "full"
         try:
             data = simplify(doc, v, f, color, k, full)
             result = inspect(data, row)
             require(result["zero_area_triangles"] == 0, "Degenerate preview")
-            require(result["largest_component_fraction"] >= full["largest_component_fraction"] - .03,
-                    "Too many disconnected preview surfaces")
+            # A broken spindle or a hole in fine caning accounts for very
+            # little area. Also check the number of connected surfaces.
+            require(result["components"] == full["components"], "Preview connectivity changed")
+            require(abs(result["largest_component_fraction"] - full["largest_component_fraction"]) <= .03,
+                    "Preview surface proportions changed")
             return data, result, str(k)
         except (ValueError, RuntimeError):
             continue
@@ -76,7 +80,9 @@ def generate(cache, row, target, *, force=False):
     path = cache / "lod" / (key + ".glb")
     if not force and meta.exists() and path.exists():
         earlier = json.loads(meta.read_bytes())
-        if ("largest_component_fraction" in earlier and earlier["archival_sha256"] == full["sha256"]
+        if (earlier.get("components") == full["components"] and "largest_component_fraction" in earlier
+                and abs(earlier["largest_component_fraction"] - full["largest_component_fraction"]) <= .03
+                and earlier["archival_sha256"] == full["sha256"]
                 and earlier["target"] == target
                 and earlier["sha256"] == hashfile(path)):
             return "present"

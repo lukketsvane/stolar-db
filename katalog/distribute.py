@@ -129,10 +129,13 @@ def web_report(cache, web, rows):
               len(data) == variant["bytes"] and digest(data) == variant["sha256"],
               "Mismatched web GLB ancestry: " + key)
         check("KHR_draco_mesh_compression" in doc["extensionsRequired"] and
+              variant["components"] == simple["components"] == row["components"] and
+              abs(simple["largest_component_fraction"] - row["largest_component_fraction"]) <= .03 and
               all(simple[field] == 0 for field in ("zero_area_triangles", "open_edges", "nonmanifold_edges")),
               "Invalid web mesh: " + key)
         primitive = doc["meshes"][0]["primitives"][0]
         xyz = doc["accessors"][primitive["attributes"]["POSITION"]]
+        check(xyz["count"] == simple["vertices"], "Changed web vertex count: " + key)
         check(all(abs(hi - lo - row[axis + "_cm"] / 100) <= .0002
                   for hi, lo, axis in zip(xyz["max"], xyz["min"], ("width", "height", "depth"), strict=True)),
               "Model bounds changed: " + key)

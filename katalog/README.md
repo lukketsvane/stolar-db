@@ -235,6 +235,8 @@ python -m katalog.distribute "$W" "$W/utgaave" "$W/nettdata" "$W/arkiv"
 
 `katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub Releases. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
 
+Nettmodellen skal ha like mange samanhengande delar som arkivmodellen. Om ei forenkling skil lag på tynne sprosser eller fletter, prøver vi med fleire trekantar og om nødvendig med heile modellen. Etter Draco-komprimering dekodar vi modellen og sjekkar trekantane, kantane, storleiken og talet på delar på nytt. Dersom komprimeringa deler eit punkt i fleire, brukar vi sekvensiell koding. Om ein trekant får null areal, aukar vi presisjonen på koordinatane.
+
 ```sh
 python -m katalog.download "$W/kopi" --index "$W/arkiv/stolar-archives.json" --from-dir "$W/arkiv"
 python -m katalog.publish "$W/kopi"

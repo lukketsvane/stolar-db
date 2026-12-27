@@ -9,7 +9,10 @@ const {createHash} = require('node:crypto');
 const {createEncoderModule, createDecoderModule} = require('draco3dgltf');
 
 const EXT = 'KHR_draco_mesh_compression';
+const PREVIEW_REVISION = 2;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+class SplitVertex extends Error {}
+class PrecisionLoss extends Error {}
 
 function readGLB(blob) {
   if (blob.toString('ascii', 0, 4) !== 'glTF' || blob.readUInt32LE(4) !== 2 ||
@@ -58,7 +61,7 @@ function writeGLB(doc, data) {
   return buf;
 }
 
-function encode(e, doc, extract) {
+function encode(e, doc, extract, sequential, positionBits) {
   const mesh = new e.Mesh(), builder = new e.MeshBuilder(), codec = new e.Encoder();
   const result = new e.DracoInt8Array();
   try {
@@ -76,10 +79,10 @@ function encode(e, doc, extract) {
       delete a.normalized;
     }
     codec.SetSpeedOptions(2, 4);
-    codec.SetAttributeQuantization(e.POSITION, 14);
+    if (positionBits) codec.SetAttributeQuantization(e.POSITION, positionBits);
     codec.SetAttributeQuantization(e.NORMAL, 10);
     codec.SetAttributeQuantization(e.COLOR, 10);
-    codec.SetEncodingMethod(e.MESH_EDGEBREAKER_ENCODING);
+    codec.SetEncodingMethod(sequential ? e.MESH_SEQUENTIAL_ENCODING : e.MESH_EDGEBREAKER_ENCODING);
     const len = codec.EncodeMeshToDracoBuffer(mesh, result);
     if (len <= 0) throw Error('Draco encoding failed');
     const payload = Buffer.alloc(len);
@@ -95,6 +98,57 @@ function encode(e, doc, extract) {
   }
 }
 
+// The mesh the browser decodes can differ from the validated, uncompressed
+// intermediate. Check the actual triangles, including very thin stretchers.
+function inspectFaces(d, codec, mesh, xyz) {
+  const count = mesh.num_points(), length = mesh.num_faces() * 3;
+  const bytes = length * 4;
+  const ptr = d._malloc(bytes);
+  if (!ptr) throw Error('Could not allocate the decoded index buffer');
+  try {
+    if (!codec.GetTrianglesUInt32Array(mesh, bytes, ptr)) throw Error('Missing triangle indices');
+    const indices = d.HEAPU32.subarray(ptr >>> 2, (ptr >>> 2) + length);
+    const parent = Int32Array.from({length: count}, (_, i) => i);
+    let components = count;
+    function root(i) {
+      while (parent[i] !== i) {
+        parent[i] = parent[parent[i]];
+        i = parent[i];
+      }
+      return i;
+    }
+    const edges = new Map();
+    function edge(a, b) {
+      const key = Math.min(a, b) * count + Math.max(a, b);
+      const sign = a < b ? 1 : -1;
+      const seen = edges.get(key);
+      if (seen === undefined) {
+        edges.set(key, sign);
+        const x = root(a), y = root(b);
+        if (x !== y) {
+          parent[x] = y;
+          components--;
+        }
+      } else if (seen === -sign) edges.set(key, 0);
+      else throw Error('Invalid edge incidence in decoded mesh');
+    }
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+      if (a >= count || b >= count || c >= count) throw Error('Index outside vertex array');
+      const x = xyz[3*b] - xyz[3*a], y = xyz[3*b+1] - xyz[3*a+1], z = xyz[3*b+2] - xyz[3*a+2];
+      const u = xyz[3*c] - xyz[3*a], v = xyz[3*c+1] - xyz[3*a+1], w = xyz[3*c+2] - xyz[3*a+2];
+      if (x*v === y*u && y*w === z*v && z*u === x*w) throw new PrecisionLoss('Collapsed triangle');
+      edge(a, b);
+      edge(b, c);
+      edge(c, a);
+    }
+    if (edges.size * 2 !== length) throw Error('Open edge in decoded mesh');
+    return components;
+  } finally {
+    d._free(ptr);
+  }
+}
+
 function verify(d, doc, data, creating = false) {
   const mesh = new d.Mesh(), codec = new d.Decoder(), buf = new d.DecoderBuffer();
   const values = new d.DracoFloat32Array();
@@ -104,29 +158,29 @@ function verify(d, doc, data, creating = false) {
     if (!status.ok() || !mesh.ptr) throw Error(status.error_msg());
     const p = doc.meshes[0].primitives[0];
     if (mesh.num_faces() * 3 !== doc.accessors[p.indices].count) throw Error('Changed face count');
+    let xyz;
     for (const [name, id] of Object.entries(p.extensions[EXT].attributes)) {
       const attr = codec.GetAttributeByUniqueId(mesh, id);
       const a = doc.accessors[p.attributes[name]];
       const width = name === 'COLOR_0' ? 4 : 3;
       if (!attr || !attr.ptr || attr.num_components() !== width) throw Error('Bad ' + name);
-      // EdgeBreaker can split coincident points. A compressed accessor must
-      // describe the decoder's exact output, including these extra vertices.
-      if (creating && Math.abs(a.count - mesh.num_points()) <= .03 * a.count) a.count = mesh.num_points();
-      if (a.count !== mesh.num_points()) throw Error('Changed point count');
+      if (a.count !== mesh.num_points()) throw new SplitVertex('Changed point count');
       if (!codec.GetAttributeFloatForAllPoints(mesh, attr, values) || values.size() !== width * a.count) {
         throw Error('Bad attribute array');
       }
       const min = Array(width).fill(Infinity), max = Array(width).fill(-Infinity);
+      if (name === 'POSITION') xyz = new Float32Array(values.size());
       for (let i = 0; i < values.size(); i++) {
         const v = values.GetValue(i), j = i % width;
         if (!Number.isFinite(v)) throw Error('Nonfinite ' + name);
+        if (name === 'POSITION') xyz[i] = v;
         min[j] = Math.min(min[j], v);
         max[j] = Math.max(max[j], v);
       }
       if (name === 'POSITION') {
         for (let i = 0; i < 3; i++) {
           if (Math.abs(a.min[i] - min[i]) > .0001 || Math.abs(a.max[i] - max[i]) > .0001) {
-            throw Error('Scale drift above 0.1 mm');
+            throw new PrecisionLoss('Scale drift above 0.1 mm');
           }
         }
         if (creating) {
@@ -135,8 +189,31 @@ function verify(d, doc, data, creating = false) {
         }
       }
     }
+    if (!xyz) throw Error('Missing decoded positions');
+    return inspectFaces(d, codec, mesh, xyz);
   } finally {
     for (const item of [values, mesh, codec, buf]) d.destroy(item);
+  }
+}
+
+function compress(encoder, decoder, original, hash) {
+  // EdgeBreaker can split vertices at seams. Sequential encoding preserves
+  // those indices. Increase precision only when a triangle or bound needs it.
+  let sequential = false;
+  const precision = [14, 17, 20, 0];
+  for (let i = 0; i < precision.length;) {
+    const {doc, extract} = readGLB(original);
+    doc.asset.extras.parent_sha256 = hash;
+    doc.asset.extras.preview_revision = PREVIEW_REVISION;
+    try {
+      const data = encode(encoder, doc, extract, sequential, precision[i]);
+      const components = verify(decoder, doc, data, true);
+      return {packed: writeGLB(doc, data), components};
+    } catch (error) {
+      if (error instanceof SplitVertex && !sequential) sequential = true;
+      else if (error instanceof PrecisionLoss && i + 1 < precision.length) i++;
+      else throw error;
+    }
   }
 }
 
@@ -153,28 +230,26 @@ async function main() {
     try {
       if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/.test(key) || key.includes('..')) throw Error('Unsafe ID');
       const original = fs.readFileSync(path.join(input, key + '.glb'));
-      const {doc, extract} = readGLB(original);
+      const {doc} = readGLB(original);
       if (doc.asset.extras.id !== key) throw Error('Mismatched source ID');
       const hash = sha(original);
       const destination = path.join(output, key + '.glb');
-      let packed;
+      let packed, components;
       if (fs.existsSync(destination)) {
         const old = fs.readFileSync(destination);
         const previous = readGLB(old);
-        if (previous.doc.asset.extras.parent_sha256 === hash) {
-          verify(decoder, previous.doc, previous.binary);
+        if (previous.doc.asset.extras.parent_sha256 === hash &&
+            previous.doc.asset.extras.preview_revision === PREVIEW_REVISION) {
+          components = verify(decoder, previous.doc, previous.binary);
           packed = old;
         }
       }
       if (!packed) {
-        doc.asset.extras.parent_sha256 = hash;
-        const compressed = encode(encoder, doc, extract);
-        verify(decoder, doc, compressed, true);
-        packed = writeGLB(doc, compressed);
+        ({packed, components} = compress(encoder, decoder, original, hash));
         fs.writeFileSync(destination + '.partial', packed);
         fs.renameSync(destination + '.partial', destination);
       }
-      console.log(JSON.stringify({id: key, parent_sha256: hash, bytes: packed.length, sha256: sha(packed)}));
+      console.log(JSON.stringify({id: key, parent_sha256: hash, components, bytes: packed.length, sha256: sha(packed)}));
     } catch (error) {
       console.error(key, error.message);
       errors++;
