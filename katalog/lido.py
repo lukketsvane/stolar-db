@@ -99,6 +99,53 @@ def origin(place):
     return place_relation(name, "valmistuspaikka", uri(place, "place/placeID")) if name else None
 
 
+def reviewed_facts(record, payload, review):
+    """Check a transcription against both Finna and the museum's own object record."""
+    raw = record["rawData"]
+    if (not payload or payload["id"] != record["id"] or review["source_id"] != record["id"]
+            or raw["identifier"] != [review["accession"]] or payload["measurements"] != record["measurements"]):
+        raise ValueError("Check Finna object and measurements")
+    root = lido_xml(payload["fullRecord"])
+    events = root.findall(".//event")
+    production = [e for e in events if first(e, "eventType/term") == "valmistus"]
+    labels = review["terms"]
+    if not labels or unique(labels) != labels:
+        raise ValueError("Review individual material phrases")
+    if review["field"] == "objectDescriptionSet":
+        if raw.get("material"):
+            raise ValueError("Do not replace indexed materials with a transcription")
+        # Preserve inflections and qualifications. A mention of a replacement
+        # covering should never look like a claim about the original upholstery.
+        notes = [clean(t.text) for t in root.findall(".//objectDescriptionSet/descriptiveNoteValue")]
+        description = clean(raw.get("description"))
+        for label in labels:
+            match = re.compile(r"(?<!\w)" + re.escape(label) + r"(?!\w)")
+            if not match.search(description) or not any(match.search(s) for s in notes):
+                raise ValueError("Material phrase missing in the object description")
+        indexed = []
+    elif review["field"] == "eventMaterialsTech":
+        terms = [t for e in production for t in e.findall("eventMaterialsTech/materialsTech/termMaterialsTech")
+                 if t.get("type") in (None, "materiaali")]
+        if (unique(v for t in terms for v in values(t, "term")) != labels
+                or set(raw.get("material", [])) != set(labels)):
+            raise ValueError("Check production material terms")
+        indexed = labels
+    else:
+        raise ValueError("Unexpected source of material terms")
+    design = None
+    if not raw.get("creation_daterange"):
+        # Accept only one explicit year in a design event, with no competing
+        # production date. Collection dates and the general era index stay separate.
+        years = [first(d, "displayDate") for e in events if first(e, "eventType/term") == "suunnittelu"
+                 for d in e.findall("eventDate")]
+        if (len(years) != 1 or not re.fullmatch(r"\d{4}", years[0] or "")
+                or any(timing(d, "valmistus", {"year_from": None, "year_to": None})
+                       for e in production for d in e.findall("eventDate"))):
+            raise ValueError("Expected a single unambiguous design year")
+        design = years[0]
+    return indexed, join(labels, ", "), design
+
+
 def enrich(row, payload):
     """Return a new FI observation after verifying source ID and accession."""
     if row["museum"] != "FI" or row["source_id"] != payload["id"]:

@@ -52,6 +52,7 @@ Nett-tenesta kan komprimere det same fotoet ulikt ved neste nedlasting. I [walte
 | `mark_evidence.jsonl.gz` | Korte merkeopplysningar og tidlegare nummer, med inventarnummer, post-ID, kjeldefelt og plass i kjelda. |
 | `seating_groups.json` | Par, sett og møblement der vi har kontrollert titlar, inventarnummer og foto frå same museum. |
 | `maker_matches.json` | Kontrollerte koplingar mellom samlingar. Kvar kreditering har ei liste over gjenstandane ho gjeld. |
+| `finna_materials.json` | Kontrollerte materialuttrykk frå Finna med inventarnummer, kjelde-ID og namnet på LIDO-feltet. |
 | `kanto.json` | Utvalde autoritetspostar frå Nasjonalbiblioteket i Finland og dei einskilde krediteringane vi har kontrollert mot dei. |
 | `photos.jsonl.gz` | SHA-256, biletstorleik og biletfingeravtrykk for kandidatane. Filene inneheld ingen museumsfoto. |
 | `photo_palettes.jsonl.gz` | Fargeprøver, tal på biletpunkt og kontrollsummar for foto, innstillingar og maske. |
@@ -224,6 +225,12 @@ FROM credits AS m JOIN chairs AS c ON c.id = m.chair_id
 WHERE m.group_id = 'verner-panton'
 ORDER BY c.year_from, c.id;
 ```
+
+### Materiale og datering i Finna
+
+For 48 gjenstandar utan indeksert materialliste har vi samanlikna korte uttrykk i `rawData.description` med `objectDescriptionSet/descriptiveNoteValue` i LIDO. Vi tek vare på bøyingsformer og atterhald i `medium`. «Pyökki- tai koivurunkoinen» seier at ramma er av bøk eller bjørk. Vi vel ikkje mellom dei. «nahkalla (verhoilu ei alkuperäinen)» gjeld eit seinare trekk. «Höylätystä laudasta» viser til høvla bord, medan namnet «Bergamoidnahkainen» åleine ikkje avgjer kva trekket inneheld.
+
+For gyngestolen Matleena (ASKAHE424) og stolen Marski (ASKAHE2004065) stadfestar `eventMaterialsTech` dei indekserte materiala. Årstalet 1961 står ved hendinga `suunnittelu` og gjeld formgjevinga. Produksjonsåret er ukjent. I begge tilfella kontrollerer vi òg inventarnummer, institusjon og mål før vi tek opplysningane inn i registeret.
 
 ### Finske designarar og verksemder
 

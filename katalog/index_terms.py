@@ -17,7 +17,8 @@ WOODS = (
     ("applewood", "eple", "applewood|apple wood|epletre"),
     ("ash", "ask", "ash|ashwood|ask|asketre|saarni|frêne"),
     ("beech", "bøk", "beech|beechwood|bøk|bøketre|pyökki|hêtre|buche"),
-    ("birch", "bjørk", "birch|birchwood|bjørk|bjørketre|koivu|koivupuu|visakoivu|loimukoivu|koivuvaneri|koivuviilu"),
+    ("birch", "bjørk", "birch|birchwood|bjørk|bjørketre|koivu|koivua|koivusta|koivupuu|visakoivu|loimukoivu|"
+                        "koivuvaneri|koivuvaneria|koivuviilu"),
     ("boxwood", "buksbom", "boxwood|buksbom"),
     ("cedar", "sedertre", "cedar|cedarwood|sedertre"),
     ("cherry", "kirsebær", "cherry|cherrywood|kirsebær|kirsebærtre|kirsikkapuu|merisier|cerisier"),
@@ -30,10 +31,10 @@ WOODS = (
     ("huanghuali", "huanghuali", "huanghuali|huang hua li|huang-hua-li"),
     ("ironwood", "jerntre", "ironwood|jerntre"),
     ("limewood", "lind", "limewood|lime wood|linden|basswood|lind|lehmus"),
-    ("mahogany", "mahogni", "mahogany|mahogony|mahogni|mahonki|pyramidemahogni|mahognifinér|mahognifiner|acajou"),
+    ("mahogany", "mahogni", "mahogany|mahogony|mahogni|mahonki|mahongista|pyramidemahogni|mahognifinér|mahognifiner|acajou"),
     ("maple", "lønn", "maple|maplewood|lønn|lønnetre|vaahtera"),
     ("nut wood", "nøttetre", "nøttetre"),
-    ("oak", "eik", "oak|oakwood|eik|eiketre|eikefiner|eikefinér|tammi|tammipuu|tammiviilu|chêne|eiche"),
+    ("oak", "eik", "oak|oakwood|eik|eiketre|eikefiner|eikefinér|tammi|tammipuu|tammiviilu|tamminen|tammea|chêne|eiche"),
     ("padauk", "padauk", "padauk|padouk"),
     ("pearwood", "pære", "pearwood|pear wood|pæretre"),
     ("pine", "furu", "pine|pinewood|furu|furuvirke|mänty|mäntypuu"),
@@ -59,9 +60,9 @@ SUBSTANCES = (
     ("chromium", "krom", "chromium|chrome|krom|kromi"),
     ("copper", "kopar", "copper|kopar|kobber|kupari|cuivre|kupfer"),
     ("gold leaf", "bladgull", "gold leaf|gold-leaf|bladgull|gullblad"),
-    ("iron", "jern", "iron|jern|ijzer|rauta|støypejern|støpejern|smijern|valurauta"),
+    ("iron", "jern", "iron|jern|ijzer|rauta|støypejern|støpejern|smijern|valurauta|kokorautainen"),
     ("metal thread", "metalltråd", "metal thread|metal threads|metalltråd"),
-    ("steel", "stål", "steel|stål|stålrør|ståltråd|stålrøyr|teräs|teräsputki|staal|stahl|acier"),
+    ("steel", "stål", "steel|stål|stålrør|ståltråd|stålrøyr|teräs|teräsputki|teräsputkirunko|staal|stahl|acier"),
     ("tin", "tinn", "tin (metal)|zinn"),
     ("zinc", "sink", "zinc|zink|sinkki"),
     ("artificial silk", "kunstsilke", "artificial silk|kunstsilke"),
@@ -81,19 +82,19 @@ SUBSTANCES = (
     ("silk", "silke", "silk|silke|silketrekk|silkestoff|silkedamask|silkki|silkkikangas|soie"),
     ("tapestry", "biletvev", "tapestry|tapestries|bildevev|billedvev|tapisserie"),
     ("terry cloth", "frotté", "terry cloth|terrycloth|frotté|frotee"),
-    ("velvet", "fløyel", "velvet|fløyel|fløyelstrekk|sametti|samettikangas|velours|fluweel|ribfluweel"),
+    ("velvet", "fløyel", "velvet|fløyel|fløyelstrekk|sametti|samettikangas|sametilla|velours|fluweel|ribfluweel"),
     ("wool", "ull", "wool|woollen|woolen|ull|ullstoff|ulltrekk|ullgarn|villa|villakangas|villakankaat|laine"),
     ("horsehair", "hestetagl", "horsehair|horse hair|horse-hair|hestetagl|hestehår|hestehårstrekk|jouhi"),
-    ("leather", "lêr", "leather|lær|lêr|læret|lærtrekk|nahka|leer|runderleer|cuir"),
+    ("leather", "lêr", "leather|lær|lêr|læret|lærtrekk|nahka|nahkalla|leer|runderleer|cuir"),
     ("imitation leather", "kunstlêr", "leatherette|artificial leather|imitation leather|faux leather|"
                                       "synthetic leather|leather-cloth|leather cloth|tekonahka|keinonahka|"
-                                      "kunstlær|kunstleer|naugahyde|skaï|skai"),
+                                      "keinonahkaverhoilu|kunstlær|kunstleer|naugahyde|skaï|skai"),
     ("parchment", "pergament", "parchment|pergament"),
     ("bamboo", "bambus", "bamboo|bambus|bambu"),
     ("cane", "røyrfletting", "cane|cane work|caning|caned|canework"),
     ("flax", "linfiber", "flax"),
     ("hemp", "hamp", "hemp|hamp"),
-    ("rattan", "rotting", "rattan|rotting|rottingfletting|rottinki|rottinkipunos|rotan"),
+    ("rattan", "rotting", "rattan|rotting|rottingfletting|rottinki|rottinkipunos|rotan|rottingista|rottinkia|rottinkipunosta"),
     ("reed", "røyr", "reed|reeds|riet|ruoko"),
     ("rush", "siv", "rush|rushes|rushwork|siv|binsen"),
     ("seagrass", "sjøgras", "seagrass|sea grass|sjøgress|sjøgras"),
@@ -102,7 +103,8 @@ SUBSTANCES = (
     ("wicker", "flettverk", "wicker|wickerwork|wicker work"),
     ("paper", "papir", "paper|papir|paperi"),
     ("papier-mâché", "papirmasjé", "papier-mâché|papier mâché|papier mache|papier-mache|papirmasjé|pappmasjé"),
-    ("plywood", "kryssfiner", "plywood|kryssfiner|kryssfinér|vaneri|koivuvaneri|sperrholz"),
+    ("plywood", "kryssfiner", "plywood|kryssfiner|kryssfinér|vaneri|koivuvaneri|sperrholz|vaneria|vanerit|"
+                              "koivuvaneria|vaneriselkänoja"),
     ("MDF", "MDF", "mdf|medium-density fibreboard|medium-density fiberboard"),
     ("ABS", "ABS", "abs|acrylonitrile-butadiene-styrene copolymer"),
     ("Bakelite", "bakelitt", "bakelite|bakelitt"),
@@ -200,7 +202,7 @@ def search_terms(row):
                     before, after = phrase[:match.start()], phrase[match.end():]
                     if kind != "technique" and (IMITATION.search(before) or COLOUR.match(after)):
                         continue
-                    if kind == "wood" and WOOD_FINISH.match(after):
+                    if kind == "wood" and (WOOD_FINISH.match(after) or after.startswith("- tai ")):
                         continue
                     en, nn = lookup[match[0].casefold()]
                     result.setdefault((kind, en), dict(kind=kind, label_en=en, label_nn=nn,

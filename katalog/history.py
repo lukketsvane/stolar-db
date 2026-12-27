@@ -39,8 +39,11 @@ def period(source, label):
             low, high, kind = int(start[:4]), int(end[:4]), "dates"
     elif source == USE and label:
         text = label.removeprefix("käyttöaika ").strip()
-        if not (re.search(r"\b\d{4}\b", text) and re.fullmatch(r"[\w.,;() -]+", text)
-                and set(re.findall(r"[^\W\d_]+", label.casefold())) <= USE_WORDS):
+        other_period = re.fullmatch(
+            r"\d{4}-luvulta (?:\d{4}\(\?\)-luvulle|vuoteen \d{4})|\d{4}/\d{4}-luvu\(i\)lla"
+            r"|\d{4} - (?:0?[1-9]|1[0-2])/\d{4}", text)
+        if not other_period and not (re.search(r"\b\d{4}\b", text) and re.fullmatch(r"[\w.,;() -]+", text)
+                                     and set(re.findall(r"[^\W\d_]+", label.casefold())) <= USE_WORDS):
             raise ValueError("Unsupported use date")
         if re.fullmatch(r"\d{4}", text):
             low = high = int(text)

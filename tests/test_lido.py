@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from katalog import lido
 from katalog.catalogue import normalize
-from katalog.sources import base, origin
+from katalog.sources import base, finna, origin
 
 
 def observation():
@@ -40,6 +40,60 @@ def date(value):
 
 
 class MuseumEvents(TestCase):
+    def test_transcribed_materials_require_both_descriptions_and_source_identity(self):
+        row = dict(id="main.01", title="tuoli", measurements=["korkeus 82 cm"],
+                   institutions=[{"value": "Earlier museum"}], imagesExtended=[
+                       {"url": "https://example.org/a.jpg", "rights": {"copyright": "CC BY 4.0"}}],
+                   rawData=dict(identifier=["000.1"], description="Runko tammea.",
+                                creation_daterange="[1920-01-01 TO 1929-12-31]", era=["1920-l."]))
+        doc = xml()
+        doc["measurements"] = row["measurements"]
+        doc["fullRecord"] = doc["fullRecord"].replace("</lido>",
+            "<objectDescriptionSet><descriptiveNoteValue>Runko tammea.</descriptiveNoteValue>"
+            "</objectDescriptionSet></lido>")
+        evidence = dict(source_id="main.01", accession="000.1", field="objectDescriptionSet", terms=["tammea"])
+        r = normalize(finna(row, full_record=doc, material_review=evidence))
+        self.assertEqual((r["materials"], r["materials_source"], r["medium"]), (["tammea"], "medium", "tammea"))
+        self.assertIn("wood", r["material_groups"])
+        for change in (dict(terms=["tamme"]), dict(terms=["koivua"]), dict(terms=["tammea", "tammea"]),
+                       dict(accession="000.2"), dict(source_id="main.02"), dict(field="eventName")):
+            with self.assertRaises(ValueError):
+                finna(row, full_record=doc, material_review={**evidence, **change})
+        for changed in (dict(doc, id="main.02"), dict(doc, measurements=["korkeus 90 cm"]),
+                        dict(doc, fullRecord=doc["fullRecord"].replace("tammea", "koivua"))):
+            with self.assertRaises(ValueError):
+                finna(row, full_record=changed, material_review=evidence)
+        for change in (dict(description="Runko koivua."), dict(material=["puu"])):
+            with self.assertRaises(ValueError):
+                finna(dict(row, rawData={**row["rawData"], **change}), full_record=doc, material_review=evidence)
+
+    def test_design_year_requires_production_materials_and_one_dated_design(self):
+        row = dict(id="main.01", title="tuoli", measurements=["korkeus 82 cm"],
+                   institutions=[{"value": "Earlier museum"}], imagesExtended=[
+                       {"url": "https://example.org/a.jpg", "rights": {"copyright": "CC BY 4.0"}}],
+                   rawData=dict(identifier=["000.1"], era=["2004"], material=["koivu"]))
+        evidence = dict(source_id="main.01", accession="000.1", field="eventMaterialsTech", terms=["koivu"])
+        materials = ("<eventMaterialsTech><materialsTech><termMaterialsTech><term>koivu</term>"
+                     "</termMaterialsTech></materialsTech></eventMaterialsTech>")
+
+        def read(*events):
+            doc = xml(*events)
+            doc["measurements"] = row["measurements"]
+            return normalize(finna(row, full_record=doc, material_review=evidence))
+
+        made = ("valmistus", materials)
+        designed = ("suunnittelu", date("1961"))
+        r = read(made, designed, ("käyttö", date("2004")))
+        self.assertEqual((r["dating"], r["year_from"], r["year_to"]), ("1961", 1961, 1961))
+        self.assertEqual((r["date_note"], r["materials_source"]), ("design_date_only", "indexed"))
+        self.assertIsNone(finna(row))
+        for bad in [(made,), (made, designed, designed), (made, ("käyttö", date("1961"))),
+                    (made, ("suunnittelu", date("1960-l."))), (("käyttö", materials), designed),
+                    (("valmistus", materials + date("1965")), designed),
+                    (("valmistus", materials.replace("koivu", "tammi")), designed)]:
+            with self.assertRaises(ValueError):
+                read(*bad)
+
     def test_production_materials_match_local_index_in_every_language(self):
         term = """<eventMaterialsTech><materialsTech><termMaterialsTech>
           <conceptID type="URI">http://www.yso.fi/onto/koko/p35524</conceptID>

@@ -23,6 +23,24 @@ class Snapshot(unittest.TestCase):
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
 
+    def test_finnish_material_evidence_is_bound_to_the_correct_inventories(self):
+        reviewed = read_json(FACTS / "finna_materials.json")
+        self.assertGreaterEqual(len(reviewed), 50)
+        for key, evidence in reviewed.items():
+            r = self.chairs[key]
+            self.assertEqual((r["museum"], r["source_id"], r["accession"]),
+                             ("FI", evidence["source_id"], evidence["accession"]))
+            self.assertEqual(r["materials"], evidence["terms"])
+            if evidence["field"] == "eventMaterialsTech":
+                self.assertEqual(r["materials_source"], "indexed")
+                self.assertEqual((r["date_note"], r["year_from"], r["year_to"]), ("design_date_only", 1961, 1961))
+            else:
+                self.assertEqual((evidence["field"], r["materials_source"]), ("objectDescriptionSet", "medium"))
+                self.assertEqual(r["medium"], ", ".join(evidence["terms"]))
+        self.assertNotIn("leather", self.chairs["FI-tmk.161001908496800"]["material_groups"])
+        self.assertIn("wood", self.chairs["FI-tmk.161001908496800"]["material_groups"])
+        self.assertIn("synthetic leather", self.chairs["FI-kerava_mui.mui-103559"]["material_groups"])
+
     def test_rijksmuseum_acquisitions_and_materials(self):
         gift = self.chairs["RM-200107102"]
         self.assertEqual((gift["accession"], gift["accession_year"]), ("BK-1959-115", 1959))

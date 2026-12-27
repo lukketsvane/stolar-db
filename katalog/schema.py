@@ -261,7 +261,7 @@ COLUMNS = {
     "place_roles": array("Distinct place relationships in the catalogue."),
     "place_relations": array("Place terms with source associations and identifiers where known.", named("Place")),
     "geographic_terms": array("Other source index terms, which may include use, acquisition or discovery."),
-    "medium": string("Materials and techniques statement, or joined material terms. MV terms are transcribed from physicalDescription."),
+    "medium": string("Materials and techniques statement, or joined material terms. MV terms are transcribed from physicalDescription. FI rows with materials_source = medium use verified phrases from the museum's LIDO object description."),
     "materials": array("Source terms or clauses from the medium statement.", required=True),
     "materials_source": choice("Origin of the materials list.", ["indexed", "medium"]),
     "material_authorities": array("Source-local material identifiers and their original labels.",

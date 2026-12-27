@@ -432,8 +432,9 @@ def smithsonian(obj):
     return rec
 
 
-def finna(r):
+def finna(r, *, full_record=None, material_review=None):
     """Finna records after selection of a reusable image and original credit."""
+    from . import lido
     from .measurements import finna_dimensions
 
     raw = r["rawData"]
@@ -454,7 +455,13 @@ def finna(r):
                "https://api.finna.fi/v1/record?id=" + quote(source_id, safe=":"),
                img["url"], licence, credit)
     rec["institution"] = institution
-    dates = re.findall(r"(\d{4})-\d\d-\d\d", raw.get("creation_daterange", ""))
+    mats = unique(vocabulary.material_label(m) for m in raw.get("material", []))
+    medium, design = join(mats), None
+    if material_review is not None:
+        mats, medium, design = lido.reviewed_facts(r, full_record, material_review)
+    dates = re.findall(r"(\d{4})-\d\d-\d\d", raw.get("creation_daterange") or "")
+    if design:
+        dates = [design, design]
     if len(dates) != 2:
         return None
     eras = unique(raw.get("era", []))
@@ -468,12 +475,12 @@ def finna(r):
     for name in raw.get("manufacturer_str_mv", []):
         if not any(name == p["name"] for p in people):
             people.append(person(name, "valmistaja"))
-    mats = unique(vocabulary.material_label(m) for m in raw.get("material", []))
     # Finna's geographic index also includes places of use and acquisition.
     places = [re.sub(r"^v?almistuspaikka\s+", "", s, flags=re.I)
               for s in raw.get("geographic", []) if re.match(r"^v?almistuspaikka\s+", s, re.I)]
-    origin(rec, date, dates[0], dates[1], "Finna · creation_daterange", people, places, mats,
-           join(mats), keywords=[kw for row in r.get("subjects", []) for kw in many(row)],
+    basis = "Finna · LIDO suunnittelu" if design else "Finna · creation_daterange"
+    origin(rec, design or date, dates[0], dates[1], basis, people, places, mats,
+           medium, keywords=[kw for row in r.get("subjects", []) for kw in many(row)],
            credit=join(r.get("collections", [])))
     rec.update(finna_dimensions(r.get("measurements", [])))
     rec["collections"] = unique(r.get("collections", []))
@@ -481,4 +488,9 @@ def finna(r):
     if rec["places"]:
         rec["place_roles"] = ["valmistuspaikka"]
         rec["place_relations"] = [place_relation(name, "valmistuspaikka") for name in rec["places"]]
+    if full_record is not None:
+        rec = lido.enrich(rec, full_record)
+        if design and [(e["role"], e["year_from"], e["year_to"]) for e in rec["date_events"]] != [
+                ("suunnittelu", int(design), int(design))]:
+            raise ValueError("Inconsistent design dates")
     return rec

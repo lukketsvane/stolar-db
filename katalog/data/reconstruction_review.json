@@ -3463,6 +3463,14 @@
     "source_mesh_sha256": "e4aa4b2772bf464e792ba46b5cdc98aec973cf0a82324e5774f23851803f863b",
     "threshold": 11
   },
+  "OK-1963-0005": {
+    "image_sha256": "bd8d8defd9225f8585351f8612ec02e4dd3851b3c9972f260d56a29a158838dd",
+    "method": "TripoSR",
+    "reason": "Reconnect the lower end of the separated tubular leg while retaining the arm supports and four feet.",
+    "reference": "museum",
+    "source_mesh_sha256": "cb761bfa81c043f57e67006ee28e4d854d68640d6450f6b90dc799a63529a137",
+    "threshold": 11
+  },
   "OK-1966-0110A": {
     "image_sha256": "ecfa3e94f01772018b523e46d847304feed7fd721026e71d47550cc32894c33b",
     "method": "TripoSR",
@@ -3607,6 +3615,14 @@
     "source_mesh_sha256": "7a959fb685bd50dd2e0b5e3bb264db117c5643184312a5959c235443e2417ed1",
     "threshold": 11
   },
+  "OK-1994-0063": {
+    "image_sha256": "d0ae85656d7e27f9af8ed2cca48a9bf20dbc6e214f605fc93e255843077e3b11",
+    "method": "TripoSR",
+    "reason": "Join loose material below the woven seat to the frame and preserve both side stretchers.",
+    "reference": "museum",
+    "source_mesh_sha256": "9208a4b67cbb086c042ce1129322b19eee7f015f01d4cd58603c564062aa8187",
+    "threshold": 11
+  },
   "OK-1994-0186": {
     "image_sha256": "08ce5b3e7406a4a7f677e4a3d1d5261a13d04cc79418ff39e820423b53a7864b",
     "method": "TripoSR",
@@ -3671,6 +3687,14 @@
     "source_mesh_sha256": "0b0466167cfd259974a8cc3619063303917488afaaf64ea73aa8c206e866139c",
     "threshold": 11
   },
+  "OK-1997-0043": {
+    "image_sha256": "270d4c820d4ecf7d246ba9874133e5a8eb91a3ac7af0826ba9c3e2726aa9b45f",
+    "method": "TripoSR",
+    "reason": "Recover all four metal legs and the flared seat shell from a closer crop of the original view.",
+    "reference": "museum",
+    "source_mesh_sha256": "1a693d273226182a605ae6f788f65d5024597d6dbf59950771ffe198e0baafa2",
+    "threshold": 6
+  },
   "OK-2001-0188": {
     "image_sha256": "1e57066e6bbb10350cb4624c2387f90521224d842203f9d5e69b1d3cfa83acb1",
     "method": "TripoSR",
@@ -3711,6 +3735,14 @@
     "source_mesh_sha256": "eb15898e54c2d985e9646b4aaaba3b8da9551bbb4a6b8a28b606d5d4e4320e13",
     "threshold": 11
   },
+  "OK-2002-0087B": {
+    "image_sha256": "1a7c19934c3b67e51a1696dd066aba5f3ccc02da32935ab3e59e74001caee688",
+    "method": "TripoSR",
+    "reason": "Remove the white background from the circular opening in the back and retain all four legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "14ee0d7f3234ab4a42fe39c38b0b542a7dafe5108905a0461e11b8d75a1e9ea4",
+    "threshold": 6
+  },
   "OK-2002-0099": {
     "image_sha256": "54251411f9be2ccec46fd8ba3d32b97aa0c940c64ac184110f5d2db6746a3cfc",
     "method": "TripoSR",
@@ -3726,6 +3758,22 @@
     "reference": "museum",
     "source_mesh_sha256": "b29601d952c1eaad477a8a6b258267ee6a52c717a410beb8633f11f723061570",
     "threshold": 6
+  },
+  "OK-2002-0188": {
+    "image_sha256": "aec771190939b8b693af023e7a24811665d8108399420293eff56f181f739dcb",
+    "method": "TripoSR",
+    "reason": "Complete the rail between the legs without closing the open space below the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "840e920dfaf6dc97efbb11ee58cd59031f8ef41e60141a7ce3fe8457f1c7209c",
+    "threshold": 11
+  },
+  "OK-2003-0110": {
+    "image_sha256": "0236c7a45219466760fa7c1f8928b34ac1574b586f0e3615b1956b80a11c8800",
+    "method": "TripoSR",
+    "reason": "Reconnect all four slender feet to the tubular legs and retain the arch below the back.",
+    "reference": "museum",
+    "source_mesh_sha256": "061c3d4d876bbc44e825b61919d814621086446be5e9cfd4a48a4215623198cb",
+    "threshold": 11
   },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",

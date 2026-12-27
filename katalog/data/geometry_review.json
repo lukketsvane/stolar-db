@@ -448,6 +448,7 @@
   "OK-1990-0043": {"reason": "Close the short gap where the left rear tube turns into the side of the seat", "uprights_mm": [[-275, 244, -259, -264, 319, -245, 11.6]]},
   "OK-1991-0003": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "OK-1991-0060B": {"reason": "Rejoin the ends of both side stretchers to the front frame at the lower edge of the woven panel", "stretchers_mm": [[-204, 143, 144, -209, 155, 252, 9.5], [204, 108, 6, 216, 131, 272, 10.5]]},
+  "OK-1997-0043": {"reason": "Join the upper end of the left rear metal leg to the underside of the shell.", "uprights_mm": [[-182, 385, -141, -182, 449, -137, 7]]},
   "OK-1999-0053": {"detail": "wire", "reason": "Keep narrow wire connections in the seat and back"},
   "OK-2001-0189": {"detail": "fine", "reason": "Preserve fine interlaced cane or fabric surfaces"},
   "OK-2001-0194": {"reason": "Connect the short open end of the diagonal wire to the centre of the butterfly-shaped base.", "stretchers_mm": [[6, 31, 0, 60, 23, 58, 9.1]]},

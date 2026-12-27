@@ -14,6 +14,8 @@ class ObjectHistory(TestCase):
                 ("1958", "year", 1958, 1958), ("24.2.1965", "day", 1965, 1965),
                 ("1912 - 1997", "range", 1912, 1997), ("1938-", "from", 1938, None),
                 ("1955-2013 (aikaisintaan)", "text", None, None), ("1890-luku", "text", None, None),
+                ("1930-luvulta 1960(?)-luvulle", "text", None, None), ("2007 - 12/2025", "text", None, None),
+                ("1960/1970-luvu(i)lla", "text", None, None), ("1970-luvulta vuoteen 2015", "text", None, None),
                 ("1999 ennen", "text", None, None), ("-1951 ; 1951-1999", "text", None, None)):
             label = "käyttöaika " + text
             record = history.event(history.USE, None, label)
@@ -21,7 +23,8 @@ class ObjectHistory(TestCase):
             self.assertEqual((record["date_kind"], record["year_from"], record["year_to"]), (kind, low, high))
             if kind == "day":
                 self.assertEqual(record["start_date"], "1965-02-24")
-        for bad in ("käyttöaika 1970 - 1938", "31.2.1970", "käyttöaika street address 1903", "1995–?"):
+        for bad in ("käyttöaika 1970 - 1938", "31.2.1970", "käyttöaika street address 1903", "1995–?",
+                    "2007 - 13/2025", "2020 - 01/2024 street address", "1970-luvulta vuoteen X"):
             with self.assertRaises(ValueError):
                 history.event(history.USE, None, bad)
 

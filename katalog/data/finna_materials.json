@@ -1,0 +1,442 @@
+{
+  "FI-kerava_mui.mui-103519": {
+    "accession": "KM245_201002_001",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103519",
+    "terms": [
+      "Pyökki- tai koivurunkoinen"
+    ]
+  },
+  "FI-kerava_mui.mui-103524": {
+    "accession": "KM245_201002_004",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103524",
+    "terms": [
+      "Pyökki- tai koivurunkoinen"
+    ]
+  },
+  "FI-kerava_mui.mui-103532": {
+    "accession": "KM245_201002_006",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103532",
+    "terms": [
+      "verhoilukankaalla"
+    ]
+  },
+  "FI-kerava_mui.mui-103539": {
+    "accession": "KM245_201002_007",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103539",
+    "terms": [
+      "verhoilukankaalla"
+    ]
+  },
+  "FI-kerava_mui.mui-103557": {
+    "accession": "KM245_199401_089",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103557",
+    "terms": [
+      "jalopuinen",
+      "kankaalla"
+    ]
+  },
+  "FI-kerava_mui.mui-103559": {
+    "accession": "KM245_199401_090",
+    "field": "objectDescriptionSet",
+    "source_id": "kerava_mui.mui-103559",
+    "terms": [
+      "tammea",
+      "keinonahkaverhoilu"
+    ]
+  },
+  "FI-kymenlaaksonmuseot.YLEE2026008-1": {
+    "accession": "YLEE2026008:1",
+    "field": "objectDescriptionSet",
+    "source_id": "kymenlaaksonmuseot.YLEE2026008:1",
+    "terms": [
+      "kalustelevystä",
+      "Teräsputkirunko"
+    ]
+  },
+  "FI-lahdenmuseo.lkm-285": {
+    "accession": "ASKAHE2004065",
+    "field": "eventMaterialsTech",
+    "source_id": "lahdenmuseo.lkm-285",
+    "terms": [
+      "lasikuitu",
+      "puu",
+      "messinki",
+      "tekokuitu: polyuretaani"
+    ]
+  },
+  "FI-lahdenmuseo.lkm-32245": {
+    "accession": "LHMLHME2008030:9",
+    "field": "objectDescriptionSet",
+    "source_id": "lahdenmuseo.lkm-32245",
+    "terms": [
+      "nahkalla (verhoilu ei alkuperäinen)"
+    ]
+  },
+  "FI-lahdenmuseo.lkm-795": {
+    "accession": "ASKAHE424",
+    "field": "eventMaterialsTech",
+    "source_id": "lahdenmuseo.lkm-795",
+    "terms": [
+      "koivu"
+    ]
+  },
+  "FI-tmk.160996209812100": {
+    "accession": "MER1731:",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.160996209812100",
+    "terms": [
+      "materiaali: puu"
+    ]
+  },
+  "FI-tmk.160997173249600": {
+    "accession": "KUS15:",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.160997173249600",
+    "terms": [
+      "koivua",
+      "havupuuta"
+    ]
+  },
+  "FI-tmk.161001829437900": {
+    "accession": "TKM18827:10",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001829437900",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001834671500": {
+    "accession": "TKM18827:11",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001834671500",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001838279800": {
+    "accession": "TKM18827:12",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001838279800",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001842776900": {
+    "accession": "TKM18827:13",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001842776900",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001848007600": {
+    "accession": "TKM18827:14",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001848007600",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001851740800": {
+    "accession": "TKM18827:15",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001851740800",
+    "terms": [
+      "Höylätystä laudasta",
+      "bergamoidnahkaa"
+    ]
+  },
+  "FI-tmk.161001856249400": {
+    "accession": "TKM18827:16",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001856249400",
+    "terms": [
+      "Höylätystä laudasta",
+      "bergamoidnahkaa"
+    ]
+  },
+  "FI-tmk.161001899476000": {
+    "accession": "TKM18827:5",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001899476000",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001904037000": {
+    "accession": "TKM18827:6",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001904037000",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001908496800": {
+    "accession": "TKM18827:7",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001908496800",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001908840600": {
+    "accession": "TKM18827:8",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001908840600",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161001913062200": {
+    "accession": "TKM18827:9",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161001913062200",
+    "terms": [
+      "Höylätystä laudasta",
+      "Bergamoidnahkainen istuinpehmike"
+    ]
+  },
+  "FI-tmk.161003392581600": {
+    "accession": "TKM19127:516",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161003392581600",
+    "terms": [
+      "kokorautainen",
+      "rautapinnasta"
+    ]
+  },
+  "FI-tmk.161003393105400": {
+    "accession": "TKM19127:517",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161003393105400",
+    "terms": [
+      "kokorautainen",
+      "rautapinnasta"
+    ]
+  },
+  "FI-tmk.161003393604600": {
+    "accession": "TKM19127:518",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161003393604600",
+    "terms": [
+      "kokorautainen",
+      "rautapinnasta"
+    ]
+  },
+  "FI-tmk.161027778807800": {
+    "accession": "TKM23204:1",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161027778807800",
+    "terms": [
+      "rottingista",
+      "paperinaruverhoilu"
+    ]
+  },
+  "FI-tmk.161027779916600": {
+    "accession": "TKM23204:2",
+    "field": "objectDescriptionSet",
+    "source_id": "tmk.161027779916600",
+    "terms": [
+      "rottingista",
+      "paperinaruverhoilu"
+    ]
+  },
+  "FI-vantaa.esine-705-49": {
+    "accession": "705:49",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:705:49",
+    "terms": [
+      "Puinen"
+    ]
+  },
+  "FI-vantaa.esine-705-50": {
+    "accession": "705:50",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:705:50",
+    "terms": [
+      "Puinen"
+    ]
+  },
+  "FI-vantaa.esine-705-51": {
+    "accession": "705:51",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:705:51",
+    "terms": [
+      "Puinen"
+    ]
+  },
+  "FI-vantaa.esine-705-52": {
+    "accession": "705:52",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:705:52",
+    "terms": [
+      "Puinen"
+    ]
+  },
+  "FI-vantaa.esine-810-146": {
+    "accession": "810:146",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:146",
+    "terms": [
+      "mahongista",
+      "uudet rei'itetyt vanerit"
+    ]
+  },
+  "FI-vantaa.esine-810-154": {
+    "accession": "810:154",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:154",
+    "terms": [
+      "mahongista",
+      "vaneria"
+    ]
+  },
+  "FI-vantaa.esine-810-163": {
+    "accession": "810:163",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:163",
+    "terms": [
+      "mahongista"
+    ]
+  },
+  "FI-vantaa.esine-810-230": {
+    "accession": "810:230",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:230",
+    "terms": [
+      "rottinkipunosta"
+    ]
+  },
+  "FI-vantaa.esine-810-293": {
+    "accession": "810:293",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:293",
+    "terms": [
+      "mahongista",
+      "koivuvaneria"
+    ]
+  },
+  "FI-vantaa.esine-810-294": {
+    "accession": "810:294",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:294",
+    "terms": [
+      "mahongista",
+      "koivuvaneria"
+    ]
+  },
+  "FI-vantaa.esine-810-295": {
+    "accession": "810:295",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:295",
+    "terms": [
+      "mahongista",
+      "vaneria"
+    ]
+  },
+  "FI-vantaa.esine-810-296": {
+    "accession": "810:296",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:296",
+    "terms": [
+      "mahongista",
+      "vaneria",
+      "uudet vanerit koivusta"
+    ]
+  },
+  "FI-vantaa.esine-810-297": {
+    "accession": "810:297",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:297",
+    "terms": [
+      "mahongista",
+      "vaneria",
+      "uudet vanerit koivusta"
+    ]
+  },
+  "FI-vantaa.esine-810-56": {
+    "accession": "810:56",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:56",
+    "terms": [
+      "Tamminen",
+      "kankaalla"
+    ]
+  },
+  "FI-vantaa.esine-810-761": {
+    "accession": "810:761",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:761",
+    "terms": [
+      "puun oksista ja juurakoista"
+    ]
+  },
+  "FI-vantaa.esine-810-87": {
+    "accession": "810:87",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:810:87",
+    "terms": [
+      "mahongista",
+      "vaneriselkänoja"
+    ]
+  },
+  "FI-vantaa.esine-979-1": {
+    "accession": "979:1",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:979:1",
+    "terms": [
+      "Puinen",
+      "rottinkia"
+    ]
+  },
+  "FI-vantaa.esine-979-2": {
+    "accession": "979:2",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:979:2",
+    "terms": [
+      "Puinen",
+      "rottinkia"
+    ]
+  },
+  "FI-vantaa.esine-979-3": {
+    "accession": "979:3",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:979:3",
+    "terms": [
+      "Puinen",
+      "rottinkia"
+    ]
+  },
+  "FI-vantaa.esine-998-1": {
+    "accession": "998:1",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:998:1",
+    "terms": [
+      "lehtipuuta",
+      "sametilla"
+    ]
+  },
+  "FI-vantaa.esine-998-7": {
+    "accession": "998:7",
+    "field": "objectDescriptionSet",
+    "source_id": "vantaa.esine:998:7",
+    "terms": [
+      "lehtipuuta",
+      "sametilla"
+    ]
+  }
+}

@@ -14,6 +14,15 @@ def matches(medium, materials=(), techniques=()):
 
 
 class BilingualSearch(unittest.TestCase):
+    def test_finnish_material_phrases_retain_original_forms(self):
+        for wording, term in [("mahongista", "mahogany"), ("koivuvaneria", "birch"),
+                              ("Tamminen", "oak"), ("sametilla", "velvet"),
+                              ("Teräsputkirunko", "steel"), ("rottinkipunosta", "rattan"),
+                              ("keinonahkaverhoilu", "imitation leather")]:
+            self.assertEqual(matches(wording)[term]["matched_text"], wording)
+        self.assertFalse({"beech", "birch"} & matches("Pyökki- tai koivurunkoinen").keys())
+        self.assertNotIn("leather", matches("Bergamoidnahkainen istuinpehmike"))
+
     def test_equivalent_source_words_and_case(self):
         for word in ("Bøk", "beech", "beechwood", "Pyökki"):
             entry = matches(word)["beech"]

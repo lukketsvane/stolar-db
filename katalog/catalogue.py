@@ -20,6 +20,7 @@ MATERIALS = {
             r"eik(?!ä)|bøk|bjørk|furu|kirsebær(?:tre)?\b|\b(?:ask|tre|alm|gran|lind|beiset or)\b|valnøtt|palisander|mahogni|"
             r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
+            r"\b(?:puinen|jalopuinen|mahongista|tamminen|tammea|höylätystä laudasta)\b|"
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
             r"\b(?:bois|acajou|noyer|hêtre|palissandre|chêne|frêne|merisier|cerisier|ébène|buche|eiche|nussbaum|holz|sperrholz)\b",
     "metal": r"metal|stahl|steel|iron(?!wood)|copper|brass|alumini?um|bronze|silver|(?<!poly)chrome|chromium|"
@@ -30,9 +31,10 @@ MATERIALS = {
                r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
                r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
                r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa|"
+               r"\b(?:sametilla|(?:verhoilu)?kankaalla)\b|"
                r"\b(?:reps|damas|lampas|soie|tapisserie)\b",
     "leather": r"\bcuir\b(?! et skaï)|(?<!faux )(?<!imitation )(?<!artificial )(?<!synthetic )leather(?!ette|-cloth)|"
-               r"hide\b|skinn|(?<!kunst)lær|leder|(?<!kunst)leer\b|(?<!teko)(?<!keino)nahka",
+               r"hide\b|skinn|(?<!kunst)lær|leder|(?<!kunst)leer\b|(?<!teko)(?<!keino)(?<!bergamoid)nahka",
     "synthetic leather": r"(?:faux|imitation|artificial|synthetic) leather|leatherette|leather-cloth|"
                          r"(?:teko|keino)nahka|kunstlær|kunstleer|naugahyde",
     "plant fibre": r"rattan|cane(?:d|work)?\b|caning|wicker|rush(?:work)?\b|reed\b|straw|raffia|bast\b|"
