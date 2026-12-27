@@ -271,6 +271,15 @@ dialog[open] { display: flex; flex-direction: column; }
 .fallback img { display: block; flex: 1; width: 0; height: 100%; object-fit: contain; }
 .stage-label { position: absolute; left: 18px; bottom: 6px; right: 18px; margin-inline: auto; text-align: center; color: var(--muted); font-size: 13px; pointer-events: none; }
 .stage-label.error { background: var(--paper); padding: 8px; }
+.compact-3d {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 5px 8px 15px; font-size: 12px; text-align: center; color: var(--muted);
+}
+.compact-3d .action { height: 40px; display: flex; gap: 8px; font-size: 14px; }
+.compact-3d .action svg { width: 18px; height: 18px; }
+.compact-still { justify-content: center; }
+.compact-still img { max-width: 420px; max-height: 420px; }
+.comparison .compact-3d { position: sticky; left: 0; width: 100cqw; padding-bottom: 10px; }
 .scene-tools { padding: 14px 18px; flex-wrap: wrap; gap: 9px; justify-content: space-between; }
 .scene-tools > div { gap: 3px; }
 .scene-tools button { border-radius: 3px; padding: 8px 10px; font-size: 13px; min-height: 36px; }

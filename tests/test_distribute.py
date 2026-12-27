@@ -41,7 +41,8 @@ class Distribution(TestCase):
         mask = self.mask_fixture()
         (self.web / "TERMS.md").write_bytes(b"terms")
         info = dict(models={"CH-42": dict(silhouettes_sha256=hashfile(mask))})
-        with mock.patch.object(distribute, "offline_files", return_value=[("index.html", b"fixture")]):
+        with (mock.patch.object(distribute, "offline_files", return_value=[("index.html", b"fixture")]),
+              mock.patch.object(distribute.portable, "render", return_value=b"compact")):
             distribute.archives(self.folder, self.out, self.rows, self.hashes,
                                 dict(distribute.split(self.rows)), self.web, info, True)
         return read_json(self.out / distribute.INDEX)
@@ -73,6 +74,7 @@ class Distribution(TestCase):
         self.assertIn("models/CH/CH-42.glb", page)
         self.assertIn(guide.DOWNLOAD + "models-CH-01.zip", page)
         self.assertIn(guide.DOWNLOAD + "stolar-offline.zip", page)
+        self.assertIn(guide.DOWNLOAD + "stolar.html", page)
         self.assertIn(guide.RAW + "catalogue.parquet", page)
         self.assertIn('load_dataset("parquet", data_files=url, split="train")', page)
         self.assertNotIn("huggingface.co", page)

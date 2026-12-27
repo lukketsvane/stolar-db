@@ -25,6 +25,7 @@ def render(rows, index, stats, hub=None):
     image_table = gallery(featured, prefix="STOLAR/v2/", note=(
         "Trykk på eit bilete for å opne museumsposten. Namna under bileta viser til vilkåra for kjeldefotoa."))
     gallery_size = size(index["files"]["stolar-offline.zip"]["bytes"])
+    compact_size = size(index["files"]["stolar.html"]["bytes"])
     db_size = size(index["files"]["stolar.sqlite"]["bytes"])
     extra = f" · [Hugging Face]({hub})" if hub else ""
     counted = stats["populated"]
@@ -32,11 +33,13 @@ def render(rows, index, stats, hub=None):
 
 **{amount(n)} sitjemøblar frå {len(stats['institutions'])} institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
-[Last ned galleriet · {gallery_size}]({DOWNLOAD}stolar-offline.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
+[Opne katalogen i éi fil · {compact_size}]({DOWNLOAD}stolar.html) · [Galleri med alle modellane · {gallery_size}]({DOWNLOAD}stolar-offline.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
 {image_table}
 ## Bla i samlinga
 
-Pakk ut heile galleriet og opne `index.html` i nettlesaren. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Du kan snu modellane og samanlikne opptil fire stolar. Under «Næraste 3D-former» finn du stolar med liknande form og mål. Sjølve galleriet fungerer utan nettilgang.
+Last ned `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
+
+Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet og opne `index.html`. Under «Næraste 3D-former» finn du stolar med liknande form og mål i begge utgåvene.
 
 ## Bruk dataa
 

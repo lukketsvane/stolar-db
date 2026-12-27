@@ -30,7 +30,7 @@ INDEX = "stolar-archives.json"
 DOWNLOAD = f"{REPOSITORY}/releases/download/{TAG}/"
 MODEL_ARCHIVE = re.compile(r"models-([A-Z]{2,8})-[0-9]{2,4}\.zip")
 EXPECTED = {"catalogue.zip": "metadata", "previews.zip": "previews", "silhouettes.zip": "silhouettes",
-            "stolar.sqlite": "sqlite", "stolar-offline.zip": "gallery"}
+            "stolar.sqlite": "sqlite", "stolar-offline.zip": "gallery", "stolar.html": "compact"}
 
 
 def transfer(name, fetch, *args):

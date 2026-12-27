@@ -38,6 +38,7 @@ class DatasetCard(unittest.TestCase):
         stats = summary(rows)
         index = dict(pilot=False, entries=1, tag=card.TAG, version=card.VERSION, sources={"RM": 1}, files={
             "stolar.sqlite": {"kind": "sqlite", "bytes": 1024},
+            "stolar.html": {"kind": "compact", "bytes": 700},
             "stolar-offline.zip": {"kind": "gallery", "bytes": 1200},
             "models-RM-01.zip": {"kind": "models", "entries": 1, "bytes": 1567},
         })
@@ -46,6 +47,7 @@ class DatasetCard(unittest.TestCase):
         with patch.object(frontpage, "MINIMUM", 1):
             page = frontpage.render(rows, index, stats)
             self.assertIn("STOLAR/v2/preview/RM/example.webp", page)
+            self.assertIn("stolar.html", page)
             self.assertIn("WHERE s.chair_id = '" + self.row["id"] + "'", page)
             self.assertNotIn("Hugging Face", page)
             hub = "https://huggingface.co/datasets/account/stolar-db"

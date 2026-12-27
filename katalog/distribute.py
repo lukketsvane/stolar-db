@@ -22,7 +22,7 @@ from .archive import CROSSWALK, write_crosswalk
 from .card import PARQUET
 from .common import ROOT, by_id, compressed, digest, dumps, hashfile, read_rows, safe_id
 from .download import range_payload
-from . import notebooks, projections
+from . import notebooks, portable, projections
 from .guide import DOWNLOAD, RAW, write as write_guide
 from .inputs import read_json, write_json
 from .publish import ELEVATIONS, MANIFEST, MINIMUM, ROOT_FILES, check, verify
@@ -325,6 +325,9 @@ def archives(folder, output, rows, hashes, parts, web, info, pilot):
     register("stolar.sqlite", "sqlite", len(rows))
     zip_files(output / SILHOUETTES, projections.files(web, rows, info))
     register(SILHOUETTES, "silhouettes", len(rows))
+    print(f"{portable.NAME} · {len(rows)} objects", flush=True)
+    (output / portable.NAME).write_bytes(portable.render(web, rows, info))
+    register(portable.NAME, "compact", len(rows))
     print(f"{OFFLINE} · {len(rows)} objects", flush=True)
     zip_files(output / OFFLINE, offline_files(web, rows, info))
     register(OFFLINE, "gallery", len(rows))

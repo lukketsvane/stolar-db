@@ -62,6 +62,8 @@ Her finn du {amount(len(rows))} sitjemøblar. Kvar post har høgd, breidd og dju
 
 ## Bla i samlinga
 
+[Last ned katalogen i éi fil]({DOWNLOAD}stolar.html) ({size(files['stolar.html']['bytes'])}). Opne `stolar.html` i ein nyare nettlesar. Du kan søkje, sjå små bilete, samanlikne silhuettar og eksportere postar utan nettilgang. Vel «Hent 3D» for å hente lette modellar frå GitHub etter behov.
+
 [Last ned galleriet]({DOWNLOAD}stolar-offline.zip) ({size(files['stolar-offline.zip']['bytes'])}). Pakk ut heile mappa og opne `index.html`. Du kan søkje, samanlikne opptil fire stolar og snu modellane utan nettilgang. Vel «Fargar i fotoet» for å finne til dømes blå stolar. På kvar objektside ser du fargeprøver frå museumsfotoet og kor stor del av dei utvalde biletpunkta kvar farge dekkjer. Lys og skugge påverkar resultata. Lenkjene til musea krev nett.
 
 ## Vel dataformat

@@ -4,6 +4,8 @@ Extract the entire archive and open the extracted folder in a terminal. Python 3
 
 ## Get the collection
 
+To browse without Python, download [stolar.html](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar.html) and open it in a recent browser. Search, thumbnails, silhouette comparisons and text exports work offline. Choose **Load 3D** to fetch a compressed model from GitHub. For offline rotation, extract [the gallery ZIP](https://github.com/lukketsvane/stolar-db/releases/download/stolar-v2.0.0/stolar-offline.zip) and open `index.html`.
+
 [Open the example in Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) to try one chair, see its preview and look up the six closest 3D forms. For a local copy, use the commands below.
 
 Choose a new folder for the data. The following commands use `chairs`. Reuse the folder to add assets or to resume an interrupted download. Existing files are checked before reuse. A conflicting file stops the download and is left untouched.

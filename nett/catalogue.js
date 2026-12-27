@@ -7,7 +7,8 @@
   const tag = 'stolar-v2.0.0';
   const release = site + '/releases/tag/' + tag;
   const remote = 'https://raw.githubusercontent.com/lukketsvane/stolar-db/' + tag + '/STOLAR/v2/';
-  const base = window.STOLAR_DATA ? '' : location.protocol === 'file:' ? remote : '../STOLAR/v2/';
+  const compact = !!document.getElementById('stolar-compact');
+  const base = window.STOLAR_DATA ? '' : compact || location.protocol === 'file:' ? remote : '../STOLAR/v2/';
   const mobile = matchMedia('(max-width: 1000px)');
   const narrow = matchMedia('(max-width: 520px)');
   const strokes = {
@@ -126,6 +127,7 @@
   let bySource = new Map(), makerIndex = new Map(), publications = new Map(), byGroup = new Map();
   let state = Core.fromQuery(location.hash.slice(1)), result = { rows: [] }, active = null, panelController;
   let toastTimer, import3D, importZip, lastFocus, updating = false, seq = 0;
+  let illustrations;
   const expanded = new Set(), opened = new Set(['type', 'material', 'year']);
   const el = (tag, cls, text) => {
     const node = d.createElement(tag);
@@ -198,7 +200,7 @@
     img.decoding = 'async';
     img.width = img.height = 384;
     img.alt = '';
-    img.src = base + row.preview_path;
+    img.src = compact ? 'data:image/webp;base64,' + illustrations[row.id][0] : base + row.preview_path;
     return img;
   }
   function queryPath(panel = active) {
@@ -784,7 +786,7 @@
       action.replaceChildren(activeTitle, icon('close'));
       progress(0);
       try {
-        if (!importZip) importZip = script('assets/selection.min.js').catch(err => { importZip = null; throw err; });
+        if (!importZip && !compact) importZip = script('assets/selection.min.js').catch(err => { importZip = null; throw err; });
         await importZip;
         const data = await window.StolarZip.build(rows, info, {
           signal:controller.signal, load:loadModel, csv:Core.csv, progress,
@@ -921,9 +923,9 @@
         'Showing previews. Interactive 3D is unavailable in this view.');
       box.firstChild.textContent = multi ? t('Førehandsbileta har ulik målestokk.', 'Previews use different scales.') : '';
     }
-    (async () => {
+    async function display() {
       try {
-        if (!import3D) import3D = script('assets/viewer.min.js').catch(err => { import3D = null; throw err; });
+        if (!import3D && !compact) import3D = script('assets/viewer.min.js').catch(err => { import3D = null; throw err; });
         const [buffers] = await Promise.all([Promise.all(rows.map(loadModel)), import3D]);
         if (controller.signal.aborted) return;
         api = await window.Stolar3D.open(surface, rows, buffers, {signal:controller.signal, description, format, onLoss:fallback});
@@ -936,7 +938,42 @@
       } catch (err) {
         if (!controller.signal.aborted) { console.warn('3D:', err.message); fallback(); }
       }
-    })();
+    }
+    // A portable copy starts with local previews. No network access is
+    // needed to read records, use the filters or compare silhouettes.
+    if (compact && !rows.every(row => ready.has(row.id))) {
+      const bytes = rows.reduce((n, r) => n + (ready.has(r.id) ? 0 : info.models[r.id].bytes), 0);
+      const failure = t('Fekk ikkje henta 3D. Sjekk nettilgangen og prøv på nytt.',
+        'Could not load 3D. Check your connection and try again.');
+      const load = button('action', t('Hent 3D', 'Load 3D') + ' · ' + count(Math.ceil(bytes / 1000)) + ' kB',
+        async () => {
+          if ($('notice').textContent === failure) $('notice').hidden = true;
+          load.disabled = true;
+          status.hidden = false;
+          try {
+            await Promise.all(rows.map(loadModel));
+          } catch {
+            load.disabled = false;
+            status.hidden = true;
+            if (!controller.signal.aborted) notice(failure);
+            return;
+          }
+          if (controller.signal.aborted) return;
+          prompt.remove();
+          tools.hidden = caption.hidden = false;
+          await display();
+          if (api && !controller.signal.aborted && d.activeElement === d.body) {
+            views.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+          }
+        }, 'cube');
+      const prompt = div('compact-3d');
+      still.classList.add('compact-still');
+      prompt.append(load, span('', multi ?
+        t('Frå GitHub · Bileta har ulik målestokk.', 'From GitHub · Previews use different scales.') :
+        t('Modell frå GitHub · Krev nett', 'Model from GitHub · Internet required')));
+      box.append(prompt);
+      status.hidden = tools.hidden = caption.hidden = true;
+    } else display();
     return box;
   }
 
@@ -1716,7 +1753,8 @@
     content.append(viewer([row],shapePanel),infoSide);
     return content;
   }
-  const maskPath = row => base + 'silhouettes/' + row.museum + '/' + row.id + '.png';
+  const maskPath = row => compact ? 'data:image/png;base64,' + illustrations[row.id][1] :
+    base + 'silhouettes/' + row.museum + '/' + row.id + '.png';
   const angles = () => [
     ['front', t('Framside','Front')], ['side', t('Profil','Side')], ['top', t('Ovanfrå','Top')],
   ];
@@ -2151,8 +2189,15 @@
     const data = storage('saved');
     if (Array.isArray(data)) data.filter(id => byID.has(id)).forEach(id => saved.add(id));
   }
-  async function loadCatalogue() {
-    if (window.STOLAR_DATA) return window.STOLAR_DATA;
+  async function loadTable() {
+    if (compact) {
+      const payload = $('stolar-compact');
+      const {info:meta, images, table} = JSON.parse(payload.textContent);
+      payload.remove();
+      illustrations = images;
+      const zipped = Uint8Array.fromBase64 ? Uint8Array.fromBase64(table) : Uint8Array.from(atob(table), c => c.charCodeAt(0));
+      return {meta, bytes:await Core.unpackTable(zipped,meta)};
+    }
     const manifest = await fetch(base + 'web.json');
     if (!manifest.ok) throw Error('HTTP ' + manifest.status);
     const meta = await manifest.json();
@@ -2163,6 +2208,11 @@
       if (response.ok) bytes = await Core.unpackTable(await asBytes(response),meta);
     }
     if (!bytes) bytes = await asBytes(await fetch(file));
+    return {meta, bytes};
+  }
+  async function loadCatalogue() {
+    if (window.STOLAR_DATA) return window.STOLAR_DATA;
+    const {meta, bytes} = await loadTable();
     await verifyBytes(bytes,meta.catalogue_sha256);
     const lines = new TextDecoder('utf-8',{fatal:true}).decode(bytes).trimEnd().split('\n');
     return { rows: lines.map(line => JSON.parse(line)), info: meta };
@@ -2176,7 +2226,7 @@
     const usable = (r) => /^[\w.-]+$/.test(r.id) && !r.id.includes('..') && /^[A-Z]{2,8}$/.test(r.museum) &&
       r.preview_path === 'preview/' + r.museum + '/' + r.id + '.webp' &&
       r.model_path === 'models/' + r.museum + '/' + r.id + '.glb' &&
-      data.models[r.id]?.bytes > 0 &&
+      data.models[r.id]?.bytes > 0 && (!compact || illustrations[r.id]?.length === 2) &&
       (r.photo_palette == null || (Array.isArray(r.photo_palette) && r.photo_palette.length <= 4 &&
         r.photo_palette.every(s => Object.hasOwn(Core.COLOURS, s.family) &&
           /^#[A-F0-9]{6}$/.test(s.hex) && Number.isFinite(s.share_pct) && s.share_pct > 0 && s.share_pct <= 100))) &&

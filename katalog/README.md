@@ -274,6 +274,8 @@ python -m katalog.distribute "$W" "$W/utgaave" "$W/nettdata" "$W/arkiv"
 
 `katalog.distribute` lagar nettdata for `STOLAR/v2`, små modellar med Draco-komprimering, ei lokal utgåve av galleriet og nedlastingsarkiv for GitHub Releases. Både nettdata og arkiv skal ha nye, eigne utmapper. Prøv å byggje opp att heile utgåva frå arkiva i ei tom mappe.
 
+`stolar.html` har den same tabellen i gzip-format, 216 × 216 pikslars førehandsvisingar og dei fullstendige silhuettane. Fila inneheld òg skrift, programkode og lisensar. Du kan søkje og samanlikne silhuettar utan nett. Visaren hentar berre modellane du ber om frå GitHub. I den utpakka utgåva av `stolar-offline.zip` er modellane lokale og førehandsvisingane 384 × 384 pikslar.
+
 Nettmodellen skal ha like mange samanhengande delar som arkivmodellen. Om ei forenkling skil lag på tynne sprosser eller fletter, prøver vi med fleire trekantar og om nødvendig med heile modellen. Etter Draco-komprimering dekodar vi modellen og sjekkar trekantane, kantane, storleiken og talet på delar på nytt. Dersom komprimeringa deler eit punkt i fleire, brukar vi sekvensiell koding. Om ein trekant får null areal, aukar vi presisjonen på koordinatane.
 
 ```sh
@@ -294,3 +296,5 @@ node tests/catalogue.test.cjs
 ```
 
 Når du endrar visaren i [viewer-3d.js](viewer-3d.js), køyr `npm run viewer --prefix katalog` og kontroller filene i `nett`. Nettlesartesten i [tests/browser_catalogue.py](../tests/browser_catalogue.py) brukar Chromium og Playwright. Sjå `--help` for val av rotmappe og lokal utgåve.
+
+Køyr `python -m tests.browser_portable "$W/arkiv/stolar.html" --web "$W/nettdata"` for å kontrollere den vesle utgåva i Chromium med nettverket simulert. Testen avviser eksterne førespurnader og leverer GLB-filer frå den lokale kopien når du vel «Hent 3D».
