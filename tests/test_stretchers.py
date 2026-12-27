@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from katalog.inputs import write_json
-from katalog.provenance import foot_adjustments, frame_repairs, geometry_reviews
+from katalog.provenance import foot_adjustments, foot_fit, frame_repairs, geometry_reviews
 
 
 class RepairRecords(unittest.TestCase):
@@ -24,6 +24,22 @@ class RepairRecords(unittest.TestCase):
             foot_adjustments(self.row, dict(edit, feet_mm=[120, 0, 5, 11.25, 4]))
         with self.assertRaisesRegex(ValueError, "documented"):
             foot_adjustments(self.row, dict(edit, reason=""))
+
+    def test_linked_supports_require_four_reviewed_feet(self):
+        edit = dict(reason="Level the frame", feet_mm=[180, 9, 0, .01, 9.03])
+        self.assertEqual(foot_fit(None), "unchanged")
+        self.assertEqual(foot_fit({"reason": "Rotate the seat"}), "unchanged")
+        self.assertEqual(foot_fit(edit), "separate_legs")
+        linked = dict(edit, linked_feet=True)
+        self.assertEqual(foot_fit(linked), "linked_frame")
+        self.assertEqual(foot_adjustments(self.row, linked), foot_adjustments(self.row, edit))
+        for bad in (dict(linked_feet=True), dict(edit, linked_feet=1), dict(edit, linked_feet=False)):
+            with self.assertRaisesRegex(ValueError, "linked frame"):
+                foot_adjustments(self.row, bad)
+        self.assertEqual(foot_adjustments(self.row, dict(linked, stretchers_mm=[self.span])),
+                         foot_adjustments(self.row, edit))
+        with self.assertRaisesRegex(ValueError, "overlaps"):
+            foot_adjustments(self.row, dict(linked, stretchers_mm=[[-90, 9, 0, 66, 10, 0, 6]]))
 
     def test_repair_anchors_are_in_final_mesh_coordinates(self):
         rail = [-86, 720, -192, 10, 720, -192, 5, 11, -5]

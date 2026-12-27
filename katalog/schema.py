@@ -416,8 +416,13 @@ COLUMNS.update({
                 "Zero on straight sections. Add 4t(1−t) times this value to the straight interpolation "
                 "at fraction t of the span.", minimum=-45, maximum=45) for axis in "yz"},
         })), maxItems=4, uniqueItems=True),
+    "foot_fit": choice(
+        "How we levelled the four feet after fitting the model. Separate legs are adjusted individually. "
+        "On linked frames the adjustment varies continuously across the lower rails. "
+        "Unchanged means this step was omitted, regardless of other geometry edits.",
+        ["unchanged", "separate_legs", "linked_frame"]),
     "foot_adjustments": dict(array(
-        "Four model measurements before levelling separate feet, or an empty list if this step was omitted. "
+        "Four model measurements before levelling the feet, or an empty list if this step was omitted. "
         "These describe the reconstruction in the exported orientation, in millimetres.",
         record({
             "corner": choice("Signs of the foot's X and Z coordinates in the GLB.", FOOT_CORNERS),

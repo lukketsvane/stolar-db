@@ -12,7 +12,7 @@ from .common import safe_id
 from .contact import seat_plan, weight_label
 from .index_terms import search_terms
 from .provenance import (ARCHIVE_METHOD, DEFAULT_THRESHOLD, component_note, component_reviews,
-                         foot_adjustments, frame_repairs, geometry_reviews)
+                         foot_adjustments, foot_fit, frame_repairs, geometry_reviews)
 from .seating import primary_type, type_terms
 from .schema import COLUMNS, SEARCH_KINDS, SEATS, VERSION, json_schema
 
@@ -159,6 +159,7 @@ def check_row(row, *, parts=None, corrections=None):
     expect(row["geometry_note"] == (edit["reason"] if edit else None), "Stale geometry note")
     expect(row["frame_repairs"] == frame_repairs(row, edit), "Incorrect frame repair coordinates")
     expect(not row["frame_repairs"] or row["components"] == 1, "Disconnected repaired frame")
+    expect(row["foot_fit"] == foot_fit(edit), "Incorrect foot fit")
     expect(row["foot_adjustments"] == foot_adjustments(row, edit), "Incorrect foot adjustments")
     expect(not row["foot_adjustments"] or row["components"] == 1, "Disconnected adjusted legs")
     review = (component_reviews() if parts is None else parts).get(key)

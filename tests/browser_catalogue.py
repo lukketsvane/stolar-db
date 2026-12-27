@@ -731,6 +731,8 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(gaps.locator("dt")).to_have_text([foot["corner"] for foot in measurements])
             expect(gaps.locator("dd")).to_have_text([f"{foot['gap_mm']:g} mm" for foot in measurements])
             expect(section).to_contain_text(f"unchanged above {measurements[0]['fixed_above_mm']:g} mm")
+            if feet_record["foot_fit"] == "linked_frame":
+                expect(section).to_contain_text("Low crossbars link the legs")
             gaps.scroll_into_view_if_needed()
             fit()
             capture("adjusted-feet")
@@ -868,7 +870,8 @@ def main():
         available, photo_record, repaired_record, edition_record = {}, None, None, None
         feet_record = None
         for record in map(json.loads, handle):
-            if record.get('foot_adjustments') and not feet_record:
+            if record.get("foot_adjustments") and (not feet_record or
+                    record["foot_fit"] == "linked_frame" and feet_record["foot_fit"] != "linked_frame"):
                 feet_record = record
             available[record["id"]] = record["museum"], record["photo_group_id"]
             if record.get("catalogue_differences") and (not edition_record or record["id"] == "MET-1618"):

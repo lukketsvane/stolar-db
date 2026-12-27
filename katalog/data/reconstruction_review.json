@@ -1719,6 +1719,14 @@
     "source_mesh_sha256": "1f8deb05d46365073105925466efc605ab11887729460b4769f9ccd102e9f7d2",
     "threshold": 11
   },
+  "FI-vantaa.esine-810-154": {
+    "image_sha256": "55d3ae99fe16e78cf4cbc5761c83ed3172a5332bc1266d61952181b0f186182f",
+    "method": "TripoSR",
+    "reason": "Exclude the studio support beside the rear leg and open the gap above the seat. The arch and turned front legs remain visible. The fine perforations in the wooden panels are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "6b823e22bea1b81fa7613ec3668f50af94094be58139950524c5f0c5ee1d7bf2",
+    "threshold": 11
+  },
   "FI-vantaa.esine-810-230": {
     "image_sha256": "1e3c5472e51417515f828c8904eab51a561d956ec74eaef68faf5a86bc593080",
     "method": "TripoSR",
@@ -1726,6 +1734,38 @@
     "reference": "museum",
     "source_mesh_sha256": "efccda2d1f7d837b1fc6883d620825a0a78afc612b967cad3d4b3007ece30181",
     "threshold": 11
+  },
+  "FI-vantaa.esine-810-293": {
+    "image_sha256": "dfe0fa095a443357927ffa797a1e9c51f46573aa17d4aeb8cb159894662a108c",
+    "method": "TripoSR",
+    "reason": "Open the gap between the seat and back panel and exclude the neighbouring support for the backdrop. The crest and all four legs are distinct. The perforated pattern is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "3ba6444e3e38e68eb2be7d1a5b72a58fdf1b8143c4db8b77528d682662aad9c8",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-810-294": {
+    "image_sha256": "9b8955bc8a7fa3ce0ae0cf31886c6762dd3ecb99873c2444d903af4ecf48ab97",
+    "method": "TripoSR",
+    "reason": "Exclude the pale stand behind the right leg and the backdrop visible under the back panel. The four legs and crest opening are distinct. The small holes in the seat and back are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "300c34a09cb53bf569ad1bf94c9284937a90e96a43e6d7076bfe81138b6ad334",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-810-296": {
+    "image_sha256": "f1a3f08547baa3cf7145d58ed65debc0a0bbe2fe6ced1d0f602691fb559c1d6c",
+    "method": "TripoSR",
+    "reason": "Remove the light wooden foot of the backdrop beside the right post. Retain four separate legs and the openings above and below the back panel. The perforated pattern is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "5937b7ae5b95b6b2cac084e20c22f782819bb78da72d93cec90f690372e01117",
+    "threshold": 25
+  },
+  "FI-vantaa.esine-810-297": {
+    "image_sha256": "9acb37369b3fd114d9dbca50eaaebd9440aef0723fb984ff8b475bbf798d9c61",
+    "method": "TripoSR",
+    "reason": "Exclude the pale supports holding the backdrop before reconstructing the chair. Four legs remain distinct below the seat and the arch in the crest stays open.",
+    "reference": "museum",
+    "source_mesh_sha256": "7bf1392a2757b68d864d18c98a84640a38180990bb9db0ca6b3ecb2691fd4d3b",
+    "threshold": 25
   },
   "FI-vantaa.esine-810-87": {
     "image_sha256": "0231910f638d377db98a6404410f9246b724d3db854efa7e7ff31f90ce534e4e",

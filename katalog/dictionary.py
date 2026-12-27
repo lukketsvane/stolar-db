@@ -86,7 +86,8 @@ def render(rows, stats):
         "Use `id` to join tables. Keep accession numbers as text. "
         "Object measurements use centimetres. GLB coordinates use metres. "
         "The anchor positions and radii in `frame_repairs` use millimetres. "
-        "The `foot_adjustments` array gives model clearances before levelling in the same units.", "",
+        "The `foot_adjustments` array gives model clearances before levelling in the same units. "
+        "Check `foot_fit` to distinguish separate legs from a frame with low rails.", "",
         "Counts show how many objects have a value. An empty list or a null means the catalogue has no value "
         "for that field. Zero, false and explicit status labels count as values. "
         "A question mark after a type means the field can be null. CSV stores lists as JSON.", "",

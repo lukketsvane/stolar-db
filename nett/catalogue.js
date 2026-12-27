@@ -1687,6 +1687,12 @@
       const feet = row.foot_adjustments;
       const gap = facts(feet.map(foot => [foot.corner, format(foot.gap_mm) + ' mm']));
       gap.classList.add('foot-gaps');
+      if (row.foot_fit === 'linked_frame') {
+        full.append(el('p','',t(
+          'Låge tverrstag bind beina saman. Vi har justert høgda gradvis langs staga for å få alle fire beina ned på golvet.',
+          'Low crossbars link the legs. We varied the adjustment along the bars so all four feet meet the floor.'
+        )));
+      }
       full.append(el('p','',t(
         'Avstand frå stolbeina til golvet i modellen før justering. Teikna viser X og Z i 3D-fila. Forma er uendra over ',
         'Clearance above the floor in the model before levelling. Signs indicate X and Z in the 3D file. The shape is unchanged above '

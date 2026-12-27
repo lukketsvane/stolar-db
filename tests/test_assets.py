@@ -138,6 +138,48 @@ class Assets(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "four separate"):
             level_feet(v, np.vstack([f, link]), [95, *gaps])
 
+    def test_linked_lower_frame_has_continuous_fit_with_four_distinct_contacts(self):
+        from itertools import product
+
+        import numpy as np
+        import trimesh
+        from katalog.geometry import level_feet, level_frame
+
+        parts = []
+        gaps = [0, 13.004, 9.001, 1]
+        for (x, z), mm in zip(product([-.25, .25], [-.20, .20]), gaps):
+            leg = trimesh.creation.box([.04, .5 - mm / 1000, .04])
+            parts.append(leg.apply_translation([x, .25 + mm / 2000, z]).subdivide().subdivide())
+        shape = trimesh.util.concatenate(parts)
+        v, f = np.asarray(shape.vertices), np.asarray(shape.faces)
+        spec = [150, 0, 13, 9, 1]
+        with self.assertRaisesRegex(ValueError, "links"):
+            level_frame(v, f, spec)
+        # Join two legs via a low rail with a central vertex on the Z axis.
+        a, b, c, d = [np.argmin(np.linalg.norm(v - pos, axis=1))
+                      for pos in product([-.27, -.23], [.13], [-.18, .18])]
+        joined = np.vstack([v, [-.25, .131, 0]])
+        faces = np.vstack([f, [a, b, len(v)], [b, d, len(v)], [d, c, len(v)], [c, a, len(v)]])
+        with self.assertRaisesRegex(ValueError, "four separate"):
+            level_feet(joined, faces, spec)
+        fixed = level_frame(joined, faces, spec)
+        np.testing.assert_array_equal(fixed[:, [0, 2]], joined[:, [0, 2]])
+        high = joined[:, 1] >= .150
+        np.testing.assert_array_equal(fixed[high], joined[high])
+        np.testing.assert_allclose(np.ptp(fixed, axis=0), np.ptp(joined, axis=0))
+        for x, z in product([-1, 1], repeat=2):
+            corner = (x * joined[:, 0] > 0) & (z * joined[:, 2] > 0)
+            self.assertEqual(fixed[corner, 1].min(), 0)
+        # At midspan use the mean of the two measured gaps before rounding.
+        mm = .5 * gaps[1]
+        self.assertAlmostEqual(fixed[-1, 1], (131 - mm) * .15 / (150 - mm))
+        with self.assertRaisesRegex(ValueError, "reviewed foot gaps"):
+            level_frame(joined, faces, [150, 0, 11, 9, 1])
+        # Connect the bottom of a pair to mimic a runner.
+        foot = np.flatnonzero((joined[:, 0] < 0) & (joined[:, 1] < .02))
+        with self.assertRaisesRegex(ValueError, "isolated"):
+            level_frame(joined, np.vstack([faces, foot[[0, 1, -1]]]), spec)
+
     def test_level_only_a_reviewed_flat_seat_and_parallel_supports(self):
         from itertools import product
 

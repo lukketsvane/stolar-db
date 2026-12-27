@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 import trimesh
 
 from .common import digest, dumps, museum_attribution
-from .provenance import foot_adjustments, foot_dimensions
+from .provenance import foot_adjustments, foot_dimensions, foot_fit
 from .schema import FRAME_REPAIRS
 
 
@@ -373,6 +373,76 @@ def level_stool(v, f, mode):
     return (result - result.min(0)) * (size / np.ptp(result, axis=0)) - [width / 2, 0, depth / 2]
 
 
+def lower_components(edges, low):
+    """Count connected supports in a horizontal slice from the floor up."""
+    a, b = edges[low[edges].all(axis=1)].T
+    graph = coo_matrix((np.ones(len(a), dtype=np.uint8), (a, b)), shape=(len(low), len(low)))
+    count, labels = connected_components(graph.tocsr(), directed=False)
+    return count - (~low).sum(), labels
+
+
+def check_foot_fit(v, out, faces):
+    """Reject triangle inversions, severe distortion or any change in bounds."""
+    def vectors(p):
+        a, b, c = p[faces].transpose(1, 0, 2)
+        return np.cross(b - a, c - a)
+
+    old, new = vectors(v), vectors(out)
+    before, after = np.linalg.norm(old, axis=1), np.linalg.norm(new, axis=1)
+    if (not len(old) or np.any((old * new).sum(axis=1) <= .8 * before * after) or
+            np.any(after < .8 * before) or np.any(after > 1.5 * before) or
+            not np.allclose(np.ptp(out, axis=0), np.ptp(v, axis=0), atol=1e-6, rtol=0)):
+        raise ValueError("Unsafe leg boundary")
+    return out
+
+
+def level_frame(v, f, review):
+    """Level four distinct contacts joined by rails below the adjustment height.
+
+    Use a constant offset over each foot. Blend these across the centre of the
+    frame so that a rail crossing an axis never has a step. Only Y can change.
+    """
+    width, height, depth = np.ptp(v, axis=0)
+    cap_mm, reviewed = foot_dimensions(height * 1000, review)
+    cap = cap_mm / 1000
+    x, y, z = v.T
+    if abs(y.min()) > 1e-6:
+        raise ValueError("Expected a model fitted to the floor")
+    edges = f[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2)
+    low = y < cap
+    if lower_components(edges, low)[0] >= 4:
+        raise ValueError("Expected links between supports below the cut")
+    # The bottom of each foot must be isolated, even just above the highest
+    # contact. Exclude runners, central pedestals and broad cabinet bases.
+    contact = y < max(reviewed) / 1000 + min(.006 * height, .0045)
+    count, labels = lower_components(edges, contact)
+    if (count != 4 or np.any(np.abs(x[contact]) < .2 * width)
+            or np.any(np.abs(z[contact]) < .2 * depth)):
+        raise ValueError("Expected four isolated corner contacts")
+    gaps = []
+    for sx, sz in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        foot = contact & (sx * x > 0) & (sz * z > 0)
+        if (foot.sum() < 3 or len(np.unique(labels[foot])) != 1
+                or np.ptp(x[foot]) > .30 * width or np.ptp(z[foot]) > .30 * depth
+                or not np.any(foot[edges[:, 0]] & ~contact[edges[:, 1]])):
+            raise ValueError("Ambiguous corner contact")
+        gaps.append(y[foot].min())
+    if not np.allclose(np.asarray(gaps) * 1000, reviewed, rtol=0, atol=.01):
+        raise ValueError("Model does not match reviewed foot gaps")
+
+    def blend(axis, size):
+        t = np.clip(.5 + axis / (.4 * size), 0, 1)
+        return t * t * (3 - 2 * t)
+
+    tx, tz = blend(x[low], width), blend(z[low], depth)
+    left = (1 - tz) * gaps[0] + tz * gaps[1]
+    right = (1 - tz) * gaps[2] + tz * gaps[3]
+    gap = (1 - tx) * left + tx * right
+    out = v.copy()
+    out[low, 1] = (y[low] - gap) * (cap / (cap - gap))
+    return check_foot_fit(v, out, f[low[f].any(axis=1)])
+
+
 def level_feet(v, f, review):
     """Fit four reviewed, separate lower legs to the floor, leaving the seat fixed.
 
@@ -387,10 +457,8 @@ def level_feet(v, f, review):
         raise ValueError("Expected a model fitted to the floor")
     low = v[:, 1] < cap
     edges = f[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2)
-    a, b = edges[low[edges].all(axis=1)].T
-    graph = coo_matrix((np.ones(len(a), dtype=np.uint8), (a, b)), shape=(len(v), len(v)))
-    count, labels = connected_components(graph.tocsr(), directed=False)
-    if count - (~low).sum() != 4:
+    count, labels = lower_components(edges, low)
+    if count != 4:
         raise ValueError("Expected four separate supports below the cut")
     out = v.copy()
     for i, (sx, sz) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
@@ -412,18 +480,7 @@ def level_feet(v, f, review):
     # Edges that cross the cut interpolate between moved and fixed vertices.
     # Reject any model with a folded or severely distorted boundary triangle.
     seam = low[f].any(axis=1) & ~low[f].all(axis=1)
-
-    def vectors(p):
-        a, b, c = p[f[seam]].transpose(1, 0, 2)
-        return np.cross(b - a, c - a)
-
-    old, new = vectors(v), vectors(out)
-    before, after = np.linalg.norm(old, axis=1), np.linalg.norm(new, axis=1)
-    if (not len(old) or np.any((old * new).sum(axis=1) <= .8 * before * after) or
-            np.any(after < .8 * before) or np.any(after > 1.5 * before) or
-            not np.allclose(np.ptp(out, axis=0), [width, height, depth], atol=1e-6, rtol=0)):
-        raise ValueError("Unsafe leg boundary")
-    return out
+    return check_foot_fit(v, out, f[seam])
 
 
 def single_object(v, f, choice, source_digest):
@@ -757,7 +814,7 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
     if (type(reflect) is not bool or
             reflect and (method != "TripoSR" or not reconstruction or not edit.get("reason"))):
         raise ValueError("Expected a reviewed TripoSR reconstruction for a reflected input")
-    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top", "feet_mm",
+    if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top", "feet_mm", "linked_feet",
                       "remove_box_m", "remove_boxes_m", "fragment_box_m",
                       "detail", "shells", "keep_object", "reason", *FRAME_REPAIRS}:
         raise ValueError("Unsupported geometry correction")
@@ -820,6 +877,17 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         comp.update(components=1, largest_component_fraction=1.0)
     if level_after_cleanup:
         v = level_stool(v, f, edit["level_top"])
+    fit_kind = foot_fit(edit)
+    if fit_kind != "unchanged":
+        feet = foot_adjustments(row, edit)
+    if fit_kind == "linked_frame":
+        # Fit the original frame before adding any reviewed spans. This keeps
+        # the anchors and radii of new low rails in exact fitted coordinates.
+        # The four clearances are always recorded in exported X/Z order.
+        cap, *gaps = edit["feet_mm"]
+        if reflect:
+            gaps = gaps[2:] + gaps[:2]
+        v = level_frame(v, f, [cap, *gaps])
     if rails:
         v, f, colors = restore_stretchers(v, f, colors, edit.get("stretchers_mm", []),
                                          back_rails=edit.get("back_rails_mm"), uprights=edit.get("uprights_mm"),
@@ -832,8 +900,7 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         # the outward direction of every triangle, including inner surfaces.
         v[:, 0] *= -1
         f = f[:, [0, 2, 1]]
-    if "feet_mm" in edit:
-        feet = foot_adjustments(row, edit)
+    if fit_kind == "separate_legs":
         v = level_feet(v, f, edit["feet_mm"])
     n, f, stats = normals(v, f)
     source = dict(id=row["id"], title=row["title"], accession=row["accession"],

@@ -96,7 +96,9 @@ For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar
 
 ## Sjå kva bein vi har justert mot golvet
 
-I nokre rekonstruksjonar enda eitt eller fleire stolbein litt over golvet. Når fotoet viser fire separate bein, kan vi justere den nedste delen av kvart bein i høgda utan å flytte setet. Breidda, djupna og totalhøgda er dei same. Vi gjer dette berre etter gjennomgang av den einskilde modellen.
+I nokre rekonstruksjonar enda eitt eller fleire stolbein litt over golvet. Når fotoet viser fire tydelege føter, kan vi justere høgda på den nedste delen av understellet utan å flytte setet. Breidda, djupna og totalhøgda er dei same. Vi gjer dette berre etter gjennomgang av den einskilde modellen.
+
+Feltet `foot_fit` viser korleis vi gjorde det. Når beina står fritt nedst (`separate_legs`), justerer vi dei kvar for seg. Der låge tverrstag bind beina saman (`linked_frame`), varierer vi justeringa gradvis langs staga. Verdien `unchanged` tyder at vi hoppa over denne tilpassinga. Modellen kan likevel ha andre endringar som er dokumenterte i `geometry_note`.
 
 I galleriet vel du «Modell med justerte stolbein» under «Meir om postane». Opne «Modell og filer» på stolen for å sjå avstanden ved kvart bein.
 
