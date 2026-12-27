@@ -1711,6 +1711,14 @@
     "source_mesh_sha256": "1f8deb05d46365073105925466efc605ab11887729460b4769f9ccd102e9f7d2",
     "threshold": 11
   },
+  "FI-vantaa.esine-810-87": {
+    "image_sha256": "0231910f638d377db98a6404410f9246b724d3db854efa7e7ff31f90ce534e4e",
+    "method": "TripoSR",
+    "reason": "Keep the full upholstered back, the seat and all four thin legs by including the dark wood lost against the cabinet.",
+    "reference": "museum",
+    "source_mesh_sha256": "533db7a6361c37cc0046a9c70d89fdc586dddbf9ed6a52f93a4842df7bc33df7",
+    "threshold": 11
+  },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",
     "method": "TripoSR",
@@ -1903,6 +1911,14 @@
     "source_mesh_sha256": "5d1911fcff71d0b2200f3b919b7a903df1e82adedb0bbeb35ead9dd44f73009a",
     "threshold": 17
   },
+  "MET-1671": {
+    "image_sha256": "ebf20059871113f9f1364b69c5c24e7d79a5791477098053f171f1bb3eb141af",
+    "method": "TripoSR",
+    "reason": "Use the front view to keep all seven members of the slatted back, the lower rails and the four feet. The fine seat slats merge into a continuous surface.",
+    "reference": "museum",
+    "source_mesh_sha256": "132b22ea762951c6aba8e56af0a354f6090876a4074586e271990a4591fb3e4b",
+    "threshold": 9
+  },
   "MET-1672": {
     "image_sha256": "7bc701e2619b25127eba3557bf09225186859ee8beb5b317647e9b7c49cf8fc3",
     "method": "TripoSR",
@@ -1951,6 +1967,14 @@
     "source_mesh_sha256": "4dca0696fe10caa44bd96c391a129f52266ff8252f49eb99a565c1214bcc29fc",
     "threshold": 25
   },
+  "MET-16902": {
+    "image_sha256": "8963c94b178b28e6e7cb92464335e356aab11e937e28ea88714ce14338f5ca61",
+    "method": "TripoSR",
+    "reason": "Preserve both side rails and four turned feet. The pierced decoration in the back is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "ff3a3368278ce6cfb534e423bc8a813136d331fdd72674b5bd29dd4ea5670e67",
+    "threshold": 11
+  },
   "MET-1713": {
     "image_sha256": "3e57e464ea2b4c6bcbb7526126a52fe013e87c449f1322a976dcedcd229d34f2",
     "method": "TripoSR",
@@ -1990,6 +2014,14 @@
     "reference": "museum",
     "source_mesh_sha256": "8e60d9876b8fd848d14a4cbffd1dfa9256f60ae4bb8f1575b654e2d0a7b5c2c0",
     "threshold": 5
+  },
+  "MET-1763": {
+    "image_sha256": "c2f75bd75519fd307dcd1583318681625e456ab110c1ab55e72c2328e399b49c",
+    "method": "TripoSR",
+    "reason": "Keep all four legs and both scrolled arms. The two fine front rails are represented as a single curved rail.",
+    "reference": "museum",
+    "source_mesh_sha256": "de218e066ef11a2a481486897f97cfd8afbad6019d3849b3fd7c3ffe0f392c72",
+    "threshold": 11
   },
   "MET-1766": {
     "image_sha256": "b4fda12ada37aa3d66ee5a783a95c7d48f0cb613af8ce2614de52e512d315350",
@@ -2078,6 +2110,14 @@
     "reference": "museum",
     "source_mesh_sha256": "12222d11335a457506b5ec013647d8ef75f6fad226eb442ff48fb992654c91ef",
     "threshold": 3
+  },
+  "MET-1901": {
+    "image_sha256": "30e88a9b42f5ff06c326a0886303b39a1c6f6c3fc9e72e001281c7d0ced56cd7",
+    "method": "TripoSR",
+    "reason": "Retain the central stretcher between the arched side frames and the thin members of the open back.",
+    "reference": "museum",
+    "source_mesh_sha256": "74795856d254610636991b9d0a43dd5f213d32910e5f3d5127e44ffc6e475031",
+    "threshold": 11
   },
   "MET-191": {
     "image_sha256": "2e79781c309f7b8a3975812ea02e200a6cc1873e49be4dd6b0512c46f405ad19",
@@ -2581,6 +2621,14 @@
     "reason": "Join the curved stretcher to the four legs below the pierced back and arms",
     "reference": "museum",
     "source_mesh_sha256": "65801c2917ad2267bffad4cc31757de122f302d86b28618931c93cbc6c7872ca",
+    "threshold": 11
+  },
+  "MET-744251": {
+    "image_sha256": "c7d25f5a0aaeeec312966c3c29805d34d2ed653b9c83d112fce3d4d694760912",
+    "method": "TripoSR",
+    "reason": "Use the oblique Met view to preserve the curved back and the two X-shaped side frames. The sphinx ornament is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "f7b4e78a3788696ae23512dcf17899197146fb6074239679a0602064839e98c5",
     "threshold": 11
   },
   "MET-7552": {
@@ -3839,6 +3887,14 @@
     "source_mesh_sha256": "840e920dfaf6dc97efbb11ee58cd59031f8ef41e60141a7ce3fe8457f1c7209c",
     "threshold": 11
   },
+  "OK-2003-0103": {
+    "image_sha256": "26a5856db0ae5e2669b2155d5900915291ed2a19a21e20c514df4115f6ccf6e3",
+    "method": "TripoSR",
+    "reason": "Retain the disc base, curved seat and headrest. The paired thin supports resolve as one central post.",
+    "reference": "museum",
+    "source_mesh_sha256": "9e2a490e79dd0ffacfc30b2816b3de6cae53034c7930195ed7223b6e6afdd213",
+    "threshold": 11
+  },
   "OK-2003-0110": {
     "image_sha256": "0236c7a45219466760fa7c1f8928b34ac1574b586f0e3615b1956b80a11c8800",
     "method": "TripoSR",
@@ -3853,6 +3909,14 @@
     "reason": "Recover the rounded back and continuous arms from the archive photograph",
     "reference": "archive",
     "source_mesh_sha256": "81741e07c6a206694ef251c19158877afa5d5539d4aadb89617648ee7ccfb68b",
+    "threshold": 25
+  },
+  "OK-2003-0239B": {
+    "image_sha256": "29d32ffcb8f1575094eb3b3d9fd27cecc9646f4932560f7ba03948524112d7ca",
+    "method": "TripoSR",
+    "reason": "Exclude the floor shadow between the feet and preserve the four separate legs and the open space below the front rail.",
+    "reference": "museum",
+    "source_mesh_sha256": "cf6c551033403ce1678b6bd4e97cf53f410b7c9bb0dccf701fbfe17e0440deb2",
     "threshold": 25
   },
   "OK-INV-013K": {

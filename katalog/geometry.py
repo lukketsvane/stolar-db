@@ -585,7 +585,19 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None, a
         slope_limit = .18 if kind == "armrest" else .12
         if bowed_end:
             slope_limit = .42
-        if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
+        # A central crossbar can run almost the full width between two
+        # intact side frames. The entire bar must be visible in the source
+        # views. Require a level, centred span across a single opening.
+        wide = length >= .73 * width
+        if wide:
+            w, h, depth = np.ptp(bounds, axis=0)
+            if (kind != "stretcher" or abs(delta[0]) < .998 * length
+                    or length >= .88 * w or radius > .025 * w
+                    or abs(delta[1]) > .02 * w or abs(a[0] + b[0]) > .05 * w
+                    or max(abs(a[2]), abs(b[2])) > .10 * depth
+                    or min(a[1], b[1]) < .12 * h):
+                raise ValueError("Wide stretchers must cross the centre between opposite sides")
+        if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length
                 or (not upright and abs(delta[1]) > slope_limit * length)):
             raise ValueError("Unexpected stretcher size or slope")
         for p in (a, b):
@@ -595,6 +607,9 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None, a
         hits = part.ray_cast(a, b)
         if len(hits) < 2:
             raise ValueError("The specified span contains no gap")
+        if wide and (len(hits) != 2 or math.dist(hits[0].position, hits[1].position) > .80 * width
+                     or min(math.dist(a, hits[0].position), math.dist(b, hits[1].position)) < radius):
+            raise ValueError("Expected one central gap with two embedded ends")
         if kind in ("upright", "armrest"):
             limit_mm = 55 if upright else 65
             if len(hits) != 2 or np.linalg.norm(np.subtract(hits[0].position, hits[1].position)) > limit_mm / 1000:

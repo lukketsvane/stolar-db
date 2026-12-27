@@ -132,6 +132,33 @@ class StretcherTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disconnected"):
             restore_stretchers(v, f, None, [self.span])
 
+    def test_wide_central_stretcher_requires_two_embedded_ends(self):
+        import numpy as np
+        from katalog.geometry import normals, regions, restore_stretchers
+
+        sides = self.v.copy()
+        sides[:, 0] += np.sign(sides[:, 0]) * .15
+        span = [-222, 136, 0, 222, 136, 0, 9]
+        self.assertGreater((span[3] - span[0]) / 1000, .73 * np.ptp(sides[:, 0]))
+        v, f, _ = restore_stretchers(sides, self.f, None, [span])
+        self.assertEqual(regions(v, f)[0], 1)
+        self.assertEqual(normals(v, f)[2]["open_edges"], 0)
+        for bad in (
+            [-222, 136, 15, 222, 136, 15, 9],  # outside the centre of the frame
+            [-222, 136, 0, 222, 159, 0, 9],    # off level
+            [-222, 136, 0, 222, 136, 0, 15],   # too thick for a wide span
+            [-222, 136, 0, 199, 136, 0, 9],    # insufficient purchase at the right
+            [-247, 136, 0, 247, 136, 0, 9],    # too wide
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                restore_stretchers(sides, self.f, None, [bad])
+
+        # Even with centred anchors, the unsupported gap cannot exceed 80%.
+        thin = sides.copy()
+        thin[:, 0] = np.sign(thin[:, 0]) * (.226 + .049 * (np.abs(thin[:, 0]) > .235))
+        with self.assertRaisesRegex(ValueError, "central gap"):
+            restore_stretchers(thin, self.f, None, [[-238, 136, 0, 238, 136, 0, 9]])
+
     def test_back_rail_requires_a_short_gap_and_separate_review(self):
         from katalog.geometry import regions, restore_stretchers
 
