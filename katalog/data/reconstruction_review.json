@@ -135,6 +135,14 @@
     "source_mesh_sha256": "dc3f275f41838e6087e0e684239df923409bcb21da5c571090805183edb45923",
     "threshold": 11
   },
+  "CH-1972-17-1": {
+    "image_sha256": "5783413dc802822255ae6c0941253935099fc2ddb89d319c8a8d22be64b4eec4",
+    "method": "TripoSR",
+    "reason": "Preserve the open seat frame and both bentwood hoops. The caned back and the open seat are visible in both Cooper Hewitt views.",
+    "reference": "museum",
+    "source_mesh_sha256": "13640c451fa7126b0f467a4d9c4fdb2e515aa338fcb8ed4eb70d4c5ccf432b84",
+    "threshold": 25
+  },
   "CH-1997-133-1": {
     "image_sha256": "b44f2daad75fa606178b6ddab0dd58c8dacb008e5062bd9e5b3c1c658636385b",
     "method": "TripoSR",
@@ -469,6 +477,14 @@
     "reason": "Reconnect all four caster wheels to the radiating arms of the office chair",
     "reference": "museum",
     "source_mesh_sha256": "0a43f20b3c301011165712972ef97e203d1d64f629f9978397e7646068ec9237",
+    "threshold": 11
+  },
+  "FI-kymenlaaksonmuseot.YLEE2026008-1": {
+    "image_sha256": "e7e446096f62948d6974675ccdb8435c6104f76a190e1333f1a5d1d111134cf7",
+    "method": "TripoSR",
+    "reason": "Keep the thin legs and the two open-ended arm supports joined to the shell at the sides, as seen in the museum image.",
+    "reference": "museum",
+    "source_mesh_sha256": "915d2bade485583a6ed7fd249d49f43d69949c30c7443b82c4119c931fdc1688",
     "threshold": 11
   },
   "FI-lahdenmuseo.lkm-1084": {
@@ -1677,6 +1693,22 @@
     "reason": "Connect the supports below the carved apron while preserving the continuous seat and the open back",
     "reference": "museum",
     "source_mesh_sha256": "6bc07e90412866557e662a88664f04ea14f09c85f61f984500bd75b8b8af0f38",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-705-49": {
+    "image_sha256": "49311ecc4719de4c55025853dc56dfb3e45aa3246d12f999249fe94de717682f",
+    "method": "TripoSR",
+    "reason": "Connect the central crossbar to both side rails below the shaped backrest.",
+    "reference": "museum",
+    "source_mesh_sha256": "30b5da379b8a2b87f3a4a36a5c0d9ceda8d824cbedce91f8d0d8e5dd9aed89a3",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-705-52": {
+    "image_sha256": "e2abd4b2ec53dbe11fe7fcc23a72e03fc3c018d237c3966f3a50b026c4157cba",
+    "method": "TripoSR",
+    "reason": "Preserve the central stretcher as one continuous rail between the two side stretchers.",
+    "reference": "museum",
+    "source_mesh_sha256": "1f8deb05d46365073105925466efc605ab11887729460b4769f9ccd102e9f7d2",
     "threshold": 11
   },
   "JPGM-103RKR": {

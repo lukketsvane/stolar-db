@@ -94,6 +94,8 @@
   "FI-tmk.160999124492700": {"feet_mm": [170, 10.31, 0.0, 0.0, 10.18], "reason": "Bring the four feet to floor level below 170 mm. The largest gap in the reconstruction was 10.3 mm."},
   "FI-tmk.161000594580700": {"reason": "Close the gap in the rear stretcher between the upper side rails", "stretchers_mm": [[-85, 354, -150, 0, 361, -155, 6]]},
   "FI-tmk.161001600949000": {"reason": "Orient the splayed legs under the corners of the floral seat", "yaw_deg": 150},
+  "FI-tmk.161001851740800": {"level_top": "seat", "reason": "Level the flat top of the square seat, retaining the four legs and the crossed stretchers.", "yaw_deg": -153},
+  "FI-tmk.161001856249400": {"level_top": "seat", "reason": "Align the front edge with the width axis and level the flat top of the square seat.", "yaw_deg": -123},
   "FI-tmk.161003206044600": {"reason": "Remove three fully enclosed cavities while preserving the photographed seat and back cushions", "shells": "enclosed"},
   "FI-tmk.161003407646300": {"reason": "Bridge the remaining gap in the bent brace beneath the woven back", "stretchers_mm": [[70.8, 308.8, -119.4, 130.6, 308.8, -130.7, 6.9]]},
   "FI-tmk.161003479432800": {"feet_mm": [117, 0.0, 10.93, 11.36, 0.0], "reason": "Bring the four feet to floor level below 117 mm. The largest gap in the reconstruction was 11.4 mm."},
