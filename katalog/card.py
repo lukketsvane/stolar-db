@@ -11,7 +11,7 @@ from .schema import RELEASE, REPOSITORY, TAG, VERSION
 PARQUET = "data/train-00000-of-00001.parquet"
 # The chosen records illustrate changes in construction from a folding
 # frame to a sculptural upholstered chair. Only released objects can appear.
-FEATURED = ("RM-20054877", "RM-20054829", "OK-1966-0108", "O1175028")
+FEATURED = ("CMA-126807", "RM-20054829", "OK-1966-0108", "O1175028")
 
 
 def cell(text):

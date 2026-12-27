@@ -25,11 +25,20 @@
   };
   const RANGES = ['year', ...Object.keys(MEASUREMENTS)];
   const ORDERS = ['collection', 'old', 'recent', 'name', 'short', 'tall', 'narrow', 'wide'];
+  // The first page samples all 17 feeds, with one object per photo group.
   const selected = [
-    'O144553', 'RM-20054829', 'NMK.2018.0423', 'RM-20054874', 'O120564',
-    'RM-20054877', 'OK-1966-0108', 'RM-20054866', 'O301144', 'RM-200107102',
-    'NMK.2005.0638', 'RM-20054831', 'O144560', 'RM-20054822', 'O21561',
-    'RM-20054842', 'O1741693', 'NMK.2008.0111', 'RM-20054850', 'NMK.2010.0164',
+    'O144553', 'RM-20054829', 'NMK.2018.0423', 'MV-1302145',
+    'O120564', 'RM-20054877', 'OK-1966-0108', 'NMAAHC-2011.101.2.1',
+    'MNF-GMT-1507-001', 'WM-458', 'FI-tmk.161013381516000', 'RM-20054874',
+    'MIA-139994', 'FI-lahdenmuseo.lkm-815', 'CMA-126807', 'RM-20054866',
+    'O301144', 'WAM-28157', 'NMK.2008.0111', 'MET-247',
+    'AIC-183077', 'FI-lahdenmuseo.lkm-811', 'JPGM-103SMH', 'MKG-dc00002043',
+    'NMK.2005.0638', 'O1175028', 'MNF-GMT-1472-002', 'WM-1015065',
+    'O1741693', 'RM-20054850', 'FI-kerava_mui.mui-51165', 'CH-1979-92-1',
+    'NMAH-317101', 'MET-7551', 'RM-200107102', 'FI-kerava_mui.mui-103618',
+    'O144560', 'CMA-164629', 'RM-20054831', 'MV-1211606',
+    'CMA-137166', 'RM-20054822', 'AIC-7716', 'NMAAHC-2011.12.28',
+    'MET-239508', 'RM-20054842', 'CMA-155652', 'NMK.2010.0164',
   ];
   const featured = new Map(selected.map((id, i) => [id, i]));
 

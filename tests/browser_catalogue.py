@@ -107,6 +107,9 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         page.evaluate("Promise.all(Array.from(document.images).slice(0,9).map(i=>i.decode()))")
         keys = element("article > a").evaluate_all("nodes=>nodes.map(n => n.dataset.id)")
         assert len(set(keys)) == 48
+        if len(available) >= 3000:
+            assert {available[k][0] for k in keys} == {m for m, _ in available.values()}
+            assert len({available[k][1] for k in keys}) == 48
         capture("initial")
         fit()
         element("#en").click()
@@ -402,7 +405,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(element(".reading-list")).to_contain_text("43 (utan eining)")
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
-        if {"MET-42746", "MET-1732", "MET-822455"} <= available:
+        if {"MET-42746", "MET-1732", "MET-822455"} <= available.keys():
             page.goto(url + "#lang=en&id=MET-42746")
             three()
             expect(element(".measurement-note")).to_contain_text("imperial and metric values disagree")
@@ -433,7 +436,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(panel).to_contain_text("There is a gap between the seat and frame")
             fit()
             print(name, "multipart model notes passed", flush=True)
-        if {"O144553", "O120564", "O120670"} <= available:
+        if {"O144553", "O120564", "O120670"} <= available.keys():
             page.goto(url + "#lang=en&id=O144553")
             three()
             element("summary").filter(has_text="Sources and rights").click()
@@ -556,7 +559,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(cards).to_have_count(1)
             element("#home").click()
             print(name, "linked wood, material and technique terms passed", flush=True)
-        if {"RM-200318392", "RM-20054574"} <= available:
+        if {"RM-200318392", "RM-20054574"} <= available.keys():
             page.goto(url + "#lang=en&id=RM-200318392")
             expect(element("#panel-breadcrumb")).to_contain_text("RM-200318392")
             element("summary").filter(has_text="Bibliography").click()
@@ -576,7 +579,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(element("#chips")).not_to_contain_text("Catalogus van meubelen")
             element("#query").fill("")
             print(name, "shared library references passed", flush=True)
-        if {"O125408", "O176214", "O176216", "O176218"} <= available:
+        if {"O125408", "O176214", "O176216", "O176218"} <= available.keys():
             page.goto(url + "#lang=en&marks=1&id=O125408")
             expect(element("#panel-breadcrumb")).to_contain_text("O125408")
             element("summary").filter(has_text="Marks and inscriptions").click()
@@ -595,7 +598,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(cards).to_have_count(1)
             element("#home").click()
             print(name, "museum marks and exact text matches passed", flush=True)
-        if {"MET-453233", "MET-453234", "MET-453235", "MET-453236"} <= available:
+        if {"MET-453233", "MET-453234", "MET-453235", "MET-453236"} <= available.keys():
             page.goto(url + "#lang=en&id=MET-453233")
             expect(element("#panel-breadcrumb")).to_contain_text("MET-453233")
             expect(element(".group-hit")).to_have_count(0)
@@ -618,7 +621,7 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
             expect(element("#chips")).to_contain_text("1984.47.1")
             assert "group=set-MET-453233" in page.url
             element("#home").click()
-            if {"O100671", "O100678"} <= available:
+            if {"O100671", "O100678"} <= available.keys():
                 page.goto(url + "#lang=en&id=O100671&seating=1")
                 expect(element("#panel-breadcrumb")).to_contain_text("O100671")
                 element(".group-panel summary").click()
@@ -862,12 +865,12 @@ def main():
         return curved, len(spans)
 
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
-        available, photo_record, repaired_record, edition_record = set(), None, None, None
+        available, photo_record, repaired_record, edition_record = {}, None, None, None
         feet_record = None
         for record in map(json.loads, handle):
             if record.get('foot_adjustments') and not feet_record:
                 feet_record = record
-            available.add(record["id"])
+            available[record["id"]] = record["museum"], record["photo_group_id"]
             if record.get("catalogue_differences") and (not edition_record or record["id"] == "MET-1618"):
                 edition_record = record
             if record.get("other_images") and not photo_record:

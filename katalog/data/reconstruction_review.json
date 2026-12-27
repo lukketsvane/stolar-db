@@ -2399,6 +2399,14 @@
     "source_mesh_sha256": "3019f5414e93b9b20abaa1a73b108f4a9f935994f519d52bfd45406e2bb8649f",
     "threshold": 11
   },
+  "MET-230973": {
+    "image_sha256": "1924cea6fa74db91d269c7fd40196d6bdad8cf8b8658ca505ba3063982c63241",
+    "method": "TripoSR",
+    "reason": "Rejoin the pierced back to the upholstered seat at both narrow supports. The central ring remains open and edge mouldings are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "a4bae19c3b85b9eb0a67cc4ee4169d5ada3e747b75a499ba983d36b8a3cdb35e",
+    "threshold": 25
+  },
   "MET-231": {
     "image_sha256": "a96916b7bf15edfa0342f3332ea4497c04c0f9278561a8f9e9ace957321f6e81",
     "method": "TripoSR",
@@ -3839,6 +3847,14 @@
     "source_mesh_sha256": "9208a4b67cbb086c042ce1129322b19eee7f015f01d4cd58603c564062aa8187",
     "threshold": 11
   },
+  "OK-1994-0064": {
+    "image_sha256": "798d90b3846909e3823b1929a59d00086df2d1cd2f01842b2ff775501e02426a",
+    "method": "TripoSR",
+    "reason": "Keep the four splayed feet of Krysset and the curved back. The two sides of the crossing frame differ slightly in angle, and the upholstery and seam are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "e5b1d1c4161d83b9a3f5cb8d1cdb86d99fdbcb21ec244ee5aa27326ddf3ebd99",
+    "threshold": 11
+  },
   "OK-1994-0186": {
     "image_sha256": "08ce5b3e7406a4a7f677e4a3d1d5261a13d04cc79418ff39e820423b53a7864b",
     "method": "TripoSR",
@@ -3918,6 +3934,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ff04d9ab3c81ec358e16c5e122023b6dbe199510ca52ded93ca73439b75031ef",
     "threshold": 7
+  },
+  "OK-2001-0192": {
+    "image_sha256": "d489cc971a8752401010b56fabd9e1482ac6ba64fa9882add8a9e9ef6041965e",
+    "method": "TripoSR",
+    "reason": "Keep the front posts, both arm rails and the rear legs in one frame. The cushion channels are shallow, with uneven thickness along the underside and arms.",
+    "reference": "museum",
+    "source_mesh_sha256": "3bb586a7a7f23b8bb76ba711190d6c0c1fea6b21d9203eaffa0687ce9ebc827a",
+    "threshold": 11
   },
   "OK-2001-0194": {
     "image_sha256": "b7397012263b759293e6aa7ad2a9dc5725ff7d4ffe772b8abd4e170855915188",
@@ -4047,6 +4071,22 @@
     "source_mesh_sha256": "8db64fb15ef38dc41c18f3339c58e2a3f3efc8a3aff963b9ae0604fe0cc11119",
     "threshold": 3
   },
+  "RM-200145143": {
+    "image_sha256": "c1474503809e9fa1473afb326b43a7c8aa72b9898adcbccc81f35495b5ec64da",
+    "method": "TripoSR",
+    "reason": "Join the four turned legs through the centre of the stretcher. The carved openings read as shallow relief, and the textile edge is uneven.",
+    "reference": "museum",
+    "source_mesh_sha256": "34cd428c92a9f50a8a24b9807b75298f62136db2c0cee09377b34bd9794d60e5",
+    "threshold": 6
+  },
+  "RM-200145148": {
+    "image_sha256": "c36b70fea29ef6c3fa9860fe51034385276ff78f42890d6bbcbf7bfbec74e3d5",
+    "method": "TripoSR",
+    "reason": "Keep the low crossed stretcher attached to all four legs. The reconstruction retains a few openings in the tall back and merges much of the small carving.",
+    "reference": "museum",
+    "source_mesh_sha256": "d6ec900ef407f994ff907a225c027f5b50db61fd47253462dae59a58c5b5f59c",
+    "threshold": 11
+  },
   "RM-200145260": {
     "image_sha256": "d13ed5faf3e6a39a4cd229d8d048cd314fbab4215d2158bb9d5efd032d4515e3",
     "method": "TripoSR",
@@ -4103,6 +4143,14 @@
     "source_mesh_sha256": "6f820d08643a907a95f1e7f89f15a459667a51a006c0b427846a5da024aad2d4",
     "threshold": 11
   },
+  "RM-20042105": {
+    "image_sha256": "d132c022bb53508d898d560b71f2194ff7ddfbc074d00ef75f5bd93525ce8525",
+    "method": "TripoSR",
+    "reason": "Connect both turned back posts to the crest and retain the stretchers below the seat. The woven centre is solid and the carved front rail is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "4ee8d57239f9cf2855d4c5689b4f8572d952eeded20b526e0e11acb4fadf357e",
+    "threshold": 6
+  },
   "RM-20042227": {
     "image_sha256": "338df32bab2505f2e01c0b7c39d33e871adf4238eb481b38824b65e879a60b6d",
     "method": "TripoSR",
@@ -4126,6 +4174,14 @@
     "reference": "museum",
     "source_mesh_sha256": "0715bb7376cec1bf519ee1d228d2dc3844db8c4ffba123c58404e8905cd7b72c",
     "threshold": 11
+  },
+  "RM-20044014": {
+    "image_sha256": "9b9446a3fe09c6ed4775d39ae551f116aa0ca2db2a2abb59f6a1a33c172a7626",
+    "method": "TripoSR",
+    "reason": "Join the thin stretchers under the seat and keep the carved central splat between the posts. The paired rods partly merge with the sides.",
+    "reference": "museum",
+    "source_mesh_sha256": "17fd34999aed91b7a1eae7cc22e18781a5ffde3d4d3d3778d66bd5168615dbf4",
+    "threshold": 6
   },
   "RM-20044017": {
     "image_sha256": "285ef0673b8d9f654df1d7d35b49798f3c72b978f4de9986fc1c1cb1a01c983c",
@@ -4167,6 +4223,22 @@
     "source_mesh_sha256": "cde8296ef159209daa9774307eda466e3d4488e2f585aa5cdd1cbc8ce2015408",
     "threshold": 11
   },
+  "RM-20054805": {
+    "image_sha256": "f6780c6a741b94aaa5d0c7207e409ba29e8e8a209a626e5fb3e5cb63c4a0e632",
+    "method": "TripoSR",
+    "reason": "Keep all four turned legs, the lower rails and both arms. The twist is simplified and the arm heights are slightly uneven.",
+    "reference": "museum",
+    "source_mesh_sha256": "426f348d2cf0f78e4a9fa372aff652abd03aece54be1240f4c87b977eab64dd8",
+    "threshold": 11
+  },
+  "RM-20054806": {
+    "image_sha256": "cae0ac674d36aa5c24a48b02706d68cd7831fc9dc5afd2e4f1611affdb1fd66f",
+    "method": "TripoSR",
+    "reason": "Recover the turned support on each side, both arm rails and the low stretchers. The front posts taper unevenly and the twisting is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "a82bbf78c3b06890ab088ff78a4b18ee2a870da8833eeec23135cf1eb31de902",
+    "threshold": 6
+  },
   "RM-20054862": {
     "image_sha256": "2395a684f798fb9e3091644ecac061d0a945d86ea8b5446162ac5320c9f7ffcd",
     "method": "TripoSR",
@@ -4190,6 +4262,14 @@
     "reference": "museum",
     "source_mesh_sha256": "7699dddc88828550f3e9a5b599cd8fe714db2e11574d9fb0993f84298d946617",
     "threshold": 11
+  },
+  "RM-20056411": {
+    "image_sha256": "8e4ed5d54c0efb44dd04e29b9faeee1c54ca2fee6dffd1469859f0089070e615",
+    "method": "TripoSR",
+    "reason": "Join the back frame and lower rails to the four corner posts. The model resolves five of the eight back spindles as distinct bars. Fine carving and the cane seat are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "93b8093247d0f97f49327ac9146486233c7eaa689896d9cdd52aebb3664fc981",
+    "threshold": 4
   },
   "RM-20062992": {
     "image_sha256": "920f172605e0fc6d7c40fa033172e33242c886be805eaf2b7218cbdbc724876d",
