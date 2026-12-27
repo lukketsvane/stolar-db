@@ -1639,6 +1639,14 @@
     "source_mesh_sha256": "7144683218ce6751b9c64b765e108c8c0244c246d7af02322a023afae8c8ab38",
     "threshold": 11
   },
+  "FI-tmk.161027779916600": {
+    "image_sha256": "bd36419f412ab34891932be85c1eb815feddb4ca4a85c2f194774e4c17609d7b",
+    "method": "TripoSR",
+    "reason": "Reconnect the four diagonal lower braces without filling the space between the legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "b68fdf7f4cabc67f48ca4b24ee128c55f971d82ad98a8cec5b8b99634185cb1a",
+    "threshold": 11
+  },
   "FI-tmk.164303537651900": {
     "image_sha256": "fdc4f3f7d974f6c172c08cfce866fee49f74390b7ca98b2a3c699383d2d0f1f9",
     "method": "TripoSR",
@@ -1711,6 +1719,14 @@
     "source_mesh_sha256": "7291d639a1473695389bb686d657d549c497bbd1bbccbf83139e22f7a101c569",
     "threshold": 7
   },
+  "MET-146": {
+    "image_sha256": "3ea57dc7511f0def4023d3d793664a5436e33560fcf0e192231f95744272af25",
+    "method": "TripoSR",
+    "reason": "Recover four turned legs, the low rails and separated back spindles from the museum's front view.",
+    "reference": "museum",
+    "source_mesh_sha256": "80f29f8ab241784ac2804f8bd8d5ee0c108527bddcdc7d71468faaf887e4d775",
+    "threshold": 11
+  },
   "MET-14832": {
     "image_sha256": "9c613efc82753ceaeb387a1249bf55a236b7c5501a10c53588927096b4fde6f9",
     "method": "TripoSR",
@@ -1766,6 +1782,14 @@
     "reference": "museum",
     "source_mesh_sha256": "72d91336f6407923a0822ef014922d743448511723d242f0c6cb051485364715",
     "threshold": 17
+  },
+  "MET-1547": {
+    "image_sha256": "767754bb804ce571bc4c93bfbc912f46611f6ba422887bad5ef234f7f1e1c8a9",
+    "method": "TripoSR",
+    "reason": "Recover the high carved crest, four feet and lower rails from a frontal view. The central back spindles merge.",
+    "reference": "museum",
+    "source_mesh_sha256": "a796614ce0dce5b3e12a9462af58bc86911e9d4c94f6a2863ef11f44a098979e",
+    "threshold": 6
   },
   "MET-1552": {
     "image_sha256": "3ec7dea7d2a50b8c89e2bc9eee8c7b4a1ecfed1da1685ca369f551b75f7b0457",
@@ -2135,6 +2159,14 @@
     "source_mesh_sha256": "3006407018c38d6be56b9a00fdc7db450deacf027f550dd00cc552033493539f",
     "threshold": 11
   },
+  "MET-203": {
+    "image_sha256": "e5d379bab1a6de2e711a47bcb687e1abcc361de8ca47cff5167d31945d4a22a6",
+    "method": "TripoSR",
+    "reason": "Use the museum's unobstructed frontal view to recover four legs, both arms and the turned front stretcher.",
+    "reference": "museum",
+    "source_mesh_sha256": "294051fb7656b7cabd626c634d3653219fb660947de6345f60f430138e3989cd",
+    "threshold": 6
+  },
   "MET-203718": {
     "image_sha256": "0d7046288723bd2ece6d07fd5354e2afa755b963edaa14566c188b1b65ca3909",
     "method": "TripoSR",
@@ -2438,6 +2470,14 @@
     "reference": "museum",
     "source_mesh_sha256": "0f725d1fb66baa6f13bbff1b0167fcc82a2da952971c3bbef588e2cf0504c03a",
     "threshold": 6
+  },
+  "MET-3497": {
+    "image_sha256": "766d30253925d8fd82d59b27f1eefb0841d959ff9a143e10b48ee2a3ef70a8c6",
+    "method": "TripoSR",
+    "reason": "Recover both wings of the upholstered back, four feet and the visible parts of the front stretcher.",
+    "reference": "museum",
+    "source_mesh_sha256": "35d4fb98d6732d7925075419b21e0936faf031973acd7fd4890e00c2d204e00c",
+    "threshold": 11
   },
   "MET-4274": {
     "image_sha256": "74f5f29aee10c21641ec856de90012a50c7c79022f11e2999dfa16df65492786",
