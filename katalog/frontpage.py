@@ -29,17 +29,20 @@ def render(rows, index, stats, hub=None):
     db_size = size(index["files"]["stolar.sqlite"]["bytes"])
     extra = f" · [Hugging Face]({hub})" if hub else ""
     counted = stats["populated"]
+    retained = counted["legacy_page_url"]
     return f"""# STOLAR
 
 **{amount(n)} sitjemøblar frå {len(stats['institutions'])} institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
 [Opne katalogen i éi fil · {compact_size}]({DOWNLOAD}stolar.html) · [Galleri med alle modellane · {gallery_size}]({DOWNLOAD}stolar-offline.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
+
+[English download guide](katalog/CLIENT.md) · [Field definitions and coverage](STOLAR/v2/FIELDS.md) · [Rights and credits](STOLAR/v2/TERMS.md)
 {image_table}
 ## Bla i samlinga
 
 Last ned `stolar.html` og opne fila i ein nyare nettlesar. Søk etter namn eller inventarnummer og filtrer på materiale, mål og fargar i museumsfotoet. Samanlikn silhuettane av opptil fire stolar i same målestokk. Vel «Hent 3D» for å snu ein modell. Då hentar nettlesaren modellen frå GitHub.
 
-Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet og opne `index.html`. Under «Næraste 3D-former» finn du stolar med liknande form og mål i begge utgåvene.
+Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet og opne `index.html`. Under «Næraste 3D-former» finn du stolar med liknande form og mål i begge utgåvene. [Sjå eit døme med fire stolar](katalog/gallery/README.md).
 
 ## Bruk dataa
 
@@ -69,6 +72,8 @@ Høgd, breidd og djupn gjeld heile møbelet og står i centimeter. {amount(count
 
 ## Samanlikn museum
 
+Musea namngjev opphavspersonar eller verksemder for {amount(counted['makers'])} stolar. Feltet `maker_status` skil mellom anonyme, uidentifiserte og uoppgjevne opphavspersonar når namnet manglar.
+
 For {amount(counted['maker_matches'])} postar har vi [kopla opphavspersonar og verksemder på tvers av samlingane](katalog/data/README.md#same-opphavsperson-i-fleire-samlingar). Vel eit namn i galleriet for å finne fleire stolar. I SQLite viser `shared_makers` kor mange kjelder og stolar som høyrer til kvar gruppe. I `credits` finn du namnet, rolla og eventuelle atterhald frå museet.
 
 ## Om modellane
@@ -79,9 +84,9 @@ Sjå [metode og kontrollar](katalog/README.md), [kjeldegrunnlag](katalog/data/RE
 
 ## Første utgåve
 
-[Koplingstabellen](STOLAR/v2/v1-crosswalk.csv) viser kva som skjedde med kvar av dei 2 048 opphavlege postane. Der ein stol fell utanfor den nye utgåva, står grunnen i `reasons`. Du kan framleis opne [den første utgåva]({REPOSITORY}/tree/{V1}) og [det opphavlege API-et](STOLAR/api.json).
+Vi har ført vidare {amount(retained)} av dei 2 048 opphavlege postane og lagt til {amount(n - retained)} nye. [Koplingstabellen](STOLAR/v2/v1-crosswalk.csv) viser kva som skjedde med kvar post. Der ein stol fell utanfor den nye utgåva, står grunnen i `reasons`. Du kan framleis opne [den første utgåva]({REPOSITORY}/tree/{V1}) med dei opphavlege filene.
 
-I den første CSV-fila står det 300 setehøgder. Det opphavlege API-et tek med dei 234 som òg er godkjende i [den reinsa tabellen](analyse/data/stolar_reinsa.csv). I den nye utgåva ligg API-verdiane for stolane som er med vidare, i `legacy_seat_height_cm`. Vi brukar berre `seat_height_cm` når kjelda seier at målet gjeld setet. [Kontrollskriptet](STOLAR/setehogd.py) og [analysane](analyse/) høyrer til den første utgåva.
+I den første CSV-fila står det 300 setehøgder. I [det korrigerte API-et for første utgåve](STOLAR/api.json) har vi teke ut 66 avviste mål og halde på dei 234 som er godkjende i [den reinsa tabellen](analyse/data/stolar_reinsa.csv). I den nye utgåva ligg {amount(counted['legacy_seat_height_cm'])} av desse måla i `legacy_seat_height_cm`. Vi brukar berre `seat_height_cm` når kjelda seier at målet gjeld setet. [Kontrollskriptet](STOLAR/setehogd.py) og [analysane](analyse/) høyrer til den første utgåva.
 """
 
 

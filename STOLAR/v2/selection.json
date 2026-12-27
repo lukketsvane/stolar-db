@@ -1,0 +1,6485 @@
+{
+  "archive_only": 4,
+  "candidates": 4648,
+  "model_and_photo_exclusions": {
+    "CH-1907-14-3-a_e": [
+      "distorted_form"
+    ],
+    "CH-1951-88-1-a_e": [
+      "distorted_form"
+    ],
+    "CH-1952-122-1-a_b": [
+      "incomplete_model"
+    ],
+    "CH-1960-164-16-a_c": [
+      "incomplete_model"
+    ],
+    "CH-1966-85-2-c": [
+      "same_photo_variant:CH-1966-85-2-a__aa"
+    ],
+    "CH-1968-114-1-a_c": [
+      "distorted_form"
+    ],
+    "CH-1968-143-1": [
+      "incomplete_model"
+    ],
+    "CH-1969-103-2": [
+      "incomplete_model"
+    ],
+    "CH-1971-19-1": [
+      "incomplete_model"
+    ],
+    "CH-1982-29-1": [
+      "incomplete_model"
+    ],
+    "CH-1986-112-1": [
+      "incomplete_model"
+    ],
+    "CH-1986-39-1": [
+      "incomplete_model"
+    ],
+    "CH-1993-78-2": [
+      "incomplete_model"
+    ],
+    "CMA-131812": [
+      "incomplete_model"
+    ],
+    "CMA-371038": [
+      "incomplete_model"
+    ],
+    "FI-heinolanmuseo.hkm-101122": [
+      "incomplete_model"
+    ],
+    "FI-heinolanmuseo.hkm-102427": [
+      "incomplete_model"
+    ],
+    "FI-heinolanmuseo.hkm-103048": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-103323": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-103325": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-103326": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-103524": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-103535": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-104147": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-104894": [
+      "distorted_form"
+    ],
+    "FI-kerava_mui.mui-51629": [
+      "incomplete_model"
+    ],
+    "FI-kerava_mui.mui-86682": [
+      "incomplete_model"
+    ],
+    "FI-lahdenmuseo.lkm-256": [
+      "distorted_form"
+    ],
+    "FI-lahdenmuseo.lkm-264": [
+      "background_artifact"
+    ],
+    "FI-lahdenmuseo.lkm-32242": [
+      "incomplete_model"
+    ],
+    "FI-lahdenmuseo.lkm-331": [
+      "incomplete_model"
+    ],
+    "FI-lahdenmuseo.lkm-754": [
+      "distorted_form"
+    ],
+    "FI-lahdenmuseo.lkm-795": [
+      "incomplete_model"
+    ],
+    "FI-lahdenmuseo.lkm-821": [
+      "distorted_form"
+    ],
+    "FI-lahdenmuseo.lkm-864": [
+      "incomplete_model"
+    ],
+    "FI-lappeenrannanmuseot.539C4AF3-74AD-4DFF-B06E-A21E86A89347": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.10B7FB29DFD3F83C5DDF0B3079E0EBF6": [
+      "ambiguous_axis_labels"
+    ],
+    "FI-museovirasto.35A0DB9FF8E14DCFC291702E59BE3F1C": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.452EC4BB678294A2009D5431ABDA9593": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.532EC5CA599DFE74D8EAB6A06677FDE0": [
+      "distorted_form"
+    ],
+    "FI-museovirasto.C485CBD74714A745B292CCD70F4054C4": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.C52363C9A8737A820D8BE71F27B99201": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.D1ECA2F5845FE8E2CA07FDE15C141839": [
+      "incomplete_model"
+    ],
+    "FI-museovirasto.DC742C9A49BFA251B1A03161C9EBFABD": [
+      "incomplete_model"
+    ],
+    "FI-pielinen.knp-5170": [
+      "distorted_form"
+    ],
+    "FI-pielinen.knp-5171": [
+      "distorted_form"
+    ],
+    "FI-pielinen.knp-5198": [
+      "distorted_form"
+    ],
+    "FI-porvoonmuseo.BFD86008-D1B1-40FA-B9D9-92073DB694CA": [
+      "incomplete_model"
+    ],
+    "FI-satakunnanmuseo.B81F3B56-E18E-49E7-A79C-E36DAB910D3B": [
+      "distorted_form"
+    ],
+    "FI-skm.158567317608400": [
+      "distorted_form"
+    ],
+    "FI-tmk.160988564560600": [
+      "incomplete_model"
+    ],
+    "FI-tmk.160997447475600": [
+      "distorted_form"
+    ],
+    "FI-tmk.160997507416100": [
+      "incomplete_model"
+    ],
+    "FI-tmk.160999124185400": [
+      "extraneous_geometry"
+    ],
+    "FI-tmk.161000361632000": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161000589860300": [
+      "ambiguous_overall_height"
+    ],
+    "FI-tmk.161000802574800": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161001006892300": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161001576146800": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161001576529800": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161001899476000": [
+      "distorted_form"
+    ],
+    "FI-tmk.161001904037000": [
+      "distorted_form"
+    ],
+    "FI-tmk.161002400311300": [
+      "seat_missing_in_source"
+    ],
+    "FI-tmk.161003156058800": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161003156438800": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161005518528400": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161008270672400": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161023543643300": [
+      "distorted_form"
+    ],
+    "FI-tmk.161025941004700": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161026625767700": [
+      "distorted_form"
+    ],
+    "FI-tmk.161026753415600": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161026763791100": [
+      "seat_missing_in_source"
+    ],
+    "FI-tmk.161041302746700": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161043061693100": [
+      "incomplete_model"
+    ],
+    "FI-tmk.161043064277300": [
+      "distorted_form"
+    ],
+    "FI-tmk.161051420933900": [
+      "incomplete_model"
+    ],
+    "FI-tmk.176406712120100": [
+      "incomplete_model"
+    ],
+    "FI-vaasanmuseot.PM92-147": [
+      "distorted_form"
+    ],
+    "FI-vantaa.esine-810-56": [
+      "incomplete_model"
+    ],
+    "FI-vantaa.esine-810-761": [
+      "distorted_form"
+    ],
+    "FI-vantaa.esine-979-3": [
+      "distorted_form"
+    ],
+    "JPGM-105SST": [
+      "incomplete_model"
+    ],
+    "MET-10020": [
+      "incomplete_model"
+    ],
+    "MET-147": [
+      "incomplete_model"
+    ],
+    "MET-148": [
+      "incomplete_model"
+    ],
+    "MET-1544": [
+      "incomplete_model"
+    ],
+    "MET-1572": [
+      "incomplete_model"
+    ],
+    "MET-1595": [
+      "incomplete_model"
+    ],
+    "MET-1600": [
+      "incomplete_model"
+    ],
+    "MET-1601": [
+      "incomplete_model"
+    ],
+    "MET-1604": [
+      "incomplete_model"
+    ],
+    "MET-1630": [
+      "distorted_form"
+    ],
+    "MET-1640": [
+      "distorted_form"
+    ],
+    "MET-1648": [
+      "distorted_form"
+    ],
+    "MET-1654": [
+      "incomplete_model"
+    ],
+    "MET-166": [
+      "incomplete_model"
+    ],
+    "MET-1660": [
+      "distorted_form"
+    ],
+    "MET-1683": [
+      "incomplete_model"
+    ],
+    "MET-170": [
+      "incomplete_model"
+    ],
+    "MET-174": [
+      "incomplete_model"
+    ],
+    "MET-1791": [
+      "incomplete_model"
+    ],
+    "MET-1814": [
+      "distorted_form"
+    ],
+    "MET-1815": [
+      "incomplete_model"
+    ],
+    "MET-191524": [
+      "incomplete_model"
+    ],
+    "MET-1921": [
+      "incomplete_model"
+    ],
+    "MET-193": [
+      "incomplete_model"
+    ],
+    "MET-194530": [
+      "incomplete_model"
+    ],
+    "MET-194544": [
+      "extraneous_geometry"
+    ],
+    "MET-195": [
+      "incomplete_model"
+    ],
+    "MET-196848": [
+      "incomplete_model"
+    ],
+    "MET-197161": [
+      "incomplete_model"
+    ],
+    "MET-198984": [
+      "incomplete_model"
+    ],
+    "MET-199": [
+      "incomplete_model"
+    ],
+    "MET-200": [
+      "incomplete_model"
+    ],
+    "MET-201": [
+      "incomplete_model"
+    ],
+    "MET-202": [
+      "incomplete_model"
+    ],
+    "MET-202145": [
+      "incomplete_model"
+    ],
+    "MET-202232": [
+      "incomplete_model"
+    ],
+    "MET-202271": [
+      "distorted_form"
+    ],
+    "MET-203703": [
+      "incomplete_model"
+    ],
+    "MET-203708": [
+      "incomplete_model"
+    ],
+    "MET-204093": [
+      "distorted_form"
+    ],
+    "MET-20477": [
+      "incomplete_model"
+    ],
+    "MET-205082": [
+      "incomplete_model"
+    ],
+    "MET-205508": [
+      "incomplete_model"
+    ],
+    "MET-205527": [
+      "distorted_form"
+    ],
+    "MET-207673": [
+      "distorted_form"
+    ],
+    "MET-209": [
+      "incomplete_model"
+    ],
+    "MET-209095": [
+      "distorted_form"
+    ],
+    "MET-209203": [
+      "incomplete_model"
+    ],
+    "MET-210749": [
+      "incomplete_model"
+    ],
+    "MET-214": [
+      "extraneous_geometry"
+    ],
+    "MET-219": [
+      "incomplete_model"
+    ],
+    "MET-221": [
+      "incomplete_model"
+    ],
+    "MET-223": [
+      "incomplete_model"
+    ],
+    "MET-229": [
+      "distorted_form"
+    ],
+    "MET-231976": [
+      "incomplete_model"
+    ],
+    "MET-232181": [
+      "distorted_form"
+    ],
+    "MET-232240": [
+      "incomplete_model"
+    ],
+    "MET-233": [
+      "incomplete_model"
+    ],
+    "MET-234": [
+      "incomplete_model"
+    ],
+    "MET-236029": [
+      "background_artifact"
+    ],
+    "MET-237988": [
+      "incomplete_model"
+    ],
+    "MET-238": [
+      "incomplete_model"
+    ],
+    "MET-238868": [
+      "extraneous_geometry"
+    ],
+    "MET-263": [
+      "incomplete_model"
+    ],
+    "MET-266": [
+      "same_photo_variant:MET-265"
+    ],
+    "MET-451441": [
+      "distorted_form"
+    ],
+    "MET-460609": [
+      "incomplete_model"
+    ],
+    "MET-460625": [
+      "incomplete_model"
+    ],
+    "MET-460629": [
+      "distorted_form"
+    ],
+    "MET-460830": [
+      "distorted_form"
+    ],
+    "MET-461021": [
+      "excessive_axis_scaling"
+    ],
+    "MET-461478": [
+      "distorted_form"
+    ],
+    "MET-467697": [
+      "distorted_form"
+    ],
+    "MET-482541": [
+      "incomplete_model"
+    ],
+    "MET-4984": [
+      "incomplete_model"
+    ],
+    "MET-504": [
+      "incomplete_model"
+    ],
+    "MET-51059": [
+      "same_photo_variant:MET-51057"
+    ],
+    "MET-51060": [
+      "incomplete_model"
+    ],
+    "MET-54285": [
+      "incomplete_model"
+    ],
+    "MET-544252": [
+      "distorted_form"
+    ],
+    "MET-548636": [
+      "extraneous_geometry"
+    ],
+    "MET-6861": [
+      "incomplete_model"
+    ],
+    "MET-6871": [
+      "incomplete_model"
+    ],
+    "MET-6905": [
+      "incomplete_model"
+    ],
+    "MET-692598": [
+      "incomplete_model"
+    ],
+    "MET-822434": [
+      "distorted_form"
+    ],
+    "MET-9833": [
+      "incomplete_model"
+    ],
+    "MET-9863": [
+      "incomplete_model"
+    ],
+    "MET-9866": [
+      "distorted_form"
+    ],
+    "MIA-19545": [
+      "incomplete_model"
+    ],
+    "MIA-24411": [
+      "incomplete_model"
+    ],
+    "MIA-28206": [
+      "incomplete_model"
+    ],
+    "MIA-28207": [
+      "incomplete_model"
+    ],
+    "MIA-39831": [
+      "distorted_form"
+    ],
+    "MIA-45776": [
+      "distorted_form"
+    ],
+    "MIA-4650": [
+      "incomplete_model"
+    ],
+    "MIA-95999": [
+      "incomplete_model"
+    ],
+    "MKG-mkg-e00120899": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-13706-004": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-13794-001": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-13794-003": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-1447-006": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-1493-001": [
+      "incomplete_model"
+    ],
+    "MNF-GMT-1493-002": [
+      "incomplete_model"
+    ],
+    "NMAAHC-2010.19.2": [
+      "distorted_form"
+    ],
+    "NMAAHC-2011.12.25": [
+      "incomplete_model"
+    ],
+    "NMAAHC-2012.2.4": [
+      "distorted_form"
+    ],
+    "NMAH-303845": [
+      "background_artifact"
+    ],
+    "NMK.2004.0365": [
+      "incomplete_model"
+    ],
+    "NMK.2005.0660": [
+      "incomplete_model"
+    ],
+    "NMK.2005.0661": [
+      "incomplete_model"
+    ],
+    "NMK.2007.0684": [
+      "incomplete_model"
+    ],
+    "NMK.2008.0618": [
+      "incomplete_model"
+    ],
+    "NMK.2010.0074": [
+      "incomplete_model"
+    ],
+    "NMK.2010.0075": [
+      "incomplete_model"
+    ],
+    "NMK.2011.0135": [
+      "incomplete_model"
+    ],
+    "NMK.2011.0137": [
+      "incomplete_model"
+    ],
+    "NMK.2011.0165": [
+      "incomplete_model"
+    ],
+    "NMK.2011.0277": [
+      "incomplete_model"
+    ],
+    "NMK.2011.0278": [
+      "incomplete_model"
+    ],
+    "NMK.2013.0359": [
+      "ambiguous_overall_height"
+    ],
+    "NMK.2016.0134": [
+      "incomplete_model"
+    ],
+    "NMK.2016.0137.001": [
+      "chair_part"
+    ],
+    "NMK.2016.0137.003": [
+      "incomplete_model"
+    ],
+    "O101947": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O10416": [
+      "incomplete_model"
+    ],
+    "O108869": [
+      "ambiguous_axis_labels"
+    ],
+    "O112081": [
+      "same_photo_variant:O112078"
+    ],
+    "O113729": [
+      "multiple_objects"
+    ],
+    "O114457": [
+      "multiple_objects"
+    ],
+    "O114459": [
+      "incomplete_model"
+    ],
+    "O115280": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O115282": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O1154716": [
+      "incomplete_model"
+    ],
+    "O1156224": [
+      "extraneous_geometry"
+    ],
+    "O1156226": [
+      "incomplete_model"
+    ],
+    "O1171343": [
+      "incomplete_model"
+    ],
+    "O117428": [
+      "multiple_objects"
+    ],
+    "O1176403": [
+      "invalid_source_mesh"
+    ],
+    "O1176863": [
+      "invalid_source_mesh"
+    ],
+    "O118450": [
+      "ambiguous_axis_labels"
+    ],
+    "O118940": [
+      "incomplete_model"
+    ],
+    "O118941": [
+      "incomplete_model"
+    ],
+    "O118957": [
+      "incomplete_model"
+    ],
+    "O119009": [
+      "extraneous_geometry"
+    ],
+    "O1191303": [
+      "multiple_objects"
+    ],
+    "O119275": [
+      "incomplete_model"
+    ],
+    "O119864": [
+      "multiple_objects"
+    ],
+    "O119948": [
+      "incomplete_model"
+    ],
+    "O121019": [
+      "extraneous_geometry"
+    ],
+    "O121252": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O122530": [
+      "incomplete_model"
+    ],
+    "O1226978": [
+      "distorted_form"
+    ],
+    "O123457": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O1243361": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O1257436": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O1263993": [
+      "incomplete_model"
+    ],
+    "O1273289": [
+      "multiple_objects"
+    ],
+    "O1273291": [
+      "multiple_objects"
+    ],
+    "O129649": [
+      "incomplete_model"
+    ],
+    "O129650": [
+      "incomplete_model"
+    ],
+    "O1300058": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O131384": [
+      "multiple_objects"
+    ],
+    "O131463": [
+      "incomplete_model"
+    ],
+    "O131716": [
+      "excessive_axis_scaling"
+    ],
+    "O132484": [
+      "incomplete_model"
+    ],
+    "O132489": [
+      "incomplete_model"
+    ],
+    "O133237": [
+      "multiple_objects"
+    ],
+    "O133257": [
+      "multiple_objects"
+    ],
+    "O134352": [
+      "excessive_axis_scaling"
+    ],
+    "O138298": [
+      "incomplete_model"
+    ],
+    "O142934": [
+      "multiple_objects"
+    ],
+    "O144058": [
+      "incomplete_model"
+    ],
+    "O144122": [
+      "multiple_objects"
+    ],
+    "O144602": [
+      "multiple_objects"
+    ],
+    "O144846": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O145015": [
+      "ambiguous_axis_labels"
+    ],
+    "O145051": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O145069": [
+      "incomplete_model"
+    ],
+    "O156907": [
+      "incomplete_model"
+    ],
+    "O158243": [
+      "multiple_objects"
+    ],
+    "O158271": [
+      "multiple_objects"
+    ],
+    "O167590": [
+      "extraneous_geometry"
+    ],
+    "O167699": [
+      "multiple_objects"
+    ],
+    "O168071": [
+      "incomplete_model"
+    ],
+    "O168294": [
+      "multiple_objects"
+    ],
+    "O168307": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O170140": [
+      "excessive_axis_scaling"
+    ],
+    "O170164": [
+      "distorted_form"
+    ],
+    "O171815": [
+      "multiple_objects"
+    ],
+    "O176173": [
+      "excessive_axis_scaling"
+    ],
+    "O176177": [
+      "incomplete_model"
+    ],
+    "O176205": [
+      "multiple_objects"
+    ],
+    "O176231": [
+      "incomplete_model"
+    ],
+    "O180088": [
+      "excessive_axis_scaling"
+    ],
+    "O181097": [
+      "incomplete_model"
+    ],
+    "O181446": [
+      "incomplete_model"
+    ],
+    "O182189": [
+      "different_object"
+    ],
+    "O182807": [
+      "incomplete_model"
+    ],
+    "O186604": [
+      "incomplete_model"
+    ],
+    "O188139": [
+      "multi_seat"
+    ],
+    "O18955": [
+      "incomplete_model"
+    ],
+    "O211676": [
+      "extraneous_geometry"
+    ],
+    "O21561": [
+      "incomplete_model"
+    ],
+    "O21633": [
+      "multiple_objects"
+    ],
+    "O231890": [
+      "ambiguous_axis_labels"
+    ],
+    "O304505": [
+      "extraneous_geometry"
+    ],
+    "O304636": [
+      "incomplete_model"
+    ],
+    "O304867": [
+      "multiple_objects"
+    ],
+    "O304881": [
+      "incomplete_model"
+    ],
+    "O3242": [
+      "distorted_form"
+    ],
+    "O34913": [
+      "incomplete_model"
+    ],
+    "O368648": [
+      "incomplete_model"
+    ],
+    "O368670": [
+      "multiple_objects"
+    ],
+    "O370277": [
+      "incomplete_model"
+    ],
+    "O370343": [
+      "multiple_objects"
+    ],
+    "O370415": [
+      "different_object"
+    ],
+    "O371726": [
+      "extraneous_geometry"
+    ],
+    "O371736": [
+      "multiple_objects"
+    ],
+    "O371745": [
+      "distorted_form"
+    ],
+    "O371759": [
+      "distorted_form"
+    ],
+    "O371775": [
+      "extraneous_geometry"
+    ],
+    "O371782": [
+      "incomplete_model"
+    ],
+    "O371828": [
+      "multiple_objects"
+    ],
+    "O371985": [
+      "excessive_axis_scaling"
+    ],
+    "O372047": [
+      "extraneous_geometry"
+    ],
+    "O372097": [
+      "multiple_objects"
+    ],
+    "O372124": [
+      "incomplete_model"
+    ],
+    "O372245": [
+      "multiple_objects"
+    ],
+    "O372314": [
+      "multiple_objects"
+    ],
+    "O372325": [
+      "extraneous_geometry"
+    ],
+    "O372338": [
+      "incomplete_model"
+    ],
+    "O372353": [
+      "incomplete_model"
+    ],
+    "O380050": [
+      "distorted_form"
+    ],
+    "O50990": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O51416": [
+      "multiple_objects"
+    ],
+    "O53097": [
+      "multiple_objects"
+    ],
+    "O55044": [
+      "multiple_objects"
+    ],
+    "O55210": [
+      "extraneous_geometry"
+    ],
+    "O59231": [
+      "excessive_axis_scaling"
+    ],
+    "O59297": [
+      "incomplete_model"
+    ],
+    "O59298": [
+      "multiple_objects"
+    ],
+    "O59525": [
+      "excessive_axis_scaling"
+    ],
+    "O62436": [
+      "incomplete_model"
+    ],
+    "O66413": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O70961": [
+      "excessive_axis_scaling"
+    ],
+    "O71033": [
+      "distorted_form"
+    ],
+    "O71146": [
+      "multiple_objects"
+    ],
+    "O71152": [
+      "multiple_objects"
+    ],
+    "O72618": [
+      "incomplete_model"
+    ],
+    "O75987": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O76201": [
+      "repeated_measurements_across_unrelated_models"
+    ],
+    "O76388": [
+      "incomplete_model"
+    ],
+    "O76442": [
+      "multiple_objects"
+    ],
+    "O77326": [
+      "excessive_axis_scaling"
+    ],
+    "O78942": [
+      "incomplete_model"
+    ],
+    "O79397": [
+      "incomplete_model"
+    ],
+    "O92128": [
+      "distorted_form"
+    ],
+    "O93872": [
+      "excessive_axis_scaling"
+    ],
+    "O98670": [
+      "cropped_reference"
+    ],
+    "OK-05441D": [
+      "same_photo_variant:OK-05441C"
+    ],
+    "OK-05441E": [
+      "same_photo_variant:OK-05441B"
+    ],
+    "OK-05548": [
+      "different_object"
+    ],
+    "OK-08489": [
+      "seat_missing_in_source"
+    ],
+    "OK-08807": [
+      "ambiguous_axis_labels"
+    ],
+    "OK-09690": [
+      "incomplete_model"
+    ],
+    "OK-09696A-1": [
+      "chair_part"
+    ],
+    "OK-10321G": [
+      "same_photo_variant:OK-10321B"
+    ],
+    "OK-10342A": [
+      "incomplete_model"
+    ],
+    "OK-10862D": [
+      "same_photo_variant:OK-10862B"
+    ],
+    "OK-10862E": [
+      "same_photo_variant:OK-10862B"
+    ],
+    "OK-10888": [
+      "same_photo_variant:OK-10888A"
+    ],
+    "OK-11122A": [
+      "incomplete_model"
+    ],
+    "OK-11208": [
+      "incomplete_model"
+    ],
+    "OK-12167": [
+      "incomplete_model"
+    ],
+    "OK-14894C": [
+      "same_photo_variant:OK-14894A"
+    ],
+    "OK-18446": [
+      "seat_missing_in_source"
+    ],
+    "OK-18447": [
+      "seat_missing_in_source"
+    ],
+    "OK-1966-0120B": [
+      "same_photo_variant:OK-1966-0120A"
+    ],
+    "OK-1978-0210": [
+      "incomplete_model"
+    ],
+    "OK-1978-0214": [
+      "incomplete_model"
+    ],
+    "OK-1978-0223C": [
+      "same_photo_variant:OK-1978-0223A"
+    ],
+    "OK-1980-0026": [
+      "incomplete_model"
+    ],
+    "OK-1981-0029A": [
+      "incomplete_model"
+    ],
+    "OK-1983-0002A": [
+      "seat_missing_in_source"
+    ],
+    "OK-1983-0040": [
+      "incomplete_model"
+    ],
+    "OK-1989-0229B": [
+      "same_photo_variant:OK-1989-0229A"
+    ],
+    "OK-1989-0229C": [
+      "same_photo_variant:OK-1989-0229A"
+    ],
+    "OK-1989-0229D": [
+      "same_photo_variant:OK-1989-0229A"
+    ],
+    "OK-1993-0061": [
+      "incomplete_model"
+    ],
+    "OK-1994-0038": [
+      "obstructed"
+    ],
+    "OK-1995-0059A": [
+      "incomplete_model"
+    ],
+    "OK-1996-0127A": [
+      "distorted_form"
+    ],
+    "OK-1996-0127C": [
+      "distorted_form"
+    ],
+    "OK-1996-0131B": [
+      "same_photo_variant:OK-1996-0131A"
+    ],
+    "OK-2000-0009A": [
+      "incomplete_model"
+    ],
+    "OK-2000-0009B": [
+      "incomplete_model"
+    ],
+    "OK-2001-0214": [
+      "incomplete_model"
+    ],
+    "OK-2002-0091": [
+      "incomplete_model"
+    ],
+    "OK-2002-0135": [
+      "incomplete_model"
+    ],
+    "OK-2002-0140": [
+      "incomplete_model"
+    ],
+    "OK-2002-0189": [
+      "incomplete_model"
+    ],
+    "OK-2003-0106": [
+      "incomplete_model"
+    ],
+    "OK-2003-0107": [
+      "incomplete_model"
+    ],
+    "OK-2003-0210": [
+      "incomplete_model"
+    ],
+    "OK-2003-0249": [
+      "seat_missing_in_source"
+    ],
+    "RM-20022205": [
+      "incomplete_model"
+    ],
+    "RM-200410468": [
+      "same_photo_variant:RM-200410467"
+    ],
+    "RM-20042095": [
+      "incomplete_model"
+    ],
+    "RM-20044024": [
+      "incomplete_model"
+    ],
+    "RM-20044025": [
+      "incomplete_model"
+    ],
+    "RM-20054483": [
+      "incomplete_model"
+    ],
+    "RM-20054680": [
+      "incomplete_model"
+    ],
+    "RM-20054796": [
+      "ambiguous_axis_labels"
+    ],
+    "RM-20054809": [
+      "incomplete_model"
+    ],
+    "RM-20054859": [
+      "extraneous_geometry"
+    ],
+    "RM-20057623": [
+      "incomplete_model"
+    ],
+    "RM-20061985": [
+      "background_artifact"
+    ],
+    "RM-20061986": [
+      "incomplete_model"
+    ],
+    "RM-20062587": [
+      "incomplete_model"
+    ],
+    "RM-20063035": [
+      "incomplete_model"
+    ],
+    "WAM-40387": [
+      "incomplete_model"
+    ],
+    "WM-1007389": [
+      "incomplete_model"
+    ],
+    "WM-3829": [
+      "extraneous_geometry"
+    ],
+    "WM-719": [
+      "distorted_form"
+    ]
+  },
+  "observations": 5845,
+  "pending": {},
+  "released": 4241,
+  "source_exclusions": {
+    "CH-1900-1-28-a_b": [
+      "incomplete"
+    ],
+    "CH-1906-24-5": [
+      "missing_source_image",
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "CH-1906-24-8": [
+      "missing_source_image",
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "CH-1906-24-9": [
+      "missing_source_image",
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "CH-1926-22-377": [
+      "missing_source_image",
+      "outside_scope"
+    ],
+    "CH-1931-95-15": [
+      "different_object"
+    ],
+    "CH-1938-58-1091": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CH-1950-4-2": [
+      "incomplete"
+    ],
+    "CH-1950-42-1-a_c": [
+      "incomplete"
+    ],
+    "CH-1956-42-87-a_b": [
+      "missing_source_image",
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "CH-1967-89-1": [
+      "missing_source_image",
+      "chair_part"
+    ],
+    "CH-1968-102-1": [
+      "incomplete"
+    ],
+    "CH-1968-158-2-a_e": [
+      "missing_source_image"
+    ],
+    "CH-1989-111-1-a_b": [
+      "incomplete"
+    ],
+    "CH-2006-5-1": [
+      "multiple_objects"
+    ],
+    "CH-2006-5-2": [
+      "multiple_objects"
+    ],
+    "CMA-107993": [
+      "obstructed"
+    ],
+    "CMA-110790": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-110820": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-118060": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-122307": [
+      "obstructed"
+    ],
+    "CMA-122308": [
+      "obstructed"
+    ],
+    "CMA-132965": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-132966": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-140348": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-141223": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-144879": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-148197": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-154526": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-154527": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-160808": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "CMA-171246": [
+      "implausible_depth_cm"
+    ],
+    "CMA-171247": [
+      "implausible_depth_cm"
+    ],
+    "CMA-95021": [
+      "obstructed"
+    ],
+    "CMA-95031": [
+      "obstructed"
+    ],
+    "CMA-95032": [
+      "obstructed"
+    ],
+    "FI-heinolanmuseo.hkm-101015": [
+      "repeated_photo"
+    ],
+    "FI-heinolanmuseo.hkm-102437": [
+      "orientation_or_obstruction"
+    ],
+    "FI-heinolanmuseo.hkm-99798": [
+      "orientation_or_obstruction"
+    ],
+    "FI-kerava_mui.mui-103296": [
+      "repeated_photo"
+    ],
+    "FI-kerava_mui.mui-51565": [
+      "orientation_or_obstruction"
+    ],
+    "FI-kerava_mui.mui-87884": [
+      "repeated_photo"
+    ],
+    "FI-kerava_mui.mui-87903": [
+      "repeated_photo"
+    ],
+    "FI-kerava_mui.mui-87904": [
+      "repeated_photo"
+    ],
+    "FI-kymenlaaksonmuseot.MVMMVME70-133": [
+      "multiple_objects"
+    ],
+    "FI-kymenlaaksonmuseot.YLEE2007121-7": [
+      "multiple_objects"
+    ],
+    "FI-lahdenmuseo.lkm-31746": [
+      "cropped_reference"
+    ],
+    "FI-lahdenmuseo.lkm-31768": [
+      "shared_image_sha256:FI-lahdenmuseo.lkm-31770"
+    ],
+    "FI-lahdenmuseo.lkm-43483": [
+      "incomplete"
+    ],
+    "FI-lappeenrannanmuseot.1179F633-D834-4230-A931-FC8EE53A88BD": [
+      "missing_source_image",
+      "small_image"
+    ],
+    "FI-lappeenrannanmuseot.3EF26F60-50A9-44F0-8CD7-A3E96AEDF3D3": [
+      "different_object"
+    ],
+    "FI-lappeenrannanmuseot.F23F67B7-B30D-4AE3-AB67-E12C4F7E408B": [
+      "multiple_objects"
+    ],
+    "FI-lottamuseo.A558F0EC-A7EA-4F97-AD32-06C746BD23EB": [
+      "cropped"
+    ],
+    "FI-mkm.166867491741000": [
+      "cropped"
+    ],
+    "FI-museovirasto.02B72B8765CCCFABC3EA7F0064D1DEF0": [
+      "orientation"
+    ],
+    "FI-museovirasto.2812769CB1D17A8708031BA420F98D2B": [
+      "orientation"
+    ],
+    "FI-museovirasto.71C3D83E82BBC0393E6B77C28CAC936E": [
+      "orientation"
+    ],
+    "FI-museovirasto.7FCBE7BB7C07355F52F8A6C0D1FB4222": [
+      "shared_image_sha256:FI-museovirasto.281370B222A8E6B787E54793E8F5999A"
+    ],
+    "FI-museovirasto.8EE5E35E0AC71894BBA7034275DA53FD": [
+      "cropped"
+    ],
+    "FI-museovirasto.92AAA2CFDF60728B52A3386FDC7B6805": [
+      "orientation"
+    ],
+    "FI-museovirasto.950A0132BF527240ED790AEC00252ABF": [
+      "multiple_objects"
+    ],
+    "FI-museovirasto.9DB1FD9EE40D5932BA6219EE497B2D72": [
+      "different_object"
+    ],
+    "FI-museovirasto.C0D64C116DE5221712589535A8FDEDDC": [
+      "incomplete"
+    ],
+    "FI-museovirasto.CE82193530C53D0B5E4DF88FCE7C37E8": [
+      "orientation"
+    ],
+    "FI-museovirasto.D51438E3671416B1B9F5DA9C53120990": [
+      "different_object"
+    ],
+    "FI-satakunnanmuseo.4DD53BD2-333D-46D6-AEEC-A24E12349A21": [
+      "repeated_photo"
+    ],
+    "FI-satakunnanmuseo.A5C9B871-7DF6-45B1-BEC2-1A05D2AF6602": [
+      "repeated_photo"
+    ],
+    "FI-satakunnanmuseo.EB6273FC-4582-4218-9CB0-F91E81348026": [
+      "repeated_photo"
+    ],
+    "FI-tm_ah.tm-43929": [
+      "different_object"
+    ],
+    "FI-tmk.160989516873800": [
+      "multi_seat"
+    ],
+    "FI-tmk.160992218326100": [
+      "cropped"
+    ],
+    "FI-tmk.160992752867400": [
+      "multiple_objects"
+    ],
+    "FI-tmk.160992755438000": [
+      "obstructed"
+    ],
+    "FI-tmk.160993835556700": [
+      "cropped"
+    ],
+    "FI-tmk.160995568308700": [
+      "obstructed"
+    ],
+    "FI-tmk.160995823613200": [
+      "cropped"
+    ],
+    "FI-tmk.160998006662100": [
+      "cropped"
+    ],
+    "FI-tmk.160998007516400": [
+      "cropped"
+    ],
+    "FI-tmk.161010615701500": [
+      "cropped"
+    ],
+    "FI-tmk.161011371020400": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161012364025900": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161012399817300": [
+      "cropped"
+    ],
+    "FI-tmk.161020781931000": [
+      "cropped"
+    ],
+    "FI-tmk.161020783158800": [
+      "cropped"
+    ],
+    "FI-tmk.161024419771600": [
+      "non_seating"
+    ],
+    "FI-tmk.161025792494800": [
+      "multi_seat"
+    ],
+    "FI-tmk.161025821397400": [
+      "incomplete"
+    ],
+    "FI-tmk.161026034695600": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161026255425500": [
+      "cropped"
+    ],
+    "FI-tmk.161026285910900": [
+      "cropped"
+    ],
+    "FI-tmk.161026293873400": [
+      "cropped"
+    ],
+    "FI-tmk.161026303835000": [
+      "cropped"
+    ],
+    "FI-tmk.161026844123600": [
+      "incomplete"
+    ],
+    "FI-tmk.161026992200900": [
+      "incomplete"
+    ],
+    "FI-tmk.161026997227900": [
+      "incomplete"
+    ],
+    "FI-tmk.161027010893200": [
+      "incomplete"
+    ],
+    "FI-tmk.161027025572000": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161027026560700": [
+      "incomplete"
+    ],
+    "FI-tmk.161027027214100": [
+      "incomplete"
+    ],
+    "FI-tmk.161033101060900": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161033101568900": [
+      "multiple_objects"
+    ],
+    "FI-tmk.161041106228000": [
+      "orientation_or_obstruction"
+    ],
+    "FI-tmk.167541189941900": [
+      "cropped"
+    ],
+    "FI-tmk.174869443978300": [
+      "multiple_objects"
+    ],
+    "FI-tmk.175320145232200": [
+      "multiple_objects"
+    ],
+    "FI-tmk.176406847498800": [
+      "shared_image_sha256:FI-tmk.161043063062200"
+    ],
+    "FI-tmk.178653152583000": [
+      "different_object"
+    ],
+    "FI-tmk.178722371768400": [
+      "different_object"
+    ],
+    "FI-tmk.178723504490400": [
+      "multi_seat"
+    ],
+    "JPGM-105X72": [
+      "incomplete"
+    ],
+    "JPGM-105X78": [
+      "incomplete"
+    ],
+    "MET-14433": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-14782": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-14809": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1627": [
+      "missing_measurement_text",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1642": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1661": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1673": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1688": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-16978": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1707": [
+      "multiple_objects"
+    ],
+    "MET-1708": [
+      "multiple_objects"
+    ],
+    "MET-1734": [
+      "repeated_photo"
+    ],
+    "MET-1739": [
+      "obstructed"
+    ],
+    "MET-1750": [
+      "repeated_photo"
+    ],
+    "MET-17550": [
+      "repeated_photo"
+    ],
+    "MET-1767": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1768": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1770": [
+      "repeated_photo"
+    ],
+    "MET-1772": [
+      "multiple_objects"
+    ],
+    "MET-1781": [
+      "multiple_objects"
+    ],
+    "MET-1782": [
+      "multiple_objects"
+    ],
+    "MET-1786": [
+      "multiple_objects"
+    ],
+    "MET-180": [
+      "multiple_objects"
+    ],
+    "MET-1804": [
+      "repeated_photo"
+    ],
+    "MET-1805": [
+      "repeated_photo"
+    ],
+    "MET-1806": [
+      "repeated_photo"
+    ],
+    "MET-1817": [
+      "repeated_photo"
+    ],
+    "MET-1819": [
+      "repeated_photo"
+    ],
+    "MET-1820": [
+      "repeated_photo"
+    ],
+    "MET-1835": [
+      "repeated_photo"
+    ],
+    "MET-1836": [
+      "repeated_photo"
+    ],
+    "MET-1837": [
+      "repeated_photo"
+    ],
+    "MET-1839": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1840": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1842": [
+      "multiple_objects"
+    ],
+    "MET-1844": [
+      "multiple_objects"
+    ],
+    "MET-1845": [
+      "multiple_objects"
+    ],
+    "MET-1846": [
+      "multiple_objects"
+    ],
+    "MET-188476": [
+      "multiple_objects"
+    ],
+    "MET-189148": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-189329": [
+      "multiple_objects"
+    ],
+    "MET-189333": [
+      "multiple_objects"
+    ],
+    "MET-189336": [
+      "cropped"
+    ],
+    "MET-189340": [
+      "missing_measurement_text",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-189347": [
+      "multiple_objects"
+    ],
+    "MET-189394": [
+      "cropped"
+    ],
+    "MET-189400": [
+      "cropped"
+    ],
+    "MET-189736": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-189752": [
+      "cropped"
+    ],
+    "MET-189754": [
+      "cropped"
+    ],
+    "MET-1900": [
+      "repeated_photo"
+    ],
+    "MET-190609": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190613": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190785": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190811": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190812": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190813": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190814": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190815": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-190816": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-191129": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-191251": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-191517": [
+      "repeated_photo"
+    ],
+    "MET-191519": [
+      "multiple_objects"
+    ],
+    "MET-191641": [
+      "multiple_objects"
+    ],
+    "MET-191644": [
+      "multiple_objects"
+    ],
+    "MET-191787": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-1922": [
+      "outside_scope"
+    ],
+    "MET-192753": [
+      "multiple_objects"
+    ],
+    "MET-192755": [
+      "cropped"
+    ],
+    "MET-193197": [
+      "implausible_width_cm"
+    ],
+    "MET-194551": [
+      "different_object"
+    ],
+    "MET-194957": [
+      "multiple_objects"
+    ],
+    "MET-195488": [
+      "missing_measurement_text",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-196511": [
+      "outside_scope"
+    ],
+    "MET-196817": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196823": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196824": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196825": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196826": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196827": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196828": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-196846": [
+      "multiple_objects"
+    ],
+    "MET-198807": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-199648": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-199650": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-20111": [
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-202795": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202796": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202797": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202798": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202898": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202921": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-202961": [
+      "multiple_objects"
+    ],
+    "MET-203749": [
+      "multiple_objects"
+    ],
+    "MET-204020": [
+      "outside_scope"
+    ],
+    "MET-204773": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-204774": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-20498": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-20499": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-20516": [
+      "ambiguous_axis_labels"
+    ],
+    "MET-205414": [
+      "obstructed"
+    ],
+    "MET-20590": [
+      "missing_medium",
+      "missing_material_groups"
+    ],
+    "MET-206495": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-206618": [
+      "cropped"
+    ],
+    "MET-207512": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-208195": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-209029": [
+      "outside_scope"
+    ],
+    "MET-209097": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-211371": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-231805": [
+      "repeated_photo"
+    ],
+    "MET-231924": [
+      "repeated_photo"
+    ],
+    "MET-231931": [
+      "cropped"
+    ],
+    "MET-231977": [
+      "repeated_photo"
+    ],
+    "MET-231979": [
+      "repeated_photo"
+    ],
+    "MET-231981": [
+      "repeated_photo"
+    ],
+    "MET-232178": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-236032": [
+      "multiple_objects"
+    ],
+    "MET-236098": [
+      "repeated_photo"
+    ],
+    "MET-236122": [
+      "repeated_photo"
+    ],
+    "MET-236610": [
+      "repeated_photo"
+    ],
+    "MET-236735": [
+      "repeated_photo"
+    ],
+    "MET-237": [
+      "multiple_objects"
+    ],
+    "MET-237869": [
+      "repeated_photo"
+    ],
+    "MET-238011": [
+      "repeated_photo"
+    ],
+    "MET-238012": [
+      "repeated_photo"
+    ],
+    "MET-238013": [
+      "repeated_photo"
+    ],
+    "MET-238014": [
+      "repeated_photo"
+    ],
+    "MET-238015": [
+      "repeated_photo"
+    ],
+    "MET-238016": [
+      "repeated_photo"
+    ],
+    "MET-241874": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-248": [
+      "repeated_photo"
+    ],
+    "MET-249": [
+      "repeated_photo"
+    ],
+    "MET-249232": [
+      "outside_scope",
+      "implausible_depth_cm"
+    ],
+    "MET-252": [
+      "multiple_objects"
+    ],
+    "MET-253": [
+      "multiple_objects"
+    ],
+    "MET-254": [
+      "multiple_objects"
+    ],
+    "MET-268": [
+      "repeated_photo"
+    ],
+    "MET-310295": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-312313": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-325609": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-3490": [
+      "incomplete"
+    ],
+    "MET-3491": [
+      "incomplete"
+    ],
+    "MET-3496": [
+      "incomplete"
+    ],
+    "MET-3787": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-3788": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_depth_cm"
+    ],
+    "MET-3789": [
+      "outside_scope"
+    ],
+    "MET-3790": [
+      "outside_scope"
+    ],
+    "MET-3793": [
+      "outside_scope"
+    ],
+    "MET-3794": [
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "MET-3796": [
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "MET-3797": [
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "MET-39493": [
+      "cropped"
+    ],
+    "MET-450490": [
+      "missing_material_groups",
+      "implausible_depth_cm"
+    ],
+    "MET-460315": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-460366": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-460616": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-460822": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-460824": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-461480": [
+      "implausible_width_cm"
+    ],
+    "MET-467362": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-468241": [
+      "incomplete"
+    ],
+    "MET-471204": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-471205": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-471206": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-471300": [
+      "suspect_dimensions"
+    ],
+    "MET-471315": [
+      "different_object"
+    ],
+    "MET-544253": [
+      "implausible_height_cm"
+    ],
+    "MET-544795": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-544800": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-547404": [
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-547687": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-554325": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-561517": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-60714": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-629475": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-629476": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-667969": [
+      "ambiguous_axis_labels"
+    ],
+    "MET-670538": [
+      "multiple_objects"
+    ],
+    "MET-738936": [
+      "missing_measurement_text",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-7912": [
+      "outside_scope"
+    ],
+    "MET-7913": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-7914": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-824322": [
+      "multiple_objects"
+    ],
+    "MET-837980": [
+      "multiple_objects"
+    ],
+    "MET-841559": [
+      "repeated_photo"
+    ],
+    "MET-841560": [
+      "repeated_photo"
+    ],
+    "MET-841561": [
+      "repeated_photo"
+    ],
+    "MET-841562": [
+      "repeated_photo"
+    ],
+    "MET-841563": [
+      "repeated_photo"
+    ],
+    "MET-841564": [
+      "repeated_photo"
+    ],
+    "MET-841565": [
+      "repeated_photo"
+    ],
+    "MET-841566": [
+      "repeated_photo"
+    ],
+    "MET-841567": [
+      "repeated_photo"
+    ],
+    "MET-841568": [
+      "repeated_photo"
+    ],
+    "MET-841569": [
+      "repeated_photo"
+    ],
+    "MET-841570": [
+      "repeated_photo"
+    ],
+    "MET-841571": [
+      "repeated_photo"
+    ],
+    "MET-841572": [
+      "repeated_photo"
+    ],
+    "MET-856694": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-919105": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MET-9601": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-10006": [
+      "multiple_objects"
+    ],
+    "MIA-10038": [
+      "multiple_objects"
+    ],
+    "MIA-10039": [
+      "multiple_objects"
+    ],
+    "MIA-10040": [
+      "multiple_objects"
+    ],
+    "MIA-10042": [
+      "outside_scope"
+    ],
+    "MIA-10200": [
+      "multiple_objects"
+    ],
+    "MIA-12095": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-12259": [
+      "multiple_objects"
+    ],
+    "MIA-12334": [
+      "multiple_objects"
+    ],
+    "MIA-130": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-13136": [
+      "multiple_objects"
+    ],
+    "MIA-13210": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-14066": [
+      "multiple_objects"
+    ],
+    "MIA-14140": [
+      "poor_reference"
+    ],
+    "MIA-15436": [
+      "multiple_objects"
+    ],
+    "MIA-15437": [
+      "multiple_objects"
+    ],
+    "MIA-15634": [
+      "multiple_objects"
+    ],
+    "MIA-15642": [
+      "multiple_objects"
+    ],
+    "MIA-18414": [
+      "multiple_objects"
+    ],
+    "MIA-18549": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-18550": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-18551": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-24027": [
+      "multiple_objects"
+    ],
+    "MIA-24226": [
+      "multiple_objects"
+    ],
+    "MIA-24227": [
+      "multiple_objects"
+    ],
+    "MIA-25018": [
+      "multiple_objects"
+    ],
+    "MIA-259": [
+      "multiple_objects"
+    ],
+    "MIA-260": [
+      "poor_reference"
+    ],
+    "MIA-2755": [
+      "multiple_objects"
+    ],
+    "MIA-27799": [
+      "implausible_height_cm"
+    ],
+    "MIA-28137": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-28205": [
+      "multiple_objects"
+    ],
+    "MIA-28364": [
+      "multiple_objects"
+    ],
+    "MIA-29044": [
+      "multiple_objects"
+    ],
+    "MIA-29462": [
+      "multiple_objects"
+    ],
+    "MIA-29485": [
+      "multiple_objects"
+    ],
+    "MIA-29931": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-3227": [
+      "multiple_objects"
+    ],
+    "MIA-3228": [
+      "multiple_objects"
+    ],
+    "MIA-32435": [
+      "multiple_objects"
+    ],
+    "MIA-3286": [
+      "multiple_objects"
+    ],
+    "MIA-33830": [
+      "implausible_height_cm"
+    ],
+    "MIA-3492": [
+      "multiple_objects"
+    ],
+    "MIA-4564": [
+      "cropped_reference"
+    ],
+    "MIA-45837": [
+      "multiple_objects"
+    ],
+    "MIA-45838": [
+      "multiple_objects"
+    ],
+    "MIA-4804": [
+      "multiple_objects"
+    ],
+    "MIA-4946": [
+      "multiple_objects"
+    ],
+    "MIA-4964": [
+      "different_object"
+    ],
+    "MIA-4967": [
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "MIA-5053": [
+      "implausible_height_cm"
+    ],
+    "MIA-5184": [
+      "multiple_objects"
+    ],
+    "MIA-5480": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MIA-5806": [
+      "multiple_objects"
+    ],
+    "MIA-5811": [
+      "multiple_objects"
+    ],
+    "MIA-59619": [
+      "implausible_height_cm",
+      "implausible_depth_cm"
+    ],
+    "MIA-5995": [
+      "multiple_objects"
+    ],
+    "MIA-60614": [
+      "implausible_width_cm"
+    ],
+    "MIA-6300": [
+      "outside_scope",
+      "implausible_depth_cm"
+    ],
+    "MIA-8005": [
+      "multiple_objects"
+    ],
+    "MIA-8070": [
+      "multiple_objects"
+    ],
+    "MIA-8071": [
+      "multiple_objects"
+    ],
+    "MIA-8072": [
+      "multiple_objects"
+    ],
+    "MIA-8084": [
+      "multiple_objects"
+    ],
+    "MIA-8085": [
+      "multiple_objects"
+    ],
+    "MIA-8086": [
+      "multiple_objects"
+    ],
+    "MIA-8087": [
+      "multiple_objects"
+    ],
+    "MIA-8292": [
+      "multiple_objects"
+    ],
+    "MIA-8409": [
+      "multiple_objects"
+    ],
+    "MIA-8420": [
+      "multiple_objects"
+    ],
+    "MIA-8421": [
+      "multiple_objects"
+    ],
+    "MIA-8422": [
+      "multiple_objects"
+    ],
+    "MIA-8558": [
+      "multiple_objects"
+    ],
+    "MIA-9003": [
+      "multiple_objects"
+    ],
+    "MIA-90349": [
+      "multiple_objects"
+    ],
+    "MIA-9206": [
+      "multiple_objects"
+    ],
+    "MIA-9396": [
+      "multiple_objects"
+    ],
+    "MIA-9428": [
+      "multiple_objects"
+    ],
+    "MIA-9429": [
+      "multiple_objects"
+    ],
+    "MIA-9431": [
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "MNF-GME-1610-001": [
+      "incomplete"
+    ],
+    "MNF-GME-1651-000": [
+      "incomplete"
+    ],
+    "MNF-GME-1673-000": [
+      "incomplete"
+    ],
+    "MNF-GME-1675-002": [
+      "incomplete"
+    ],
+    "MNF-GME-1698-002": [
+      "same_image_variant"
+    ],
+    "MNF-GME-3021-007": [
+      "incomplete"
+    ],
+    "MNF-GME-3021-008": [
+      "incomplete"
+    ],
+    "MNF-GME-709-000": [
+      "incomplete"
+    ],
+    "MNF-GMT-10443-002": [
+      "incomplete"
+    ],
+    "MNF-GMT-10892-000": [
+      "incomplete"
+    ],
+    "MNF-GMT-1228-001": [
+      "incomplete"
+    ],
+    "MNF-GMT-12988-006": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-13794-002": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-13794-004": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-13794-005": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-13794-006": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-1397-000": [
+      "incomplete"
+    ],
+    "MNF-GMT-1507-004": [
+      "repeated_photo"
+    ],
+    "MNF-GMT-1520-007": [
+      "incomplete"
+    ],
+    "MNF-GMT-15353-000": [
+      "incomplete"
+    ],
+    "MNF-GMT-27550-001": [
+      "incomplete"
+    ],
+    "MNF-GMT-27550-002": [
+      "incomplete"
+    ],
+    "MNF-GMT-27550-003": [
+      "incomplete"
+    ],
+    "MNF-GMT-27550-004": [
+      "incomplete"
+    ],
+    "MNF-GMT-30530-002": [
+      "incomplete"
+    ],
+    "MNF-GMT-30530-003": [
+      "incomplete"
+    ],
+    "MNF-GMT-30530-004": [
+      "incomplete"
+    ],
+    "MNF-GMT-30530-005": [
+      "incomplete"
+    ],
+    "MNF-GMT-30645-002": [
+      "incomplete"
+    ],
+    "MNF-GMT-6152-003": [
+      "incomplete"
+    ],
+    "MNF-GMT-8207-003": [
+      "incomplete"
+    ],
+    "NAMF.04260.062": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAAHC-2010.28.4": [
+      "same_image_variant"
+    ],
+    "NMAAHC-2013.67.2.1": [
+      "same_image_variant"
+    ],
+    "NMAAHC-2014.63.63.1": [
+      "non_seating"
+    ],
+    "NMAAHC-2015.226.1": [
+      "multiple_objects"
+    ],
+    "NMAAHC-2015.226.2": [
+      "multiple_objects"
+    ],
+    "NMAAHC-A2022.101.1.18": [
+      "probable_miniature"
+    ],
+    "NMAH-1145068": [
+      "implausible_height_cm"
+    ],
+    "NMAH-1159229": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-1160291": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-1160692": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-1160693": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-1425301": [
+      "missing_source_image",
+      "missing_date",
+      "implausible_width_cm"
+    ],
+    "NMAH-1459133": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-300622": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-300623": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-303730": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-303731": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-303887": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-303889": [
+      "missing_source_image",
+      "outside_scope"
+    ],
+    "NMAH-303952": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-303998": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-306584": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-308282": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311181": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311182": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311183": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311187": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311192": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311199": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311203": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311204": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311207": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311234": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311258": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311276": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311283": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311286": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311294": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-311934": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-312983": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-312994": [
+      "missing_source_image",
+      "outside_scope"
+    ],
+    "NMAH-314721": [
+      "missing_source_image",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "NMAH-316832": [
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-322563": [
+      "missing_source_image",
+      "missing_date",
+      "implausible_height_cm"
+    ],
+    "NMAH-334962": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "NMAH-376175": [
+      "missing_source_image",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "NMAH-513559": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-515977": [
+      "multiple_objects"
+    ],
+    "NMAH-515978": [
+      "multiple_objects"
+    ],
+    "NMAH-629589": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-664141": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMAH-664147": [
+      "missing_source_image",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "NMAH-998966": [
+      "implausible_depth_cm"
+    ],
+    "NMK.2005.0640": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMK.2005.0641": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMK.2007.0006": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMK.2011.0140": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "NMK.2012.0277": [
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "NMK.2016.0137.002": [
+      "implausible_width_cm"
+    ],
+    "NMK.2016.0137.004": [
+      "implausible_width_cm"
+    ],
+    "NMK.2016.0137.005": [
+      "implausible_width_cm"
+    ],
+    "NMK.2016.0137.006": [
+      "implausible_width_cm"
+    ],
+    "NMK.2016.0144": [
+      "outside_scope"
+    ],
+    "NMK.2017.0169": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "NMK.2020.0270": [
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "NMK.2020.0271": [
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "NMK.2020.0272": [
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "NMK.2020.0273": [
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "NMK.DEP.2010.0009": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O101934": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O10273": [
+      "implausible_depth_cm"
+    ],
+    "O107395": [
+      "outside_scope"
+    ],
+    "O107444": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O109262": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O109491": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O109862": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O110056": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O110757": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O1121874": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1123933": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1131394": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1131697": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O11334": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O113387": [
+      "outside_scope"
+    ],
+    "O113389": [
+      "outside_scope"
+    ],
+    "O11345": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1140195": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1140196": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1141612": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O114191": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O114460": [
+      "shared_image_url:O114457"
+    ],
+    "O114462": [
+      "shared_image_url:O114457"
+    ],
+    "O114853": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1155998": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1156220": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O115798": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O1159334": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O1170960": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O1171540": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1171794": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1174396": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1174865": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O1176650": [
+      "outside_scope"
+    ],
+    "O117703": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O117795": [
+      "outside_scope"
+    ],
+    "O117800": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O118163": [
+      "missing_medium",
+      "missing_material_groups"
+    ],
+    "O118452": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O118974": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1191304": [
+      "shared_image_url:O1191303"
+    ],
+    "O1191305": [
+      "implausible_width_cm"
+    ],
+    "O1193952": [
+      "outside_scope"
+    ],
+    "O119842": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm"
+    ],
+    "O119843": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O119867": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O119975": [
+      "shared_image_url:O119948"
+    ],
+    "O120069": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O120405": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O120410": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O120412": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O121090": [
+      "shared_image_url:O121088"
+    ],
+    "O121092": [
+      "shared_image_url:O121088"
+    ],
+    "O121095": [
+      "shared_image_url:O121088"
+    ],
+    "O121254": [
+      "unavailable_source_record"
+    ],
+    "O121399": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O121404": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O121407": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O121408": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1226895": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1227035": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1227036": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O1227389": [
+      "missing_date"
+    ],
+    "O1240871": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1240872": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O1242902": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1243278": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O1243279": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1247425": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1248498": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1249163": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O125191": [
+      "missing_medium",
+      "missing_material_groups",
+      "outside_scope"
+    ],
+    "O1254532": [
+      "outside_scope"
+    ],
+    "O1265378": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O126915": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O127328": [
+      "outside_scope"
+    ],
+    "O127523": [
+      "missing_date"
+    ],
+    "O128483": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O129250": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O129267": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O129268": [
+      "missing_medium",
+      "missing_material_groups"
+    ],
+    "O1295279": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O129648": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O129660": [
+      "missing_date"
+    ],
+    "O129662": [
+      "missing_date"
+    ],
+    "O1298377": [
+      "multiple_objects"
+    ],
+    "O1298378": [
+      "multiple_objects"
+    ],
+    "O1298379": [
+      "multiple_objects"
+    ],
+    "O1298381": [
+      "repeated_photo"
+    ],
+    "O1298383": [
+      "repeated_photo"
+    ],
+    "O1298384": [
+      "multiple_objects"
+    ],
+    "O130048": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "O130133": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O130651": [
+      "outside_scope"
+    ],
+    "O1308251": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O131305": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O131524": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O131525": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm"
+    ],
+    "O131528": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O131546": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O131703": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O131705": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O131745": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O132487": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O132994": [
+      "unavailable_source_record"
+    ],
+    "O133263": [
+      "shared_image_url:O133257"
+    ],
+    "O1343127": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O134544": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O134548": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O134655": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O134660": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O135518": [
+      "outside_scope"
+    ],
+    "O135632": [
+      "outside_scope"
+    ],
+    "O135636": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O137614": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O140391": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O140827": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O141879": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O141880": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O141907": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O143963": [
+      "implausible_depth_cm"
+    ],
+    "O144052": [
+      "outside_scope"
+    ],
+    "O1441053": [
+      "outside_scope"
+    ],
+    "O144113": [
+      "outside_scope"
+    ],
+    "O144139": [
+      "missing_source_image",
+      "outside_scope",
+      "implausible_width_cm",
+      "missing_depth_cm"
+    ],
+    "O144277": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O144294": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O144416": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O144583": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O144604": [
+      "shared_image_url:O144602"
+    ],
+    "O145058": [
+      "outside_scope"
+    ],
+    "O145062": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O145065": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O147463": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1531313": [
+      "missing_date"
+    ],
+    "O153133": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O1540045": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O15404": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O154942": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O156078": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O158266": [
+      "shared_image_url:O158243"
+    ],
+    "O158269": [
+      "shared_image_url:O158243"
+    ],
+    "O15948": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1597143": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O16031": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O1656438": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O167151": [
+      "missing_date"
+    ],
+    "O169157": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O170154": [
+      "unavailable_source_record"
+    ],
+    "O1713794": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O171808": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O171810": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O171813": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O171818": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O171822": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O172448": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O172488": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O172498": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "O172510": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O172534": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O176156": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O176160": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O176163": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O176164": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O176165": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_date",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O176200": [
+      "missing_source_image",
+      "implausible_height_cm",
+      "missing_width_cm"
+    ],
+    "O176207": [
+      "shared_image_url:O176205"
+    ],
+    "O176223": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O177076": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O177077": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O1788540": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O179299": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O180087": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O181056": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O181068": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O181071": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O181095": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O182284": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O182810": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O182890": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O182956": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O186042": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O186536": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O186587": [
+      "missing_medium",
+      "missing_material_groups"
+    ],
+    "O192565": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O192614": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O21634": [
+      "shared_image_url:O21633"
+    ],
+    "O21635": [
+      "shared_image_url:O21633"
+    ],
+    "O227606": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O235567": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O238445": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O297215": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O301115": [
+      "shared_image_url:O301114"
+    ],
+    "O301116": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O301118": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O301123": [
+      "outside_scope"
+    ],
+    "O301145": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O301146": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O304876": [
+      "missing_source_image",
+      "incomplete_model"
+    ],
+    "O321656": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O321658": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O321659": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O322002": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O322006": [
+      "multiple_objects"
+    ],
+    "O322047": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O326669": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "implausible_width_cm"
+    ],
+    "O34133": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O350681": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O368602": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O368607": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O368608": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O368671": [
+      "shared_image_url:O368670"
+    ],
+    "O368672": [
+      "missing_glb"
+    ],
+    "O368674": [
+      "missing_glb"
+    ],
+    "O368895": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O368913": [
+      "outside_scope"
+    ],
+    "O368915": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "O369134": [
+      "outside_scope"
+    ],
+    "O369359": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O369538": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O369655": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O369667": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O369668": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O369669": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O369697": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O370014": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O370242": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O370279": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O370286": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O370413": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O370684": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371206": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371695": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371716": [
+      "outside_scope"
+    ],
+    "O371720": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371724": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371734": [
+      "outside_scope"
+    ],
+    "O371750": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371754": [
+      "outside_scope"
+    ],
+    "O371756": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371800": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O371810": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371823": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O371826": [
+      "outside_scope"
+    ],
+    "O371829": [
+      "shared_image_url:O371828"
+    ],
+    "O371831": [
+      "outside_scope"
+    ],
+    "O371849": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm"
+    ],
+    "O371866": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371893": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371905": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371906": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O371913": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O371952": [
+      "shared_image_url:O119837"
+    ],
+    "O371967": [
+      "shared_image_url:O119845"
+    ],
+    "O371979": [
+      "cropped"
+    ],
+    "O372005": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O372052": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372055": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm"
+    ],
+    "O372077": [
+      "implausible_depth_cm"
+    ],
+    "O372079": [
+      "shared_image_url:O372078"
+    ],
+    "O372080": [
+      "shared_image_url:O372078"
+    ],
+    "O372081": [
+      "shared_image_url:O372078"
+    ],
+    "O372086": [
+      "shared_image_url:O372085"
+    ],
+    "O372099": [
+      "implausible_depth_cm"
+    ],
+    "O372100": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O372122": [
+      "shared_image_url:O371828"
+    ],
+    "O372130": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372136": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372146": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O372154": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O372162": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "O372165": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372174": [
+      "shared_image_url:O372173"
+    ],
+    "O372177": [
+      "outside_scope"
+    ],
+    "O372179": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372184": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372186": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372199": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372212": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372217": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372220": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm"
+    ],
+    "O372221": [
+      "outside_scope"
+    ],
+    "O372223": [
+      "shared_image_url:O372222"
+    ],
+    "O372250": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372251": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372256": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O372315": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372331": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372332": [
+      "outside_scope",
+      "missing_date"
+    ],
+    "O372333": [
+      "missing_date"
+    ],
+    "O372339": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O372342": [
+      "outside_scope"
+    ],
+    "O372345": [
+      "outside_scope"
+    ],
+    "O372350": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm"
+    ],
+    "O372361": [
+      "unavailable_source_record"
+    ],
+    "O372368": [
+      "missing_date"
+    ],
+    "O372425": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O373910": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O38134": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O442573": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_source_image",
+      "missing_date",
+      "missing_depth_cm"
+    ],
+    "O472030": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O49426": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O49616": [
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O49855": [
+      "multiple_objects"
+    ],
+    "O498924": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O50043": [
+      "multiple_objects"
+    ],
+    "O50047": [
+      "multiple_objects"
+    ],
+    "O50049": [
+      "multiple_objects"
+    ],
+    "O51417": [
+      "shared_image_url:O51416"
+    ],
+    "O52926": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O53061": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O53096": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O53171": [
+      "shared_image_url:O371869"
+    ],
+    "O55014": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O55021": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O55034": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O55037": [
+      "outside_scope"
+    ],
+    "O55187": [
+      "missing_medium",
+      "missing_material_groups"
+    ],
+    "O55190": [
+      "shared_image_url:O371830"
+    ],
+    "O59048": [
+      "different_object"
+    ],
+    "O59056": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O59257": [
+      "shared_accession:O144307"
+    ],
+    "O59258": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O59260": [
+      "implausible_depth_cm"
+    ],
+    "O60670": [
+      "outside_scope"
+    ],
+    "O61432": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O61433": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O61754": [
+      "shared_image_url:O61753"
+    ],
+    "O63945": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O65772": [
+      "outside_scope"
+    ],
+    "O66992": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O70220": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O70648": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O71060": [
+      "multiple_objects"
+    ],
+    "O71108": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O71484": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O71485": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O71487": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O71488": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O71491": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O72634": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O72640": [
+      "outside_scope"
+    ],
+    "O73594": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O73906": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O73907": [
+      "outside_scope"
+    ],
+    "O73909": [
+      "outside_scope"
+    ],
+    "O73917": [
+      "shared_image_url:O53097"
+    ],
+    "O73919": [
+      "shared_image_url:O53097"
+    ],
+    "O73921": [
+      "shared_image_url:O53097"
+    ],
+    "O74040": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O74151": [
+      "multiple_objects"
+    ],
+    "O76171": [
+      "missing_source_image",
+      "missing_height_cm"
+    ],
+    "O76216": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O76417": [
+      "outside_scope"
+    ],
+    "O76418": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O76731": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_depth_cm"
+    ],
+    "O7878": [
+      "missing_date"
+    ],
+    "O7882": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "O78950": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O78954": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O78959": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O78962": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O78966": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O78970": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O79013": [
+      "outside_scope"
+    ],
+    "O79068": [
+      "implausible_height_cm"
+    ],
+    "O79079": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "O79187": [
+      "missing_source_image",
+      "outside_scope"
+    ],
+    "O80331": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80332": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80333": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80335": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80336": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80337": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80339": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80340": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80341": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80343": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80346": [
+      "outside_scope"
+    ],
+    "O80347": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "O80350": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80351": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80353": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80354": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80356": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80357": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80359": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80361": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80364": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O80393": [
+      "outside_scope"
+    ],
+    "O80394": [
+      "outside_scope"
+    ],
+    "O80458": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "O81290": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O81300": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O81304": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O81305": [
+      "missing_medium",
+      "missing_material_groups",
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O81508": [
+      "outside_scope"
+    ],
+    "O84534": [
+      "multiple_objects"
+    ],
+    "O84672": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O90868": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O92136": [
+      "multiple_objects"
+    ],
+    "O93490": [
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "O94098": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "O9899": [
+      "outside_scope"
+    ],
+    "OK-05441B-1": [
+      "shared_image_sha256:OK-05441B"
+    ],
+    "OK-05441E-1": [
+      "shared_image_url:OK-05441E"
+    ],
+    "OK-05441F": [
+      "shared_image_sha256:OK-05441D"
+    ],
+    "OK-06213C": [
+      "shared_image_sha256:OK-06213A"
+    ],
+    "OK-06660": [
+      "shared_image_url:OK-05548"
+    ],
+    "OK-06666": [
+      "shared_image_url:OK-05548"
+    ],
+    "OK-09415B": [
+      "missing_source_image"
+    ],
+    "OK-09415C": [
+      "missing_source_image"
+    ],
+    "OK-09415D": [
+      "missing_source_image"
+    ],
+    "OK-09693": [
+      "outside_scope"
+    ],
+    "OK-09694": [
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "OK-10321D": [
+      "shared_image_sha256:OK-10321B"
+    ],
+    "OK-11122B": [
+      "shared_image_sha256:OK-11122A"
+    ],
+    "OK-11123A": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "OK-15059C": [
+      "missing_source_image"
+    ],
+    "OK-16037": [
+      "missing_source_image",
+      "outside_scope",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "OK-17299": [
+      "missing_source_image"
+    ],
+    "OK-18543": [
+      "missing_source_image",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "OK-1966-0120E": [
+      "shared_image_sha256:OK-1966-0120A"
+    ],
+    "OK-1972-0006": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "OK-1978-0220A": [
+      "missing_source_image"
+    ],
+    "OK-1978-0220B": [
+      "shared_image_url:OK-1978-0220"
+    ],
+    "OK-1992-0141C": [
+      "repeated_photo"
+    ],
+    "OK-1993-0159": [
+      "missing_source_image"
+    ],
+    "OK-1997-0127": [
+      "missing_source_image"
+    ],
+    "OK-1999-0054": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "OK-2000-0008": [
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "OK-2001-0017": [
+      "missing_measurement_text",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "OK-2003-0100": [
+      "missing_source_image",
+      "missing_width_cm"
+    ],
+    "OK-2003-0193C": [
+      "shared_image_sha256:OK-2003-0193B"
+    ],
+    "OK-2003-0239A": [
+      "missing_source_image"
+    ],
+    "OK-2003-0248": [
+      "incomplete"
+    ],
+    "RM-200143808": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200143812": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200143814": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200145130": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200145133": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200145134": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200145136": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200145249": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20018662": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20018663": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20018831": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20018948": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "RM-20018949": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "RM-20020145": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20020742": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20020745": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20020955": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20021492": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20021493": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20021494": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20022769": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20023040": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023049": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023103": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023137": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023155": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023159": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023178": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20023193": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20025137": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200310214": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20031554": [
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200318704": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200319693": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200319704": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200319707": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200319709": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320605": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "RM-200320638": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "RM-200320667": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320668": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320722": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320723": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320724": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320725": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320726": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320727": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320728": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320729": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320746": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320750": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200320900": [
+      "missing_measurement_text",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200322877": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200363232": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363660": [
+      "missing_measurement_text",
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200363661": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363669": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363670": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363671": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363672": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200363923": [
+      "missing_measurement_text",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200364136": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364139": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364319": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364330": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364334": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364336": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364369": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_date"
+    ],
+    "RM-200364370": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364371": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364384": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200364394": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200364400": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200365568": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365569": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365570": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365571": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365572": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365574": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365577": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365579": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365580": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365581": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365582": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365583": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365584": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365585": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365587": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365588": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365589": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365590": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365591": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365592": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365593": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365594": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365595": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365596": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365597": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365598": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365599": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365600": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365601": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365603": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365604": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365605": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365606": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365607": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365608": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365609": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365610": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365611": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365612": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365613": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200365617": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200366749": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200371939": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200371940": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200373384": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200373388": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200408823": [
+      "missing_measurement_text",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200416368": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416369": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416370": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416372": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416375": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416376": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416377": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416378": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416379": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416380": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416381": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416382": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416383": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416384": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416385": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416386": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416387": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416388": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416431": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416432": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416433": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416434": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416435": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416436": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416756": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200416758": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200417303": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20041976": [
+      "missing_width_cm"
+    ],
+    "RM-20041986": [
+      "implausible_height_cm"
+    ],
+    "RM-20042016": [
+      "missing_width_cm"
+    ],
+    "RM-20042099": [
+      "ambiguous_axis_labels"
+    ],
+    "RM-20042233": [
+      "ambiguous_axis_labels"
+    ],
+    "RM-20043970": [
+      "multiple_objects"
+    ],
+    "RM-200517668": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200543573": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_depth_cm"
+    ],
+    "RM-20054502": [
+      "missing_height_cm"
+    ],
+    "RM-20054507": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20054508": [
+      "outside_scope",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20054509": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20054510": [
+      "outside_scope"
+    ],
+    "RM-20054512": [
+      "outside_scope"
+    ],
+    "RM-20054561": [
+      "missing_height_cm"
+    ],
+    "RM-20054794": [
+      "multiple_objects"
+    ],
+    "RM-20054826": [
+      "missing_depth_cm"
+    ],
+    "RM-20054838": [
+      "implausible_height_cm"
+    ],
+    "RM-20054839": [
+      "implausible_height_cm"
+    ],
+    "RM-20054863": [
+      "missing_source_image"
+    ],
+    "RM-20054897": [
+      "implausible_height_cm"
+    ],
+    "RM-20054914": [
+      "ambiguous_axis_labels"
+    ],
+    "RM-200550759": [
+      "missing_measurement_text",
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200550760": [
+      "missing_measurement_text",
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "outside_scope",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200550761": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200550762": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20055670": [
+      "multiple_objects"
+    ],
+    "RM-20055671": [
+      "multi_seat"
+    ],
+    "RM-20055672": [
+      "multi_seat"
+    ],
+    "RM-20055673": [
+      "multi_seat"
+    ],
+    "RM-20055674": [
+      "multi_seat"
+    ],
+    "RM-20055675": [
+      "multi_seat"
+    ],
+    "RM-20056553": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20056650": [
+      "missing_depth_cm"
+    ],
+    "RM-20057478": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20057483": [
+      "outside_scope"
+    ],
+    "RM-20057632": [
+      "different_object"
+    ],
+    "RM-20057634": [
+      "outside_scope"
+    ],
+    "RM-20060055": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200604796": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20061709": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20061963": [
+      "missing_depth_cm"
+    ],
+    "RM-20062240": [
+      "ambiguous_axis_labels"
+    ],
+    "RM-20062246": [
+      "multiple_objects"
+    ],
+    "RM-20062663": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20062664": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20062665": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20062666": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20062667": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20062668": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20064249": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20064250": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20064252": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200658424": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20066403": [
+      "missing_height_cm"
+    ],
+    "RM-20066417": [
+      "outside_scope"
+    ],
+    "RM-20066437": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20066438": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20066483": [
+      "outside_scope",
+      "implausible_width_cm"
+    ],
+    "RM-20066996": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20066997": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20066998": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20067263": [
+      "multiple_objects"
+    ],
+    "RM-20067264": [
+      "outside_scope",
+      "implausible_height_cm"
+    ],
+    "RM-20068016": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068017": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068018": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068019": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068020": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068021": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068022": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068023": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068024": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068025": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068058": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068059": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068087": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068088": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068089": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068090": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068091": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068092": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068122": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068123": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068124": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068125": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068126": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068127": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068161": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068162": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068163": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068164": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068165": [
+      "outside_scope",
+      "implausible_height_cm",
+      "missing_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068195": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068196": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20068197": [
+      "outside_scope",
+      "implausible_height_cm",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-200684783": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-200684785": [
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20077806": [
+      "multiple_objects"
+    ],
+    "RM-20077973": [
+      "outside_scope"
+    ],
+    "RM-20078341": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20079300": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20079324": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20079328": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200819355": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200819448": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200819689": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "implausible_depth_cm"
+    ],
+    "RM-20082076": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20082077": [
+      "outside_scope",
+      "implausible_width_cm",
+      "implausible_depth_cm"
+    ],
+    "RM-20082943": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20086202": [
+      "implausible_height_cm"
+    ],
+    "RM-20086491": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20086492": [
+      "missing_measurement_text",
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20089277": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20089278": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image",
+      "missing_height_cm",
+      "missing_width_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20089383": [
+      "missing_depth_cm"
+    ],
+    "RM-20089384": [
+      "missing_depth_cm"
+    ],
+    "RM-20089422": [
+      "missing_height_cm",
+      "missing_depth_cm"
+    ],
+    "RM-20090317": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200905375": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200907409": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200907410": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-200907460": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ],
+    "RM-20090850": [
+      "invalid_image_url",
+      "invalid_image_rights",
+      "missing_source_image"
+    ]
+  }
+}
