@@ -73,6 +73,13 @@ NM_CREATOR = re.compile(
 )
 
 
+def same_nasjonal_creator(authority, url):
+    """Compare museum IDs even when a revised display name changed the slug."""
+    linked = NM_CREATOR.fullmatch(authority)
+    current = NM_CREATOR.fullmatch(url)
+    return bool(linked and current and linked[1] == current[1])
+
+
 def nasjonal(record, *, authority=None, aliases=()):
     # The museum's schema.org data labels firms as Person too. Do not rely
     # on that field to classify them or to infer an object's maker role.
@@ -81,9 +88,7 @@ def nasjonal(record, *, authority=None, aliases=()):
     # object credit as the join key and link to the current profile.
     if authority is None:
         authority = url
-    linked = NM_CREATOR.fullmatch(authority)
-    current = NM_CREATOR.fullmatch(url)
-    if not linked or not current or linked[1] != current[1]:
+    if not same_nasjonal_creator(authority, url):
         raise ValueError("Invalid Nasjonalmuseet authority")
     return profile("NM", authority, record["name"], url, nationality=record.get("nationality"),
                    aliases=aliases,

@@ -3511,6 +3511,14 @@
     "source_mesh_sha256": "82bb28a2aade6619682a0ffc70c9d16234ecad21050a868c337862139dce7535",
     "threshold": 11
   },
+  "OK-1981-0089": {
+    "image_sha256": "0a7e4a4e04adb455aed151c34ea0e6535fe2f4a6eb74c7282993ef40a65b07e6",
+    "method": "TripoSR",
+    "reason": "Recover the full white tubular supports, both arms and the headrest from the chair silhouette",
+    "reference": "museum",
+    "source_mesh_sha256": "0be7bdc2e3d4a4c974471f08eca3b2bde5ceb842be65498a669cafec88547a87",
+    "threshold": 11
+  },
   "OK-1981-0122": {
     "image_sha256": "4de7af98b5092152c75fa3662df7ccebf8a233a01a0a22dd5937877039ab166a",
     "method": "TripoSR",
@@ -3534,6 +3542,78 @@
     "reference": "museum",
     "source_mesh_sha256": "bc76553714e719971b4f4e6dea456912df0f17982adecc4b93c8dd57b80190b2",
     "threshold": 6
+  },
+  "OK-1991-0020": {
+    "image_sha256": "d66ced440ff6e59d78543bab2d09d7af8c4ad9c5ec1e7494aa9b4ee6e35e739e",
+    "method": "TripoSR",
+    "reason": "Use the opposite three-quarter photograph to keep the four feet, diagonal braces and upper joins of the Eiffel base connected",
+    "reference": "museum",
+    "source_mesh_sha256": "8de40ae65677be376e8080915bd741cbba2a0350bbe630b0f93adbdb697da285",
+    "threshold": 3
+  },
+  "OK-1991-0060B": {
+    "image_sha256": "890928b0ab587510936102c45b24cbb88dd6cd5f9cbd7d81ca1bdf8b33ac10ee",
+    "method": "TripoSR",
+    "reason": "Retain the thin wicker stretchers running under the seat from the splayed rear legs",
+    "reference": "museum",
+    "source_mesh_sha256": "690e1494b5838a42332a98c250042155fd9156d97ebb9191daa15f810a0a5970",
+    "threshold": 6
+  },
+  "OK-1993-0158": {
+    "image_sha256": "450fc82a20db123ace8c6d790ce17ad640b50a3720487420616c0609c34558a2",
+    "method": "TripoSR",
+    "reason": "Join the four slender metal legs to the moulded shell while preserving its narrowed waist.",
+    "reference": "museum",
+    "source_mesh_sha256": "7a959fb685bd50dd2e0b5e3bb264db117c5643184312a5959c235443e2417ed1",
+    "threshold": 11
+  },
+  "OK-1994-0186": {
+    "image_sha256": "08ce5b3e7406a4a7f677e4a3d1d5261a13d04cc79418ff39e820423b53a7864b",
+    "method": "TripoSR",
+    "reason": "Connect the isolated short end of the folding frame and preserve the opening above the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "d9c638c9ec45c847746ae5e1dc522b22e3d4623167d78ee842f3fe543fc063cf",
+    "threshold": 11
+  },
+  "OK-1994-0188": {
+    "image_sha256": "30dd1ceb3c97004887cd560c8ed294cce060b79d02844cdecbea8c2ed23d10db",
+    "method": "TripoSR",
+    "reason": "Reconnect the curved upholstered back to both sides of the arched base.",
+    "reference": "museum",
+    "source_mesh_sha256": "eaeb37388ef3db656838454f95d40ccf91bf11b2e4dda09cf5f53f1b362f7c6d",
+    "threshold": 6
+  },
+  "OK-1995-0058A": {
+    "image_sha256": "7f25d6e569a1ebcf03415d010fcb129fcd86573c53cbe38f3603055c849f3a42",
+    "method": "TripoSR",
+    "reason": "Join the interrupted cross rail below the upholstered seat and retain the two back posts.",
+    "reference": "museum",
+    "source_mesh_sha256": "7119056e337d97a7408f75f4b6d0e396353bfc0f603f880a88430e6ed685b09d",
+    "threshold": 6
+  },
+  "OK-1995-0058B": {
+    "image_sha256": "dd403b0fc27fdb83844e0c1206743e18333acd3dce944e90cda87fdaa869b9bb",
+    "method": "TripoSR",
+    "reason": "Restore the short detached section of the lower frame on this second example of the design.",
+    "reference": "museum",
+    "source_mesh_sha256": "623819389e36f0ae7fe85e6c8b2a13d8dcff2fa08792ada64511b54fb6a89aec",
+    "threshold": 6
+  },
+  "OK-1995-0061A": {
+    "image_sha256": "f8f5fdfa7a1521df3b285d280f15d6796935320635e852694415ee0f9adf1bcf",
+    "method": "TripoSR",
+    "reason": "Join the detached tip of the wire frame and keep all four supports reaching the floor.",
+    "reference": "museum",
+    "source_mesh_sha256": "3c03cb4baca90344e2b7c77e80508040ccc39504d7d8654be26043718e78e0d5",
+    "threshold": 11
+  },
+  "OK-1995-0127": {
+    "image_sha256": "a00d3b3ded50963354755bcb19e94aebcb3e2fc8d83d48a7d74ee87fa03efd66",
+    "method": "TripoSR",
+    "reason": "Reconnect the bent steel supports on both sides and retain the open triangular profile.",
+    "reference": "museum",
+    "source_mesh_sha256": "3d84699b70ef16c9dd95c2a7d5953f6062b5483e0752ee287783ef1fa308a15f",
+    "threshold": 11
   },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",

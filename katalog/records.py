@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import (chicago, colours, concordance, context, editions, getty, groups, hamburg, history, kanto, marks,
+from . import (chicago, colours, concordance, context, editions, getty, groups, hamburg, history, kanto, makers, marks,
                mobilier, nasjonal, readings, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, date_kind, reasons
@@ -51,7 +51,10 @@ def check_row(row, *, parts=None, corrections=None):
         if row["museum"] == "VA":
             url = f"https://api.vam.ac.uk/v2/{profile['kind']}/{profile['authority']}"
             expect(profile["url"] == url, "Wrong V&A authority")
-        if row["museum"] in ("NM", "RM"):
+        if row["museum"] == "NM":
+            expect(makers.same_nasjonal_creator(profile["authority"], profile["url"]),
+                   "Wrong Nasjonalmuseet authority")
+        if row["museum"] == "RM":
             expect(profile["url"] == profile["authority"], "Wrong museum authority")
     status = "recorded" if row["places"] else "culture_only" if row["culture"] else "unrecorded"
     expect(row["location_status"] == status, "Conflicting location status")

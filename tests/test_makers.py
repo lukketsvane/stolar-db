@@ -46,8 +46,10 @@ class Authorities(TestCase):
         source = dict(url=current, name="Steen & Strøms Møbelfabrikk AS")
         work = makers.nasjonal(source, authority=old, aliases=[label])
         self.assertEqual((work["authority"], work["url"], work["aliases"]), (old, current, [label]))
+        self.assertTrue(makers.same_nasjonal_creator(old, current))
         for other in (base + "35529/steen--stroms-mobelfabrikk-as", old + "/another",
                       old + "?x=1", old.replace("www.", "other.")):
+            self.assertFalse(makers.same_nasjonal_creator(other, current))
             with self.assertRaises(ValueError):
                 makers.nasjonal(source, authority=other)
             with self.assertRaises(ValueError):
