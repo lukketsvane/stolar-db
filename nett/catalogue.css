@@ -258,6 +258,9 @@ dialog[open] { display: flex; flex-direction: column; }
 .surface canvas:focus-visible { outline-offset: -4px; }
 .dimension-overlay { pointer-events: none; overflow: visible; }
 .dimension-overlay path:not([stroke-width]) { stroke-width: 1; stroke: var(--accent); fill: none; }
+.dimension-overlay .shape-box { stroke: var(--muted); stroke-dasharray: 5 4; fill: none; }
+.dimension-overlay .shape-outline { stroke: var(--accent); stroke-width: 2; fill: var(--accent); fill-opacity: .09; }
+.dimension-overlay .shape-centre { fill: #ae3517; stroke: #fff9ef; stroke-width: 2.5; }
 .dimension-overlay .repair-span { stroke: #b73617; }
 .dimension-overlay .repair-border { stroke: #fff9ef; }
 .dimension-overlay text {
@@ -276,15 +279,15 @@ dialog[open] { display: flex; flex-direction: column; }
 .scene-tools button:not(:disabled):hover { color: var(--accent); }
 .scene-tools svg { width: 17px; height: 17px; }
 .scene-hint { color: var(--muted); font: 11px var(--mono); text-align: center; padding: 15px 15px 0; }
-.scene-hint.has-repairs {
+.scene-hint.has-repairs, .scene-hint.volume-hint {
   display: flex; gap: 5px 12px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 9px;
 }
-.repair-toggle {
+.repair-toggle, .volume-dismiss {
   padding: 6px 10px; font: 600 12px var(--sans); border: 1px solid var(--line); border-radius: 4px;
   background: var(--paper); color: var(--ink); min-height: 32px;
 }
 .repair-toggle[aria-pressed=true] { background: #b73617; border-color: #b73617; color: white; }
-.repair-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.repair-toggle:hover, .volume-dismiss:hover { text-decoration: underline; text-underline-offset: 3px; }
 .info { padding: 31px clamp(24px, 3vw, 46px) 36px; overflow-wrap: anywhere; min-width: 0; }
 .eyebrow { font: 11.5px/1.55 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
 .info h2, .document h2, .comparison h2 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; margin-bottom: 12px; }
@@ -366,6 +369,17 @@ dialog[open] { display: flex; flex-direction: column; }
 .info details > div { padding-bottom: 17px; }
 .info details .facts { margin-bottom: 10px; }
 .info details p, .model-caption { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 13px; }
+.volume-chart { list-style: none; padding: 0; margin: 0; }
+.volume-chart li { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; font-size: 14px; }
+.volume-chart li + li { margin-top: 13px; }
+.volume-chart .reading { font: 13px var(--mono); align-self: center; }
+.volume-chart .measure-meter { grid-column: 1 / -1; }
+.volume-chart .measure-meter i { height: 6px; min-width: 1px; }
+.volume-chart li:first-child i { background: var(--muted); }
+.volume-chart li:nth-child(2) i { opacity: .65; }
+.info .volume-toggle { margin-top: 14px; min-height: 40px; white-space: normal; }
+.info .volume-toggle[aria-pressed=true] { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.info details .volume-facts { grid-template-columns: minmax(0, 41%) 1fr; margin-top: 17px; font-variant-numeric: tabular-nums; }
 .info .plain-link { margin-right: 15px; }
 .info .plain-link+.plain-link { margin-top: 8px; }
 .credit { border-left: 2px solid var(--line); padding-left: 14px; }

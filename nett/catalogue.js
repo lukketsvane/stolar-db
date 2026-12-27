@@ -804,7 +804,7 @@
     action.append(title, icon('download'));
     return action;
   }
-  function viewer(rows) {
+  function viewer(rows, shapePanel) {
     const box = div('inspect'), stage = div('stage'), tools = div('scene-tools');
     const surface = div('surface'), still = div('fallback'), status = div('stage-label', t('Hentar 3D …','Loading 3D …'));
     const multi = rows.length > 1;
@@ -874,10 +874,47 @@
       caption.classList.add('has-repairs');
       caption.replaceChildren(mark, note);
     }
-    box.append(caption, stage, tools);
+    box.append(caption);
+    if (shapePanel) {
+      const {section, toggle} = shapePanel;
+      const legend = div('scene-hint volume-hint');
+      const dismiss = button('volume-dismiss', t('Skjul omriss','Hide outline'), () => {
+        activate(false);
+        toggle.focus();
+      });
+      legend.append(dismiss, span('', t('Boks · konvekst hylster · volumsentrum',
+                                        'Box · convex hull · volume centroid')));
+      legend.hidden = true;
+      box.append(legend);
+      function activate(on) {
+        if (!api || controller.signal.aborted) return;
+        api.volumes(on);
+        press(toggle, on);
+        toggle.firstChild.textContent = on ? t('Skjul omriss og sentrum', 'Hide outline and centre')
+                                           : t('Vis omriss og sentrum', 'Show outline and centre');
+        caption.hidden = on;
+        legend.hidden = !on;
+      }
+      toggle.addEventListener('click', () => {
+        activate(legend.hidden);
+        if (!legend.hidden && getComputedStyle(box).position !== 'sticky') {
+          box.scrollIntoView({block:'nearest'});
+          dismiss.focus({preventScroll:true});
+        }
+      });
+      section.addEventListener('toggle', () => {
+        if (!section.open && !legend.hidden) activate(false);
+      });
+    }
+    box.append(stage, tools);
     function fallback() {
       if (controller.signal.aborted) return;
       controller.abort();
+      if (shapePanel) {
+        shapePanel.toggle.hidden = true;
+        box.querySelector('.volume-hint').hidden = true;
+        caption.hidden = false;
+      }
       still.hidden = false; surface.hidden = true; status.hidden = false; tools.hidden = true;
       status.classList.add('error');
       status.textContent = t('Viser førehandsbilete. 3D er ikkje tilgjengeleg i denne visinga.',
@@ -895,6 +932,7 @@
         status.hidden = true;
         tools.querySelectorAll('button').forEach(b => { b.disabled = false; });
         if (repairs) caption.querySelector('button').disabled = false;
+        if (shapePanel) shapePanel.toggle.hidden = false;
       } catch (err) {
         if (!controller.signal.aborted) { console.warn('3D:', err.message); fallback(); }
       }
@@ -1469,6 +1507,50 @@
     }));
     return note;
   }
+  const rounded = (value, digits) => format(Number(value.toFixed(digits)));
+  const litres = volume => rounded(volume * 1000, volume < .01 ? 2 : 1) + ' L';
+  const percent = value => rounded(value * 100, 1) + ' %';
+  function shapeDetails(row) {
+    if (!(row.model_volume_m3 > 0 && row.hull_volume_m3 > 0)) return;
+    const chart = el('ol', 'volume-chart');
+    const box = row.width_cm * row.height_cm * row.depth_cm / 1e6;
+    for (const [name, volume] of [
+      [t('Ytre boks', 'Bounding box'), box],
+      [t('Konvekst hylster', 'Convex hull'), row.hull_volume_m3],
+      [t('Volum i modellen', 'Enclosed by model'), row.model_volume_m3],
+    ]) {
+      const item = el('li'), bar = span('measure-meter'), fill = el('i');
+      fill.style.width = Math.min(100, volume / box * 100) + '%';
+      bar.append(fill);
+      item.append(span('',name), span('reading',litres(volume)), bar);
+      chart.append(item);
+    }
+    const toggle = button('outline volume-toggle', t('Vis omriss og sentrum', 'Show outline and centre'));
+    press(toggle,false);
+    toggle.hidden = true;
+    const centre = ['x','y','z'].map(a => a.toUpperCase() + ' ' + rounded(row['model_centroid_' + a + '_cm'],1));
+    const metrics = facts([
+      [t('Overflate', 'Surface area'), rounded(row.surface_area_m2, 2) + ' m²'],
+      [t('Volumsentrum', 'Volume centroid'), centre.join(' · ') + ' cm'],
+      [t('Flater opp', 'Upward faces'), percent(row.upward_area_fraction)],
+      [t('Flater ned', 'Downward faces'), percent(row.downward_area_fraction)],
+      [t('Nær loddrett', 'Near vertical'), percent(row.vertical_area_fraction)],
+      [t('Sfærisitet', 'Sphericity'), rounded(row.sphericity, 3)],
+      [t('Tregleiksforhold', 'Inertia ratio'), rounded(row.inertia_ratio, 3)],
+    ]);
+    metrics.classList.add('volume-facts');
+    const section = details(t('Form og volum i 3D','3D shape and volume'), chart,
+      el('p','',t('Tenk deg ein stram duk rundt heile stolen. Duken dannar det konvekse hylsteret. Modellen fyller ',
+                  'Imagine a tight sheet wrapped around the whole chair. It forms the convex hull. The model fills ') +
+        percent(row.model_hull_fraction) + t(' av hylsteret.', ' of that hull.')),
+      toggle, el('p','',t('Omrisset følgjer nettmodellen. Tala og punktet i midten kjem frå heile 3D-fila, med jamn tettleik i modellen.',
+        'The outline follows the web model. The values and centre point use the full 3D file and assume uniform density.')),
+      metrics, el('p','',t('Delane av overflata er rekna etter areal. Skråflater mellom gruppene er utelatne.',
+        'Face percentages are weighted by area. Sloping faces between the groups are omitted.')),
+      link(t('Sjå definisjonane','Read the definitions'), base + 'FIELDS.md'));
+    return {section,toggle};
+  }
+
   function objectSheet(row) {
     const content = div('object'), infoSide = div('info');
     const title = el('h2', row.title.length > 45 ? 'long' : '', rowName(row));
@@ -1615,6 +1697,8 @@
       site + '/releases/download/' + tag + '/' + meta.archive));
     if (row.museum_model_url) full.append(link(t('Museet sin eigen 3D-modell','Museum-provided 3D model'),row.museum_model_url));
     if (row.source_mesh_url) full.append(link(t('Historisk modell','Original STOLAR model'),row.source_mesh_url));
+    const shapePanel = shapeDetails(row);
+    if (shapePanel) infoSide.append(shapePanel.section);
     infoSide.append(mesh, el('p','model-caption',t(
       'KI-rekonstruksjon frå foto. Forma er tilnærma og skalert etter museumsmåla. Detaljar og fargar kan avvike.',
       'AI reconstruction from a photograph, fitted to museum measurements. Shape, detail and colour are approximate.')));
@@ -1622,7 +1706,7 @@
     exports.append(button('action', t('Nettmodell','Web model') + ' · GLB', () => modelDownload(row),'download'),
       button('outline', 'JSON', () => saveAs(row.id + '.json', JSON.stringify(row,null,2),'application/json'),'download'));
     infoSide.append(exports);
-    content.append(viewer([row]),infoSide);
+    content.append(viewer([row],shapePanel),infoSide);
     return content;
   }
   function comparison() {
@@ -1683,6 +1767,11 @@
       [t('Opphav','Origin'),r => Core.locations(r, en).join(', ') || r.culture],
       [label('institution'),r => r.institution], [t('Inventarnr.', 'Accession'), r => r.accession],
       [t('Metode','Method'),r => r.model_method],
+      ...(rows.every(r => r.model_volume_m3 > 0) ? [
+        [t('Volum i modellen','Model volume'),r => litres(r.model_volume_m3)],
+        [t('Overflate i modellen','Model surface area'),r => rounded(r.surface_area_m2, 2) + ' m²'],
+        [t('Del av hylsteret','Convex hull filled'),r => percent(r.model_hull_fraction)],
+      ] : []),
     ];
     for (const [title, get, measurement, palette] of fields) {
       const line = div('compare-line');

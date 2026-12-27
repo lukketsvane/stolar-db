@@ -53,13 +53,13 @@ def prepare(model, row, full, target=11000):
         if k >= len(f):
             attrs = dict(doc["asset"]["extras"], archival_sha256=full["sha256"], purpose="Web preview")
             data = encode(v, f, n, srgb(color), attrs)
-            result = inspect(data, row)
+            result = inspect(data, row, measure_shape=False)
             require(result["zero_area_triangles"] == 0, "Degenerate parent")
             require(result["components"] == full["components"], "Parent connectivity mismatch")
             return data, result, "full"
         try:
             data = simplify(doc, v, f, color, k, full)
-            result = inspect(data, row)
+            result = inspect(data, row, measure_shape=False)
             require(result["zero_area_triangles"] == 0, "Degenerate preview")
             # A broken spindle or a hole in fine caning accounts for very
             # little area. Also check the number of connected surfaces.

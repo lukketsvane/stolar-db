@@ -284,6 +284,38 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         element(".scene-tools [data-icon=ruler]").click()
         expect(element(".dimension-overlay text")).to_have_count(3)
         capture("measurements")
+        if "model_volume_m3" in rows[0]:
+            element(".scene-tools [data-icon=ruler]").click()
+            section = panel.locator("details").filter(has=element(".volume-chart"))
+            section.locator("summary").click()
+            expect(section.locator(".volume-chart li")).to_have_count(3)
+            expect(section.locator(".volume-facts dd")).to_have_count(7)
+            widths = section.locator(".volume-chart i").evaluate_all("bars=>bars.map(b=>parseFloat(b.style.width))")
+            assert abs(widths[0] - 100) < .01
+            for value, key in zip(widths[1:], ["hull_box_fraction", "solid_fraction"], strict=True):
+                assert abs(value / 100 - rows[0][key]) < .00001
+            toggle = section.locator(".volume-toggle")
+            toggle.scroll_into_view_if_needed()
+            capture("volumes")
+            toggle.click()
+            expect(toggle).to_have_attribute("aria-pressed", "true")
+            expect(toggle).to_have_text("Hide outline and centre")
+            ring = element(".dimension-overlay .shape-outline")
+            expect(ring).to_be_visible()
+            expect(element(".dimension-overlay .shape-box")).to_have_count(1)
+            expect(element(".dimension-overlay .shape-centre")).to_have_count(1)
+            initial = ring.get_attribute("points")
+            assert len(initial.split()) >= 3 and "NaN" not in initial
+            capture("hull")
+            element(".scene-tools button").nth(2).click()
+            page.wait_for_function("old=>document.querySelector('.shape-outline')?.getAttribute('points')!==old",
+                                   arg=initial)
+            element(".volume-hint button").click()
+            expect(toggle).to_have_attribute("aria-pressed", "false")
+            expect(toggle).to_have_text("Show outline and centre")
+            expect(ring).to_have_count(0)
+            fit()
+            print(name, "model volume, projected convex hull and centroid passed", flush=True)
         element(".scene-tools [data-icon=cube]").click()
         element(".scene-tools [data-icon=cube]").click()
         expect(element("#notice")).to_have_text("Wireframe")

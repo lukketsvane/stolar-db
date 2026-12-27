@@ -305,6 +305,10 @@ Source codes and image reuse conditions are listed in [TERMS.md](TERMS.md). FI c
 
 ## Geometry and quality
 
+Every record includes measurements from its **full-resolution GLB**. Compare `model_volume_m3` with `hull_volume_m3` to see how much space the model occupies inside its convex hull. `model_hull_fraction` gives their ratio. A model with widely spaced legs and an open back will often have a lower fraction than an upholstered chair of similar size. A missing rail or a filled opening can affect the result.
+
+The volume centroid and `inertia_ratio` assume uniform density. `sphericity` compares an equal-volume sphere with the model by surface area. The three face-orientation fractions use triangle area and exclude intermediate slopes. These descriptors support shape comparisons. Physical mass, balance and material use require separate evidence. See the [field definitions](FIELDS.md) and [measurement code]({REPOSITORY}/blob/{TAG}/katalog/morphology.py).
+
 `shape_neighbors` lists up to six other objects ranked by 3D geometry and dimensions. A lower distance means a closer match. A rare shape may have no close match. The method compares surface area by height, distance from the centre, surface orientation, proportions and size. It skips the object's own photo group and takes at most one result per other group. The ranking can change between releases. Use `related_objects` for relationships recorded by museums. [Recompute the distances]({REPOSITORY}/blob/{TAG}/katalog/similarity.py) with `python -m katalog.similarity DATASET_FOLDER` after downloading all models.
 
 {stats["method"].get("Hunyuan3D-2", 0):,} models use geometry from the earlier Hunyuan3D-2 archive. {stats["method"].get("TripoSR", 0):,} were reconstructed with TripoSR. The processing removes minute disconnected islands, reduces the mesh, estimates its orientation, fits all three measured extents and embeds provenance. Models with vertex colours retain an approximate colour interpretation. The other objects use a neutral display material. When an official museum model was available, its separate link and SHA-256 are included.

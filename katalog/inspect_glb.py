@@ -11,6 +11,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
+from . import morphology
 from .common import museum_attribution
 
 
@@ -102,7 +103,7 @@ def surface_parts(n_vertices, faces, areas):
             "largest_component_fraction": round(float(weights.max() / weights.sum()), 6)}
 
 
-def inspect(blob, row):
+def inspect(blob, row, *, measure_shape=True):
     doc, v, _, faces, color = unpack(blob)
     extras = doc["asset"]["extras"]
     for field, expected in (
@@ -167,6 +168,7 @@ def inspect(blob, row):
         "solid_fraction": round(volume / np.prod(target), 6),
         "surface_area_m2": round(float(areas.sum()), 6),
         **surface_parts(len(v), faces, areas),
+        **(morphology.measure(pos, faces, normal, areas, volume) if measure_shape else {}),
         "zero_area_triangles": int((areas == 0).sum()),
         "open_edges": 0,
         "nonmanifold_edges": 0,

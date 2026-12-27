@@ -152,6 +152,33 @@ WHERE g.group_id IN (SELECT group_id FROM catalogue_groups WHERE chair_id = 'MET
 ORDER BY g.group_id, c.accession;
 ```
 
+## Samanlikn forma på 3D-modellane
+
+Vel «Form og volum i 3D» i galleriet. Stolpane viser kor mykje plass modellen tek samanlikna med den minste omsluttande boksen langs koordinataksane og det konvekse hylsteret. Når du vel «Vis omriss og sentrum», får du sjå boksen, omrisset av hylsteret og volumsentrum frå den synsvinkelen du vel.
+
+Omrisset følgjer den forenkla nettmodellen. [Tala](morphology.py) og punktet for volumsentrum er rekna frå trekantane i den fulle GLB-fila. Vi brukar den ferdige modellen etter skalering og eventuelle reparasjonar. Desse måla kan difor avvike frå analysar av eldre punktskyer og modellar med andre mål.
+
+| Felt | Utrekning |
+|---|---|
+| `solid_fraction` | Modellvolum delt på volumet av boksen. |
+| `hull_box_fraction` | Volumet av det konvekse hylsteret delt på volumet av boksen. |
+| `model_hull_fraction` | Modellvolum delt på volumet av hylsteret. |
+| `sphericity` | Overflatearealet til ei kule med same volum delt på overflatearealet til modellen. |
+| `inertia_ratio` | Minste hovudtregleiksmoment delt på det største, målt om volumsentrum. |
+
+Rekninga av volumsentrum og tregleik føreset jamn tettleik. For å undersøkje vekta eller stabiliteten til den verkelege stolen treng du òg kunnskap om materiala og samanføyinga. Tala for flateretning er vekta etter areal. Skrå flater mellom gruppene går ikkje inn i prosentane.
+
+Dette søket finn fem små modellvolum i høve til det konvekse hylsteret. Vi avgrensar utvalet til samanhengande modellar som er mellom 80 og 100 cm høge, utan estimerte stykke i rammeverket.
+
+```sql
+SELECT id, title, institution, round(1000 * model_volume_m3, 2) AS liter,
+       round(100 * model_hull_fraction, 1) AS prosent
+FROM chairs
+WHERE height_cm BETWEEN 80 AND 100
+  AND components = 1 AND json_array_length(frame_repairs) = 0
+ORDER BY model_hull_fraction, id LIMIT 5;
+```
+
 ## Finn liknande former
 
 Opne «Næraste 3D-former» i galleriet for å samanlikne ein stol med opptil seks andre. Feltet `shape_neighbors` og SQLite-tabellen med same namn brukar dei store GLB-filene. Du kan finne dei næraste formene til ein bestemt stol slik i SQLite.

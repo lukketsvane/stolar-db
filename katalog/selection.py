@@ -15,7 +15,7 @@ from .inputs import read_json, select_snapshot, write_json
 from .makers import for_chair, profiles
 from .provenance import (ARCHIVE_METHOD, NEW_METHOD, archived_mesh, component_note, component_reviews,
                          foot_adjustments, frame_repairs, geometry_reviews, reviews, threshold, validate_review)
-from .schema import COLUMNS
+from .schema import COLUMNS, MORPHOLOGY
 
 
 def photo_groups(keys, pairs):
@@ -89,7 +89,7 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
         "scale_ratio": metric["scale_ratio"],
         **{k: checked[k] for k in ("shape_sha256", "vertices", "triangles", "vertex_colors",
                                    "components", "largest_component_fraction",
-                                   "surface_area_m2", "solid_fraction", "preview_sha256", "preview_bytes")},
+                                   "surface_area_m2", "solid_fraction", *MORPHOLOGY, "preview_sha256", "preview_bytes")},
     }
 
 
@@ -214,6 +214,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
             continue
         if not {"components", "largest_component_fraction"} <= checks.keys():
             pending[key] = "unchecked_components"
+            continue
+        if not MORPHOLOGY.keys() <= checks.keys():
+            pending[key] = "unchecked_shape"
             continue
         # A repair may split coincident edges into independent shells. Apply
         # the same limits to the delivered geometry as to the input mesh.

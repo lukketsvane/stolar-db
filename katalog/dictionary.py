@@ -17,6 +17,7 @@ SECTIONS = {
     "image_url": "Museum media",
     "model_path": "Reconstruction",
     "shape_sha256": "Geometry and similarity",
+    "model_volume_m3": "Shape measurements on the full model",
     "preview_path": "Previews",
     "met_history_dating": "Historical comparison",
 }

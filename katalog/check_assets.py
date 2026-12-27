@@ -10,6 +10,7 @@ from PIL import Image
 
 from .common import by_id, digest, dumps, hashfile, read_rows, safe_id
 from .inspect_glb import inspect, require
+from .schema import MORPHOLOGY
 
 
 def preview_check(content):
@@ -28,6 +29,9 @@ def verify(row, metrics, data, image):
     require(metrics["id"] == key and metrics["preview_sha256"] == digest(image), "Wrong thumbnail hash")
     stats = inspect(data, row)
     require(stats["zero_area_triangles"] == 0, "Zero-area triangle")
+    for field in MORPHOLOGY:
+        if field in row:
+            require(stats[field] == row[field], f"Model and catalogue differ in {field}")
     require(stats["triangles"] >= 1000, "Too few triangles")
     for field in ("sha256", "bytes", "method", "vertices", "triangles", "vertex_colors",
                   "open_edges", "nonmanifold_edges"):
@@ -48,7 +52,8 @@ def check_one(row, cache, *, force=False):
     dest = cache / "checks" / (key + ".json")
     if not force and dest.exists():
         old = json.loads(dest.read_bytes())
-        if ({"components", "largest_component_fraction"} <= old.keys()
+        if ({"components", "largest_component_fraction", *MORPHOLOGY} <= old.keys()
+                and all(row.get(k, old[k]) == old[k] for k in MORPHOLOGY)
                 and metric["signature"] == old["signature"] and hashfile(glb) == old["sha256"] == metric["sha256"]
                 and hashfile(img) == old["preview_sha256"] == metric["preview_sha256"]):
             return "checked"

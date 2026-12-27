@@ -7,6 +7,7 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { wrapper, binary } from 'stolar:draco';
+import { outline } from './outline.mjs';
 
 let loader, renderer;
 const vector = (x, y, z) => new Vector3(x, y, z);
@@ -119,6 +120,38 @@ function markRepairs(overlay, {camera, row}, width, height) {
   }
 }
 
+function showShape(overlay, {camera, row, shape}, width, height) {
+  const {position} = shape.geometry.attributes;
+  const p = new Vector3(), projected = [];
+  for (let i = 0; i < position.count; i++) {
+    // The outline illustrates the displayed mesh. The numerical readout and
+    // centroid always come from the uncompressed full-resolution GLB.
+    p.fromBufferAttribute(position, i).applyMatrix4(shape.matrixWorld);
+    projected.push(project(p, camera, width, height));
+  }
+  const drawing = (name, kind, attrs) => {
+    const element = document.createElementNS(svgNS, name);
+    element.setAttribute('class', kind);
+    for (const [key,value] of Object.entries(attrs)) element.setAttribute(key, value);
+    overlay.append(element);
+  };
+  const corners = [];
+  for (let i = 0; i < 8; i++) {
+    const corner = vector((i & 1 ? .5 : -.5) * row.width_cm, (i & 2 ? 1 : 0) * row.height_cm,
+                          (i & 4 ? .5 : -.5) * row.depth_cm).multiplyScalar(.01);
+    corners.push(project(corner, camera, width, height));
+  }
+  const edges = [];
+  for (let i = 0; i < 8; i++) for (const axis of [1,2,4]) {
+    if (!(i & axis)) edges.push('M' + corners[i] + 'L' + corners[i | axis]);
+  }
+  drawing('path', 'shape-box', {d:edges.join(''), 'stroke-width':1.1});
+  drawing('polygon', 'shape-outline', {points:outline(projected).join(' ')});
+  const centre = vector(row.model_centroid_x_cm, row.model_centroid_y_cm, row.model_centroid_z_cm);
+  const [cx, cy] = project(centre.multiplyScalar(.01), camera, width, height);
+  drawing('circle', 'shape-centre', {cx, cy, r:5.5});
+}
+
 function measure(overlay, item, width, height, angle, pitch, fmt) {
   const {camera, size, row} = item;
   const x = size.x / 2, y = size.y, z = size.z / 2;
@@ -189,7 +222,7 @@ export async function open(container, rows, buffers, { signal, description, form
   container.replaceChildren(canvas, overlay);
   const count = objects.length;
   let [angle, pitch] = positions[count > 1 ? 'front' : 'three'];
-  let zoom = 1, measurements = false, repairs = false, frame = null;
+  let zoom = 1, measurements = false, repairs = false, volumes = false, frame = null;
   let lastW = 0, lastH = 0;
   const mode = style => {
     for (const item of objects) {
@@ -243,6 +276,7 @@ export async function open(container, rows, buffers, { signal, description, form
     }
     renderer.setScissorTest(false);
     overlay.replaceChildren();
+    if (volumes && count === 1) showShape(overlay, objects[0], w, h);
     if (repairs && count === 1) markRepairs(overlay, objects[0], w, h);
     if (measurements && count === 1) measure(overlay, objects[0], w, h, angle, pitch, format);
   }
@@ -315,5 +349,6 @@ export async function open(container, rows, buffers, { signal, description, form
     setView, magnify, mode,
     measure(enabled) { measurements = enabled; queue(); },
     markRepairs(enabled) { repairs = enabled; queue(); },
+    volumes(enabled) { volumes = enabled; queue(); },
   };
 }

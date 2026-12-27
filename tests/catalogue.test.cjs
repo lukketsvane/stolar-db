@@ -495,3 +495,14 @@ test('earlier catalogue and difference filters keep agreement separate from abse
   assert.equal(core.toQuery(q).get('compared'), '1');
   assert.deepEqual(core.filters(rows, core.fromQuery('differences=1')).rows.map(r => r.id), ['B']);
 });
+
+test('model outline contains extreme points and ignores duplicates and intermediate edges', async () => {
+  const {outline} = await import('../katalog/outline.mjs');
+  const points = [[1,0],[1,1],[0,0],[0,2],[0,1],[1,0],[2,2],[2,0],[0,2],[1,1.5]];
+  const box = [[0,0],[2,0],[2,2],[0,2]];
+  assert.deepEqual(outline(points), box);
+  assert.deepEqual(outline([...points].reverse()), box);
+  assert.deepEqual(outline([[0,1],[1,2],[3,4],[2,3]]), [[0,1],[3,4]]);
+  assert.deepEqual(outline([[2,2],[2,2]]), [[2,2]]);
+  assert.deepEqual(outline([]), []);
+});

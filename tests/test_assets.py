@@ -50,6 +50,15 @@ class Assets(unittest.TestCase):
         cls.blob, cls.metrics, cls.arrays = process(mesh.export(file_type="glb"), cls.row, "TripoSR", target=4000)
         cls.inspected = inspect(cls.blob, cls.row)
 
+    def test_geometry_measures_from_glb_are_required_only_for_full_mesh(self):
+        from katalog.inspect_glb import inspect
+        from katalog.schema import MORPHOLOGY
+
+        self.assertTrue(MORPHOLOGY.keys() <= self.inspected.keys())
+        reduced = inspect(self.blob, self.row, measure_shape=False)
+        self.assertFalse(MORPHOLOGY.keys() & reduced.keys())
+        self.assertEqual({**reduced, **{k: self.inspected[k] for k in MORPHOLOGY}}, self.inspected)
+
     def test_reflected_photograph_is_unflipped_after_fitting(self):
         import numpy as np
         from katalog.common import digest
@@ -460,8 +469,9 @@ class Assets(unittest.TestCase):
         from katalog.lod import prepare
         from katalog.inspect_glb import inspect
 
-        def detached(blob, row):
-            report = inspect(blob, row)
+        def detached(blob, row, *, measure_shape):
+            self.assertFalse(measure_shape)
+            report = inspect(blob, row, measure_shape=measure_shape)
             if report["triangles"] <= 1700:
                 report.update(components=2, largest_component_fraction=.999)
             return report

@@ -80,6 +80,24 @@ def named(kind):
     ))
 
 
+MORPHOLOGY = {
+    "model_volume_m3": numeric("Signed volume enclosed by the full GLB in cubic metres. Model-derived."),
+    "hull_volume_m3": numeric("Volume of the convex hull of all full-resolution GLB vertices in cubic metres."),
+    "hull_box_fraction": numeric("Convex hull volume divided by axis-aligned bounding box volume.", maximum=1),
+    "model_hull_fraction": numeric("Enclosed model volume divided by convex hull volume.", maximum=1),
+    "sphericity": numeric("Surface area of an equal-volume sphere divided by model surface area.", maximum=1),
+    "inertia_ratio": numeric("Smallest divided by largest centroidal principal moment of inertia, "
+                             "assuming uniform density throughout the model.", maximum=1),
+    **{f"model_centroid_{axis}_cm": numeric(
+        f"Volume centroid of the model along {axis.upper()} in cm from the centre of the base of its bounding box. "
+        "The real chair's centre of mass depends on its materials and construction.",
+        minimum=0 if axis == "y" else None) for axis in "xyz"},
+    "upward_area_fraction": numeric("Share of total model area with outward unit normal Y above 0.8.", maximum=1),
+    "downward_area_fraction": numeric("Share of total model area with outward unit normal Y below −0.8.", maximum=1),
+    "vertical_area_fraction": numeric("Near-vertical faces as a fraction of total model surface area. "
+                                      "Absolute Y of each outward unit normal is below 0.3.", maximum=1),
+}
+
 COLUMNS = {
     "id": string("Stable STOLAR identifier. Historical NM and VA identifiers are unchanged.", pattern=IDENTIFIER),
     "museum": string("Source collection code. FI denotes the Finna aggregator, CH denotes Cooper Hewitt.",
@@ -434,6 +452,7 @@ COLUMNS.update({
                            minimum=1, maximum=1.75),
     "surface_area_m2": numeric("Surface area of the reconstruction in square metres. Model-derived."),
     "solid_fraction": numeric("Model volume divided by bounding box volume. Model-derived.", maximum=1),
+    **MORPHOLOGY,
     "preview_path": string("Relative path of the 384 px transparent WebP render.",
                            pattern=r"^preview/[A-Z]+/[A-Za-z0-9_.-]+\.webp$"),
     "preview_sha256": checksum("SHA-256 of the preview."),
