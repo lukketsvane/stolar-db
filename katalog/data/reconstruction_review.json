@@ -311,6 +311,14 @@
     "source_mesh_sha256": "58ffff13b531a242fb3acc80180ca5860a7f29506818438c0e8fb2f13430a9f8",
     "threshold": 6
   },
+  "FI-kerava_mui.mui-103322": {
+    "image_sha256": "92eadc26b6f4adb987509d29b6018b804b8947badf5008d2572e5b739de53c60",
+    "method": "TripoSR",
+    "reason": "Use the three-quarter photograph to recover the lower H-frame and both arm supports",
+    "reference": "museum",
+    "source_mesh_sha256": "755b6f822f12ac2cc86ec77b3259212c0941265f680a90c3555f7245c8073c08",
+    "threshold": 6
+  },
   "FI-kerava_mui.mui-103327": {
     "image_sha256": "9cf707019f10f001de9e2d62e44d142e596a2db94d180481b12f8657fad528d3",
     "method": "TripoSR",
@@ -455,6 +463,22 @@
     "source_mesh_sha256": "1cd1f1679931bc44eab6ffab9462cffb6e1fb2560e2f477f12c1821a3dbcc8fd",
     "threshold": 11
   },
+  "FI-lahdenmuseo.lkm-341336": {
+    "image_sha256": "3ba5677e6947ce2f2b3d1da69fbde6f8be1ae2d8ac2f933f59d9ac5b00b97721",
+    "method": "TripoSR",
+    "reason": "Use the centred view with the cushion in place to keep the low feet and remove the stray projection beneath the base",
+    "reference": "museum",
+    "source_mesh_sha256": "48d4c26f73c6b328c948c4ead631191d85a6cd95096429248ba105e815845697",
+    "threshold": 25
+  },
+  "FI-lahdenmuseo.lkm-343850": {
+    "image_sha256": "32e77b0f09c60affdbedaaff2012c6418376a1bb8be0094340d25cfdae278a7b",
+    "method": "TripoSR",
+    "reason": "Connect both pairs of splayed wooden legs to the upholstered shell using the frontal view",
+    "reference": "museum",
+    "source_mesh_sha256": "5baa96dc5e355f81add3289c6fee34ade601b564d61d7288a8cb859fef211761",
+    "threshold": 11
+  },
   "FI-lahdenmuseo.lkm-431": {
     "image_sha256": "6b1a9bbed38447f031dcf4355731efc11ef259844f8c0a80af16e9a7b31f9cf6",
     "method": "TripoSR",
@@ -485,6 +509,14 @@
     "reason": "Recover the pale fabric back panel that was removed with the white backdrop.",
     "reference": "museum",
     "source_mesh_sha256": "e952abbe0f7fdaf68b5ea7294cc4990d671394b6076c4e776f750d61ff020f58",
+    "threshold": 25
+  },
+  "FI-lahdenmuseo.lkm-480": {
+    "image_sha256": "b96f1bd095c3834cd7b67227faae7fa06d605e9fb0c8d13e2742eda618ed70d3",
+    "method": "TripoSR",
+    "reason": "Recover the padded back and both flared armrests using the front view",
+    "reference": "museum",
+    "source_mesh_sha256": "400b9c1e878505f10b901ba63636b5a6ff0503cb2411fb8aaf51bdd7b68a0e85",
     "threshold": 25
   },
   "FI-lahdenmuseo.lkm-502": {
@@ -885,6 +917,14 @@
     "reason": "Mask the inventory card by the front foot and restore four continuous legs.",
     "reference": "museum",
     "source_mesh_sha256": "72b1ace9e761495019063bea5fea2310f0821cb0ffba86d88ebe5bf658bdfd1e",
+    "threshold": 25
+  },
+  "FI-tmk.160993367101800": {
+    "image_sha256": "0459f6af95b3d1e18994155edc9a79120f65d8530a8ec1c710f6f0b33000f786",
+    "method": "TripoSR",
+    "reason": "Show the complete stool from an angle that recovers all four curved legs and the low central stretcher",
+    "reference": "museum",
+    "source_mesh_sha256": "d2febde2060817b76ee7ecb1e6e496d7c8e36f1c5a70b144b9e6e4665b6aa21b",
     "threshold": 25
   },
   "FI-tmk.160993550646100": {
@@ -1582,6 +1622,14 @@
     "reference": "museum",
     "source_mesh_sha256": "f5b8f497f7bcc51785aa4852c937c564756719f210356af834807dd09029f3fd",
     "threshold": 6
+  },
+  "FI-tmk.178678164358200": {
+    "image_sha256": "d21b21013178fc72cfe9ab41aa95bed1204dd310563357aa404419ad9ef757f5",
+    "method": "TripoSR",
+    "reason": "Connect the supports below the carved apron while preserving the continuous seat and the open back",
+    "reference": "museum",
+    "source_mesh_sha256": "6bc07e90412866557e662a88664f04ea14f09c85f61f984500bd75b8b8af0f38",
+    "threshold": 11
   },
   "JPGM-103RKR": {
     "image_sha256": "3db043490d5ee5ac811dad93f99b7b718cde1dc78495d3f80e112a31a61a8723",

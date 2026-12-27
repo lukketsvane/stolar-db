@@ -47,16 +47,17 @@ class RepairRecords(unittest.TestCase):
         self.assertEqual(frame_repairs(self.row, None), [])
         self.assertEqual(frame_repairs(self.row, dict(reverse=True)), [])
         edits = dict(reason="Reviewed", uprights_mm=[[92, 602, -180, 92, 658, -180, 5]],
-                     stretchers_mm=[self.span], back_rails_mm=[[-86, 720, -192, 10, 720, -192, 5]])
+                     stretchers_mm=[self.span], back_rails_mm=[[-86, 720, -192, 10, 720, -192, 5]],
+                     armrests_mm=[[183, 576, 8, 183, 580, 83, 10]])
         result = frame_repairs(self.row, edits)
-        self.assertEqual([r["kind"] for r in result], ["stretcher", "back_rail", "upright"])
+        self.assertEqual([r["kind"] for r in result], ["stretcher", "back_rail", "upright", "armrest"])
         self.assertEqual(result[0], dict(kind="stretcher", x1_mm=-91, y1_mm=125.5, z1_mm=-8,
                                          x2_mm=66, y2_mm=127, z2_mm=-6, radius_mm=6.5,
                                          arc_y_mm=0, arc_z_mm=0))
         edits["back_rails_mm"][0].extend([11, -5])
         arc = frame_repairs(self.row, edits)[1]
         self.assertEqual((arc["arc_y_mm"], arc["arc_z_mm"]), (11, -5))
-        for field in ["stretchers_mm", "uprights_mm"]:
+        for field in ["stretchers_mm", "uprights_mm", "armrests_mm"]:
             with self.assertRaises(ValueError):
                 frame_repairs(self.row, {field: [self.span + [10, -8]], "reason": "Reviewed"})
         with self.assertRaises(ValueError):
@@ -140,6 +141,29 @@ class StretcherTests(unittest.TestCase):
         for bad in [self.span, [-62, 300, 0, 62, 300, 0, 6], [0, 300, -20, 0, 300, 20, 6]]:
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Back rails"):
                 restore_stretchers(self.v, self.f, None, [], back_rails=[bad])
+
+    def test_armrest_joins_a_single_short_gap_on_one_side(self):
+        import numpy as np
+        from katalog.geometry import normals, regions, restore_stretchers
+
+        # Two fragments running along Z, separated by 50 mm.
+        arms = self.v[:, [2, 1, 0]].copy()
+        arms[:, 0] += .20
+        arms[:, 2] = -arms[:, 2]
+        arms[:, 2] += np.sign(arms[:, 2]) * -.017
+        arms[np.abs(arms[:, 2]) > .1, 2] *= 2  # Extend the outer ends, leaving the gap unchanged.
+        span = [201, 318, -50, 197, 320, 50, 10]
+        v, f, _ = restore_stretchers(arms, self.f, None, [], armrests=[span])
+        self.assertEqual(regions(v, f)[0], 1)
+        self.assertEqual(normals(v, f)[2]["open_edges"], 0)
+        np.testing.assert_array_equal(np.ptp(v, axis=0), np.ptp(arms.astype("f").astype(float), axis=0))
+        for bad in ([200, 92, -50, 200, 92, 50, 10], [200, 318, -50, -200, 318, 50, 10],
+                    [200, 318, -90, 200, 318, 90, 10], [175, 318, -28, 225, 318, 28, 8]):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Armrests"):
+                restore_stretchers(arms, self.f, None, [], armrests=[bad])
+        arms[:, 2] += np.sign(arms[:, 2]) * .012
+        with self.assertRaisesRegex(ValueError, "65 mm"):
+            restore_stretchers(arms, self.f, None, [], armrests=[span])
 
     def test_bowed_rail_preserves_anchor_points_and_reaches_reviewed_offset(self):
         import numpy as np

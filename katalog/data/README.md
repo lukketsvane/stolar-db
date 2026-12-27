@@ -124,6 +124,8 @@ Vi fyller berre eit brot i ein modell når fotografiet og delane som står att, 
 
 For bøygde ryggsprosser har `back_rails_mm` to ekstra tal etter radiusen. Dei viser kor langt midtpunktet er flytta langs Y- og Z-aksen frå den rette linja mellom festepunkta. Vi anslår bogen ut frå fotografiet og tilsvarande sprosser i same rygg. For å finne eit punkt på bogen startar du med eit punkt på den rette linja, ein brøkdel `t` av vegen frå start til slutt. Legg til `4t(1−t)` gonger forskyvinga langs kvar av aksane. I `frame_repairs` heiter desse forskyvingane `arc_y_mm` og `arc_z_mm`.
 
+Feltet `armrests_mm` gjeld korte brot i eit armlene. Dei to endane må liggje på same side av setet. Ei rett linje mellom dei skal følgje djupneretninga til stolen og krysse eitt ope gap på høgst 65 mm. Vi skil desse delane frå sprossene i ryggen slik at du kan finne dei att med `kind = 'armrest'` i tabellen `frame_repairs`.
+
 Feltet `uprights_mm` gjeld loddrette brot på høgst 55 mm, til dømes i ei ryggspile, eit stolbein eller festet til eit ornament. Kontrollen krev at begge endepunkta ligg inne i den opphavlege forma, at det er eit gap mellom dei, og at kvar ny del gir nøyaktig éi ny kopling. Kjem ei ny sprosse til å gå tvers gjennom ein tredje del av stolen, stoppar bygginga. Yttermåla skal vere uendra.
 
 For `RM-20063052` ser ein til dømes ei tynn tverrsprosse mellom sidene. Modellen mangla ein del av henne. Dei to endepunkta for reparasjonen må liggje inni dei opphavlege delane. Vi kontrollerer at sprossa kryssar eit ope gap, at modellen heng saman etterpå, og at yttergrensene er uendra. Du finn forklaringa i `geometry_note` i katalogen og i sjølve GLB-fila.

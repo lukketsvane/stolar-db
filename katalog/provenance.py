@@ -10,7 +10,7 @@ import re
 
 from .common import FACTS, clean
 from .inputs import archive_ids, read_json
-from .schema import FOOT_CORNERS
+from .schema import FOOT_CORNERS, FRAME_REPAIRS
 
 DEFAULT_THRESHOLD = 25
 ARCHIVE_METHOD = "Hunyuan3D-2"
@@ -38,7 +38,7 @@ def foot_adjustments(row, correction):
     if not clean(correction.get("reason")):
         raise ValueError("Foot adjustments require a documented review")
     cap, gaps = foot_dimensions(row["height_cm"] * 10, correction["feet_mm"])
-    for key in ("stretchers_mm", "uprights_mm", "back_rails_mm"):
+    for key in FRAME_REPAIRS:
         for span in correction.get(key, []):
             # Preserve all published frame anchors and the full radius of each rail.
             rise = abs(span[7]) if len(span) == 9 else 0
@@ -90,8 +90,7 @@ def frame_repairs(row, correction):
     if not correction:
         return []
     result = []
-    for field, kind in (("stretchers_mm", "stretcher"), ("back_rails_mm", "back_rail"),
-                        ("uprights_mm", "upright")):
+    for field, kind in FRAME_REPAIRS.items():
         for raw in correction.get(field, []):
             span = repair_dimensions(raw, back_rail=kind == "back_rail")
             if (not clean(correction.get("reason"))

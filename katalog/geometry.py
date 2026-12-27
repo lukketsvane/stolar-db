@@ -14,6 +14,7 @@ import trimesh
 
 from .common import digest, dumps, museum_attribution
 from .provenance import foot_adjustments, foot_dimensions
+from .schema import FRAME_REPAIRS
 
 
 def decode(blob):
@@ -530,7 +531,7 @@ def remove_background(v, f, colors, box, *others):
     return xyz, faces, colors
 
 
-def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
+def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None, armrests=None):
     """Bridge individual, photo-reviewed gaps between surviving frame members.
 
     The two anchors and radius are estimates in fitted millimetres. Every
@@ -540,12 +541,11 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
     import manifold3d as ma
     from .provenance import repair_dimensions
 
-    if back_rails is None:
-        back_rails = []
-    if uprights is None:
-        uprights = []
-    groups = spans, back_rails, uprights
-    if not all(isinstance(group, list) for group in groups) or not 1 <= sum(map(len, groups)) <= 4:
+    groups = {"stretchers_mm": spans, "back_rails_mm": [] if back_rails is None else back_rails,
+              "uprights_mm": [] if uprights is None else uprights, "armrests_mm": [] if armrests is None else armrests}
+    if not all(isinstance(group, list) for group in groups.values()):
+        raise ValueError("Each repair group must be a list")
+    if not 1 <= sum(map(len, groups.values())) <= 4:
         raise ValueError("Expected between one and four reviewed bars")
     points = np.ascontiguousarray(v, dtype=np.float32)
     part = ma.Manifold(ma.Mesh(vert_properties=points, tri_verts=np.ascontiguousarray(f, dtype=np.uint32)))
@@ -553,16 +553,24 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
         raise ValueError("Expected a solid frame")
     bounds = np.array([points.min(0), points.max(0)])
     connecting = part
-    for i, segment in enumerate(spans + back_rails + uprights):
-        back = len(spans) <= i < len(spans) + len(back_rails)
+    segments = ((kind, span) for field, kind in FRAME_REPAIRS.items() for span in groups[field])
+    for kind, segment in segments:
+        back = kind == "back_rail"
+        upright = kind == "upright"
         spec = np.asarray(repair_dimensions(segment, back_rail=back), dtype=float)
         a, b = spec[:6].reshape(2, 3) / 1000
         radius = spec[6] / 1000
         delta = b - a
         length = np.linalg.norm(delta)
         width = np.ptp(bounds, axis=0)[np.argmax(abs(delta))]
-        upright = i >= len(spans) + len(back_rails)
-        if upright:
+        if kind == "armrest":
+            # An armrest runs along one outer side of the seat. Exclude diagonals
+            # across the body, transverse rails and short stubs below the seat.
+            if (min(a[1], b[1]) <= .45 * bounds[1, 1] or a[0] * b[0] <= 0
+                    or min(abs(a[0]), abs(b[0])) < .22 * np.ptp(bounds[:, 0])
+                    or abs(delta[2]) < .85 * length or length > min(.17, .33 * width)):
+                raise ValueError("Armrests require a short front-to-back span on one side")
+        elif upright:
             if abs(delta[1]) < .97 * length or length > min(.125, .16 * bounds[1, 1]):
                 raise ValueError("Uprights require a short, nearly vertical span")
         elif back:
@@ -574,7 +582,9 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
         # A short end of a bowed back rail can descend toward its post.
         # Keep the tighter slope limit for longer spans and straight rails.
         bowed_end = back and bool(spec[7]) and length <= .20 * width
-        slope_limit = .42 if bowed_end else .12
+        slope_limit = .18 if kind == "armrest" else .12
+        if bowed_end:
+            slope_limit = .42
         if (not .003 <= radius <= min(.023, .04 * width) or not 3 * radius < length < .73 * width
                 or (not upright and abs(delta[1]) > slope_limit * length)):
             raise ValueError("Unexpected stretcher size or slope")
@@ -585,8 +595,10 @@ def restore_stretchers(v, f, colors, spans, *, back_rails=None, uprights=None):
         hits = part.ray_cast(a, b)
         if len(hits) < 2:
             raise ValueError("The specified span contains no gap")
-        if upright and (len(hits) != 2 or np.linalg.norm(np.subtract(hits[0].position, hits[1].position)) > .055):
-            raise ValueError("Expected a single gap of at most 55 mm in an upright")
+        if kind in ("upright", "armrest"):
+            limit_mm = 55 if upright else 65
+            if len(hits) != 2 or np.linalg.norm(np.subtract(hits[0].position, hits[1].position)) > limit_mm / 1000:
+                raise ValueError(f"Expected a single gap of at most {limit_mm} mm in an {kind}")
         axis = delta / length
         side = np.cross(axis, [0., 0., 1.] if upright else [0., 1., 0.])
         side /= np.linalg.norm(side)
@@ -732,12 +744,12 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         raise ValueError("Expected a reviewed TripoSR reconstruction for a reflected input")
     if edit.keys() - {"main_only", "keep_up", "reverse", "yaw_deg", "level_top", "feet_mm",
                       "remove_box_m", "remove_boxes_m", "fragment_box_m",
-                      "detail", "shells", "keep_object", "reason", "stretchers_mm", "back_rails_mm", "uprights_mm"}:
+                      "detail", "shells", "keep_object", "reason", *FRAME_REPAIRS}:
         raise ValueError("Unsupported geometry correction")
     if "keep_object" in edit and (edit.keys() - {"reason", "keep_object", "keep_up", "reverse", "yaw_deg"}
                                   or not edit.get("reason")):
         raise ValueError("Object selection requires a separate documented review")
-    rails = edit.keys() & {"stretchers_mm", "back_rails_mm", "uprights_mm"}
+    rails = edit.keys() & FRAME_REPAIRS.keys()
     if rails and (not edit.get("reason") or any(not edit[name] for name in rails)):
         raise ValueError("Rail repairs require a documented review")
     counts = {"source_mesh_sha256": digest(blob), "source_triangles": len(f)}
@@ -795,7 +807,8 @@ def process(blob, row, method, *, target=32000, rotation=None, correction=None, 
         v = level_stool(v, f, edit["level_top"])
     if rails:
         v, f, colors = restore_stretchers(v, f, colors, edit.get("stretchers_mm", []),
-                                         back_rails=edit.get("back_rails_mm"), uprights=edit.get("uprights_mm"))
+                                         back_rails=edit.get("back_rails_mm"), uprights=edit.get("uprights_mm"),
+                                         armrests=edit.get("armrests_mm"))
         v, f, colors, cleaned = collapse_degenerate(v, f, colors)
         cleanup.update(cleaned)
         comp.update(components=1, largest_component_fraction=1.0)

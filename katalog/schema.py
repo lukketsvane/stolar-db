@@ -4,6 +4,8 @@ from . import features, history
 from .catalogue import MATERIALS, TYPES
 
 FOOT_CORNERS = ("-X -Z", "-X +Z", "+X -Z", "+X +Z")
+FRAME_REPAIRS = {"stretchers_mm": "stretcher", "back_rails_mm": "back_rail",
+                 "uprights_mm": "upright", "armrests_mm": "armrest"}
 VERSION = "2.0.0"
 REPOSITORY = "https://github.com/lukketsvane/stolar-db"
 TAG = "stolar-v" + VERSION
@@ -378,7 +380,7 @@ COLUMNS.update({
         "Anchor coordinates are in fitted millimetres relative to the centre of the footprint at ground level. "
         "Divide by 1,000 for GLB coordinates. An empty list means no such sections were added.",
         record({
-            "kind": choice("Location of the added section.", ["stretcher", "back_rail", "upright"]),
+            "kind": choice("Location of the added section.", FRAME_REPAIRS.values()),
             **{f"{axis}{n}_mm": numeric(
                 f"{axis.upper()} coordinate of anchor {n} inside the existing frame, in mm.",
                 minimum=0 if axis == "y" else None)
