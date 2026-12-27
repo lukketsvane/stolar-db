@@ -38,6 +38,7 @@ Nett-tenesta kan komprimere det same fotoet ulikt ved neste nedlasting. I [walte
 |---|---|
 | `observations.jsonl.gz` | Éi kjeldeobservasjon per linje, før normalisering og utval. Tek med kandidatar som seinare vart utelatne. |
 | `nm_history.jsonl.gz` | Historiske opplysningar frå Nasjonalmuseet med inventarnummer, datering, materiale og mål. |
+| `nm_dimensions.jsonl.gz` | Einskildmål frå museumssidene og katalogen frå 2020, med opphavleg nemning og måleining. |
 | `originals.jsonl.gz` | Filstorleik, SHA-256 og permanent lenkje til den historiske modellen i Git LFS. |
 | `maker_profiles.jsonl.gz` | Identifikatorar, namn, namneformer og kjeldelenkjer for personar og verksemder som musea har knytt til gjenstandane. |
 | `mark_evidence.jsonl.gz` | Korte merkeopplysningar og tidlegare nummer, med inventarnummer, post-ID, kjeldefelt og plass i kjelda. |
@@ -350,6 +351,27 @@ Du kan byggje samanlikningsfila frå eit lokalt eksemplar av kjelda. Kommandoen 
 
 ```sh
 python -m katalog.nasjonal collection-f5851cf.tar.gz katalog/data/observations.jsonl.gz nm_history.jsonl.gz
+```
+
+### Når ei høgd kan gjelde fleire delar
+
+På museumssida for [OK-10862A](https://www.nasjonalmuseet.no/samlingen/objekt/OK-10862A) står det 115 cm i hovudmåla og 65 cm under «Høyde». I 2020-katalogen står det òg 50,5 cm. Berre 115 cm er merkt som hovudmål. Dei to andre tala har inga opplysning om kva del av stolen dei gjeld.
+
+I den første utgåva av STOLAR vart 65 cm tolka som setehøgd. Kontrollen med `sete_ok=1` sjekka mellom anna at verdien var lågare enn totalhøgda. Han kunne ikkje stadfeste kva del museet hadde målt. Vi tek vare på verdien frå det opphavlege API-et i `legacy_seat_height_cm`. I `seat_height_cm` krev vi at kjelda knyter målet til setet.
+
+I `dimension_readings` kan du samanlikne oppføringane. `object_page` viser underfelta i «Mål» på museumssida. `catalogue_2020` viser lengdemål frå det eldre uttrekket, i kjelderekkjefølgje. Vi tek vare på gjentekne tal. For `OK-1978-0219` manglar måleininga på eitt av tala. Du finn «43» i `text`, og `value_cm` står tomt. Måla som er brukte til å skalere modellen, står i `height_cm`, `width_cm` og `depth_cm`.
+
+```sql
+SELECT source, scope, label, text, value_cm
+FROM dimension_readings
+WHERE chair_id = 'OK-10862A' AND axis = 'height'
+ORDER BY position;
+```
+
+Har du òg dei lagra museumspostane i `$W/harvest/NM-<id>.json` og `working.jsonl` frå `katalog.inputs`, kan du byggje målfila på nytt. Utdraget som ligg i prosjektet, er nok for å byggje databasen.
+
+```sh
+python -m katalog.readings "$W" collection-f5851cf.tar.gz nm_dimensions.jsonl.gz
 ```
 
 ## Kva samanliknar vi?

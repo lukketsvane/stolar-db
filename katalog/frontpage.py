@@ -77,7 +77,7 @@ Sjå [metode og kontrollar](katalog/README.md), [kjeldegrunnlag](katalog/data/RE
 
 [Koplingstabellen](STOLAR/v2/v1-crosswalk.csv) viser kva som skjedde med kvar av dei 2 048 opphavlege postane. Der ein stol fell utanfor den nye utgåva, står grunnen i `reasons`. Du kan framleis opne [den første utgåva]({REPOSITORY}/tree/{V1}) og [det opphavlege API-et](STOLAR/api.json).
 
-I den første CSV-fila står det 300 setehøgder. Det opphavlege API-et tek med dei 234 som òg er godkjende i [den reinsa tabellen](analyse/data/stolar_reinsa.csv). [Kontrollskriptet](STOLAR/setehogd.py) og [analysane](analyse/) høyrer til den første utgåva.
+I den første CSV-fila står det 300 setehøgder. Det opphavlege API-et tek med dei 234 som òg er godkjende i [den reinsa tabellen](analyse/data/stolar_reinsa.csv). I den nye utgåva ligg API-verdiane for stolane som er med vidare, i `legacy_seat_height_cm`. Vi brukar berre `seat_height_cm` når kjelda seier at målet gjeld setet. [Kontrollskriptet](STOLAR/setehogd.py) og [analysane](analyse/) høyrer til den første utgåva.
 """
 
 

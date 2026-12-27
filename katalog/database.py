@@ -25,6 +25,7 @@ RELATIONS = {
     "photo_palette": ("photo_palette", ("hex", "family", "share_pct")),
     "frame_repairs": ("frame_repairs", ("kind", *FRAME_FIELDS)),
     "foot_adjustments": ("foot_adjustments", ("corner", "gap_mm", "fixed_above_mm")),
+    "dimension_readings": ("dimension_readings", ("axis", "label", "text", "value_cm", "source", "scope")),
     "dimension_checks": ("dimension_checks", ("axis", "inches_text", "converted_cm", "printed_cm", "status")),
     "other_images": ("other_images", ("image_url", "image_credit", "image_rights", "source", "sha256",
                                       "pixel_sha256", "phash", "width_px", "height_px")),
@@ -101,6 +102,8 @@ def create(db):
         CHECK(year_from IS NOT NULL OR year_to IS NOT NULL),
         CHECK(year_from <= year_to),
         CHECK(seat_height_cm < height_cm),
+        CHECK(legacy_seat_height_cm IS NULL OR legacy_page_url IS NOT NULL),
+        CHECK(museum != 'NM' OR seat_height_cm IS NULL),
         CHECK(seat_rail_height_cm < height_cm),
         CHECK(seat_width_cm <= width_cm),
         CHECK(seat_front_width_cm <= width_cm),
@@ -147,6 +150,7 @@ def create(db):
     db.execute("CREATE INDEX history_dates ON history_events(kind, year_from, year_to)")
     db.execute("CREATE UNIQUE INDEX mark_entries ON marks(chair_id, source_field, source_position)")
     db.execute("CREATE INDEX mark_text ON marks(text COLLATE NOCASE)")
+    db.execute("CREATE INDEX dimension_readings_source ON dimension_readings(source, scope, axis)")
     db.execute("CREATE UNIQUE INDEX dimension_checks_object ON dimension_checks(chair_id, axis)")
     db.execute("CREATE INDEX dimension_checks_status ON dimension_checks(status)")
     db.execute("CREATE UNIQUE INDEX other_image_files ON other_images(chair_id, sha256)")

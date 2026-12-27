@@ -338,7 +338,8 @@ assert publish.verify(target, minimum=1)[1] == 1"""
         row.update(type="Stol", type_en="chair", type_terms=[], year_from=1900, year_to=1900, maker_status="unrecorded",
                    **{key + suffix: None for key in distribute.SEATS for suffix in ("_cm", "_label")},
                    weight_kg=None, weight_label=None,
-                   measurement_source="Met · dimensions", dimension_checks=[], catalogue_groups=[], marks=[],
+                   measurement_source="Met · dimensions", measurement_text="Height 86 cm",
+                   dimension_readings=[], legacy_seat_height_cm=None, dimension_checks=[], catalogue_groups=[], marks=[],
                    photo_palette=[dict(hex="#000000", family="black", share_pct=100)], model_method="TripoSR", makers=[], places=[], culture=None,
                    source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
                    place_relations=[],
@@ -349,7 +350,8 @@ assert publish.verify(target, minimum=1)[1] == 1"""
             api = distribute.api([row], dict(meta, hub=hub))["chairs"][0]
             self.assertEqual(api["glb_sha256"], hashfile(model))
             self.assertEqual(api["model_sha256"], row["model_sha256"])
-            self.assertEqual(api["dimension_checks"], row["dimension_checks"])
+            for field in ("dimension_checks", "dimension_readings", "legacy_seat_height_cm", "measurement_text"):
+                self.assertEqual(api[field], row[field])
             self.assertEqual(api["type_terms"], row["type_terms"])
             self.assertEqual(api["seat_depth_cm"], 36.5)
             self.assertEqual(api["seat_depth_label"], "Depth 36.5 cm of seat")

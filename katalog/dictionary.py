@@ -92,7 +92,8 @@ def render(rows, stats):
         "[JSON Schema](schema.json) · [Statistics](stats.json) · [Credits and terms](TERMS.md)", "",
         "## Coverage by source", "",
         "FI includes multiple collections in Finna. The seat height count excludes measurements of the "
-        "seat rail. A museum can describe a production place, a cultural attribution or both. "
+        "seat rail and historical interpretations without an explicit seat label. See `legacy_seat_height_cm` "
+        "for the v1 values. A museum can describe a production place, a cultural attribution or both. "
         "The place column counts only objects with a recorded production place.", "",
         *coverage(rows), "",
         "## Find a field", "", links + " · [Fields inside lists](#fields-inside-lists)", "",

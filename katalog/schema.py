@@ -281,6 +281,23 @@ COLUMNS = {
     "depth_cm": numeric("Catalogued overall depth in centimetres.", minimum=20, maximum=210),
     "measurement_source": string("Source measurement field and any axis selection rule."),
     "measurement_text": string("Source measurements or their labelled transcription, including part qualifiers."),
+    "dimension_readings": array(
+        "Individual length readings from Nasjonalmuseet. The object page can show just one of several "
+        "values in the 2020 catalogue. Use the three overall fields above for the scale of the model.",
+        record({
+            "axis": choice("Measurement term in English.", ["height", "width", "depth", "diameter", "across",
+                                                             "back_length", "thickness", "circumference"]),
+            "label": string("Measurement term as recorded by the museum."),
+            "text": string("Value as displayed on the page or transcribed from the 2020 number and unit."),
+            "value_cm": numeric("Centimetres only when a unit is present.", optional=True),
+            "source": choice("Object page under Mål or the earlier catalogue in earlier_catalogue_url.",
+                             ["object_page", "catalogue_2020"]),
+            "scope": choice("Overall only for Hovedmål in the 2020 export. An unspecified height "
+                            "does not identify the seat.", ["overall", "unspecified"]),
+        })),
+    "legacy_seat_height_cm": numeric(
+        "Seat height retained in the STOLAR v1 API. For NM this was an interpretation of a height "
+        "without a named part. Use seat_height_cm for explicitly labelled measurements.", optional=True),
     "dimension_checks": array(
         "Paired inches and metric values in source order, only for identifiable overall measurements. "
         "The model follows height_cm, width_cm and depth_cm.",

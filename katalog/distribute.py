@@ -185,7 +185,8 @@ def api(rows, info):
             "source_id", "record_url", "archived_image_url", "legacy_page_url",
             "maker_status", "height_cm", "width_cm", "depth_cm",
             *(key + suffix for key in SEATS for suffix in ("_cm", "_label")),
-            "measurement_source", "dimension_checks", "catalogue_groups", "marks", "weight_kg", "weight_label",
+            "measurement_source", "measurement_text", "dimension_readings", "legacy_seat_height_cm",
+            "dimension_checks", "catalogue_groups", "marks", "weight_kg", "weight_label",
             "museum_url", "image_rights", "image_credit", "photo_palette", "object_rights", "object_rights_holders",
             "model_method", "model_sha256", "model_path",
         )}

@@ -80,6 +80,8 @@ I `catalogue.zip` ligg òg `views/train-00000-of-00001.parquet`. Kvar rad har ei
 
 Vi skil mellom totalhøgd, setehøgd og høgd til setesargen. Når eit sete har eit eige mål, kan du lese målepunktet i feltet med endinga `_label`. Uoppgjevne mål står tomme. Dei er aldri rekna ut frå modellen.
 
+Nasjonalmuseet kan oppgi fleire høgder utan å seie kva del dei gjeld. Under «Mål og målepunkt» kan du samanlikne tala på museumssida med katalogen frå 2020. I databasen finn du dei i `dimension_readings`. Den første utgåva av STOLAR tolka nokre av desse måla som setehøgd. Du finn dei opphavlege API-verdiane i `legacy_seat_height_cm`. Søk etter setehøgd brukar berre mål som kjelda knyter til setet.
+
 ## Les katalogen med Hugging Face Datasets
 
 Med Python-pakka `datasets` kan du lese alle postane frå GitHub utan å laste ned bilete og modellar. `train` omfattar heile samlinga. Bruk ID-en til å hente 3D-modellen.

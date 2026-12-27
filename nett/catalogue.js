@@ -1395,6 +1395,46 @@
       el('p', '', t('Museet kan òg vise detaljar eller fleire gjenstandar i same bilete.',
         'The museum may also show details or several objects together.')), list);
   }
+  function measurementSources(row) {
+    const container = div('edition-list reading-list');
+    const labels = {
+      height:label('height'), width:label('width'), depth:label('depth'),
+      diameter:t('Diameter','Diameter'), across:t('Tverrmål','Distance across'),
+      back_length:t('Rygglengd','Back length'), thickness:t('Tjukn','Thickness'),
+      circumference:t('Omkrins','Circumference'),
+    };
+    const groups = [
+      ['object_page','unspecified',t('Andre mål på museumssida','Other measurements on the museum page')],
+      ['catalogue_2020','overall',t('Katalogen frå 2020 · hovudmål','2020 catalogue · overall dimensions')],
+      ['catalogue_2020','unspecified',t('Katalogen frå 2020 · andre mål','2020 catalogue · other measurements')],
+    ];
+    for (const [source,scope,heading] of groups) {
+      const readings = (row.dimension_readings || []).filter(r => r.source === source && r.scope === scope);
+      if (!readings.length) continue;
+      const group = el('section');
+      const values = new Map();
+      for (const reading of readings) {
+        const name = labels[reading.axis] || reading.label;
+        const value = reading.value_cm == null ?
+          reading.text + t(' (utan eining)',' (unit unspecified)') : cm(reading.value_cm);
+        if (!values.has(name)) values.set(name, []);
+        values.get(name).push(value);
+      }
+      group.append(el('h4','',heading), facts(values));
+      container.append(group);
+    }
+    if (row.legacy_seat_height_cm != null) {
+      const group = el('section');
+      group.append(el('h4','',t('Setehøgd i STOLAR v1','Seat height in STOLAR v1') +
+        ' · ' + cm(row.legacy_seat_height_cm)));
+      if (row.museum === 'NM') {
+        group.append(el('p','',t('Museet oppgir høgda utan å seie kva del ho gjeld. I den første utgåva tolka vi henne som setehøgd. Ho er utelaten frå søk på setehøgd.',
+          'The museum lists this height without naming the part. STOLAR v1 interpreted it as a seat height. Seat height searches now exclude it.')));
+      }
+      container.append(group);
+    }
+    return container;
+  }
   function measurementNote(checks, evidence) {
     const note = div('measurement-note');
     if (checks.some(c => c.status === 'axis_order')) {
@@ -1510,6 +1550,9 @@
       list.classList.add('unit-pairs');
       evidence.lastElementChild.append(list);
       if (checks.some(c => c.status !== 'consistent')) dims.after(measurementNote(checks, evidence));
+    }
+    if (row.dimension_readings?.length || row.legacy_seat_height_cm != null) {
+      evidence.lastElementChild.append(measurementSources(row));
     }
     infoSide.append(evidence);
     const credit = [row.title, row.institution, row.accession, row.museum_url,

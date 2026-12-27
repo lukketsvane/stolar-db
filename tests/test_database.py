@@ -111,6 +111,25 @@ class Database(unittest.TestCase):
             self.db.execute("INSERT INTO catalogue_groups SELECT chair_id, 1, group_id, kind, basis, members, "
                             "reference FROM catalogue_groups")
 
+    def test_readings_keep_separate_heights_and_an_unstated_unit(self):
+        from katalog.readings import reading
+        row = sample("OK-1", "R5", "ACC 05")
+        row.update(museum="NM", legacy_page_url="https://example.org/1", legacy_seat_height_cm=40,
+                   dimension_readings=[
+                       reading("object_page", "unspecified", "Høyde", "43"),
+                       reading("catalogue_2020", "unspecified", "Høyde", "40 cm"),
+                       reading("catalogue_2020", "unspecified", "Høyde", "58 cm"),
+                   ])
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute(
+            "SELECT text, value_cm FROM dimension_readings WHERE axis='height' ORDER BY position"
+        ).fetchall(), [("43", None), ("40 cm", 40), ("58 cm", 58)])
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE chairs SET seat_height_cm=legacy_seat_height_cm WHERE id='OK-1'")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute("UPDATE chairs SET legacy_page_url=NULL WHERE id='OK-1'")
+
     def test_paired_dimensions_keep_fractions_and_unique_axes(self):
         row = sample("MET-4", "R4", "ACC 04")
         row["dimension_checks"] = [

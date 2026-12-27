@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 from . import (colours, concordance, context, editions, getty, groups, hamburg, history, kanto, marks,
-               mobilier, nasjonal, unit_pairs, victoria, views, vocabulary, walters, wien)
+               mobilier, nasjonal, readings, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, date_kind, reasons
 from .met_dates import interpretation as met_component_dates
@@ -123,6 +123,7 @@ def check_row(row, *, parts=None, corrections=None):
     expect(bool(row["museum_model_sha256"]) == bool(row["museum_model_url"]), "Missing museum model link")
     old = originals().get(key)
     legacy = old is not None
+    readings.validate(row, old or {})
     if row["museum"] == "NM" and not legacy:
         nasjonal.validate(row, nasjonal.history().get(key))
     if legacy:
@@ -230,6 +231,7 @@ def summary(rows):
         "term_languages": histogram(t["language"] for r in rows for t in r["term_links"] if t["language"]),
         "linked_terms": histogram(t["kind"] for r in rows for t in r["term_links"]),
         "marks": histogram(item["source_field"] for row in rows for item in row["marks"]),
+        "dimension_readings": histogram(d["source"] for r in rows for d in r["dimension_readings"]),
         "dimension_checks": histogram(c["status"] for r in rows for c in r["dimension_checks"]),
         "dimension_notes": sum(any(c["status"] != "consistent" for c in r["dimension_checks"]) for r in rows),
         **{kind + "_mentions": histogram(t["label_en"] for r in rows for t in r["search_terms"]

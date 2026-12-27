@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from . import colours, concordance, editions, kanto, marks, nasjonal, unit_pairs, views
+from . import colours, concordance, editions, kanto, marks, nasjonal, readings, unit_pairs, views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -94,7 +94,7 @@ def assets(row, metric, checked, parts, *, reconstruction=None, correction=None)
 
 
 def merge(row, photo, model, history, v1, maker_index=None, image_index=None, kanto_index=None, matches=None,
-          norwegian=None):
+          norwegian=None, dimension_index=None):
     if photo["id"] != row["id"] or photo["image_sha256"] != row["image_sha256"]:
         raise ValueError("Source photograph mismatch: " + row["id"])
     old = v1.get(row["id"], {})
@@ -104,7 +104,7 @@ def merge(row, photo, model, history, v1, maker_index=None, image_index=None, ka
         credits, attached = row["makers"], for_chair(row, maker_index)
     result = {
         **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model,
-        **editions.compare(row, history, norwegian),
+        **editions.compare(row, history, norwegian), **readings.fields(row, old, dimension_index),
         "makers": credits, "maker_profiles": attached, "search_terms": search_terms(row),
         "dimension_checks": unit_pairs.compare(row),
         "other_images": views.for_chair(row, photo, image_index),
@@ -157,6 +157,9 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
     validate(rows, photos, pairs)
     history = editions.met_index(directory)
     norwegian = nasjonal.history(directory)
+    dimension_index = readings.index(directory)
+    if dimension_index.keys() != {k for k, r in rows.items() if r["museum"] == "NM"}:
+        raise ValueError("Norwegian dimension snapshot and candidate IDs differ")
     maker_index = profiles(directory)
     kanto_index = kanto.index(directory)
     if kanto_index.keys() - rows.keys():
@@ -227,7 +230,7 @@ def select_release(cache, *, allow_pending=False, directory=FACTS):
                 raise ValueError("Official museum model digest mismatch: " + key)
         model = assets(row, metric, checks, parts, reconstruction=reconstruction, correction=corrections.get(key))
         chosen[key] = merge(row, photos[key], model, history, v1, maker_index, image_index,
-                            kanto_index, matches, norwegian)
+                            kanto_index, matches, norwegian, dimension_index)
         chosen[key]["marks"] = marks.for_chair(row, mark_index)
 
     if pending and not allow_pending:
