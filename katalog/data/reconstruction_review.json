@@ -383,6 +383,14 @@
     "source_mesh_sha256": "ba0aec13524f79e04d5f22b5764ea191364c5a226f3e22fffce823c4127be678",
     "threshold": 11
   },
+  "FI-kerava_mui.mui-103519": {
+    "image_sha256": "491ad30978e920f03be3289a87f8a11e54c05f5d5d8035d5bf106070be8858c1",
+    "method": "TripoSR",
+    "reason": "Keep both arms, the gap below the back cushion and the two side rails below the upholstered seat. Parts of the rails meet the underside.",
+    "reference": "museum",
+    "source_mesh_sha256": "cd3c8146eb1d47a66f2969e4edeb79ecfdeb0a406928868770ad6ca644fd6645",
+    "threshold": 11
+  },
   "FI-kerava_mui.mui-103529": {
     "image_sha256": "5fdbaa22e5f189996924f85e6876f431a930abed7ea192f5ec63ce2e70c014c4",
     "method": "TripoSR",
@@ -1711,12 +1719,36 @@
     "source_mesh_sha256": "1f8deb05d46365073105925466efc605ab11887729460b4769f9ccd102e9f7d2",
     "threshold": 11
   },
+  "FI-vantaa.esine-810-230": {
+    "image_sha256": "1e3c5472e51417515f828c8904eab51a561d956ec74eaef68faf5a86bc593080",
+    "method": "TripoSR",
+    "reason": "Exclude the skirting board visible between the four legs so the floor below the seat is open. The woven back is solid.",
+    "reference": "museum",
+    "source_mesh_sha256": "efccda2d1f7d837b1fc6883d620825a0a78afc612b967cad3d4b3007ece30181",
+    "threshold": 11
+  },
   "FI-vantaa.esine-810-87": {
     "image_sha256": "0231910f638d377db98a6404410f9246b724d3db854efa7e7ff31f90ce534e4e",
     "method": "TripoSR",
     "reason": "Keep the full upholstered back, the seat and all four thin legs by including the dark wood lost against the cabinet.",
     "reference": "museum",
     "source_mesh_sha256": "533db7a6361c37cc0046a9c70d89fdc586dddbf9ed6a52f93a4842df7bc33df7",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-979-1": {
+    "image_sha256": "b6c4949b1a0caee8d4e03b8b177a804c0e6af0c8f483a27773afca9d312ce215",
+    "method": "TripoSR",
+    "reason": "Keep the turned crest rail, the lower back rail, all four turned legs and three visible stretchers. The cane surfaces are solid.",
+    "reference": "museum",
+    "source_mesh_sha256": "66f49370e8f2cd40a6629391782d8d553eb03870fad355a958ca592631f49940",
+    "threshold": 11
+  },
+  "FI-vantaa.esine-979-2": {
+    "image_sha256": "b43062f23b36ae5cfd778a6261a3289394e42105c834d87107a69ec87729a632",
+    "method": "TripoSR",
+    "reason": "Keep the turned posts, the caned panels and the three visible low stretchers from the opposite three-quarter view. The woven detail is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "3e6f745f9bcedbd53158d5b12634fd641c1f8498ede2af5a35b87e4e2a933941",
     "threshold": 11
   },
   "JPGM-103RKR": {
@@ -2551,6 +2583,14 @@
     "source_mesh_sha256": "35d4fb98d6732d7925075419b21e0936faf031973acd7fd4890e00c2d204e00c",
     "threshold": 11
   },
+  "MET-4272": {
+    "image_sha256": "d82500ddab87102d1813a4cec1ad7ff9e498c0eee213a410d476830b13d7f07c",
+    "method": "TripoSR",
+    "reason": "Retain the two tall back posts, both arm rails and all four feet. The turned finials and seat weave are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "5159fd849619e133d7210cd53912709b63e5baaa79518f6b9d67d8bb0fcf1cd8",
+    "threshold": 6
+  },
   "MET-4274": {
     "image_sha256": "74f5f29aee10c21641ec856de90012a50c7c79022f11e2999dfa16df65492786",
     "method": "TripoSR",
@@ -2590,6 +2630,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ae7436599c13470a34c807512505ab028cac7999db77cad8519da2542f6cd737",
     "threshold": 11
+  },
+  "MET-54283": {
+    "image_sha256": "75e3f6e138af2f4d54bea6e26e50c6c9e2d6494ad2dc2167c3e80776586d2b79",
+    "method": "TripoSR",
+    "reason": "Recover both thin arm supports, the full central splat and all four low rails. The front footrest sits close to the floor.",
+    "reference": "museum",
+    "source_mesh_sha256": "d7f15e69445c13f4af2e384466a25e1599dbb4546416791db11c165c49871841",
+    "threshold": 6
   },
   "MET-54284": {
     "image_sha256": "affbb057ee4b32bab3fb81df43f20b16294f8bd3d718f5b9ba25d18a8f210410",
@@ -2711,6 +2759,14 @@
     "source_mesh_sha256": "2763478a6b80fd97e7ed5b065af2933a5d12fc9af162799e4df18851ba46eb6e",
     "threshold": 11
   },
+  "MIA-29043": {
+    "image_sha256": "cf01cdcc32ab050b6286988b781da90ca5bbefc8f4911f2738719c7b91802921",
+    "method": "TripoSR",
+    "reason": "Keep both curled arms, the seat and all four legs. The open slats in the back and the crossing strips below them are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "38132bdae5a14d1654ff720ced917c2fca6b396ac7b390309675396c31171d94",
+    "threshold": 6
+  },
   "MIA-3125": {
     "image_sha256": "24d2f02aea35b8625f2dd772498582c248cf5b8b5f971e3c07b1b089569be437",
     "method": "TripoSR",
@@ -2765,6 +2821,14 @@
     "reason": "Restore the rear connection of the lower frame and the small supports below the arms",
     "reference": "museum",
     "source_mesh_sha256": "87e8453f01f4ddb7403c811b5ad87da21acdb73bc774eda4ace1d36bb3eac26e",
+    "threshold": 6
+  },
+  "MIA-96502": {
+    "image_sha256": "50927887e2a9468b6913dd3516ec1e036e3cf08d2eee54e0d63f6cbe2fbb61a6",
+    "method": "TripoSR",
+    "reason": "Connect the slender lower rails to the four legs. The turned details and the decoration on the two back rails are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "a8d06b71977b6722f82ff48e3f3124b45255b28d1e560137c4e10732e4cad5b5",
     "threshold": 6
   },
   "MIA-96503": {
@@ -3159,6 +3223,14 @@
     "source_mesh_sha256": "7dca0e9555fec70ea4266533c7ccfa8fa02b5f3b2c5d89e5586b56b02768df84",
     "threshold": 25
   },
+  "O117675": {
+    "image_sha256": "b24b7624aa1410d80ceb030e22afa0227365b40c5eb373195d43af9b647febaa",
+    "method": "TripoSR",
+    "reason": "Use the oblique museum photograph to retain both crossed side frames, the arms and the lower stretcher. The carved ornament and joins are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "6c9c2ab392abde9d947e37734c76302b65aa73a6ff1fffeccdf317a61e35a618",
+    "threshold": 11
+  },
   "O120406": {
     "image_sha256": "77dc5371295269e0223a018327c0d3f4811c6ab626e69405abc889c8132e03d5",
     "method": "TripoSR",
@@ -3549,6 +3621,14 @@
     "reason": "Retain the upholstered sides and all four feet in one piece with the patterned back.",
     "reference": "museum",
     "source_mesh_sha256": "dbcd846be9bceaa6fad5d4c83a3784bcec56df2edeb636b96abf9d8ce3f10462",
+    "threshold": 6
+  },
+  "OK-11257": {
+    "image_sha256": "965687b9e0810490847a708fa3e1403e2b2b7384f45d0ed3913ab813b70f9979",
+    "method": "TripoSR",
+    "reason": "Keep the turned legs, low rails, three spindles across the back and both open sides. Some of the small turnings blend together.",
+    "reference": "museum",
+    "source_mesh_sha256": "456176161b76ba5e8647b9c80e2b26981628327ab795ece95beec42f96f85fd1",
     "threshold": 6
   },
   "OK-11413": {
@@ -4015,6 +4095,14 @@
     "source_mesh_sha256": "8ca289ea21c49d5ba038030b14c633aebe3e9534a7c13faf3737f8169428b303",
     "threshold": 7
   },
+  "RM-20042229": {
+    "image_sha256": "10c1eb835fa20742c0a390c1675aadffd603cbe54eba34e6826d7012bb2a7945",
+    "method": "TripoSR",
+    "reason": "Keep the four turned feet and the high, upholstered wings. The ornament in the centre of the crossed stretchers is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "5b6a36f730979dd70ed99f9494a7148b24a259abec7b53e236744d6d5ccce395",
+    "threshold": 6
+  },
   "RM-20044010": {
     "image_sha256": "a368c3c88af7f5777cd6f0ff8f9519777f641117507b835a5396271a6192a353",
     "method": "TripoSR",
@@ -4022,6 +4110,22 @@
     "reference": "museum",
     "source_mesh_sha256": "0715bb7376cec1bf519ee1d228d2dc3844db8c4ffba123c58404e8905cd7b72c",
     "threshold": 11
+  },
+  "RM-20044017": {
+    "image_sha256": "285ef0673b8d9f654df1d7d35b49798f3c72b978f4de9986fc1c1cb1a01c983c",
+    "method": "TripoSR",
+    "reason": "Retain the turned back, its centre splat and the two levels of stretchers between the four legs. The carving is simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "64f5b92cfb00fde4db9c45615bf9daa4d179ef5fe66033fba2679ec6c4f60dd3",
+    "threshold": 11
+  },
+  "RM-20044020": {
+    "image_sha256": "1c4db8fb6622891f84625d2aac0160f8fbda910997784aa72fdc2bda3c71d8f1",
+    "method": "TripoSR",
+    "reason": "Keep the four legs, the lower side rails and the centre splat. The narrow slots in the splat and the cane weave are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "06f9c471193272046f03cd0d2eff0d8e2b1d663c7bd7e37f40e132260bb22a49",
+    "threshold": 7
   },
   "RM-20054424": {
     "image_sha256": "44cc12fe26be0b7d6de0cbcdb0c5a225f676792f1038b87265ec1a01fc7a0dd9",
@@ -4031,12 +4135,28 @@
     "source_mesh_sha256": "019cd746dd1756d26a717fe73f0a1282df10402cb172cb84b42a6aa5acb83aab",
     "threshold": 7
   },
+  "RM-20054606": {
+    "image_sha256": "cc3609a562398f0bf18d5d12f408cf44f475333609c63ec22ec678431702885c",
+    "method": "TripoSR",
+    "reason": "Keep the lyre-shaped back, the four legs and both sets of side rails. The fluting and finials are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "8f386e5e5ba0ddf5119e2eda9da464422f32b4e5c954bfb49c6c7aba24290005",
+    "threshold": 7
+  },
   "RM-20054724": {
     "image_sha256": "d3dabeb272479a82409da72c7e8d51b055dabc7e33bf7e013f00f793a72d1f6c",
     "method": "TripoSR",
     "reason": "Recover the turned back supports and the legs of the corner chair",
     "reference": "museum",
     "source_mesh_sha256": "cde8296ef159209daa9774307eda466e3d4488e2f585aa5cdd1cbc8ce2015408",
+    "threshold": 11
+  },
+  "RM-20054862": {
+    "image_sha256": "2395a684f798fb9e3091644ecac061d0a945d86ea8b5446162ac5320c9f7ffcd",
+    "method": "TripoSR",
+    "reason": "Keep the slatted back, the four feet and the two side rails below the seat. The spaces between slats are filled.",
+    "reference": "museum",
+    "source_mesh_sha256": "387d214341be0788240b382e70bdba013888c321669c706632a72a39c56b6ee4",
     "threshold": 11
   },
   "RM-20056324": {
@@ -4094,6 +4214,14 @@
     "reference": "museum",
     "source_mesh_sha256": "ef09af4e66e2a3e0625ff2164fedfada1d041cc0722abe018a3e7dd3a3bcf8bb",
     "threshold": 6
+  },
+  "WM-1033296": {
+    "image_sha256": "b509e57bd93e1c009ec13dfb3e27bf67844698ef3694fd9e31cb297ae952bdb8",
+    "method": "TripoSR",
+    "reason": "Retain the crossed legs, two arms and suspended back. The turned ends and chains are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "b357861f97e52f699f31aebe600a4d87f29ab195b6d5c8eff0685cdfc20d6d3a",
+    "threshold": 11
   },
   "WM-13274": {
     "image_sha256": "55daf03dd62c0fa001213765ecd5dba0146efcaf678bf9c0cc868feaf64d3140",
