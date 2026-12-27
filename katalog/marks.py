@@ -7,6 +7,7 @@ from .common import FACTS, by_id, clean, read_rows
 from .lido import values
 
 FIELDS = {
+    "AIC": ("inscriptions",),
     "VA": ("marksAndInscriptions",),
     "FI": ("inscriptionDescription",),
     "MKG": ("inscriptionDescription",),

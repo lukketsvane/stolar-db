@@ -18,6 +18,7 @@ Each item in `other_images` carries its own credit, original link and reuse term
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
 | JPGM | J. Paul Getty Museum | [Getty Collection](https://data.getty.edu/museum/collection/). Both the object metadata and the linked photo records carry CC0. The media records in `other_numbers` also confirm download clearance. |
+| AIC | Art Institute of Chicago | The [open data](https://api.artic.edu/docs/) identify both artworks as public domain. The selected fields are CC0 under the [museum terms](https://www.artic.edu/terms). Photo licences on Wikimedia Commons apply separately. See the individual credits below. |
 | WM | Wien Museum | The [collection policy](https://sammlung.wienmuseum.at/en/about-us/) covers the museum's individual image captions. The selected images carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include the named photographer and Wien Museum, a link to the record and licence, and a note that STOLAR converted the image and generated a 3D interpretation. |
 | WAM | Walters Art Museum | The museum publishes its [data and photographs under CC0](https://api.thewalters.org/). The [data export](https://github.com/WaltersArtMuseum/api-thewalters-org/tree/90459e68ea079ec6e95d0bbf120475ee55151eeb) matches each photo by object ID, accession number and file name. |
 | MV | Museums Victoria | The selected [collection records](https://collections.museumsvictoria.com.au/developers) and their linked photographs carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Museums Victoria and the creators in each image credit. STOLAR transcribes facts, converts measurements and generates digital interpretations from the images. |
@@ -27,11 +28,16 @@ Each item in `other_images` carries its own credit, original link and reuse term
 | CH, NMAH, NMAAHC | Smithsonian Institution | [Smithsonian Open Access](https://www.si.edu/openaccess). Selected reference images are marked CC0. |
 | FI | Collections published through Finna | Rights and credit are specific to the record. Retain the named rights holder, the institution, the source link, a description of the changes and the applicable licence. |
 
-For [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and Licence Ouverte records, keep the supplied credits and licence link with the material. This distribution changed the presentation of the metadata, isolated the photographed furniture, reconstructed its approximate shape, simplified and fitted the mesh, and rendered a preview. A suggested individual credit follows.
+For [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and Licence Ouverte records, keep the supplied credits and licence link with the material. This distribution changed the presentation of the metadata, isolated the photographed furniture, reconstructed its approximate shape, simplified and fitted the mesh, and rendered a preview. A suggested individual credit follows.
 
 > {title}, {institution}, {accession}. Source image credited to {image_credit}, {museum_url}, {image_url}. Source terms at {image_rights}. Approximate AI reconstruction, mesh processing and render by STOLAR.
 
 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) is a public domain dedication. The [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/) describes a work believed to be free of known copyright restrictions. Neither addresses every possible third-party right. Check applicable rights in the underlying design, trademarks, culturally sensitive heritage and local restrictions. The museums have not certified or endorsed the reconstructions.
+
+## Chicago image credits
+
+* [Side Chair, 1958.199](https://www.artic.edu/artworks/7716). Sailko, [Philadelphia, sedia, 1746-60 ca.jpg](https://commons.wikimedia.org/wiki/File:Philadelphia,_sedia,_1746-60_ca.jpg), Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). STOLAR isolated and reframed the chair, reconstructed its geometry from the photograph and rendered previews.
+* [Chair (Kiti Cha Enzi), 2004.476](https://www.artic.edu/artworks/183077). Art Institute of Chicago, [Chair (Kiti Cha Enzi) (ARTIC 2004.476).jpg](https://commons.wikimedia.org/wiki/File:Chair_%28Kiti_Cha_Enzi%29_%28ARTIC_2004.476%29.jpg), Wikimedia Commons, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Finnish authority data
 

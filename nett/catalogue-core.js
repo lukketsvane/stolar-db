@@ -87,6 +87,7 @@
     if (row.museum === 'MNF' && url === 'https://collection.mobilier-national.fr/info') return 'Licence Ouverte 2.0';
     if (url.includes('/publicdomain/zero/')) return 'CC0';
     if (url.includes('/licenses/by/4.0/')) return 'CC BY 4.0';
+    if (url === 'https://creativecommons.org/licenses/by/3.0/') return 'CC BY 3.0';
     if (url === 'https://creativecommons.org/licenses/by/3.0/de/') return 'CC BY 3.0 DE';
     if (url.includes('/publicdomain/mark/')) return 'PDM';
     return 'museum';

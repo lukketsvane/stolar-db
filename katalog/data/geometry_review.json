@@ -276,6 +276,7 @@
   "NMK.2011.0134": {"feet_mm": [145, 0.0, 14.43, 14.34, 0.14], "reason": "Bring the four feet to floor level below 145 mm. The largest gap in the reconstruction was 14.4 mm."},
   "NMK.2011.0276": {"reason": "Remove the short extension of the floor shadow beyond the bend in the steel runner.", "remove_box_m": [[-0.246, -0.005, 0.229], [-0.151, 0.065, 0.31]]},
   "NMK.2012.0240.001": {"feet_mm": [127, 21.59, 0.0, 0.0, 21.27], "reason": "Bring the four feet to floor level below 127 mm. The largest gap in the reconstruction was 21.6 mm."},
+  "NMK.2013.0187.001": {"reason": "Reconnect two breaks in the right runner and a gap in its rear upright, following the tubular frame in the museum photograph", "stretchers_mm": [[224, 16, -268, 222, 16, -224, 6.7], [225, 17, -199, 231, 14, -92, 6.5]], "uprights_mm": [[243, 400, -253, 243, 476, -235, 7.1]]},
   "NMK.2016.0141": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "NMK.2016.0142": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},
   "O109825": {"reason": "Remove fully enclosed cavity surfaces from the exterior model", "shells": "enclosed"},

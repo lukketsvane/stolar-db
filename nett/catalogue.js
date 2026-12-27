@@ -43,6 +43,7 @@
     CMA: 'Cleveland Museum of Art', CH: 'Cooper Hewitt', NMAH: 'National Museum of American History',
     MIA: 'Minneapolis Institute of Art', MNF: 'Mobilier national', JPGM: 'J. Paul Getty Museum',
     MKG: 'Museum für Kunst und Gewerbe Hamburg',
+    AIC: 'Art Institute of Chicago',
     WAM: 'Walters Art Museum',
     MV: 'Museums Victoria',
     WM: 'Wien Museum',
@@ -1048,6 +1049,9 @@
       }
       const refs = div('term-links');
       const id = term.authority || '';
+      if (row.museum === 'AIC' && /^TM-[1-9]\d*$/.test(id)) {
+        refs.append(link('AIC ' + id,'https://api.artic.edu/api/v1/category-terms/' + id,'authority-link'));
+      }
       if (row.museum === 'VA' && id) refs.append(el('span','','V&A ' + id));
       if (row.museum === 'MNF') {
         const url = Core.mobilierTermUrl(term);
@@ -1555,6 +1559,7 @@
       evidence.lastElementChild.append(measurementSources(row));
     }
     infoSide.append(evidence);
+    const commons = row.museum === 'AIC' && /^(.+) · (https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+)$/.exec(row.image_credit);
     const credit = [row.title, row.institution, row.accession, row.museum_url,
       row.object_rights, ...(row.object_rights_holders || []), row.image_credit, row.image_url, row.image_rights,
       'STOLAR 2 · ' + row.model_method + ' · Approximate AI reconstruction, fitted mesh and preview.']
@@ -1565,7 +1570,7 @@
       [t('Material-ID-ar','Material IDs'),identifiers(row.material_authorities)],
       [t('Rettar til verket','Work rights'),row.object_rights],
       [t('Rettshavarar','Rights holders'),row.object_rights_holders],
-      [t('Foto','Image'),row.image_credit],
+      [t('Foto','Image'),commons ? link(commons[1], commons[2]) : row.image_credit],
       [t('Biletrettar','Image terms'), link(rights(Core.rights(row)),row.image_rights)],
       [t('Oppløysing','Resolution'), row.image_width_px + ' × ' + row.image_height_px + ' px'],
     ]), link(t('Kjeldebilete','Reference photo'),row.archived_image_url || row.image_url),

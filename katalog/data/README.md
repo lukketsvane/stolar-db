@@ -4,6 +4,14 @@ Her ligg kompakte kjeldeutdrag for kontroll av STOLAR. Utdraga er ikkje ei eiga 
 
 Ved nokre få rekonstruksjonar fangar modellen opp fleire spiler når vi spegelvender fotoet. Feltet `mirror` i `foreground_review.json` styrer dette. Etter skalering og reparasjon spegelvender vi modellen tilbake. Koordinatane i `geometry_review.json` gjeld før dette siste steget. `frame_repairs` i den ferdige katalogen viser plasseringa i den publiserte GLB-fila.
 
+## Art Institute of Chicago
+
+[chicago.json](chicago.json) inneheld eit utval av fakta frå [det opne arkivet](https://api.artic.edu/docs/) og kjeldeopplysningar for to foto frå Wikimedia Commons. SHA-256 for `artic-api-data.tar.bz2` var `c876ff3284fe8921740f54744a4643a0c4425d3402e276b03928090c84d949e9`. Vi kontrollerte namna, typane og dei 22 lokale kodane i `category-terms`. Utdraget utelèt feltet `description` som har eigne vilkår. Vi skil mellom kulturen «Swahili» og ein namngjeven kunstnar. Åra 1958 og 2004 kjem frå dei to overdragingane til museet i `provenance_text`.
+
+Fotoa har både inventarnummer og lenkje til rett museumspost. Sjå dei kontrollerte filsidene for [Sailko sitt foto av sidestolen](https://commons.wikimedia.org/wiki/Special:PermanentLink/1293855984) og [museumsfotoet av Kiti Cha Enzi](https://commons.wikimedia.org/wiki/Special:PermanentLink/1197678847). Kvar post har eiga kreditering, lisens og sjekksum for JPEG-fila i 960 pikslars breidd. Sjå [vilkåra](../TERMS.md) for gjenbruk.
+
+Vi kontrollerte rekkjefølgja på måla mot `dimensions_detail`. Der står berre heile centimeter. Modellane følgjer desimaltala i `dimensions`. For sidestolen står det både 49 cm og 19 5/8 tommar i djupna. Vi tek vare på begge verdiane og merkar avviket med `unit_conflict`.
+
 ## Wien Museum
 
 Koden `WM` viser til [Wien Museum](https://sammlung.wienmuseum.at/en/). Vi las dei engelske objektsidene og tok vare på dei tyske titlane og måleorda. Utvalet omfattar enkeltstolar med eigen post og eige inventarnummer. To postar har «sitting room suite» som samlingskategori og «Sessel» som tittel. Måla og fotoa gjeld éin stol i kvart tilfelle.

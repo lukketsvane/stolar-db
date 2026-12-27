@@ -8,6 +8,8 @@ test('French photo terms and scoped vocabulary links', () => {
   const row = {museum:'MNF', image_rights:'https://collection.mobilier-national.fr/info'};
   assert.equal(core.rights(row), 'Licence Ouverte 2.0');
   assert.equal(core.rights({...row, museum:'NM'}), 'museum');
+  assert.equal(core.rights({museum:'AIC', image_rights:'https://creativecommons.org/licenses/by/3.0/'}),
+    'CC BY 3.0');
   assert.equal(core.rights({museum:'MKG', image_rights:'https://creativecommons.org/licenses/by/3.0/de/'}),
     'CC BY 3.0 DE');
   const prefix = 'https://collection.mobilier-national.fr/recherche?';

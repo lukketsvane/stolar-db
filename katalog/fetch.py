@@ -37,7 +37,7 @@ MEDIA_HOSTS = {
     "media.githubusercontent.com", "images.metmuseum.org", "iiif.micr.io", "openaccess-cdn.clevelandart.org",
     "ids.si.edu", "www.finna.fi", "museo.disec.fi", "framemark.vam.ac.uk", "ms01.nasjonalmuseet.no",
     "collection.mobilier-national.fr", "media.getty.edu", "resources.digicult-museen.net",
-    "art.thewalters.org", "collections.museumsvictoria.com.au", "sammlung.wienmuseum.at",
+    "thumb.wikimedia.org", "art.thewalters.org", "collections.museumsvictoria.com.au", "sammlung.wienmuseum.at",
     *(f"{n}.api.artsmia.org" for n in range(7)),
 }
 
@@ -83,6 +83,11 @@ def download(session, url, path, expected, *, photo=False):
 def museum_photo(session, cache, item, url):
     key, expected = safe_id(item["id"]), item["image_sha256"]
     path = cache / "media" / (key + ".jpg")
+    if item["museum"] == "AIC":
+        from . import chicago
+        chicago.validate(item)
+        if url != item["image_url"]:
+            raise ValueError("Wrong Chicago photograph")
     if item["museum"] == "WM":
         from . import wien
         wien.validate(item)

@@ -1,4 +1,20 @@
 {
+  "AIC-183077": {
+    "image_sha256": "30aa628a69173ff70fb988511b581f7ade9237e612d5fa63b684c1416844a57a",
+    "method": "TripoSR",
+    "reason": "Keep the high back, arm supports, runners and footrest together",
+    "reference": "museum",
+    "source_mesh_sha256": "c66ed33ad8d724d8ef6ac7ce45e27a8b92f2d04053eb35b8dc0faa5a278dc78f",
+    "threshold": 11
+  },
+  "AIC-7716": {
+    "image_sha256": "0ca64800d18cce10ac74dc3f24b3b582ebb70d6970e4cde6986ffe12f547aa32",
+    "method": "TripoSR",
+    "reason": "Reframe the full chair so the crest, side posts and stretchers join the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "05f2c11cb3b11cdfdc5027d8c091d428cc0f43eb3eb36916ff0d67cafad080e9",
+    "threshold": 25
+  },
   "CH-1898-8-11-a_b": {
     "image_sha256": "1a8b04f6ac1114a5982bc6adc1a5b7b47c33d02790573c31d32865d819cd3892",
     "method": "TripoSR",
@@ -2887,6 +2903,14 @@
     "source_mesh_sha256": "c78baf844b91f97b0df4fcb227287b3621366136cbe77ad20a0679ceb9336b61",
     "threshold": 11
   },
+  "NMK.2013.0187.001": {
+    "image_sha256": "af380b4cc55163f24ae9eb216cafd076f6384ed41c7b3edbe48524eb7b2e929c",
+    "method": "TripoSR",
+    "reason": "Retain both steel runners and the join between them in the side view of the chair, excluding the ottoman",
+    "reference": "museum",
+    "source_mesh_sha256": "563e3a539421caa751d5810758e812580477d2f21bd3452771d56ba66b9ec498",
+    "threshold": 5
+  },
   "NMK.2017.0171": {
     "image_sha256": "3e736349986ed6d8f4e29ef0b6826b64c140da3f015ff116a26bd01bc99038e8",
     "method": "TripoSR",
@@ -3358,6 +3382,14 @@
     "reference": "museum",
     "source_mesh_sha256": "fcebb840eac1fc698ca442825fd756cf93d058b9aa532e52145b39b01fd075d8",
     "threshold": 6
+  },
+  "OK-10899": {
+    "image_sha256": "b0caa4367cca98fa88684f0b57074c87386c9879c937f5ba55463447b23f29f3",
+    "method": "TripoSR",
+    "reason": "Use the front view of the carved folding chair to separate all four feet and recover the outline without excessive depth scaling",
+    "reference": "museum",
+    "source_mesh_sha256": "5c488b1bf0c3d756e305cc78dbea0997f33b0368e779be5e31723fc65adaa78e",
+    "threshold": 25
   },
   "OK-11120A": {
     "image_sha256": "2e10ec5e56c000576a2d44af884be03dd36bcb7155d99a584fa8c771f60808ad",

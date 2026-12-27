@@ -25,6 +25,7 @@ MUSEUMS = {
     "MNF": "Mobilier national",
     "JPGM": "J. Paul Getty Museum",
     "MKG": "Museum für Kunst und Gewerbe Hamburg",
+    "AIC": "Art Institute of Chicago",
     "WAM": "Walters Art Museum",
     "MV": "Museums Victoria",
     "WM": "Wien Museum",
@@ -78,6 +79,9 @@ def dumps(value):
 
 def museum_attribution(row):
     """Keep the museum's artist, title and photo credit together in standalone models."""
+    if row.get("museum") == "AIC":
+        return join([row["title"], "Art Institute of Chicago " + row["accession"],
+                     "Source photograph by " + row["image_credit"], "3D interpretation by STOLAR"], ". ")
     if row.get("museum") == "NM" and row["image_rights"] == "https://creativecommons.org/licenses/by/4.0/":
         creators = join(join([m["name"], m.get("role"), m.get("qualifier")], " · ") for m in row["makers"])
         return join([creators, row["title"], "Photo by " + row["image_credit"], "The National Museum"], ". ")

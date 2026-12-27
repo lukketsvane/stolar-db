@@ -15,6 +15,7 @@ LOCAL = {
     "VA": re.compile(r"(?:AAT|THES|x)\d+"),
     "RM": re.compile(r"https://id\.rijksmuseum\.nl/\d+"),
     "FI": FINNISH,
+    "AIC": re.compile(r"TM-[1-9][0-9]*"),
     "MNF": re.compile(r"(?:material|object_type|style)-[1-9][0-9]*"),
 }
 # Linked Art uses technique on both the production and its component events.
