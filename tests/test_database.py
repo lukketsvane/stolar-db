@@ -44,6 +44,17 @@ class Database(unittest.TestCase):
         self.rows = [sample("CH-2", "R2", "ACC 02"), sample("CH-1", "R1", "ACC 01")]
         database.insert(self.db, self.rows)
 
+    def test_acquisition_and_credit_search(self):
+        row = dict(sample("RM-3", "R3", "ACC 03"), museum="RM", acquisition_method="gift",
+                   credit_line="Gift of Baron van der Heydt", acquisition_statement="schenking 1959",
+                   accession_year=1959)
+        database.insert(self.db, [row])
+        database.verify(self.db, self.rows + [row])
+        self.assertEqual(self.db.execute(
+            "SELECT id FROM chairs WHERE acquisition_method='gift' AND accession_year=1959 "
+            "AND id IN (SELECT id FROM search WHERE search MATCH 'heydt AND schenking')"
+        ).fetchall(), [("RM-3",)])
+
     def test_photo_palette_search_order_and_constraints(self):
         row = sample("CH-3", "R3", "ACC 03")
         row["photo_palette"] = [

@@ -48,6 +48,19 @@ test('search retains museum inventory and finds accents', () => {
   assert.deepEqual(ids({q: 'a.00 metal'}), ['C','B']);
 });
 
+test('acquisition filters use explicit methods and retain credit and source terms in search', () => {
+  const rows = [item('A', 1740, {acquisition_method:'gift', acquisition_statement:'schenking 1959',
+    credit_line:'Gift of Baron van der Heydt'}), item('B', 1959, {credit_line:'Gift of funds'}),
+    item('C', 1900, {acquisition_method:'purchase'})];
+  const state = core.fromQuery('acquired=gift');
+  const results = changes => core.filters(rows, {...state, ...changes}).rows.map(row => row.id);
+  assert.deepEqual(results({}), ['A']);
+  assert.deepEqual(results({q:'gåve schenking heydt'}), ['A']);
+  assert.deepEqual(results({q:'purchase'}), []);
+  assert.deepEqual(results({q:'kjøp', acquired:[]}), ['C']);
+  assert.equal(core.toQuery(state).get('acquired'), 'gift');
+});
+
 test('filter by full mesh connectivity independently of colour and model source', () => {
   const rows = [item('A', 1900, {components: 2, vertex_colors: true}),
     item('B', 1950, {components: 1, vertex_colors: false}),

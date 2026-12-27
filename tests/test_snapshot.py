@@ -6,6 +6,7 @@ import re
 from tempfile import TemporaryDirectory
 import unittest
 
+from katalog import acquisition
 from katalog.catalogue import normalize, reasons
 from katalog.common import FACTS, ROOT, by_id, clean, read_rows
 from katalog.inputs import archive_ids, archive_references, legacy_sources, read_json, restore, select_snapshot
@@ -21,6 +22,22 @@ class Snapshot(unittest.TestCase):
         cls.chairs, cls.held = select_snapshot()
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
+
+    def test_rijksmuseum_acquisitions_and_materials(self):
+        gift = self.chairs["RM-200107102"]
+        self.assertEqual((gift["accession"], gift["accession_year"]), ("BK-1959-115", 1959))
+        self.assertEqual(acquisition.fields(gift), dict(acquisition_method="gift",
+                                                        acquisition_statement="schenking 1959"))
+        exchange = self.chairs["RM-200143795"]
+        self.assertEqual((exchange["accession"], exchange["object_rights"]), ("BK-16019", "Publiek domein"))
+        self.assertEqual(acquisition.fields(exchange), dict(acquisition_method="exchange",
+                                                            acquisition_statement="ruil 1947"))
+        self.assertEqual(exchange["medium"], "palissander- en ebbenhout, bekleed met fluweel en leer")
+        self.assertIn("velvet (fabric weave)", exchange["materials"])
+        loan = self.chairs["RM-200143800"]
+        self.assertEqual((acquisition.method(loan), loan["accession_year"]), ("loan", None))
+        self.assertIsNone(acquisition.method(self.chairs["RM-20056804"]))
+        self.assertNotIn("metal", self.chairs["RM-20056590"]["material_groups"])
 
     def test_met_frame_search_preserves_upholstery_years(self):
         chair = self.chairs["MET-231929"]

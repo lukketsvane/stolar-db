@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 
-from . import (chicago, colours, concordance, context, editions, getty, groups, hamburg, history, kanto, makers, marks,
+from . import (acquisition, chicago, colours, concordance, context, editions, getty, groups, hamburg, history, kanto, makers, marks,
                mobilier, nasjonal, readings, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
 from .catalogue import TYPES, date_kind, reasons
@@ -37,6 +37,8 @@ def check_row(row, *, parts=None, corrections=None):
         raise ValueError(f"{key}: {list(error.absolute_path)} {error.message[:200]}")
     for issue in reasons(row):
         raise ValueError(f"{key}: {issue}")
+    expect(acquisition.fields(row)["acquisition_method"] == row["acquisition_method"],
+           "Acquisition method does not match source evidence")
     expect(row["type_terms"] == type_terms(row), "Incorrect seating type evidence")
     expect(row["type_en"] == primary_type(row["type_terms"]) and row["type"] == TYPES[row["type_en"]],
            "Inconsistent type labels")
@@ -223,6 +225,8 @@ def summary(rows):
     return {
         "version": VERSION, "entries": len(rows), "fields": len(COLUMNS),
         "institutions": distribution("institution"), "sources": distribution("museum"),
+        "acquisition_methods": histogram(r["acquisition_method"] for r in rows if r["acquisition_method"]),
+        "accession_years": count("accession_year"), "acquisition_statements": count("acquisition_statement"),
         "seating_types": distribution("type_en"), "method": distribution("model_method"),
         "type_terms": histogram(t["label_en"] for row in rows for t in row["type_terms"]),
         "multiple_types": sum(len(row["type_terms"]) > 1 for row in rows),

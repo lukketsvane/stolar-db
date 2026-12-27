@@ -343,14 +343,17 @@ assert publish.verify(target, minimum=1)[1] == 1"""
                    photo_palette=[dict(hex="#000000", family="black", share_pct=100)], model_method="TripoSR", makers=[], places=[], culture=None,
                    source_id="42", record_url="https://example.org/42", archived_image_url=None, legacy_page_url=None,
                    place_relations=[],
-                   materials=["Wood"], techniques=[], keywords=[], credit_line=None, styles=[],
+                   materials=["Wood"], techniques=[], keywords=[], credit_line="Gift of Smith", styles=[],
+                   accession_year=1957, acquisition_method="gift", acquisition_statement=None,
                    object_rights="CC0", object_rights_holders=[], image_url="https://example.org/image")
         row.update(seat_depth_cm=36.5, seat_depth_label="Depth 36.5 cm of seat")
         for hub in (None, "https://huggingface.co/datasets/sample/stolar-db"):
             api = distribute.api([row], dict(meta, hub=hub))["chairs"][0]
             self.assertEqual(api["glb_sha256"], hashfile(model))
             self.assertEqual(api["model_sha256"], row["model_sha256"])
-            for field in ("dimension_checks", "dimension_readings", "legacy_seat_height_cm", "measurement_text"):
+            self.assertEqual(api["acquisition"], row["credit_line"])
+            for field in ("dimension_checks", "dimension_readings", "legacy_seat_height_cm", "measurement_text",
+                          "accession_year", "acquisition_method", "acquisition_statement"):
                 self.assertEqual(api[field], row[field])
             self.assertEqual(api["type_terms"], row["type_terms"])
             self.assertEqual(api["seat_depth_cm"], 36.5)

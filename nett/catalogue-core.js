@@ -11,7 +11,12 @@
     teal: ['Blågrøn','#307E80'], blue: ['Blå','#3D6099'], purple: ['Lilla','#895491'],
     pink: ['Rosa','#DC8A9F'],
   };
-  const MULTIPLE = ['type', 'material', 'colour', ...INDEXED, 'institution', 'source', 'rights'];
+  const ACQUISITIONS = {
+    gift: ['Gåve', 'Gift'], purchase: ['Kjøp', 'Purchase'], bequest: ['Testamentarisk gåve', 'Bequest'],
+    transfer: ['Overføring', 'Transfer'], deposit: ['Depositum', 'Deposit'], exchange: ['Byte', 'Exchange'],
+    loan: ['Lån', 'Loan'], acceptance_in_lieu: ['Overteke i staden for arveavgift', 'Acceptance in Lieu'],
+  };
+  const MULTIPLE = ['type', 'material', 'colour', ...INDEXED, 'institution', 'source', 'acquired', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
   const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'levelled', 'componentDates', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'compared', 'differences', 'official', 'saved'];
   const MEASUREMENTS = {
@@ -236,6 +241,7 @@
     const families = [...new Set(palette.map(s => s.family))];
     const terms = [row.id, row.accession, row.source_id, row.title, row.object_type, row.museum,
       row.institution, row.type, row.type_en, row.medium, row.dating, row.culture, row.legacy_style,
+      row.credit_line, row.acquisition_statement, ...(ACQUISITIONS[row.acquisition_method] || []),
       row.attribution, row.model_method, row.source_dating, row.image_credit, row.production_type,
       ...(row.part_numbers || []), ...(row.part_types || []), ...(row.other_numbers || []).map(item => item.number),
       ...row.makers.flatMap(m => [m.name, m.role, m.authority, m.qualifier]), ...row.places,
@@ -268,6 +274,7 @@
         material: row.material_groups, colour: families, institution: [row.institution],
         ...Object.fromEntries(INDEXED.map(kind => [kind,
           (row.search_terms || []).filter(p => p.kind === kind).map(p => p.label_en)])),
+        acquired: row.acquisition_method ? [row.acquisition_method] : [],
         source: [row.museum], rights: [rights(row)]},
       flags: {seat: row.seat_height_cm != null, named: row.maker_status === 'named',
         useDates: !!row.history_events?.some(e => e.kind === 'use'),
@@ -444,7 +451,7 @@
     return output;
   }
 
-  const api = { LIMIT, COLOURS, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
+  const api = { LIMIT, COLOURS, ACQUISITIONS, MULTIPLE, INDEXED, FLAGS, DIMENSION_FLAGS, RANGES, ORDERS, blank, indexed, page, filters, fromQuery, toQuery,
     csv, rank, rights, mobilierTermUrl, fold, decimal, qualified, locations, makerKey, makerMatch, linkedMaker,
     makerDirectory, makerChoices, publicationKey,
     publicationDirectory, groupDirectory, relatedMembers, markDirectory, conceptGroups, unpackTable };

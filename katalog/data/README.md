@@ -316,7 +316,15 @@ WHERE e.kind = 'place' AND lower(e.role) IN ('place used', 'käyttö')
 ORDER BY e.name, c.id;
 ```
 
+## Korleis museet fekk stolen
+
+`credit_line` tek vare på krediteringa til museet. Når ho seier korleis museet fekk gjenstanden, gjer `acquisition_method` det mogleg å finne til dømes gåver, kjøp og lån på tvers av språka. Eit namn eller ei tilvising til eit fond er ikkje nok. Vi skil òg mellom å få sjølve stolen og å få pengar til å kjøpe han.
+
+For Rijksmuseum kontrollerer vi at nettsida har same objekt-ID i den kanoniske lenkja, same permanente lenkje og same inventarnummer som i Linked Art. Vi tek vare på heile feltet «Verwerving» i `acquisition_statement`. Oppgjeven månad og dag blir ståande der. Året går inn i `accession_year`, åtskilt frå dateringa av stolen. Dersom «Verwerving» og krediteringa seier ulike ting, viser vi begge og lèt metoden stå open. Det gjeld til dømes [RM-20056804](https://id.rijksmuseum.nl/20056804).
+
 ## Rijksmuseum
+
+«Fysieke kenmerken» gir ei kort materialskildring på nederlandsk i `medium` der den finst. Dei einskilde materiala og lenkjene til fagorda frå Linked Art står framleis i `materials` og `material_authorities`. «Copyright» på objektsida gir merknaden i `object_rights`.
 
 I Linked Art kan feltet `technique` vise både til eit arbeid og til rolla til den som gjorde det. Vi skil dei ved hjelp av omgreps-ID-ane frå museet. For [RM-200318392](https://id.rijksmuseum.nl/200318392) finn du til dømes *vergulden* (forgylling) under `technique` og *meubelmaker* (møbelsnikkar) under `maker_role` i `term_links`. Rolla kan vere kjend sjølv når ingen har namnsett snikkaren. Feltet `techniques` samlar éi nemning per teknikk frå produksjonen og delhendingane.
 

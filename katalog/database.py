@@ -112,7 +112,7 @@ def create(db):
     ) STRICT""")
     for key in ["museum", "type_en", "institution", "accession", "year_from", "year_to", "height_cm",
                 "width_cm", "depth_cm", "seat_height_cm", "seat_width_cm", "seat_depth_cm",
-                "photo_group_id", "maker_status", "model_method"]:
+                "photo_group_id", "maker_status", "model_method", "acquisition_method", "accession_year"]:
         db.execute(f"CREATE INDEX chairs_{key} ON chairs({key})")
     for table, (field, attributes) in RELATIONS.items():
         fields = COLUMNS[field]["items"]["properties"]
@@ -237,6 +237,7 @@ def search_values(row):
               *(item[f] for item in row["marks"] for f in ("text", "kind", "location", "method", "language", "note")),
               *(item["relation"] for item in row["related_objects"]),
               *(item[f] for item in row["catalogue_groups"] for f in ("group_id", "kind", "reference")),
+              row["acquisition_method"], row["credit_line"], row["acquisition_statement"],
               row["image_credit"], *(item["image_credit"] for item in row["other_images"]),
               *(s[f] for s in row["photo_palette"] for f in ("family", "hex")),
               *(item[f] for item in row["associated_entities"] for f in ("name", "role", "authority")),

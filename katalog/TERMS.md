@@ -14,7 +14,7 @@ Each item in `other_images` carries its own credit, original link and reuse term
 |---|---|---|
 | NM | Nasjonalmuseet | Check the [object page](https://www.nasjonalmuseet.no/samlingen/) and the [museum’s reuse policy](https://www.nasjonalmuseet.no/en/collection/about-the-collection/about-copyright/). The [historical catalogue data](https://github.com/nasjonalmuseet/collection/tree/f5851cfbad75d2a4f4b41ed628e14beac7514bd1) are CC0. For photographs, see the per-image terms below. |
 | VA | Victoria and Albert Museum | [Museum website and collection terms](https://www.vam.ac.uk/info/va-websites-terms-conditions). Additional views link to the museum's own image service. Check the credit on each image. Some uses, including commercial image use, may require separate permission. |
-| RM | Rijksmuseum | See the [collection data service](https://data.rijksmuseum.nl/) and the individual CC0 or Public Domain Mark link. |
+| RM | Rijksmuseum | The [collection data service](https://data.rijksmuseum.nl/) and Dutch object pages supply catalogue facts, including acquisition and work rights. See each photograph’s CC0 or Public Domain Mark link. |
 | MET | The Metropolitan Museum of Art | Objects in the [Open Access data](https://github.com/metmuseum/openaccess) were checked for public domain eligibility. |
 | CMA | Cleveland Museum of Art | [Open access catalogue](https://www.clevelandart.org/open-access). The selected records carry CC0. |
 | JPGM | J. Paul Getty Museum | [Getty Collection](https://data.getty.edu/museum/collection/). Both the object metadata and the linked photo records carry CC0. The media records in `other_numbers` also confirm download clearance. |

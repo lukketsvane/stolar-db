@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from . import colours, concordance, editions, kanto, marks, nasjonal, readings, unit_pairs, views
+from . import acquisition, colours, concordance, editions, kanto, marks, nasjonal, readings, unit_pairs, views
 from .archive import originals
 from .catalogue import reasons
 from .common import FACTS, by_id, clean, fingerprint, hashfile, read_rows, write_rows
@@ -103,7 +103,7 @@ def merge(row, photo, model, history, v1, maker_index=None, image_index=None, ka
     else:
         credits, attached = row["makers"], for_chair(row, maker_index)
     result = {
-        **row, **seat_plan(row), "weight_label": weight_label(row), **photo, **model,
+        **row, **acquisition.fields(row), **seat_plan(row), "weight_label": weight_label(row), **photo, **model,
         **editions.compare(row, history, norwegian), **readings.fields(row, old, dimension_index),
         "makers": credits, "maker_profiles": attached, "search_terms": search_terms(row),
         "dimension_checks": unit_pairs.compare(row),

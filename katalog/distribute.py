@@ -182,6 +182,7 @@ def api(rows, info):
         web = info["models"][key]
         chair = {k: row[k] for k in (
             "id", "museum", "institution", "accession", "type", "type_en", "type_terms", "dating", "year_from", "year_to",
+            "accession_year", "acquisition_method", "acquisition_statement",
             "source_id", "record_url", "archived_image_url", "legacy_page_url",
             "maker_status", "height_cm", "width_cm", "depth_cm",
             *(key + suffix for key in SEATS for suffix in ("_cm", "_label")),
@@ -286,7 +287,8 @@ def client_files(index):
     yield "README.md", ROOT / "katalog" / "CLIENT.md"
     yield "LICENSE", ROOT / "LICENSE"
     yield f"STOLAR/v2/{INDEX}", index
-    for name in ("__init__", "common", "history", "features", "schema", "seating", "met_dates", "catalogue", "download", "publish"):
+    for name in ("__init__", "common", "acquisition", "history", "features", "schema", "seating",
+                 "met_dates", "catalogue", "download", "publish"):
         yield f"katalog/{name}.py", ROOT / "katalog" / (name + ".py")
 
 

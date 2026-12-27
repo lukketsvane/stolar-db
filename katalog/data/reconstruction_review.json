@@ -3559,6 +3559,14 @@
     "source_mesh_sha256": "690e1494b5838a42332a98c250042155fd9156d97ebb9191daa15f810a0a5970",
     "threshold": 6
   },
+  "OK-1992-0140": {
+    "image_sha256": "66a037dac208e0ebcff79bdf018376c7cc2b40d931da0d8875aadeeea134e942",
+    "method": "TripoSR",
+    "reason": "Connect the detached steel leg and the bent seat supports using a closer crop of the museum image.",
+    "reference": "museum",
+    "source_mesh_sha256": "a94cd8bf9b80063e96dc9f2ed70d5d87bd21d67a6bcc0ae748acdb2544bb6732",
+    "threshold": 6
+  },
   "OK-1993-0158": {
     "image_sha256": "450fc82a20db123ace8c6d790ce17ad640b50a3720487420616c0609c34558a2",
     "method": "TripoSR",

@@ -62,6 +62,7 @@
     feature: ['Byggjemåte og detaljar', 'Construction and details'],
     style: ['Stil', 'Style'], place: ['Stad', 'Place'],
     institution: ['Museum', 'Museum'], source: ['Datakjelde', 'Source'],
+    acquired: ['Korleis museet fekk stolen', 'Acquisition method'],
     rights: ['Rettar til kjeldebiletet', 'Reference photo terms'], year: ['Datering', 'Date'],
     dimensions: ['Mål i cm', 'Measurements in cm'], height: ['Høgd', 'Height'],
     width: ['Breidd', 'Width'], depth: ['Djupn', 'Depth'], seatHeight: ['Setehøgd', 'Seat height'],
@@ -287,6 +288,7 @@
     if (key === 'material') return en ? capital(value) : (materialNN[value] || value);
     if (Core.INDEXED.includes(key)) return capital(en ? value : facets.translations.get(key + '/' + value) || value);
     if (key === 'type') return en ? capital(value) : facets.typeNames.get(value) || value;
+    if (key === 'acquired' && Object.hasOwn(Core.ACQUISITIONS, value)) return t(...Core.ACQUISITIONS[value]);
     if (key === 'rights') return rights(value);
     if (key === 'source') return museums[value] || value;
     return value;
@@ -385,7 +387,7 @@
   }
   function setupFilters() {
     $('groups').replaceChildren();
-    for (const key of ['type', 'material', 'year', 'colour', 'dimensions', 'maker', ...Core.INDEXED, 'institution', 'source', 'more', 'rights']) {
+    for (const key of ['type', 'material', 'year', 'colour', 'dimensions', 'maker', ...Core.INDEXED, 'institution', 'source', 'acquired', 'more', 'rights']) {
       if (Core.MULTIPLE.includes(key) && !facets.values[key].length) continue;
       if (key === 'maker' && !facets.makers.length) continue;
       const group = el('details');
@@ -1517,7 +1519,10 @@
       [t('Datofelt','Date source'),row.date_source],
       [t('Dateringar','Recorded dates'),row.date_events.map(dateEvent).join('\n')],
       [t('Årsintervall','Year interval'), (row.year_from ?? '…') + ' – ' + (row.year_to ?? '…')],
+      [label('acquired'), row.acquisition_method ? term('acquired', row.acquisition_method) :
+        row.acquisition_statement && row.credit_line ? t('Kjeldefelta er usamde', 'Source fields disagree') : null],
       [t('År for innkomst','Accession year'),row.accession_year],
+      [t('Innkomst hos museet','Acquisition statement'),row.acquisition_statement],
       [t('Kreditering','Credit'),row.credit_line],
       [t('Post oppretta','Record created'), row.record_created],
       [t('Endra hos kjelda','Source updated'), row.record_modified],

@@ -178,11 +178,15 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         if "RM-200107102" in available:
             if mobile:
                 element("#open-filter").click()
+            acquisition = element("[data-group=acquired]")
+            acquisition.locator("summary").click()
+            acquisition.locator('input[value="gift"]').check()
             for axis, value in [("seatWidth", "47"), ("seatDepth", "39")]:
                 element(f"input[name={axis}Min]").fill(value)
                 element(f"input[name={axis}Max]").fill(value)
             if mobile:
                 element("#apply-filter").click()
+            expect(element("#chips")).to_contain_text("Gift")
             expect(element("#chips")).to_contain_text("Seat width")
             expect(element("#chips")).to_contain_text("Seat depth")
             expect(element('article > a[data-id="RM-200107102"]')).to_have_count(1)
@@ -479,6 +483,9 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
         if "RM-200107102" in available:
             page.goto(url + "#lang=en&id=RM-200107102")
             expect(element("#panel-breadcrumb")).to_contain_text("RM-200107102")
+            record = panel.locator("details").filter(has=element("summary").filter(has_text="Object record"))
+            expect(record).to_contain_text("Acquisition method")
+            expect(record).to_contain_text("schenking 1959")
             element("summary").filter(has_text="Museum vocabulary").click()
             expect(element(".term-list [lang=nl]").filter(has_text="textiel").first).to_be_visible()
             expect(element(".term-list")).to_contain_text("textile materials")

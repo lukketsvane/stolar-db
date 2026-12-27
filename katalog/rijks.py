@@ -2,7 +2,7 @@
 
 import re
 
-from . import context
+from . import acquisition, context
 from .common import clean, join, many, unique
 from .sources import notation, person, rm_text, year
 
@@ -202,3 +202,50 @@ def enrich(row, obj, authorities, *, books=None):
                 dates.append(event)
     rec["date_events"] = dates
     return rec
+
+
+PAGE = re.compile(r"https://www\.rijksmuseum\.nl/nl/collectie/object/[^/?#]+--([0-9a-f]{32})")
+
+
+def from_page(row, html):
+    """Supplement Linked Art with the labelled fields on this object's collection page."""
+    def text(fragment):
+        return clean(re.sub(r"<[^>]+>", " ", fragment))
+
+    def value(label):
+        items = fields.get(label, [])
+        if len(items) > 1 or items == [""]:
+            raise ValueError(f"Conflicting Rijksmuseum field {label}")
+        return items[0] if items else None
+
+    canonical = re.findall(r'<link rel="canonical" href="([^"]+)">', html)
+    page = PAGE.fullmatch(canonical[0]) if len(canonical) == 1 else None
+    original = PAGE.fullmatch(row["museum_url"])
+    if row["museum"] != "RM" or not page or not original or page[1] != original[1]:
+        raise ValueError("Wrong Rijksmuseum object page")
+
+    fields = {}
+    for item in re.findall(r'<li class="[^"]*\bobject-data-properties-item\b[^"]*"[^>]*>(.*?)</li>', html, re.S):
+        name = re.search(r'<p class="body name"[^>]*>(.*?)</p>', item, re.S)
+        body = re.search(r'<div class="value text"[^>]*>(.*?)</div>', item, re.S)
+        if body:
+            fields.setdefault(text(name[1]) if name else "", []).append(text(body[1]))
+    urls = [u for u in fields.get("", []) if u.startswith(BASE)]
+    if (value("Objectnummer") != row["accession"] or urls != [row["record_url"]]
+            or row["record_url"] != BASE + row["source_id"]):
+        raise ValueError("Wrong Rijksmuseum inventory number or permanent link")
+
+    result = dict(row)
+    statement = value("Verwerving")
+    if statement:
+        result["acquisition_statement"] = statement
+        result["accession_year"] = acquisition.dutch_year(statement)
+        if not result["accession_year"]:
+            raise ValueError("Unrecognised Rijksmuseum acquisition statement")
+    if rights := value("Copyright"):
+        result["object_rights"] = rights
+    if medium := value("Fysieke kenmerken"):
+        # Replace only an automatic concatenation. Keep all structured materials.
+        if not row.get("medium") or row["medium"] == join(row["materials"]):
+            result["medium"] = medium
+    return result

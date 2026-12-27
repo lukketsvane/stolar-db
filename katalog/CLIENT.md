@@ -57,6 +57,19 @@ The verifier checks the manifest, identities, GLB validation reports and hashes.
 
 The [v1 lookup table](https://github.com/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/v1-crosswalk.csv) also comes with the offline gallery. Search `id` for the earlier `Objekt-ID`. Rows marked `included` use that same ID in the new catalogue. Other rows list the reasons for exclusion. A reference to a shared photograph does not establish that two objects are identical. Use `legacy_page_url` to read the original record at its archived revision.
 
+## Look up museum acquisitions
+
+Open `chairs/stolar.sqlite` in SQLite. This query finds chairs made before 1900 that entered a collection as a gift from 1950 onwards. The date range describes the object. The accession year describes the museum event. Only explicit acquisition dates and methods qualify.
+
+```sql
+SELECT id, title, institution, dating, accession_year, acquisition_statement, credit_line
+FROM chairs
+WHERE year_to < 1900 AND acquisition_method = 'gift' AND accession_year >= 1950
+ORDER BY accession_year, id;
+```
+
+Search the original credits and Dutch acquisition statements in the `search` table. A blank method can mean that the museum's fields disagree, a fund was named without a method or no method was recorded.
+
 ## Compare models from three angles
 
 The catalogue archive includes `views/train-00000-of-00001.parquet`. Each row pairs the object ID and model checksum with a 672 × 224 px WebP. The three squares show the mesh from +Z, +X and −Z at the same scale within a row. A uniform finish makes the outline visible. These views share IDs with the complete catalogue. They include the same model approximations.

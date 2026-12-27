@@ -1,6 +1,6 @@
 """A single, documented type contract for JSONL, Parquet, CSV and SQLite."""
 
-from . import features, history
+from . import acquisition, features, history
 from .catalogue import MATERIALS, TYPES
 
 FOOT_CORNERS = ("-X -Z", "-X +Z", "+X -Z", "+X +Z")
@@ -189,7 +189,14 @@ COLUMNS = {
                              optional=True, pattern=r"^\d{4}-\d{2}-\d{2}$"),
     "record_modified": string("Last update date supplied by the source, ISO 8601.", optional=True,
                               pattern=r"^\d{4}-\d{2}-\d{2}$"),
-    "accession_year": year("Year of accession when explicitly provided."),
+    "accession_year": year("Year of accession or acquisition explicitly recorded by the museum."),
+    "acquisition_method": dict(string(
+        "Method stated in the acquisition field or an explicit museum credit. "
+        "Unspecified, ambiguous and conflicting accounts are left blank.", optional=True),
+        enum=[*acquisition.METHODS, None]),
+    "acquisition_statement": string(
+        "Original Dutch Verwerving field on the Rijksmuseum object page, including date precision. "
+        "For other institutions consult credit_line.", optional=True),
     "credit_line": string("Acquisition or collection credit from the source.", optional=True),
     "object_rights": string("Rights notice for the catalogued work as reported by the museum. "
                             "Separate from image terms. Null means no notice recorded here.", optional=True),

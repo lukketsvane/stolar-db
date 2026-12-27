@@ -23,20 +23,20 @@ MATERIALS = {
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
             r"\b(?:bois|acajou|noyer|hêtre|palissandre|chêne|frêne|merisier|cerisier|ébène|buche|eiche|nussbaum|holz|sperrholz)\b",
     "metal": r"metal|stahl|steel|iron(?!wood)|copper|brass|alumini?um|bronze|silver|(?<!poly)chrome|chromium|"
-             r"stål|(?<!k)jern(?!yl)|chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer|zinc|teräs|"
+             r"stål|(?<!k)jern(?!yl)|chickenwire|messing|kopar|kobber|sølv|krom|staal|ijzer(?!hout)|zinc|teräs|"
              r"rauta|messinki|metalli|kupari|bronse|pronssi|\bzink\b|pewter|gold leaf|gullblad|"
              r"\b(?:métal|cuivre|laiton|kupfer|zinn)\b",
-    "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
+    "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|fluweel|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
                r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
                r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
                r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa|"
                r"\b(?:reps|damas|lampas|soie|tapisserie)\b",
     "leather": r"\bcuir\b(?! et skaï)|(?<!faux )(?<!imitation )(?<!artificial )(?<!synthetic )leather(?!ette|-cloth)|"
-               r"hide\b|skinn|(?<!kunst)lær|leder|leer\b|(?<!teko)(?<!keino)nahka",
+               r"hide\b|skinn|(?<!kunst)lær|leder|(?<!kunst)leer\b|(?<!teko)(?<!keino)nahka",
     "synthetic leather": r"(?:faux|imitation|artificial|synthetic) leather|leatherette|leather-cloth|"
-                         r"(?:teko|keino)nahka|kunstlær|naugahyde",
+                         r"(?:teko|keino)nahka|kunstlær|kunstleer|naugahyde",
     "plant fibre": r"rattan|cane(?:d|work)?\b|caning|wicker|rush(?:work)?\b|reed\b|straw|raffia|bast\b|"
-                   r"fiber cord|plant fib|rotting|rottink|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
+                   r"fiber cord|plant fib|rotting|rottink|rotan\b|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
                    r"\b(?:riet|binsen)\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
     "polymer": r"polykarbonat|aramid|epoxy|\bABS\b|plastic|plast|poly(?:prop|eth|est|ure|amid|carb)|acrylic|acryl|rubber|nylon|\bpvc\b|"
                r"resin|vinyl|fibreglass|fiberglass|lasikuitu|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
