@@ -2727,6 +2727,14 @@
     "source_mesh_sha256": "598fd26f77ad4dc77edae1cb7da16b50e14d7ed9c859e8bdf94346163f72cdff",
     "threshold": 6
   },
+  "MIA-16615": {
+    "image_sha256": "342652c2f283b12e0aa2ac93a7025ad32f02078eeb1fee1eab7c1a57f494a8cb",
+    "method": "TripoSR",
+    "reason": "Keep the four turned legs, the rectangular frame beneath the seat and the two open rows in the back. The outer spindles partly blend into the posts.",
+    "reference": "museum",
+    "source_mesh_sha256": "6bc39871cd20a85413b9c785a1844bf03f0d1af8f03b3bca2c613121465ddd77",
+    "threshold": 6
+  },
   "MIA-24408": {
     "image_sha256": "d48ea6412a2abca5dc6f56354b546b945cd9b8f0f19724dff922c9dc2dfcb159",
     "method": "TripoSR",
@@ -2941,6 +2949,14 @@
     "reason": "Restore the slender back and keep both arm supports and the square feet. Some narrow spindles merge in the reconstruction",
     "reference": "museum",
     "source_mesh_sha256": "bf0b7a4f74bbb417044a0e5c7fb0f16f0b42447f4f0f5aaded646784e3327bde",
+    "threshold": 11
+  },
+  "MV-255781": {
+    "image_sha256": "12bc60a8032fa4b2d6f2d850719a4b5f1c6eebaec8c18e48bf75ddf7653585cb",
+    "method": "TripoSR",
+    "reason": "Retain all four splayed legs, the low H-frame and the handhold in the crest. Two of the six spindles partly merge, and the turned details are simplified.",
+    "reference": "museum",
+    "source_mesh_sha256": "74bc61ef7dad6a9da8c8e46c54ce5b57d9497c1d37ee4a4a80c6dbbe1c328ffc",
     "threshold": 11
   },
   "NMAAHC-2012.2.3": {

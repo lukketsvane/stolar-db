@@ -272,6 +272,7 @@
   "MIA-1437": {"back_rails_mm": [[-198, 589, -145, -126, 620, -158, 10.2, 5.2, -1.4]], "reason": "Complete the short curved left end of the lower back arch between the crossing and the side post"},
   "MIA-15403": {"reason": "Complete the missing right portion of the centre crossbar between the lateral stretchers below the upholstered seat", "stretchers_mm": [[72, 101, 49, 215, 106, 49, 10.6]]},
   "MIA-15640": {"reason": "Connect the two surviving ends of the lower left rail between the feet of the wing chair", "stretchers_mm": [[-277, 120, 44, -252, 108, 154, 10]]},
+  "MIA-16615": {"reason": "Bridge two breaks along a line of spindles in the back, one on each side of the middle rail.", "uprights_mm": [[101, 705, -168, 102, 730, -166, 6], [128, 863, -154, 114, 923, -157, 7.2]]},
   "MIA-24611": {"reason": "Join the tapered end of the left side rail to the rear part of the frame", "stretchers_mm": [[-136, 157, -102, -127, 163, -156, 7]]},
   "MIA-25013": {"back_rails_mm": [[-146, 998, -193, -92, 1011, -191, 7.6, 2, 0]], "reason": "Close the short gap at the left end of the curved crest above the splat"},
   "MIA-2803": {"feet_mm": [237, 12.47, 0.0, 0.0, 12.39], "reason": "Bring the four feet to floor level below 237 mm. The largest gap in the reconstruction was 12.5 mm."},
