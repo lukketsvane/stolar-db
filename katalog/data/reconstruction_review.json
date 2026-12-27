@@ -3319,6 +3319,22 @@
     "source_mesh_sha256": "dbcd846be9bceaa6fad5d4c83a3784bcec56df2edeb636b96abf9d8ce3f10462",
     "threshold": 6
   },
+  "OK-11413": {
+    "image_sha256": "e9f2576b821762067574ca92589d6ea2efd0e6ef5844a14662abe5918cfedd20",
+    "method": "TripoSR",
+    "reason": "Join the crossbar to the two side stretchers without losing the gap beneath the seat",
+    "reference": "museum",
+    "source_mesh_sha256": "5c2e2ff0dd407792924e3677cdc27212713c504a4540bc7cfae1efaf152c1ba8",
+    "threshold": 6
+  },
+  "OK-15056F-1": {
+    "image_sha256": "589e27d57d8c1f6b8d9882730e1999a0da9ad0292d86fbc31f114c21877e2a3c",
+    "method": "TripoSR",
+    "reason": "Reconnect the front turned foot to the upholstered seat and keep all four feet separate",
+    "reference": "museum",
+    "source_mesh_sha256": "67436d058c3299de472309617a426279d34be30e079d623a729cf566ac66ad10",
+    "threshold": 3
+  },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",
     "method": "TripoSR",
