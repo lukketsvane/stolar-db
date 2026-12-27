@@ -47,6 +47,14 @@
     "source_mesh_sha256": "2a6b014ae36eaac62d40b754763ff9ae36d54ea0d584f4e9ed612bb17f30f7c1",
     "threshold": 11
   },
+  "CH-1927-20-4": {
+    "image_sha256": "a9df2ece37d8a22b708baf536204c5673dc552e87bd3e95a92754479d6538f7f",
+    "method": "TripoSR",
+    "reason": "Use the oblique museum view to keep all four legs and connect both diagonals in the open back.",
+    "reference": "museum",
+    "source_mesh_sha256": "a77267557e15d4aaadc320e2b67c2b5205fa0dd4b90b5245fe7c3c3e3887c5fe",
+    "threshold": 11
+  },
   "CH-1927-20-5-a": {
     "image_sha256": "dcf2be682476901ed987fe9494f1877afa0a8d2392b63b8e2909a9dcd28eb3cf",
     "method": "TripoSR",
@@ -293,6 +301,22 @@
     "reason": "Use the oblique photograph to separate the arm supports and restore the lower frame",
     "reference": "museum",
     "source_mesh_sha256": "28a22a5e194db639a856af053b2244f6ee76734f584ea3ee6f9689da0a8fe4da",
+    "threshold": 6
+  },
+  "CMA-153580": {
+    "image_sha256": "397a3dc34fd66892ad897d029bb68f2d195c2f52c8b4bfa4c586597607c7ea88",
+    "method": "TripoSR",
+    "reason": "Restore the sloping back, rolled crest and carved base from the museum side view. The carved details remain approximate.",
+    "reference": "museum",
+    "source_mesh_sha256": "a219c9bac7c1c5de50d2e47a2c9495bd52535e241d4834925644d9a37df38333",
+    "threshold": 25
+  },
+  "CMA-678264": {
+    "image_sha256": "2c4a0a8bc0c242b2976782f19f640ad28b4aa15295bb7f074323a9b9a449d2bf",
+    "method": "TripoSR",
+    "reason": "Preserve the tall pierced back and connected openwork base from the oblique museum view. Individual carved figures are approximate.",
+    "reference": "museum",
+    "source_mesh_sha256": "99840449a49f01f9d00dc1951d8b175d5a5b7292a7d435e524acbc8e9e7dd2f0",
     "threshold": 6
   },
   "CMA-95020": {
@@ -3191,6 +3215,14 @@
     "source_mesh_sha256": "b18f1778cb673338c318687b2b44956eb249b0c5742ecf843b05c3925b096e75",
     "threshold": 25
   },
+  "O371722": {
+    "image_sha256": "d9af260a39c84c7a11fd3730cbc4b79753ff79371d88a36e4fe07ea8ef7659b3",
+    "method": "TripoSR",
+    "reason": "Use the full oblique museum image to include the crest and all four feet without clipping.",
+    "reference": "museum",
+    "source_mesh_sha256": "89f244115cc289a5a4d800839ddccc04c4dd2df524eb535c9459bb11e89d9b7f",
+    "threshold": 25
+  },
   "O372125": {
     "image_sha256": "2b4a62e55c3a78734a3585df52ac87f1c76ded11c629a7335d40ebcb34aa8909",
     "method": "TripoSR",
@@ -3622,6 +3654,78 @@
     "reference": "museum",
     "source_mesh_sha256": "3d84699b70ef16c9dd95c2a7d5953f6062b5483e0752ee287783ef1fa308a15f",
     "threshold": 11
+  },
+  "OK-1996-0133A": {
+    "image_sha256": "923c3895139ac863142ef04a28f263d5552e05af5474775f151d3aed8f88b2b7",
+    "method": "TripoSR",
+    "reason": "Join the four arms of the crossed lower stretcher while retaining the open frame below the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "ac893122b169ce36e5d36f0ad9bd0fc1b13f1a269751603453a6e96d2fefd906",
+    "threshold": 6
+  },
+  "OK-1996-0133B": {
+    "image_sha256": "563c504c58e362c60b73c0e68bb52d2ffcadb3c96abcf8050f9c8dd5516c7f6e",
+    "method": "TripoSR",
+    "reason": "Connect the diagonals below the seat and preserve all four tapered legs.",
+    "reference": "museum",
+    "source_mesh_sha256": "0b0466167cfd259974a8cc3619063303917488afaaf64ea73aa8c206e866139c",
+    "threshold": 11
+  },
+  "OK-2001-0188": {
+    "image_sha256": "1e57066e6bbb10350cb4624c2387f90521224d842203f9d5e69b1d3cfa83acb1",
+    "method": "TripoSR",
+    "reason": "Reconnect the back support to the right side of the seat while keeping both arm openings and the tubular base clear.",
+    "reference": "museum",
+    "source_mesh_sha256": "ff04d9ab3c81ec358e16c5e122023b6dbe199510ca52ded93ca73439b75031ef",
+    "threshold": 7
+  },
+  "OK-2001-0194": {
+    "image_sha256": "b7397012263b759293e6aa7ad2a9dc5725ff7d4ffe772b8abd4e170855915188",
+    "method": "TripoSR",
+    "reason": "Retain both loops of the low wire base and attach the shell to the centre of the support.",
+    "reference": "museum",
+    "source_mesh_sha256": "b826ca93781bd91d5505db533c867446680dbcb9654c1c36dca2be164364d031",
+    "threshold": 6
+  },
+  "OK-2001-0198": {
+    "image_sha256": "47b880b05941a9539638bf128eec9d4e0019d7584df670ec2c24f1b0dc78691f",
+    "method": "TripoSR",
+    "reason": "Join the lower transverse stretcher to both side rails and preserve the open arms.",
+    "reference": "museum",
+    "source_mesh_sha256": "f4f145136241cdf210b917aceb15d0fe37168dd0c41edcde81f432e4ee0b78d0",
+    "threshold": 11
+  },
+  "OK-2001-0203": {
+    "image_sha256": "73d0bf8cf400a53e9bd193c7301ce57080abcd6e36196d57e5b094a3f7f1a01b",
+    "method": "TripoSR",
+    "reason": "Reconnect the rear foot to the low seat frame while keeping all four feet distinct.",
+    "reference": "museum",
+    "source_mesh_sha256": "5e907211e18340969e75b0f6a0961ab7fed8813d02789e5a2e0b6f2ad2f1045a",
+    "threshold": 11
+  },
+  "OK-2002-0087A": {
+    "image_sha256": "2b935a8d914164edee02e5722642eb080006f02309b4bd1e731ed02f78bba7fc",
+    "method": "TripoSR",
+    "reason": "Reconnect the four narrow tubular legs to the moulded seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "eb15898e54c2d985e9646b4aaaba3b8da9551bbb4a6b8a28b606d5d4e4320e13",
+    "threshold": 11
+  },
+  "OK-2002-0099": {
+    "image_sha256": "54251411f9be2ccec46fd8ba3d32b97aa0c940c64ac184110f5d2db6746a3cfc",
+    "method": "TripoSR",
+    "reason": "Recover the four splayed legs and remove the detached sliver beneath the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "f4e610beeb7a1cde094ac3d1b8f05e0be1514d92eea690c9a95dd8bfe92bacba",
+    "threshold": 11
+  },
+  "OK-2002-0185A": {
+    "image_sha256": "6cceb42a98f3401aadb612c19f7a602a200e98dc60863b35ff5de34c0a30bcbd",
+    "method": "TripoSR",
+    "reason": "Connect both tubular runners, the legs and the crossbar beneath the seat.",
+    "reference": "museum",
+    "source_mesh_sha256": "b29601d952c1eaad477a8a6b258267ee6a52c717a410beb8633f11f723061570",
+    "threshold": 6
   },
   "OK-2003-0200": {
     "image_sha256": "f7d305ee866ab6d75e5f4840b3823ef78fed88cf3cbbf042b4532dc419fce764",
