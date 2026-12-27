@@ -23,6 +23,33 @@ class BilingualSearch(unittest.TestCase):
         self.assertFalse({"beech", "birch"} & matches("Pyökki- tai koivurunkoinen").keys())
         self.assertNotIn("leather", matches("Bergamoidnahkainen istuinpehmike"))
 
+    def test_furniture_vocabulary_does_not_overstate_the_species(self):
+        for raw, label in [("Hardwood", "hardwood"), ("Lehtipuu", "hardwood"), ("havupuu", "softwood"),
+                           ("tulipwood", "tulipwood"), ("Huali", "huali"), ("sycamore", "sycamore"),
+                           ("Wood (jizhimu)", "chicken-wing wood"), ("Chicken-wing wood (jichimu)", "chicken-wing wood")]:
+            self.assertEqual(list(matches(raw)), [label], raw)
+        self.assertEqual(list(matches("tulipwood (American)")), ["tulip tree"])
+        self.assertEqual(set(matches("oak or ash")), {"ash", "oak"})
+        for code in ("VA", "NM"):
+            row = dict(museum=code, medium="Or", materials=["Or"], materials_source="indexed", techniques=[])
+            self.assertEqual([t["label_en"] for t in search_terms(row)], ["alder"] if code == "NM" else [])
+            self.assertFalse(search_terms(dict(row, materials_source="medium")))
+
+    def test_variants_of_techniques_and_upholstery(self):
+        for phrase, expected in [
+                ("Koivuviilutettu, lakattu", {"birch", "veneering", "lacquering"}),
+                ("Finnish chair, paperinaruverhoilu", {"paper", "upholstery"}),
+                ("keinonahkaverhoilu", {"imitation leather", "upholstery"}),
+                ("Utskåret, beiset og fernissert", {"carving", "staining", "varnishing"}),
+                ("Innlagt, forgylt, dreid", {"inlay", "gilding", "turning"}),
+                ("Silkefløyel", {"silk", "velvet"}),
+                ("silkedamask", {"silk", "damask"}),
+                ("silkeatlask", {"silk", "satin"}),
+                ("verhoilukankaalla", {"upholstery fabric"})]:
+            self.assertEqual(set(matches(phrase)), expected, phrase)
+        self.assertEqual(matches("wood", techniques=["Profilering"])["profiling"]["source_field"], "techniques")
+        self.assertEqual(matches("wood", techniques=["Käsityöläisvalmiste"])["handcraft"]["label_nn"], "handverk")
+
     def test_equivalent_source_words_and_case(self):
         for word in ("Bøk", "beech", "beechwood", "Pyökki"):
             entry = matches(word)["beech"]

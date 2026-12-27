@@ -260,6 +260,10 @@ STOLAR har laga eit eige søkjeregister på nynorsk og engelsk. Søk etter *bjø
 
 Sjå alltid på samanhengen. Det nemnde treverket kan høyre til ein liten del av stolen, og trekket kan ha kome til seinare. Eit museum kan òg oppgje fleire moglege materiale. Når kjelda berre oppgjev «tre», får stolen plass i materialgruppa for tre utan at vi vel eit treslag. [Ordlista og reglane](../index_terms.py) viser kva nemningar vi kjenner att.
 
+I «Treslag» finn du òg samleord som *lauvtre* (finsk *lehtipuu*) og handelsnamn som *huali*. Vi held på skiljet mellom *huali* og *huanghuali*. *Or* får berre oppslag som treslag når det står åleine i materiallista til Nasjonalmuseet. I «Teknikk» finn du både *dreid*, *sorvaus* og *turned* under *dreiing*.
+
+To materialskildringar frå V&A inneheld kursivmerking midt i eit ord. I `medium` står det *huanghuali* for O368899 og *Huali wood* for O498891. I kjeldefila `observations.jsonl.gz` ligg framleis originalteksten med merkinga.
+
 I «Materialnamn» kan du velje til dømes *messing*, *fløyel* eller *kryssfiner*. Kombiner med «Treslag» for å finne stolar med både bjørk og kryssfiner. Ei kjelde kan nemne desse kvar for seg. Når du vil finne nettopp kryssfiner av bjørk, kan du sjå etter eit uttrykk som *koivuvaneri* i `matched_text`.
 
 ```sql
@@ -273,7 +277,7 @@ WHERE s.kind = 'substance' AND s.label_en = 'plywood'
 ORDER BY c.institution, c.id;
 ```
 
-Ord som *fløyel* seier ikkje kva fibrar stoffet er vove av. Vi tek med silke eller bomull når kjelda nemner det. Hald òg auge med skilnader mellom emneord og skildring. For [O122351](https://collections.vam.ac.uk/item/O122351/) står det «leather» i materiallista og «Faux leather» i skildringa. Begge uttrykka er søkbare, med kvar si tilvising.
+Ord som *fløyel* seier ikkje kva fibrar stoffet er vove av. Vi tek med silke eller bomull når kjelda nemner det. Samansetjinga *silkefløyel* gir difor to oppslag med same kjeldeord. Hald òg auge med skilnader mellom emneord og skildring. For [O122351](https://collections.vam.ac.uk/item/O122351/) står det «leather» i materiallista og «Faux leather» i skildringa. Begge uttrykka er søkbare, med kvar si tilvising.
 
 [Stil- og stadnamna](../names.py) kjem frå `styles` og `places`. Vi samlar til dømes *rokokoo*, *Rokokko* og *Rococo* under rokokko. Stilperioden i det gamle STOLAR-registeret står for seg i `legacy_style`. Registeret brukar ikkje alder, nasjonalitet eller utsjånad til å fastsetje ein stil.
 

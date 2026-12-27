@@ -270,7 +270,7 @@ COLUMNS = {
                              choice("Material group.", MATERIALS), required=True),
     "techniques": array("Techniques explicitly indexed by the source."),
     "search_terms": array(
-        "Bilingual index of wood species, other materials, techniques, styles, places and furniture features. A mention can "
+        "Bilingual index of wood types and trade names, other materials, techniques, styles, places and furniture features. A mention can "
         "describe one part, a repair, a design location or an uncertain attribution. Check the source field.",
         record(dict(kind=choice("Index category.", SEARCH_KINDS),
                     label_en=string("English search label."),

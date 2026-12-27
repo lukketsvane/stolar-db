@@ -18,7 +18,8 @@ MATERIALS = {
     "wood": r"wood|walnut|mahog[ao]n|cherry|maple|huang[ -]?hua[ -]?li|sycamore|birch|pine\b|poplar|beech|bamboo|ebony|"
             r"plywood|cedar|teak|elm\b|\boak\b|\bash\b|hickory|timber|trevirke|treverk|kryssfiner|\bfiner|"
             r"eik(?!ä)|bøk|bjørk|furu|kirsebær(?:tre)?\b|\b(?:ask|tre|alm|gran|lind|beiset or)\b|valnøtt|palisander|mahogni|"
-            r"mdf|nøttetre|pæretre|willow|chestnut|linden|\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
+            r"mdf|nøttetre|pæretre|willow|chestnut|linden|\b(?:aspen|haapa|bjerk|paju|løvtre|purpleheart)\b|"
+            r"\bdeal\b|(?<!throug)hout|puu(?!vill)|koivu|mänty|"
             r"tammi\b|pyökki|kuusi|pähkinä|vaneri|leppä|jalava|saarni|mahonki|buksbom|jakaranda|lønn|"
             r"\b(?:puinen|jalopuinen|mahongista|tamminen|tammea|höylätystä laudasta)\b|"
             r"\byew\b|cypress|lövträd|broad-leaved trees|sweet gum|ibenholt|viilu|zebrano|padouk|"
@@ -29,7 +30,7 @@ MATERIALS = {
              r"\b(?:métal|cuivre|laiton|kupfer|zinn)\b",
     "textile": r"texti|teksti|cloth|silk(?!eeik)|wool|velvet|fluweel|cotton(?!wood)|tapestr|\blinen|fabric(?!ation)|"
                r"damask|brocade|satin(?!wood|ised)|plysj|velour|canvas|fløyel|bomull|\bull\b|broder|stoff|"
-               r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|mockado|satiini|frotee|\bripsi\b|plush|"
+               r"\blin\b|kangas|vill(?:a|ainen)|sametti|puuvilla|kanvas|mockado|satiini|frotee|\bripsi\b|plush|"
                r"embroidery|needlework|plyysi|moquette|jersey|webbing|\bserge\b|\bfelt\b|huopa|"
                r"\b(?:sametilla|(?:verhoilu)?kankaalla)\b|"
                r"\b(?:reps|damas|lampas|soie|tapisserie)\b",
@@ -38,10 +39,10 @@ MATERIALS = {
     "synthetic leather": r"(?:faux|imitation|artificial|synthetic) leather|leatherette|leather-cloth|"
                          r"(?:teko|keino)nahka|kunstlær|kunstleer|naugahyde",
     "plant fibre": r"rattan|cane(?:d|work)?\b|caning|wicker|rush(?:work)?\b|reed\b|straw|raffia|bast\b|"
-                   r"fiber cord|plant fib|rotting|rottink|rotan\b|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
+                   r"fiber cord|plant fib|rotting|rottink|juutti|\bpalme\b|rotan\b|siv\b|halm|bambus(?!imit)|olki|ruoko|punos|"
                    r"\b(?:riet|binsen)\b|kasvimateriaali|vegetabilske fibre|hemp|\bstrå\b",
     "polymer": r"polykarbonat|aramid|epoxy|\bABS\b|plastic|plast|poly(?:prop|eth|est|ure|amid|carb)|acrylic|acryl|rubber|nylon|\bpvc\b|"
-               r"resin|vinyl|fibreglass|fiberglass|lasikuitu|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre",
+               r"resin|vinyl|fibreglass|fiberglass|lasikuitu|gummi|muovi|kumi\b|bakeli|polythene|latex|syntetiske fibre|tekokuitu|pleksiglass|melamin",
     "padding": r"upholster|padded|stuffed|foam|horse ?hair|hestetagl|polstr|stopp|skum|fyll|pehmuste|jouhi|vaahtomuovi",
     "glass": r"\bglass\b|\bglas\b|\blasi\b",
     "composite": r"composite|maderon|carbon core|karbonfiber",
@@ -50,9 +51,10 @@ MATERIALS = {
     "ceramic": r"earthenware|ceramic|stoneware|pottery|porcelain|kerami|porselen|faience|fajanse",
     "bone and ivory": r"\bbone\b|ivory(?![- ]colou?r)|elfenben|elfenbein|norsunluu|\bknochen\b",
     "horn and antler": r"\b(?:horns?|antlers?|gevir|sarvi|sarvet|gewei)\b",
-    "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor",
+    "shell": r"mother[- ]of[- ]pearl|tortoise[- ]?shell|perlemor|helmiäinen",
     "surface finish": r"\bgild(?:ed|ing)\b|\bgilt\b|lacquer|gesso|\bstain(?:ed)?\b|\bpaint(?:ed|ing)?\b|"
-                      r"maling|forgylt|lakkert|maalattu|maali\b|lakattu|polychrome|\b(?:doré|bois peint|gebeizt|bemalt)\b",
+                      r"maling|forgylt|lakkert|lakket|fernissert|beiset|maalattu|maali\b|lakattu|petsattu|polychrome|"
+                      r"\b(?:rød|brun|sort|svart|dekorbe|be)?malt\b|\b(?:doré|bois peint|gebeizt)\b",
 }
 TAGS = [(group, re.compile(pattern, re.I)) for group, pattern in MATERIALS.items()]
 UNKNOWN = re.compile(
@@ -214,6 +216,12 @@ def medium_terms(medium):
     return unique(re.sub(r"^and\s+", "", x.strip(), flags=re.I) for x in terms)
 
 
+def alder_term(row):
+    """Only the stand-alone Norwegian index heading identifies alder unambiguously."""
+    if row.get("museum") == "NM" and row["materials_source"] == "indexed":
+        return next((m for m in row["materials"] if m.casefold() == "or"), None)
+
+
 def normalize(fact):
     row = dict(fact)
     safe_id(row["id"])
@@ -237,6 +245,10 @@ def normalize(fact):
     row.update(type_en=kind, type=TYPES[kind])
     materials = unique(m for m in row["materials"] if not UNKNOWN.fullmatch(m))
     medium = row.get("medium")
+    if row["museum"] == "VA" and medium:
+        # Inline italics can end within a word. Keep the original markup in
+        # the observation, and index the museum's visible text here.
+        medium = re.sub(r"</?i>", "", medium).replace("Hualiwood", "Huali wood")
     if UNKNOWN.fullmatch(medium or ""):
         medium = None
     row["medium"] = medium or join(materials) or None
@@ -244,6 +256,8 @@ def normalize(fact):
     row["materials"] = materials or medium_terms(medium or "")
     terms = join(materials + [medium])
     row["material_groups"] = [group for group, pattern in TAGS if pattern.search(terms)]
+    if alder_term(row) and "wood" not in row["material_groups"]:
+        row["material_groups"].insert(0, "wood")
     people = []
     for maker in row["makers"]:
         name = maker["name"]

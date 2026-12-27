@@ -38,6 +38,19 @@ class Catalogue(unittest.TestCase):
                 ("Painted ironwood", ["wood", "surface finish"])]:
             self.assertEqual(normalize(dict(fact(), medium=medium))["material_groups"], groups, medium)
 
+    def test_norwegian_alder_and_finishes(self):
+        row = normalize(dict(fact(), museum="NM", medium="Rødmalt or med skåret dekor", materials=["Or"]))
+        self.assertEqual(row["material_groups"], ["wood", "surface finish"])
+        self.assertEqual(normalize(dict(fact(), medium="Textile or metal"))["material_groups"], ["metal", "textile"])
+        self.assertIn("shell", normalize(dict(fact(), medium="puu, helmiäinen"))["material_groups"])
+
+    def test_visible_text_of_italicised_wood_names(self):
+        for raw, expected in [("probably <i>huanghual</i>i", "probably huanghuali"),
+                              ("<i>Huali</i>wood", "Huali wood")]:
+            observation = dict(fact(), museum="VA", medium=raw)
+            self.assertEqual(normalize(observation)["medium"], expected)
+            self.assertEqual(observation["medium"], raw)
+
     def test_specific_chair_types(self):
         for title, keywords, expected in [
                 ("Stoel van beschilderd satijnhout", [], "chair"),
