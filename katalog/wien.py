@@ -70,7 +70,9 @@ def years(label):
         return int(date[1]), int(date[2] or date[1])
     after = re.fullmatch(r"after (\d{4})", label)
     if after:
-        return int(after[1]), None
+        # Our lower bound is inclusive. The page supplies only the text, so
+        # the first possible year for “after 1875” is 1876.
+        return int(after[1]) + 1, None
     raise ValueError("Check Wien Museum dating")
 
 

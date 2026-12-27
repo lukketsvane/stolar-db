@@ -33,6 +33,13 @@ class WienMuseum(unittest.TestCase):
     def chair(self, html=None):
         return normalize(wien.observation(html or self.html, image_url=self.url))
 
+    def test_after_excludes_the_named_year(self):
+        row = self.chair(self.html.replace("around 1860 &ndash; 1870", "after 1875"))
+        self.assertEqual((row["dating"], row["date_kind"]), ("after 1875", "lower_bound"))
+        self.assertEqual((row["year_from"], row["year_to"]), (1876, None))
+        with self.assertRaisesRegex(ValueError, "date"):
+            wien.validate(dict(row, year_from=1875))
+
     def test_public_measurement_names(self):
         row = self.chair()
         row["seat_rail_height_label"] = row.pop("seat_rail_label")

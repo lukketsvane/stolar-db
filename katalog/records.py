@@ -6,7 +6,8 @@ from functools import lru_cache
 from . import (colours, concordance, context, editions, getty, groups, hamburg, history, kanto, marks,
                mobilier, nasjonal, unit_pairs, victoria, views, vocabulary, walters, wien)
 from .archive import originals
-from .catalogue import TYPES, reasons
+from .catalogue import TYPES, date_kind, reasons
+from .met_dates import interpretation as met_component_dates
 from .common import safe_id
 from .contact import seat_plan, weight_label
 from .index_terms import search_terms
@@ -57,6 +58,16 @@ def check_row(row, *, parts=None, corrections=None):
     expect(all(r["name"] in row["places"] for r in row["place_relations"]), "Unlinked place")
     expect(all(r["name"] in row["materials"] for r in row["material_authorities"]), "Unlinked material")
     vocabulary.validate(row)
+    if row["museum"] == "MET":
+        dates = met_component_dates(row["source_dating"], row["source_year_to"])
+        if dates:
+            expected = dict(dating=row["source_dating"], date_source="objectDate",
+                            year_from=row["source_year_from"], year_to=row["source_year_to"])
+            expected.update(dates)
+            expect(all(row[k] == v for k, v in expected.items()) and row["date_kind"] == date_kind(expected),
+                   "Incorrect dates for Met chair components")
+        else:
+            expect(not row["date_events"], "Unknown Met component dates")
     if row["museum"] == "MNF":
         mobilier.validate(row)
     if row["museum"] == "JPGM":

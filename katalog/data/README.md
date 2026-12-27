@@ -8,6 +8,7 @@ Ved nokre få rekonstruksjonar fangar modellen opp fleire spiler når vi spegelv
 
 Koden `WM` viser til [Wien Museum](https://sammlung.wienmuseum.at/en/). Vi las dei engelske objektsidene og tok vare på dei tyske titlane og måleorda. Utvalet omfattar enkeltstolar med eigen post og eige inventarnummer. To postar har «sitting room suite» som samlingskategori og «Sessel» som tittel. Måla og fotoa gjeld éin stol i kvart tilfelle.
 
+* Årstala i søkjefelta er inklusive. Når museet skriv «after 1875», er 1876 det første moglege året. Vi tek vare på ordlyden og lèt sluttåret stå ope.
 * `wien.py` krev anten «Höhe×Breite×Tiefe» eller eit eige namn på kvar akse. «Sitzhöhe» er setehøgd. Vi utelèt umerkte talrekkjer og mål for fleire stillingar.
 * Eit år etter «after» gjev berre ei nedre grense. «around» står att i `dating` og blir merkt som omtrentleg datering. «presumably» følgjer namnet i `makers.qualifier`.
 * Tidlegare eigarar står i `associated_entities`. Til dømes knyter museet Egon Schiele til fire armstolar som tidlegare eigar. Eit namn utan ei presis rolle står med feltnamnet «Artists/Producer».
@@ -313,6 +314,19 @@ Vi skil den som laga gjenstanden frå den som kan ha inspirert utforminga. Namn 
 Vi fann objekt gjennom [det opne samlingsuttrekket](https://github.com/artsmia/collection/tree/790eb625934680f2eeccb262391618d2ca948486) og kontrollerte ID og inventarnummer mot [den levande katalogen](https://collections.artsmia.org/). Det finst fleire kopiar av mange postar i uttrekket. Vi brukte berre éin post per museums-ID. Datering, namngjeven opphavsperson, avdeling, stil og mål kjem frå posten i `record_url`.
 
 Berre objekt merkte `Public Domain` med full offentleg biletvising og utan særskilt biletmerknad vart vurderte. Sjå [vilkåra til museet](https://new.artsmia.org/copyright-and-image-access). Når museet gav opp både tommar og centimeter, kontrollerte vi at dei tre måla stemde overeins. Eit enkelt mål eller ein diameter kan ikkje erstatte manglande breidd eller djupn. Eit landsnamn i kunstnarfeltet er ikkje eit personnamn. Vi tek vare på den opphavlege tilskrivinga i `attribution`.
+
+## Datering av stolrammer og tekstilar hos The Met
+
+Når museet daterer fleire delar av same stol, deler vi opp `objectDate` i kjeldefrasar i `date_events`. I posten MET-231929 er tekstilmønsteret datert til kring 1786. Stoffet vart vove i 1790–1791 og ramma laga i andre halvdel av 1800-talet. Eit årssøk på stolen brukar 1851–1900. Den fulle ordlyden og dei opphavlege talfelta frå museet står i `source_dating`, `source_year_from` og `source_year_to`.
+
+Vi brukar berre frasar der alle delane er gjennomgått. Eit hundreår gir ytre grenser, til dømes 1501–1600 for «16th century». Vi tek vare på «early» og «late» utan å velje eit vilkårleg start- eller sluttår. Ei tidlegare sluttgrense frå museet gjeld framleis når den nyaste delen er datert til tidleg på 1900-talet. Når teksten berre daterer tekstilar og ei pute, eller nemner seinare delar utan dato, brukar søket heile intervallet frå museet. Sjå [dei gjennomgåtte uttrykka](../met_dates.py).
+
+```sql
+SELECT c.id, d.role, d.label, d.year_from, d.year_to
+FROM dating_events AS d JOIN chairs AS c ON d.chair_id = c.id
+WHERE c.museum = 'MET'
+ORDER BY c.id, d.position;
+```
 
 ## Opphav og roller hos The Met
 

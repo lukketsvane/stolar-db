@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlsplit
 
 from .common import BRIEF_DATE, MUSEUMS, clean, join, safe_id, unique
+from .met_dates import interpretation as met_component_dates
 from .seating import TYPES, primary_type, type_terms
 
 
@@ -139,7 +140,7 @@ def date_kind(r):
         return "lower_bound"
     if re.search(r"\b(ca|c|circa|about|around|possibly|antagelig|omkring|approx|noin|arvio|um)\b|\bn\.|\?", label):
         return "approximate"
-    if re.search(r"century|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
+    if re.search(r"centur(?:y|ies)|tallet|luku|luvu|\d-l\.|\b\d{3}0['’]?s\b", label):
         return "period"
     if r["year_to"] and r["year_from"] != r["year_to"]:
         return "range"
@@ -191,12 +192,8 @@ def reconcile_date(row):
     if ((row["museum"] == "MKG" and row["date_source"] == "MKG · Entwurf")
             or (row["museum"] == "MV" and row["date_source"] == "MV · objectSummary · design")):
         row["date_note"] = "design_date_only"
-    if (row["id"] == "MET-460620" and row["year_from"] == row["year_to"] == 15 and
-            row["dating"] == "15th or 16th century (textiles) and 16th century, second half (woodwork)"):
-        # The numeric museum field contains a century number. Follow the
-        # published dating of the wooden chair, excluding earlier textiles.
-        row.update(year_from=1551, year_to=1600, date_source="objectDate · woodwork",
-                   date_note="woodwork_from_century_label")
+    if row["museum"] == "MET" and row["dating"] and row.get("date_source") == "objectDate":
+        row.update(met_component_dates(row["dating"], row["source_year_to"]))
     row["date_kind"] = date_kind(row)
 
 

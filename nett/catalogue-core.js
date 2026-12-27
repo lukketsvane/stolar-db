@@ -13,7 +13,7 @@
   };
   const MULTIPLE = ['type', 'material', 'colour', ...INDEXED, 'institution', 'source', 'rights'];
   const DIMENSION_FLAGS = ['pairedUnits', 'dimensionNotes'];
-  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'levelled', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'compared', 'differences', 'official', 'saved'];
+  const FLAGS = [...DIMENSION_FLAGS, 'seat', 'named', 'colours', 'connected', 'repaired', 'levelled', 'componentDates', 'seating', 'marks', 'photos', 'cited', 'useDates', 'exhibitions', 'compared', 'differences', 'official', 'saved'];
   const MEASUREMENTS = {
     height: 'height_cm', width: 'width_cm', depth: 'depth_cm',
     seatHeight: 'seat_height_cm', seatWidth: 'seat_width_cm', seatDepth: 'seat_depth_cm',
@@ -279,6 +279,7 @@
         pairedUnits: !!row.dimension_checks?.length,
         dimensionNotes: !!row.dimension_checks?.some(c => c.status !== 'consistent'),
         colours: row.vertex_colors, connected: row.components === 1,
+        componentDates: row.museum === 'MET' && !!row.date_events?.length,
         repaired: !!row.frame_repairs?.length, levelled: !!row.foot_adjustments?.length,
         cited: !!row.bibliography?.length, official: !!row.museum_model_url},
     };

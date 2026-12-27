@@ -202,7 +202,8 @@ COLUMNS = {
     "source_year_from": year("Lower year in the source extract before reconciliation, including v1 for NM."),
     "source_year_to": year("Upper year in the source extract before reconciliation, including v1 for NM."),
     "date_note": string("Explicit rule used to resolve conflicting dates, if any.", optional=True),
-    "date_events": array("Production and design dates. Finna's valmistus means production and suunnittelu design. "
+    "date_events": array("Design, production and component dates. Finna's valmistus means production and suunnittelu design. "
+                         "The Met distinguishes chair frames and woodwork from upholstery, textiles and weaving. "
                          "V&A · briefDescription quotes a differing date without assigning year bounds.",
                          record(dict(label=string("Source date text."),
                                      role=string("Event or source of the quoted date.", optional=True),

@@ -56,7 +56,7 @@ def address(root, offline, file=False):
             worker.join()
 
 
-def execute(browser, url, screenshots, available, photo_record, repaired_record, edition_record, mobile=False):
+def execute(browser, url, screenshots, available, photo_record, repaired_record, edition_record, feet_record, mobile=False):
     name = "mobile" if mobile else "desktop"
     page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 960},
                             reduced_motion="reduce", color_scheme="light", has_touch=mobile)
@@ -639,6 +639,41 @@ def execute(browser, url, screenshots, available, photo_record, repaired_record,
                 element("#apply-filter").click()
             expect(element("#chips button")).to_have_count(0)
             print(name, "photo swatches, percentages and colour navigation passed", flush=True)
+        if "MET-231929" in available:
+            page.goto(url + "#lang=en&componentDates=1&id=MET-231929")
+            expect(element("#panel-breadcrumb")).to_contain_text("MET-231929")
+            section = panel.locator("details").filter(has=element("summary").filter(has_text="Object record"))
+            section.locator("summary").click()
+            for phrase in ("designed ca. 1786, woven 1790–91", "Textile design · designed ca. 1786",
+                           "Weaving · woven 1790–91", "Chair frame · chair frame second half 19th century",
+                           "1851 – 1900", "Year searches use the date of the chair or frame."):
+                expect(section).to_contain_text(phrase)
+            section.get_by_text("Recorded dates", exact=True).scroll_into_view_if_needed()
+            fit()
+            capture("component-dates")
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Separate dates for chair components")
+            element("#home").click()
+            print(name, "chair, design and weaving dates passed", flush=True)
+        if feet_record:
+            page.goto(url + "#lang=en&levelled=1&id=" + feet_record["id"])
+            expect(element("#panel-breadcrumb")).to_contain_text(feet_record["id"])
+            section = panel.locator("details").filter(has=element(".foot-gaps"))
+            section.locator("summary").click()
+            gaps = section.locator(".foot-gaps")
+            measurements = feet_record["foot_adjustments"]
+            expect(gaps.locator("dt")).to_have_text([foot["corner"] for foot in measurements])
+            expect(gaps.locator("dd")).to_have_text([f"{foot['gap_mm']:g} mm" for foot in measurements])
+            expect(section).to_contain_text(f"unchanged above {measurements[0]['fixed_above_mm']:g} mm")
+            gaps.scroll_into_view_if_needed()
+            fit()
+            capture("adjusted-feet")
+            page.keyboard.press("Escape")
+            expect(panel).to_be_hidden()
+            expect(element("#chips")).to_contain_text("Model with levelled feet")
+            element("#home").click()
+            print(name, "floor clearances and foot adjustment filter passed", flush=True)
         if repaired_record:
             page.goto(url + "#lang=en&repaired=1&id=" + repaired_record["id"])
             expect(element("#panel-breadcrumb")).to_contain_text(repaired_record["id"])
@@ -766,7 +801,10 @@ def main():
 
     with (catalogue / "catalogue.jsonl").open(encoding="utf-8") as handle:
         available, photo_record, repaired_record, edition_record = set(), None, None, None
+        feet_record = None
         for record in map(json.loads, handle):
+            if record.get('foot_adjustments') and not feet_record:
+                feet_record = record
             available.add(record["id"])
             if record.get("catalogue_differences") and (not edition_record or record["id"] == "MET-1618"):
                 edition_record = record
@@ -782,7 +820,7 @@ def main():
         try:
             for mobile in (False, True):
                 execute(browser, url, args.screenshots, available, photo_record, repaired_record,
-                        edition_record, mobile=mobile)
+                        edition_record, feet_record, mobile=mobile)
             if not args.offline:
                 fallbacks(browser, url)
         finally:

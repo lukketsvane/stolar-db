@@ -463,6 +463,30 @@
     "source_mesh_sha256": "051bd9a74a8744a6b502390013abed5db49074c036f75341d35829d4f44f4565",
     "threshold": 11
   },
+  "FI-lahdenmuseo.lkm-502": {
+    "image_sha256": "5a1c20979f4ef7a0ddee3c16682ea19ff2c5a15bb2d584020f0e0c25c1a615a4",
+    "method": "TripoSR",
+    "reason": "Complete the H-shaped brace under the striped seat. The thin white spindles appear as a single surface in the model",
+    "reference": "museum",
+    "source_mesh_sha256": "99edd70086c60dea8362d69429ea7a4004daf65bdb7edd90f9c63bae0d6705b9",
+    "threshold": 6
+  },
+  "FI-lahdenmuseo.lkm-59325": {
+    "image_sha256": "03d8c3d842d2e5bd98bc9f5be70e376e3dfab92ede7d9d97baadb873d2657f52",
+    "method": "TripoSR",
+    "reason": "Keep the laminated arms, padded seat and runners connected while preserving the open sides of the frame",
+    "reference": "museum",
+    "source_mesh_sha256": "e1a5c4d8fbe003167f0c9332530c1bd92780e86e4f4c8f994975295dae2c0712",
+    "threshold": 11
+  },
+  "FI-lahdenmuseo.lkm-865": {
+    "image_sha256": "e4eed68bcf167d7463833e8216185114f22a1b025a4c13bbb35a5744763409e8",
+    "method": "TripoSR",
+    "reason": "Connect the strap-like arm supports to both rectangular runners and retain the suspended seat and head cushion",
+    "reference": "museum",
+    "source_mesh_sha256": "c9fbe670e0f0f90ec50419744ddd1d009d8fe22169284f1347905a13fb003a8d",
+    "threshold": 6
+  },
   "FI-lappeenrannanmuseot.1D46440B-6AAF-4681-B2F3-366BDF6010C1": {
     "image_sha256": "c72e2268f27d90b5d3844401a43ab2c6ae4d7723bdff8b726d6195a4f0978c66",
     "method": "TripoSR",
@@ -479,6 +503,14 @@
     "source_mesh_sha256": "d508b33615c80719b7036c47543147a89fbf15580de3aa20a0e008b160e06244",
     "threshold": 11
   },
+  "FI-lappeenrannanmuseot.359A6D50-9BFD-4C8B-BD48-EE8057EC357C": {
+    "image_sha256": "954436432c7c029297e81b47e793e6b5b65e1e06a5ad7d54b4cc27840e8f7df7",
+    "method": "TripoSR",
+    "reason": "Retain the oval handhold and carry the H-shaped brace closer to both side rails",
+    "reference": "museum",
+    "source_mesh_sha256": "9acff187c1baabecd89299a7c703b5bd6a6a4987e99f6d32f730bc3cbeda832d",
+    "threshold": 6
+  },
   "FI-lappeenrannanmuseot.A49E8B9A-14B7-451B-A7EB-F8D74C6303FB": {
     "image_sha256": "626e6a061c30dd1bd461c1eb717a49974b00f8e6ae2e3c996d63f2b7dcc3cb1d",
     "method": "TripoSR",
@@ -493,6 +525,14 @@
     "reason": "Rejoin the two crosspieces between the solid side panels while preserving the heart cutout",
     "reference": "museum",
     "source_mesh_sha256": "b11f6c9b4986c35215c299cba6b9e9572161f12ca49cadd75054b078ecff40fb",
+    "threshold": 11
+  },
+  "FI-lappeenrannanmuseot.E30B6598-E9B4-4734-A626-E79A1DBBB130": {
+    "image_sha256": "e7a3d76e600571cd7b4375238a2426fa0a54d2c6aba5ee83767d5bb03673031c",
+    "method": "TripoSR",
+    "reason": "Keep the tassels of the blue footstool attached to its upholstered top",
+    "reference": "museum",
+    "source_mesh_sha256": "42044d9a2f324f9b17148cb8831be69f5e7ca1d313ee89f1ea6bf98e39a6be86",
     "threshold": 11
   },
   "FI-museovirasto.17D3D701EFAC5482A4279B7335EA1856": {
@@ -791,6 +831,14 @@
     "source_mesh_sha256": "110afd938da03534173e59720d485d40084eb8544a9c6dae86f0c94e552df4bb",
     "threshold": 25
   },
+  "FI-tmk.160997449435700": {
+    "image_sha256": "8d7e44c38c5656fab84f51355d011835313796a000c82c5078e52bb64d8ed15e",
+    "method": "TripoSR",
+    "reason": "Preserve the paired side stretchers and the opening under the curved top rail. Two of the fine back spindles merge in places",
+    "reference": "museum",
+    "source_mesh_sha256": "796e9ea4fb3d8589bc50d5ea314deb18e9488fd8a8240807f6750ac9f15339b7",
+    "threshold": 6
+  },
   "FI-tmk.160997505752900": {
     "image_sha256": "fa8746c945721d4ba97d1292c3f3c13ebbfe93820199d161df0c23cf5897d043",
     "method": "TripoSR",
@@ -855,6 +903,14 @@
     "source_mesh_sha256": "66c02916fdd88117433de0b0777e269a3039bd98b641be229af2b85a77dccdec",
     "threshold": 6
   },
+  "FI-tmk.161000594580700": {
+    "image_sha256": "90d9d5ced93303e0b99d593023905500d4d78d6f01ade9395c51964996e2c988",
+    "method": "TripoSR",
+    "reason": "Keep the front stretcher continuous and retain the paired side rails. The fine back spindles touch in places",
+    "reference": "museum",
+    "source_mesh_sha256": "d1c6d75b304da3797587150e989e8679a7f1a7be0cdffa350cdf8a1dc964332f",
+    "threshold": 11
+  },
   "FI-tmk.161001006252600": {
     "image_sha256": "f9dff03793d77d69f73a8f9ef52977ac606a51856f7c534597f1dfea3ea5c727",
     "method": "TripoSR",
@@ -910,6 +966,38 @@
     "reference": "museum",
     "source_mesh_sha256": "45dec1fca6d48ec3831cdfcf6ddc8ee0a7818e51a5b3c7a57f3cf6c035afb1c0",
     "threshold": 25
+  },
+  "FI-tmk.161006635897200": {
+    "image_sha256": "fdc7edb3ea1a1698d967916ede1c09155a3c1d2c8582db18d2528038d4f9ad1a",
+    "method": "TripoSR",
+    "reason": "Connect the rear stretcher between the feet. The close vertical slats in the back appear as a single panel",
+    "reference": "museum",
+    "source_mesh_sha256": "332f79e8b37fd0688c0903d49b5dfa28c2faab5ad5a9dad1946f869c03f87198",
+    "threshold": 11
+  },
+  "FI-tmk.161006637142300": {
+    "image_sha256": "d8e53fbd502f4c7384d3cde29f1e5def845b18ff665527fc19ba80da12272677",
+    "method": "TripoSR",
+    "reason": "Join the rear rail to both legs and retain both upper side rails. The central back slats are fused",
+    "reference": "museum",
+    "source_mesh_sha256": "54aa4f884c7fe5112219a83324c06e1635d1b7d5a1c7497ca7ac5ebedd6508b3",
+    "threshold": 6
+  },
+  "FI-tmk.161006638370700": {
+    "image_sha256": "bba79ffb6d15bcfae38be89a0f1aea95ea0be2dcca26aa5873670a81be6eafee",
+    "method": "TripoSR",
+    "reason": "Keep both side rails continuous from the front legs to the back posts. Some back openings are filled",
+    "reference": "museum",
+    "source_mesh_sha256": "b3faabf2d35cd3e55ca302dc8da14e0398b86b57b687d65788c4631f45407b44",
+    "threshold": 11
+  },
+  "FI-tmk.161006639004800": {
+    "image_sha256": "0821de6ad1c4f362099d5a73a5f43bf63e06b6131e1422a4adceba5f7bc6ad9d",
+    "method": "TripoSR",
+    "reason": "Keep both of the side rails attached to the legs with a continuous lower rail at the rear. The central back slats are fused",
+    "reference": "museum",
+    "source_mesh_sha256": "b81b63f69d88a4dcde8fe3931ccd90e99845f066aaed5b1c0a8a11e98e0d79d0",
+    "threshold": 6
   },
   "FI-tmk.161008266560900": {
     "image_sha256": "30e6dd4c03c154c7ba7027966e69c7c7ce8004bb468ddc697d3fd70064c2f31a",

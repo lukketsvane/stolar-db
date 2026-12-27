@@ -88,6 +88,18 @@ test('levelled feet have their own filter and all gap measurements survive CSV e
   assert.ok(core.csv(filtered).includes(JSON.stringify(feet).replaceAll('"', '""')));
 });
 
+test('separate component dates keep textiles searchable without moving the frame into the wrong century', () => {
+  const events = [{role:'weaving', label:'woven 1790–91'}, {role:'chair_frame', label:'second half 19th century'}];
+  const rows = [item('A', 1851, {museum:'MET', year_to:1900, date_events:events}),
+    item('B', 1790, {museum:'MET', date_events:[]}),
+    item('C', 1881, {museum:'FI', date_events:[{role:'valmistus',label:'1881'}]})];
+  const state = core.fromQuery('componentDates=1&q=woven');
+  assert.deepEqual(core.filters(rows, state).rows.map(r => r.id), ['A']);
+  assert.equal(core.toQuery(state).get('componentDates'), '1');
+  assert.equal(core.filters(rows, {...state, q:'', yearMax:1810}).rows.length, 0);
+  assert.equal(core.filters(rows, {...state, q:'', yearMin:1860}).rows.length, 1);
+});
+
 test('supplementary photographs retain credits and filter by object', () => {
   const image = {image_credit:'Kuvaaja', image_rights:'https://creativecommons.org/licenses/by/4.0/'};
   const rows = [item('A', 1900, {other_images:[image, image]}), item('B', 1912, {other_images:[]}),

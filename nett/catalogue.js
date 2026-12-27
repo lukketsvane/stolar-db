@@ -75,6 +75,7 @@
     cited: ['Med litteraturtilvisingar', 'With references'],
     marks: ['Merke og innskrifter', 'Marks and inscriptions'],
     seating: ['Del av par, sett eller møblement', 'In a pair, set or suite'],
+    componentDates: ['Eigne dateringar for delar av stolen', 'Separate dates for chair components'],
     useDates: ['Med oppgjeven brukstid', 'Dates of use recorded'],
     exhibitions: ['Med utstillingshistorikk', 'With exhibition history'],
     compared: ['Med eldre katalogpost', 'Earlier catalogue available'],
@@ -1204,12 +1205,19 @@
         'The year refers to the design. The production date is unknown.'),
       structured_date_preferred: t('Kortomtalen frå V&A oppgir ei anna datering. Katalogen følgjer produksjonsåra i museumsposten.',
         'The V&A short description gives a different date. The catalogue uses the museum’s production dates.'),
+      chair_from_component_label: t('Årssøket følgjer dateringa av stolen eller ramma. Trekket kan vere eldre.',
+        'Year searches use the date of the chair or frame. Upholstery can be older.'),
+      multiple_component_dates: t('Delane er daterte kvar for seg. Årssøket brukar heile tidsrommet frå museet.',
+        'The components have separate dates. Year searches use the full museum interval.'),
       woodwork_from_century_label: t('Dateringa gjeld treverket.', 'The date refers to the woodwork.'),
     };
     return messages[key] || key;
   }
   function dateEvent(event) {
     const role = {valmistus:t('Produksjon','Production'), suunnittelu:t('Utforming','Design'),
+      chair_frame:t('Stolramme','Chair frame'), chair:t('Stol','Chair'), woodwork:t('Treverk','Woodwork'),
+      textiles:t('Tekstilar','Textiles'), leather:t('Lêr','Leather'), cushion:t('Pute','Cushion'),
+      upholstery:t('Trekk','Upholstery'), textile_design:t('Tekstildesign','Textile design'), weaving:t('Veving','Weaving'),
       'V&A · briefDescription':t('V&A · kortomtale','V&A · short description'),
       conception:t('Utforming','Design'), design:t('Utforming','Design'), designet:t('Utforming','Design'),
       'dette eksemplar':t('Dette eksemplaret','This example'), produksjon:t('Produksjon','Production'),

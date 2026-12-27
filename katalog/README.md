@@ -98,6 +98,8 @@ For modellar med fleire delar forklarer `component_note` kva delar som ligg kvar
 
 I nokre rekonstruksjonar enda eitt eller fleire stolbein litt over golvet. Når fotoet viser fire separate bein, kan vi justere den nedste delen av kvart bein i høgda utan å flytte setet. Breidda, djupna og totalhøgda er dei same. Vi gjer dette berre etter gjennomgang av den einskilde modellen.
 
+I galleriet vel du «Modell med justerte stolbein» under «Meir om postane». Opne «Modell og filer» på stolen for å sjå avstanden ved kvart bein.
+
 `foot_adjustments` inneheld fire oppføringar for kvar tilpassa modell. `corner` identifiserer beinet med forteikna til X- og Z-koordinatane. `gap_mm` er avstanden frå beinet til golvet før justeringa. `fixed_above_mm` er høgda der justeringa tek slutt. Desse måla gjeld modellen. Eit tomt felt i form av `[]` tyder at vi ikkje har gjort ei slik tilpassing.
 
 ```sql

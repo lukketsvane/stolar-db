@@ -22,6 +22,41 @@ class Snapshot(unittest.TestCase):
         cls.history = by_id(read_rows(FACTS / "met-history.jsonl"))
         cls.originals = legacy_sources()
 
+    def test_met_frame_search_preserves_upholstery_years(self):
+        chair = self.chairs["MET-231929"]
+        self.assertEqual((chair["source_year_from"], chair["source_year_to"]), (1786, 1791))
+        self.assertEqual((chair["year_from"], chair["year_to"]), (1851, 1900))
+        self.assertEqual((chair["dating"], chair["date_kind"]),
+                         ("chair frame second half 19th century", "period"))
+        self.assertEqual([(r["role"], r["year_from"], r["year_to"]) for r in chair["date_events"]],
+                         [("textile_design", 1786, 1786), ("weaving", 1790, 1791), ("chair_frame", 1851, 1900)])
+        for row in self.chairs.values():
+            if row["museum"] == "MET":
+                for event in row["date_events"]:
+                    self.assertIn(event["label"], row["source_dating"])
+        uncertain = self.chairs["MET-460282"]
+        self.assertEqual(uncertain["date_kind"], "approximate")
+        self.assertIn("(?)", uncertain["dating"])
+        self.assertEqual((uncertain["year_from"], uncertain["year_to"]), (1801, 1900))
+        fabric = self.chairs["MET-461479"]
+        self.assertEqual(fabric["dating"], fabric["source_dating"])
+        self.assertEqual([e["role"] for e in fabric["date_events"]], ["textiles", "cushion"])
+        self.assertEqual(fabric["date_note"], "multiple_component_dates")
+
+    def test_met_conditions_avoid_guessing_about_unlabelled_parts(self):
+        from katalog.met_dates import interpretation
+        self.assertEqual(interpretation("15th century (textiles); later", 1876), {})
+        self.assertEqual(interpretation("chair frame second half 19th century", 1900), {})
+        self.assertEqual(interpretation("16th century (chair); 16th century (woodwork)", 1600), {})
+        row = self.chairs["MET-202144"]
+        self.assertEqual((row["year_from"], row["year_to"]), (1901, 1915))
+        self.assertNotIn("style", row["dating"])
+        self.assertIn("style", row["source_dating"])
+        self.assertEqual(row["date_events"][0]["qualifier"], "early")
+        wood = self.chairs["MET-460623"]
+        self.assertEqual((wood["year_from"], wood["year_to"]), (1551, 1600))
+        self.assertEqual([event["role"] for event in wood["date_events"]], ["woodwork", "textiles"])
+
     def test_photo_origins_can_be_fetched_for_all_selected_sources(self):
         from urllib.parse import urlsplit
         from katalog.fetch import MEDIA_HOSTS
