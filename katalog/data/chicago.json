@@ -1,0 +1,184 @@
+{
+  "183077": {
+    "artwork": {
+      "api_link": "https://api.artic.edu/api/v1/artworks/183077",
+      "api_model": "artworks",
+      "artist_display": "Swahili\nLamu, Kenya\nEastern and Southern Africa",
+      "artist_title": "Swahili",
+      "artwork_type_title": "Furniture",
+      "classification_ids": [
+        "TM-11745",
+        "TM-137",
+        "TM-11728",
+        "TM-84",
+        "TM-14182",
+        "TM-13486",
+        "TM-76"
+      ],
+      "classification_titles": [
+        "chair",
+        "ivory",
+        "cotton",
+        "wood",
+        "arts of Africa",
+        "african art",
+        "furniture"
+      ],
+      "credit_line": "Purchased with funds provided by Marshall Field V",
+      "date_display": "19th century",
+      "date_end": 1900,
+      "date_start": 1801,
+      "department_title": "Arts of Africa",
+      "dimensions": "125.7 × 75.6 × 72.4 cm (49 1/2 × 29 3/4 × 28 1/2 in.)",
+      "dimensions_detail": [
+        {
+          "clarification": null,
+          "depth": 72,
+          "diameter": null,
+          "height": 125,
+          "width": 75
+        }
+      ],
+      "id": 183077,
+      "inscriptions": null,
+      "is_public_domain": true,
+      "license_links": [
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.artic.edu/terms"
+      ],
+      "main_reference_number": "2004.476",
+      "material_ids": [
+        "TM-2431",
+        "TM-2442",
+        "TM-3081"
+      ],
+      "material_titles": [
+        "wood (plant material)",
+        "ivory",
+        "cotton (fiber)"
+      ],
+      "medium_display": "Wood, ivory, and cotton fiber",
+      "place_of_origin": "Kenya",
+      "provenance_text": "Studio Sanaa, Mombasa, Kenya, by about 1979; sold to unnamed owner, Los Angeles, Calif., about 1979; sold to Davis Gallery, New Orleans, La., 1989; sold to the Art Institute, 2004.",
+      "publication_history": "James de Vere Allen, “The Kiti Cha Enzi and other Swahili Chairs,” African Arts, vol. 22, no. 3 (May 1989), pp. 54–63, 88; 55 (ill.).\n\nKathleen Bickford Berzock, “Chair (Kiti Cha Enzi),” Notable Acquisitions at the Art Institute, Art Institute of Chicago Museum Studies 32, 1 (2006), pp. 10-11, 94.\n\nKathleen Bickford Berzock, \"Chair (Kiti Cah Enzi),\" The Silk Road and Beyond: Travel, Trade, and Transformation, Art Institute of Chicago Museum Studies, 33, 1 (2007), pp. 55-56.\n\nGary van Wyk. 2013. \"Art Practice in Tanzania: Landscape, Soundscape, Engurance.\" In\nShangaa: Art of Tanzania, exh. cat., Gary van Wyk, ed., (Queens Community College Art Gallery Press, 2013), pg. 72, fig. 1.25 (ill.).",
+      "source_updated_at": "2026-11-03T14:04:19-06:00",
+      "style_ids": [
+        "TM-6451",
+        "TM-14183",
+        "TM-13203",
+        "TM-13489",
+        "TM-13579"
+      ],
+      "style_titles": [
+        "swahili",
+        "Arts of Africa",
+        "19th century",
+        "african Art",
+        "Eastern and Southern Africa"
+      ],
+      "subject_ids": [
+        "TM-11839"
+      ],
+      "subject_titles": [
+        "plant-derived motif"
+      ],
+      "technique_ids": [
+        "TM-3863"
+      ],
+      "technique_titles": [
+        "carving"
+      ],
+      "title": "Chair (Kiti Cha Enzi)"
+    },
+    "commons": {
+      "accession": "2004.476",
+      "credit": "Art Institute of Chicago",
+      "license": "CC0",
+      "pageid": 187911813,
+      "record": "https://www.artic.edu/artworks/183077/chair-kiti-cha-enzi",
+      "revision": 1197678847,
+      "sha256": "30aa628a69173ff70fb988511b581f7ade9237e612d5fa63b684c1416844a57a",
+      "source": "https://commons.wikimedia.org/wiki/File:Chair_(Kiti_Cha_Enzi)_(ARTIC_2004.476).jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Chair_%28Kiti_Cha_Enzi%29_%28ARTIC_2004.476%29.jpg/960px-Chair_%28Kiti_Cha_Enzi%29_%28ARTIC_2004.476%29.jpg",
+      "title": "File:Chair (Kiti Cha Enzi) (ARTIC 2004.476).jpg"
+    }
+  },
+  "7716": {
+    "artwork": {
+      "api_link": "https://api.artic.edu/api/v1/artworks/7716",
+      "api_model": "artworks",
+      "artist_display": "Artist unknown (American, 18th century)\nPhiladelphia",
+      "artist_title": "Artist unknown",
+      "artwork_type_title": "Furniture",
+      "classification_ids": [
+        "TM-466",
+        "TM-76",
+        "TM-2190",
+        "TM-2191"
+      ],
+      "classification_titles": [
+        "seating",
+        "furniture",
+        "american decorative arts",
+        "american arts"
+      ],
+      "credit_line": "Gift of the Antiquarian Society",
+      "date_display": "1746–60",
+      "date_end": 1760,
+      "date_start": 1746,
+      "department_title": "Arts of the Americas",
+      "dimensions": "105.7 × 53.3 × 49 cm (41 3/4 × 21 × 19 5/8 in.)",
+      "dimensions_detail": [
+        {
+          "clarification": null,
+          "depth": 49,
+          "diameter": null,
+          "height": 105,
+          "width": 53
+        }
+      ],
+      "id": 7716,
+      "inscriptions": "Incised Roman numerals on front seat rail: \"IIII\"",
+      "is_public_domain": true,
+      "license_links": [
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.artic.edu/terms"
+      ],
+      "main_reference_number": "1958.199",
+      "material_ids": [
+        "TM-3584"
+      ],
+      "material_titles": [
+        "maple"
+      ],
+      "medium_display": "Maple",
+      "place_of_origin": "Philadelphia",
+      "provenance_text": "Israel Sack, Inc., New York; sold to the Antiquarian Society, Chicago, 1958; given to the Art Institute of Chicago, 1958.",
+      "publication_history": "Thomas Smith Hopkins et. al., <em>Colonial Furniture of West New Jersey</em> (Haddonfield, 1936), 70–71 (ill.).\n\nBarbara Wriston, \"American Furniture in the Collection,\" <em>The Art Institute of Chicago Quarterly</em>, 57, 2 (Summer, 1963), 28 (ill.).",
+      "source_updated_at": "2026-09-21T10:56:42-05:00",
+      "style_ids": [],
+      "style_titles": [],
+      "subject_ids": [
+        "TM-9132"
+      ],
+      "subject_titles": [
+        "furniture"
+      ],
+      "technique_ids": [],
+      "technique_titles": [],
+      "title": "Side Chair"
+    },
+    "commons": {
+      "accession": "1958.199",
+      "credit": "Sailko",
+      "license": "CC BY 3.0",
+      "pageid": 64689516,
+      "record": "https://www.artic.edu/artworks/7716/side-chair",
+      "revision": 1293855984,
+      "sha256": "0ca64800d18cce10ac74dc3f24b3b582ebb70d6970e4cde6986ffe12f547aa32",
+      "source": "https://commons.wikimedia.org/wiki/File:Philadelphia,_sedia,_1746-60_ca.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Philadelphia%2C_sedia%2C_1746-60_ca.jpg/960px-Philadelphia%2C_sedia%2C_1746-60_ca.jpg",
+      "title": "File:Philadelphia, sedia, 1746-60 ca.jpg"
+    }
+  }
+}

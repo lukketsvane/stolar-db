@@ -1,0 +1,2642 @@
+{
+  "$id": "https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0/STOLAR/v2/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "year_from": {
+          "type": "integer"
+        }
+      }
+    },
+    {
+      "properties": {
+        "year_to": {
+          "type": "integer"
+        }
+      }
+    }
+  ],
+  "description": "One accessioned seating object with its source, measurements, AI reconstruction and preview.",
+  "properties": {
+    "accession": {
+      "description": "Original inventory number as text, including leading zeroes and punctuation.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "accession_year": {
+      "description": "Year of accession or acquisition explicitly recorded by the museum.",
+      "maximum": 2026,
+      "minimum": -5000,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "acquisition_method": {
+      "description": "Method stated in the acquisition field or an explicit museum credit. Unspecified, ambiguous and conflicting accounts are left blank.",
+      "enum": [
+        "gift",
+        "bequest",
+        "purchase",
+        "exchange",
+        "loan",
+        "deposit",
+        "transfer",
+        "acceptance_in_lieu",
+        null
+      ],
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "acquisition_statement": {
+      "description": "Original Dutch Verwerving field on the Rijksmuseum object page, including date precision. For other institutions consult credit_line.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alternative_titles": {
+      "description": "Other catalogue titles and language variants from the museum.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "archived_image_url": {
+      "description": "Pinned STOLAR v1 reference photograph, when available.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "associated_entities": {
+      "description": "People, institutions, places, events or cultures linked to the object in the catalogue. Read the role separately from production credits.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "description": "Museum-local authority ID.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "description": "Kind of association.",
+            "enum": [
+              "agent",
+              "place",
+              "event",
+              "culture"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Source label.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "role": {
+            "description": "Source relationship. Finnish käyttö denotes use.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "role",
+          "authority"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "attribution": {
+      "description": "Source wording for attribution, including possible or former attributions.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bibliography": {
+      "description": "Short references supplied by the museum. One entry per recorded citation.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "description": "Museum bibliography identifier.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "citation": {
+            "description": "Reference in plain text.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "locator": {
+            "description": "Page, figure, lot or other source detail.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Publication link from the catalogue.",
+            "minLength": 1,
+            "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "citation",
+          "locator",
+          "url",
+          "authority"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "catalogue_differences": {
+      "description": "Transcription differences between matched records. Formatting alone can differ. Empty if no differences or no earlier catalogue. Dates compare source fields and ignore editorial corrections.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "current_value": {
+            "description": "Newer value as text, if supplied.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "field": {
+            "description": "Compared field.",
+            "enum": [
+              "title",
+              "object_type",
+              "medium",
+              "dating",
+              "year_from",
+              "year_to",
+              "culture",
+              "credit_line",
+              "measurement_text"
+            ],
+            "type": "string"
+          },
+          "previous_value": {
+            "description": "Earlier value as text, if supplied.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "previous_value",
+          "current_value"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "catalogue_groups": {
+      "description": "Groups with at least two objects in this release. A common parent or accession stem alone makes no claim that objects were designed together.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "description": "Direct catalogue links, reviewed titles and accessions, a shared Part of target or a literal accession prefix.",
+            "enum": [
+              "museum_link",
+              "title",
+              "shared_parent",
+              "accession"
+            ],
+            "type": "string"
+          },
+          "group_id": {
+            "description": "Release-local key made from the kind and the lowest included object ID.",
+            "minLength": 1,
+            "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Pair, set or ensemble, shared parent record, or inventory series.",
+            "enum": [
+              "pair",
+              "set",
+              "ensemble",
+              "parent",
+              "inventory"
+            ],
+            "type": "string"
+          },
+          "members": {
+            "description": "Objects represented here. The museum may hold more.",
+            "minimum": 2,
+            "type": "integer"
+          },
+          "reference": {
+            "description": "Museum relationship term, member's title, parent source ID or shared number stem.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "kind",
+          "basis",
+          "members",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "collections": {
+      "description": "Names or source codes of departmental or collection affiliations.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "component_note": {
+      "description": "Description of separate parts in the full GLB and any visible gaps. Absent for models with one connected surface.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "components": {
+      "description": "Number of vertex-connected surfaces in the delivered model, including internal shells.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "credit_line": {
+      "description": "Acquisition or collection credit from the source.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "culture": {
+      "description": "Cultural attribution, separate from an explicit place.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_events": {
+      "description": "Design, production and component dates. Finna's valmistus means production and suunnittelu design. The Met distinguishes chair frames and woodwork from upholstery, textiles and weaving. V&A · briefDescription quotes a differing date without assigning year bounds.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "description": "Source date text.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "qualifier": {
+            "description": "Source uncertainty.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "description": "Event or source of the quoted date.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "year_from": {
+            "description": "Earliest event year.",
+            "maximum": 2026,
+            "minimum": -5000,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "year_to": {
+            "description": "Latest event year.",
+            "maximum": 2026,
+            "minimum": -5000,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "role",
+          "year_from",
+          "year_to",
+          "qualifier"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "date_kind": {
+      "description": "How to read the dating, including uncertainty and open intervals.",
+      "enum": [
+        "year",
+        "range",
+        "period",
+        "approximate",
+        "lower_bound",
+        "upper_bound"
+      ],
+      "type": "string"
+    },
+    "date_note": {
+      "description": "Explicit rule used to resolve conflicting dates, if any.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "date_source": {
+      "description": "Source field or event used for the displayed chronology.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "dating": {
+      "description": "Display dating. See source_dating and date_note for conflicts.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "depth_cm": {
+      "description": "Catalogued overall depth in centimetres.",
+      "maximum": 210,
+      "minimum": 20,
+      "type": "number"
+    },
+    "dimension_checks": {
+      "description": "Paired inches and metric values in source order, only for identifiable overall measurements. The model follows height_cm, width_cm and depth_cm.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "axis": {
+            "description": "Axis of the overall dimension.",
+            "enum": [
+              "height",
+              "width",
+              "depth"
+            ],
+            "type": "string"
+          },
+          "converted_cm": {
+            "description": "Inches multiplied by 2.54 and rounded to three decimal places in cm.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "inches_text": {
+            "description": "Inch reading with the source fraction or decimal, without unit.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "printed_cm": {
+            "description": "Metric reading in the source, expressed in centimetres.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "status": {
+            "description": "Consistent within 0.37 cm, conflicting printed units, separate overall field differs from the caption, unusual axis order or an interpreted axis label.",
+            "enum": [
+              "consistent",
+              "unit_conflict",
+              "overall_differs",
+              "axis_order",
+              "axis_inferred"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "axis",
+          "inches_text",
+          "converted_cm",
+          "printed_cm",
+          "status"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "dimension_readings": {
+      "description": "Individual length readings from Nasjonalmuseet. The object page can show just one of several values in the 2020 catalogue. Use the three overall fields above for the scale of the model.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "axis": {
+            "description": "Measurement term in English.",
+            "enum": [
+              "height",
+              "width",
+              "depth",
+              "diameter",
+              "across",
+              "back_length",
+              "thickness",
+              "circumference"
+            ],
+            "type": "string"
+          },
+          "label": {
+            "description": "Measurement term as recorded by the museum.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "description": "Overall only for Hovedmål in the 2020 export. An unspecified height does not identify the seat.",
+            "enum": [
+              "overall",
+              "unspecified"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "description": "Object page under Mål or the earlier catalogue in earlier_catalogue_url.",
+            "enum": [
+              "object_page",
+              "catalogue_2020"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "description": "Value as displayed on the page or transcribed from the 2020 number and unit.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "value_cm": {
+            "description": "Centimetres only when a unit is present.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "axis",
+          "label",
+          "text",
+          "value_cm",
+          "source",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "downward_area_fraction": {
+      "description": "Share of total model area with outward unit normal Y below −0.8.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "earlier_catalogue": {
+      "description": "Earlier museum extract matched by object ID and inventory number.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "earlier_catalogue_url": {
+      "description": "Source of the earlier catalogue or its constituent extracts.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "foot_adjustments": {
+      "description": "Four model measurements before levelling the feet, or an empty list if this step was omitted. These describe the reconstruction in the exported orientation, in millimetres.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "corner": {
+            "description": "Signs of the foot's X and Z coordinates in the GLB.",
+            "enum": [
+              "-X -Z",
+              "-X +Z",
+              "+X -Z",
+              "+X +Z"
+            ],
+            "type": "string"
+          },
+          "fixed_above_mm": {
+            "description": "Height above which the geometry was left unchanged.",
+            "minimum": 1,
+            "type": "number"
+          },
+          "gap_mm": {
+            "description": "Distance from this foot to the floor before adjustment.",
+            "maximum": 50,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "corner",
+          "gap_mm",
+          "fixed_above_mm"
+        ],
+        "type": "object"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "foot_fit": {
+      "description": "How we levelled the four feet after fitting the model. Separate legs are adjusted individually. On linked frames the adjustment varies continuously across the lower rails. Unchanged means this step was omitted, regardless of other geometry edits.",
+      "enum": [
+        "unchanged",
+        "separate_legs",
+        "linked_frame"
+      ],
+      "type": "string"
+    },
+    "frame_repairs": {
+      "description": "Estimated sections added to close visible gaps in the reconstructed frame. Anchor coordinates are in fitted millimetres relative to the centre of the footprint at ground level. Divide by 1,000 for GLB coordinates. An empty list means no such sections were added.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arc_y_mm": {
+            "description": "Signed Y offset in mm at the midpoint of a bowed back rail. Zero on straight sections. Add 4t(1−t) times this value to the straight interpolation at fraction t of the span.",
+            "maximum": 45,
+            "minimum": -45,
+            "type": "number"
+          },
+          "arc_z_mm": {
+            "description": "Signed Z offset in mm at the midpoint of a bowed back rail. Zero on straight sections. Add 4t(1−t) times this value to the straight interpolation at fraction t of the span.",
+            "maximum": 45,
+            "minimum": -45,
+            "type": "number"
+          },
+          "kind": {
+            "description": "Location of the added section.",
+            "enum": [
+              "stretcher",
+              "back_rail",
+              "upright",
+              "armrest"
+            ],
+            "type": "string"
+          },
+          "radius_mm": {
+            "description": "Estimated radius of the inserted section in mm.",
+            "maximum": 23,
+            "minimum": 3,
+            "type": "number"
+          },
+          "x1_mm": {
+            "description": "X coordinate of anchor 1 inside the existing frame, in mm.",
+            "type": "number"
+          },
+          "x2_mm": {
+            "description": "X coordinate of anchor 2 inside the existing frame, in mm.",
+            "type": "number"
+          },
+          "y1_mm": {
+            "description": "Y coordinate of anchor 1 inside the existing frame, in mm.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "y2_mm": {
+            "description": "Y coordinate of anchor 2 inside the existing frame, in mm.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "z1_mm": {
+            "description": "Z coordinate of anchor 1 inside the existing frame, in mm.",
+            "type": "number"
+          },
+          "z2_mm": {
+            "description": "Z coordinate of anchor 2 inside the existing frame, in mm.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "kind",
+          "x1_mm",
+          "y1_mm",
+          "z1_mm",
+          "x2_mm",
+          "y2_mm",
+          "z2_mm",
+          "radius_mm",
+          "arc_y_mm",
+          "arc_z_mm"
+        ],
+        "type": "object"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "front_projection_cm2": {
+      "description": "Estimated front projected area of the full mesh in cm², viewed from +Z. Count each occupied pixel once. Openings remain empty if there is no surface behind them.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "geographic_terms": {
+      "description": "Other source index terms, which may include use, acquisition or discovery.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "geometry_note": {
+      "description": "Reason for a reviewed repair, cleanup or orientation adjustment to the mesh.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "height_cm": {
+      "description": "Catalogued overall height in centimetres.",
+      "maximum": 210,
+      "minimum": 20,
+      "type": "number"
+    },
+    "history_events": {
+      "description": "Documented periods of use and exhibitions, separate from object dating.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "date_kind": {
+            "description": "The type of date. Text retains an uncertain or complex period without inferring year bounds.",
+            "enum": [
+              "year",
+              "range",
+              "from",
+              "day",
+              "dates",
+              "opening",
+              "text",
+              "undated"
+            ],
+            "type": "string"
+          },
+          "date_label": {
+            "description": "Original display date or the museum opening date.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_date": {
+            "description": "Exact last day, ISO 8601.",
+            "minLength": 1,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "description": "Use of the object or a public exhibition.",
+            "enum": [
+              "use",
+              "exhibition"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "description": "Catalogue event or field.",
+            "enum": [
+              "Finna · käyttö",
+              "Finna · näyttely",
+              "CMA · exhibitions.current"
+            ],
+            "type": "string"
+          },
+          "source_id": {
+            "description": "Exhibition ID scoped to the source.",
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_date": {
+            "description": "Exact start or opening day, ISO 8601.",
+            "minLength": 1,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "Exhibition title from the source.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "year_from": {
+            "description": "Stated first year, year of use or year of opening.",
+            "maximum": 2026,
+            "minimum": -5000,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "year_to": {
+            "description": "Stated final year or year of use. An opening alone supplies no end.",
+            "maximum": 2026,
+            "minimum": -5000,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "source",
+          "source_id",
+          "date_label",
+          "date_kind",
+          "year_from",
+          "year_to",
+          "start_date",
+          "end_date"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "hull_box_fraction": {
+      "description": "Convex hull volume divided by axis-aligned bounding box volume.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "hull_volume_m3": {
+      "description": "Volume of the convex hull of all full-resolution GLB vertices in cubic metres.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "id": {
+      "description": "Stable STOLAR identifier. Historical NM and VA identifiers are unchanged.",
+      "minLength": 1,
+      "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+      "type": "string"
+    },
+    "image_credit": {
+      "description": "Image credit or attribution to retain with the source link.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "image_height_px": {
+      "description": "Reference photograph height after EXIF orientation.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "image_rights": {
+      "description": "Source image licence, rights mark or institution terms. Consult TERMS.md.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": "string"
+    },
+    "image_sha256": {
+      "description": "SHA-256 of the reference photograph, using the archived file when present.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "image_url": {
+      "description": "Source image reference from the collection. External links can change.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": "string"
+    },
+    "image_width_px": {
+      "description": "Reference photograph width after EXIF orientation.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "inertia_ratio": {
+      "description": "Smallest divided by largest centroidal principal moment of inertia, assuming uniform density throughout the model.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "institution": {
+      "description": "Holding institution or the named source museum.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "keywords": {
+      "description": "Topics, classifications and terms from the source.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "largest_component_fraction": {
+      "description": "Fraction of delivered mesh surface area in its largest component.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "legacy_page_url": {
+      "description": "Original STOLAR record at the pinned v1 revision, matched by ID and museum link.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "legacy_seat_height_cm": {
+      "description": "Seat height retained in the STOLAR v1 API. For NM this was an interpretation of a height without a named part. Use seat_height_cm for explicitly labelled measurements.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "legacy_style": {
+      "description": "STOLAR v1 classification for continuity. This is a project label.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "legacy_type": {
+      "description": "STOLAR v1 type retained for cross-reference.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location_status": {
+      "description": "Availability of geographical or cultural attribution.",
+      "enum": [
+        "recorded",
+        "culture_only",
+        "unrecorded"
+      ],
+      "type": "string"
+    },
+    "maker_matches": {
+      "description": "Editorial links between selected credits in different source catalogues. A link identifies a contributor. Keep the role and uncertainty of the original credit.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "description": "Evidence used in review. identifier means a shared ULAN or Wikidata ID. name_dates uses matching life or activity dates. name_context uses object details and roles. date_variants flags differing dates for the same contributor.",
+            "enum": [
+              "identifier",
+              "name_dates",
+              "name_context",
+              "date_variants"
+            ],
+            "type": "string"
+          },
+          "credit_position": {
+            "description": "Zero-based index into makers on this row.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "display_name": {
+            "description": "Shared name for search. The museum wording stays in makers.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "group_id": {
+            "description": "Stable STOLAR group for a person or firm.",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credit_position",
+          "group_id",
+          "display_name",
+          "basis"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "maker_profiles": {
+      "description": "Linked authority records in first-credit order. Join by museum and makers.authority. For roles, scope and attribution qualifiers consult makers.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "description": "Other name forms recorded by the source, including inverted names.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "authority": {
+            "description": "Join key within the source collection. STOLAR:KANTO: marks an editorial match.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "dates": {
+            "description": "Life, activity or company dates, sometimes with place or period qualifiers. An open end means that the corresponding date was not supplied.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "description": "Type of contributor when distinguished by the source.",
+            "enum": [
+              "person",
+              "organisation",
+              "group",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name from the authority record.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "nationality": {
+            "description": "National or geographic attribution given for the maker.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "occupation": {
+            "description": "Profession or trade in the authority record, distinct from the object role.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ulan_id": {
+            "description": "Getty Union List of Artist Names identifier linked by the museum.",
+            "minLength": 1,
+            "pattern": "^\\d+$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Source of these details, including KANTO for linked Finnish contributors.",
+            "minLength": 1,
+            "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+            "type": "string"
+          },
+          "wikidata_id": {
+            "description": "Wikidata identifier linked by the museum.",
+            "minLength": 1,
+            "pattern": "^Q[1-9]\\d*$",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "authority",
+          "name",
+          "kind",
+          "dates",
+          "nationality",
+          "occupation",
+          "aliases",
+          "wikidata_id",
+          "ulan_id",
+          "url"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "maker_status": {
+      "description": "Availability of named contributors.",
+      "enum": [
+        "named",
+        "anonymous",
+        "unidentified",
+        "unrecorded"
+      ],
+      "type": "string"
+    },
+    "makers": {
+      "description": "Named contributors only. Names can identify people or organizations. STOLAR:KANTO: identifies editorial links to the National Library of Finland.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "description": "Source-local authority ID or external identifier.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Maker name as catalogued.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "qualifier": {
+            "description": "Short attribution qualifier when supplied.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "description": "Relationship stated by the source.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "authority",
+          "qualifier"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "marks": {
+      "description": "Selected short museum entries for inscriptions, labels, stamps, signatures or former inventory numbers. A museum entry can describe a mark or transcribe it. It does not establish authorship.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Museum term for the mark.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "language": {
+            "description": "Language term supplied by the museum.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "description": "Reported position on the object.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method": {
+            "description": "Technique recorded for this mark.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "description": "Short descriptive detail associated with the same mark.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_field": {
+            "description": "Source field in the museum record.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_position": {
+            "description": "Zero-based source item, note or line number. Zero for a single field.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "description": "Short catalogue reading or description. Original language and uncertainty retained.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_field",
+          "source_position",
+          "text",
+          "kind",
+          "location",
+          "method",
+          "language",
+          "note"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "material_authorities": {
+      "description": "Source-local material identifiers and their original labels.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "description": "Identifier.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "description": "Material label.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "authority"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "material_groups": {
+      "description": "Search facets derived from source terms. One chair can have several groups.",
+      "items": {
+        "description": "Material group.",
+        "enum": [
+          "wood",
+          "metal",
+          "textile",
+          "leather",
+          "synthetic leather",
+          "plant fibre",
+          "polymer",
+          "padding",
+          "glass",
+          "composite",
+          "paper",
+          "stone",
+          "ceramic",
+          "bone and ivory",
+          "horn and antler",
+          "shell",
+          "surface finish"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "materials": {
+      "description": "Source terms or clauses from the medium statement.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "materials_source": {
+      "description": "Origin of the materials list.",
+      "enum": [
+        "indexed",
+        "medium"
+      ],
+      "type": "string"
+    },
+    "measurement_source": {
+      "description": "Source measurement field and any axis selection rule.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "measurement_text": {
+      "description": "Source measurements or their labelled transcription, including part qualifiers.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "medium": {
+      "description": "Materials and techniques statement, or joined material terms. MV terms are transcribed from physicalDescription. FI rows with materials_source = medium use verified phrases from the museum's LIDO object description.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "met_history_changes": {
+      "description": "Fields differing from the historical Met record, when compared.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "met_history_dating": {
+      "description": "Earlier Met dating for an object matched by ID and accession.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_bytes": {
+      "description": "Size of the full GLB in bytes.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "model_centroid_x_cm": {
+      "description": "Volume centroid of the model along X in cm from the centre of the base of its bounding box. The real chair's centre of mass depends on its materials and construction.",
+      "type": "number"
+    },
+    "model_centroid_y_cm": {
+      "description": "Volume centroid of the model along Y in cm from the centre of the base of its bounding box. The real chair's centre of mass depends on its materials and construction.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "model_centroid_z_cm": {
+      "description": "Volume centroid of the model along Z in cm from the centre of the base of its bounding box. The real chair's centre of mass depends on its materials and construction.",
+      "type": "number"
+    },
+    "model_hull_fraction": {
+      "description": "Enclosed model volume divided by convex hull volume.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "model_method": {
+      "description": "Single-view AI model used for the initial reconstruction.",
+      "enum": [
+        "Hunyuan3D-2",
+        "TripoSR"
+      ],
+      "type": "string"
+    },
+    "model_path": {
+      "description": "Relative path of the uncompressed, standalone GLB within the distribution.",
+      "minLength": 1,
+      "pattern": "^models/[A-Z]+/[A-Za-z0-9_.-]+\\.glb$",
+      "type": "string"
+    },
+    "model_sha256": {
+      "description": "SHA-256 of the distributed full-resolution model.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "model_units": {
+      "description": "Unit of mesh coordinates.",
+      "enum": [
+        "metres"
+      ],
+      "type": "string"
+    },
+    "model_up": {
+      "description": "Up axis of the fitted GLB.",
+      "enum": [
+        "+Y"
+      ],
+      "type": "string"
+    },
+    "model_volume_m3": {
+      "description": "Signed volume enclosed by the full GLB in cubic metres. Model-derived.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "museum": {
+      "description": "Source collection code. FI denotes the Finna aggregator, CH denotes Cooper Hewitt.",
+      "minLength": 1,
+      "pattern": "^[A-Z]{2,8}$",
+      "type": "string"
+    },
+    "museum_model_sha256": {
+      "description": "Verified digest of the separate museum model.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "museum_model_url": {
+      "description": "Official museum model if the collection provides one.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "museum_url": {
+      "description": "Object page at the holding institution or collection portal.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": "string"
+    },
+    "object_authorities": {
+      "description": "Other identifiers for the same museum object.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "object_rights": {
+      "description": "Rights notice for the catalogued work as reported by the museum. Separate from image terms. Null means no notice recorded here.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "object_rights_holders": {
+      "description": "Named rights holders for the work, when explicitly indexed by the source.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "object_type": {
+      "description": "Source object term or object designation.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "other_images": {
+      "description": "Additional images linked by the museum. May include details or sets.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "height_px": {
+            "description": "Height after EXIF orientation.",
+            "minimum": 125,
+            "type": "integer"
+          },
+          "image_credit": {
+            "description": "Credit for this particular photograph.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "image_rights": {
+            "description": "Link to reuse terms or to the collection for individual photo credit checks.",
+            "minLength": 1,
+            "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+            "type": "string"
+          },
+          "image_url": {
+            "description": "Museum image link, external to this distribution.",
+            "minLength": 1,
+            "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+            "type": "string"
+          },
+          "phash": {
+            "description": "64-bit perceptual hash for repeat detection.",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{16}$",
+            "type": "string"
+          },
+          "pixel_sha256": {
+            "description": "SHA-256 of little-endian dimensions and EXIF-oriented RGB pixels.",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "sha256": {
+            "description": "SHA-256 of the linked image at verification time.",
+            "minLength": 1,
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "source": {
+            "description": "Museum and source record field.",
+            "enum": [
+              "MET · primaryImageSmall",
+              "MET · additionalImages",
+              "CMA · images",
+              "CMA · alternate_images",
+              "FI · imagesExtended",
+              "VA · images",
+              "CH · online_media",
+              "NMAH · online_media",
+              "NMAAHC · online_media",
+              "NM · images",
+              "MKG · resourceSet",
+              "WAM · media.csv",
+              "MV · media",
+              "WM · figure"
+            ],
+            "type": "string"
+          },
+          "width_px": {
+            "description": "Width after EXIF orientation.",
+            "minimum": 125,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "image_url",
+          "image_credit",
+          "image_rights",
+          "source",
+          "sha256",
+          "pixel_sha256",
+          "phash",
+          "width_px",
+          "height_px"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "other_numbers": {
+      "description": "Other recorded identifiers, including superseded numbers. Consult kind.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Identifier type.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "number": {
+            "description": "Original identifier.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "number",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "part_numbers": {
+      "description": "Additional part numbers supplied by the museum. Keep punctuation and case.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "part_types": {
+      "description": "Terms for parts of the accession. The order does not correspond to part_numbers.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "phash": {
+      "description": "64-bit perceptual image hash in hexadecimal.",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{16}$",
+      "type": "string"
+    },
+    "photo_group_id": {
+      "description": "Lowest ID in the visual similarity component. This is a heuristic grouping.",
+      "minLength": 1,
+      "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+      "type": "string"
+    },
+    "photo_group_size": {
+      "description": "Number of released objects in the similarity group.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "photo_palette": {
+      "description": "Estimated foreground colours in the reference photograph, largest share first. Lighting, ageing, shadows and monochrome reproduction can affect these values. They describe the photo and cannot establish the original finish.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "family": {
+            "description": "Broad search category derived from the swatch.",
+            "enum": [
+              "black",
+              "grey",
+              "white",
+              "brown",
+              "beige",
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "teal",
+              "blue",
+              "purple",
+              "pink"
+            ],
+            "type": "string"
+          },
+          "hex": {
+            "description": "Mean sRGB colour in #RRGGBB notation.",
+            "minLength": 1,
+            "pattern": "^#[0-9A-F]{6}$",
+            "type": "string"
+          },
+          "share_pct": {
+            "description": "Percentage of sampled foreground pixels. Shares total 100.",
+            "maximum": 100,
+            "minimum": 0.01,
+            "type": "number"
+          }
+        },
+        "required": [
+          "hex",
+          "family",
+          "share_pct"
+        ],
+        "type": "object"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "type": "array"
+    },
+    "pixel_sha256": {
+      "description": "SHA-256 of little-endian width and height followed by EXIF-oriented RGB pixels.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "place_relations": {
+      "description": "Place terms with source associations and identifiers where known.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "description": "Source-local authority ID or external identifier.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Place as catalogued.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "qualifier": {
+            "description": "Short attribution qualifier when supplied.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "description": "Relationship stated by the source.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "authority",
+          "qualifier"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "place_roles": {
+      "description": "Distinct place relationships in the catalogue.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "places": {
+      "description": "Origin, design, manufacture or source geography, including alternatives. Consult the roles.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "preview_bytes": {
+      "description": "Size of the preview in bytes.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "preview_path": {
+      "description": "Relative path of the 384 px transparent WebP render.",
+      "minLength": 1,
+      "pattern": "^preview/[A-Z]+/[A-Za-z0-9_.-]+\\.webp$",
+      "type": "string"
+    },
+    "preview_sha256": {
+      "description": "SHA-256 of the preview.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "production_type": {
+      "description": "Source production category, such as prototype or limited edition.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "projection_pixel_mm": {
+      "description": "Millimetres per pixel in the full model silhouettes. The longest dimension covers 316 pixels in a 320 px square. The three squares share this scale within one record.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "reconstruction_note": {
+      "description": "Reason for using a reviewed replacement reconstruction.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reconstruction_threshold": {
+      "description": "Density threshold for the TripoSR surface, if applicable.",
+      "maximum": 100,
+      "minimum": 1,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "record_created": {
+      "description": "Date of catalogue record creation, distinct from making or acquisition.",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_modified": {
+      "description": "Last update date supplied by the source, ISO 8601.",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "record_url": {
+      "description": "Source record, collection API or persistent identifier.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": "string"
+    },
+    "related_objects": {
+      "description": "Other museum objects explicitly linked by the source, including objects outside this release. A relationship need not be reciprocal.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "accession": {
+            "description": "Accession label at the source of the link.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "relation": {
+            "description": "Relationship term, when stated.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_id": {
+            "description": "Related object's source ID.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "url": {
+            "description": "Related object's museum page.",
+            "minLength": 1,
+            "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "accession",
+          "relation",
+          "url"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "scale_ratio": {
+      "description": "Largest divided by smallest per-axis fit factor, before export.",
+      "maximum": 1.75,
+      "minimum": 1,
+      "type": "number"
+    },
+    "search_terms": {
+      "description": "Bilingual index of wood types and trade names, other materials, techniques, styles, places and furniture features. A mention can describe one part, a repair, a design location or an uncertain attribution. Check the source field.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "description": "Index category.",
+            "enum": [
+              "wood",
+              "substance",
+              "technique",
+              "style",
+              "place",
+              "feature"
+            ],
+            "type": "string"
+          },
+          "label_en": {
+            "description": "English search label.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "label_nn": {
+            "description": "Norwegian Nynorsk search label.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "matched_text": {
+            "description": "One exact phrase in that field, preserving case.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_field": {
+            "description": "Catalogue or museum description field containing the match.",
+            "enum": [
+              "materials",
+              "techniques",
+              "medium",
+              "styles",
+              "places",
+              "title",
+              "object_type",
+              "part_types",
+              "alternative_titles",
+              "notes",
+              "objectDescriptionSet",
+              "physicalDescription",
+              "referred_to_by"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label_en",
+          "label_nn",
+          "source_field",
+          "matched_text"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "seat_back_width_cm": {
+      "description": "Width at the back of the seat in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_back_width_label": {
+      "description": "Evidence for width at the back of the seat or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seat_depth_cm": {
+      "description": "Seat depth in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_depth_label": {
+      "description": "Evidence for seat depth or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seat_front_width_cm": {
+      "description": "Width at the front of the seat in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_front_width_label": {
+      "description": "Evidence for width at the front of the seat or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seat_height_cm": {
+      "description": "Seat height in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_height_label": {
+      "description": "Evidence for seat height or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seat_rail_height_cm": {
+      "description": "Height of seat rail in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_rail_height_label": {
+      "description": "Evidence for height of seat rail or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seat_width_cm": {
+      "description": "Seat width in centimetres, only when explicitly identified.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "seat_width_label": {
+      "description": "Evidence for seat width or the checked source field.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "separate_parts_reviewed": {
+      "description": "Distinct components were individually accepted during review.",
+      "type": "boolean"
+    },
+    "shape_neighbors": {
+      "description": "Nearest released 3D forms in increasing distance order, one per other photo group. Computed from mesh geometry and dimensions. No historical relationship is implied.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "distance": {
+            "description": "Euclidean distance between shape descriptors, rounded to six decimals.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "target_id": {
+            "description": "Another STOLAR ID in this release.",
+            "minLength": 1,
+            "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_id",
+          "distance"
+        ],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "minItems": 0,
+      "type": "array"
+    },
+    "shape_sha256": {
+      "description": "Fingerprint of sorted, rounded vertices in normalized bounds.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "side_projection_cm2": {
+      "description": "Estimated side projected area of the full mesh in cm², viewed from +X. Count each occupied pixel once. Openings remain empty if there is no surface behind them.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "solid_fraction": {
+      "description": "Model volume divided by bounding box volume. Model-derived.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "source_dating": {
+      "description": "Original museum dating label or era term, preserved even if contradicted.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Identifier used in the source catalogue.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_mesh_sha256": {
+      "description": "Digest of the raw AI reconstruction before cleanup.",
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "source_mesh_url": {
+      "description": "Pinned STOLAR v1 model only when used as the mesh input.",
+      "minLength": 1,
+      "pattern": "^https://[^/\\s]+(?:/[^ \\t\\r\\n]*)?$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_year_from": {
+      "description": "Lower year in the source extract before reconciliation, including v1 for NM.",
+      "maximum": 2026,
+      "minimum": -5000,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_year_to": {
+      "description": "Upper year in the source extract before reconciliation, including v1 for NM.",
+      "maximum": 2026,
+      "minimum": -5000,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "sphericity": {
+      "description": "Surface area of an equal-volume sphere divided by model surface area.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "styles": {
+      "description": "Style, period or dynasty terms supplied by the source.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "surface_area_m2": {
+      "description": "Surface area of the reconstruction in square metres. Model-derived.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "techniques": {
+      "description": "Techniques explicitly indexed by the source.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "term_links": {
+      "description": "Controlled terms as supplied by each source. One row per label and language. A shared spelling need not indicate a shared concept.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "aat_id": {
+            "description": "Getty Art & Architecture Thesaurus ID linked by the museum.",
+            "minLength": 1,
+            "pattern": "^[0-9]+$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "authority": {
+            "description": "Local term ID or source concept URI. V&A IDs are museum-local.",
+            "minLength": 1,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "description": "Use of this term on this object.",
+            "enum": [
+              "subject",
+              "category",
+              "object_type",
+              "material",
+              "technique",
+              "style",
+              "maker_role"
+            ],
+            "type": "string"
+          },
+          "label": {
+            "description": "Original term in the indicated language.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "language": {
+            "description": "Language tag when explicitly provided.",
+            "minLength": 1,
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wikidata_id": {
+            "description": "Wikidata item for the concept.",
+            "minLength": 1,
+            "pattern": "^Q[1-9][0-9]*$",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "label",
+          "language",
+          "kind",
+          "authority",
+          "aat_id",
+          "wikidata_id"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "title": {
+      "description": "Museum title or, for untitled objects, the museum object term.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "top_projection_cm2": {
+      "description": "Estimated top projected area of the full mesh in cm², viewed from +Y. Count each occupied pixel once. Openings remain empty if there is no surface behind them.",
+      "minimum": 0,
+      "type": "number"
+    },
+    "triangles": {
+      "description": "Full mesh triangle count.",
+      "minimum": 1000,
+      "type": "integer"
+    },
+    "type": {
+      "description": "Normalized seating type in Nynorsk.",
+      "enum": [
+        "Armstol",
+        "Krakk",
+        "Barnestol",
+        "Gyngestol",
+        "Klappstol",
+        "Kontorstol",
+        "Stablestol",
+        "Spisestol",
+        "Lenestol",
+        "Sidestol",
+        "Svingstol",
+        "Stol",
+        "Knelestol",
+        "Hjørnestol",
+        "Øyrelappstol",
+        "Pinnestol",
+        "Windsorstol",
+        "Sgabello",
+        "Trone",
+        "Hallstol",
+        "Lesestol",
+        "Kvilestol",
+        "Skulestol",
+        "Kyrkjestol",
+        "Systol",
+        "Låg, polstra stol",
+        "Bibliotekstol",
+        "Frisvingar",
+        "Wienarstol",
+        "Møtestol",
+        "Kinostol",
+        "Brurestol",
+        "Bispestol",
+        "Stol med spiler i ryggen",
+        "Høgrygga stol",
+        "Gripsholmstol",
+        "Kapteinsstol",
+        "Seremonistol",
+        "Toalettstol",
+        "Klappkrakk",
+        "Ryggkrakk"
+      ],
+      "type": "string"
+    },
+    "type_en": {
+      "description": "English equivalent of the primary type. Defaults to chair without a more specific term.",
+      "enum": [
+        "armchair",
+        "stool",
+        "child's chair",
+        "rocking chair",
+        "folding chair",
+        "desk chair",
+        "stacking chair",
+        "dining chair",
+        "lounge chair",
+        "side chair",
+        "swivel chair",
+        "chair",
+        "kneeling chair",
+        "corner chair",
+        "wing chair",
+        "spindle-back chair",
+        "Windsor chair",
+        "sgabello",
+        "throne",
+        "hall chair",
+        "reading chair",
+        "reclining chair",
+        "school chair",
+        "church chair",
+        "sewing chair",
+        "slipper chair",
+        "library chair",
+        "cantilever chair",
+        "Viennese chair",
+        "conference chair",
+        "cinema chair",
+        "bridal chair",
+        "bishop's chair",
+        "slat-back chair",
+        "high-back chair",
+        "Gripsholm chair",
+        "captain's chair",
+        "ceremonial chair",
+        "commode chair",
+        "folding stool",
+        "backstool"
+      ],
+      "type": "string"
+    },
+    "type_terms": {
+      "description": "Specific types evidenced by the museum record. First entry determines the primary type. Includes secondary types, such as armchair for a folding armchair. Empty for a generic chair.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "label_en": {
+            "description": "English seating term.",
+            "enum": [
+              "armchair",
+              "stool",
+              "child's chair",
+              "rocking chair",
+              "folding chair",
+              "desk chair",
+              "stacking chair",
+              "dining chair",
+              "lounge chair",
+              "side chair",
+              "swivel chair",
+              "kneeling chair",
+              "corner chair",
+              "wing chair",
+              "spindle-back chair",
+              "Windsor chair",
+              "sgabello",
+              "throne",
+              "hall chair",
+              "reading chair",
+              "reclining chair",
+              "school chair",
+              "church chair",
+              "sewing chair",
+              "slipper chair",
+              "library chair",
+              "cantilever chair",
+              "Viennese chair",
+              "conference chair",
+              "cinema chair",
+              "bridal chair",
+              "bishop's chair",
+              "slat-back chair",
+              "high-back chair",
+              "Gripsholm chair",
+              "captain's chair",
+              "ceremonial chair",
+              "commode chair",
+              "folding stool",
+              "backstool"
+            ],
+            "type": "string"
+          },
+          "label_nn": {
+            "description": "Nynorsk seating term.",
+            "enum": [
+              "Armstol",
+              "Krakk",
+              "Barnestol",
+              "Gyngestol",
+              "Klappstol",
+              "Kontorstol",
+              "Stablestol",
+              "Spisestol",
+              "Lenestol",
+              "Sidestol",
+              "Svingstol",
+              "Knelestol",
+              "Hjørnestol",
+              "Øyrelappstol",
+              "Pinnestol",
+              "Windsorstol",
+              "Sgabello",
+              "Trone",
+              "Hallstol",
+              "Lesestol",
+              "Kvilestol",
+              "Skulestol",
+              "Kyrkjestol",
+              "Systol",
+              "Låg, polstra stol",
+              "Bibliotekstol",
+              "Frisvingar",
+              "Wienarstol",
+              "Møtestol",
+              "Kinostol",
+              "Brurestol",
+              "Bispestol",
+              "Stol med spiler i ryggen",
+              "Høgrygga stol",
+              "Gripsholmstol",
+              "Kapteinsstol",
+              "Seremonistol",
+              "Toalettstol",
+              "Klappkrakk",
+              "Ryggkrakk"
+            ],
+            "type": "string"
+          },
+          "matched_text": {
+            "description": "Exact field value supporting this label, including the original case.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_field": {
+            "description": "Field containing the source phrase.",
+            "enum": [
+              "title",
+              "object_type",
+              "part_types",
+              "alternative_titles",
+              "keywords"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "label_en",
+          "label_nn",
+          "source_field",
+          "matched_text"
+        ],
+        "type": "object"
+      },
+      "minItems": 0,
+      "type": "array"
+    },
+    "upward_area_fraction": {
+      "description": "Share of total model area with outward unit normal Y above 0.8.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "vertex_colors": {
+      "description": "Whether RGB values are present. Other models use a neutral display material.",
+      "type": "boolean"
+    },
+    "vertical_area_fraction": {
+      "description": "Near-vertical faces as a fraction of total model surface area. Absolute Y of each outward unit normal is below 0.3.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "vertices": {
+      "description": "Full mesh vertex count.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "weight_kg": {
+      "description": "Recorded weight converted to kilograms.",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "weight_label": {
+      "description": "Source statement supporting weight_kg, including any approximation or part qualifier.",
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "width_cm": {
+      "description": "Catalogued overall width in centimetres.",
+      "maximum": 210,
+      "minimum": 20,
+      "type": "number"
+    },
+    "year_from": {
+      "description": "Lower search bound, negative for BCE. May be null for an upper-bound-only date.",
+      "maximum": 2026,
+      "minimum": -5000,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "year_to": {
+      "description": "Upper search bound, negative for BCE. May be null for a lower-bound-only date.",
+      "maximum": 2026,
+      "minimum": -5000,
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "museum",
+    "institution",
+    "source_id",
+    "accession",
+    "title",
+    "alternative_titles",
+    "object_type",
+    "type",
+    "type_en",
+    "type_terms",
+    "collections",
+    "production_type",
+    "part_numbers",
+    "part_types",
+    "other_numbers",
+    "marks",
+    "related_objects",
+    "catalogue_groups",
+    "associated_entities",
+    "history_events",
+    "bibliography",
+    "keywords",
+    "term_links",
+    "museum_url",
+    "record_url",
+    "object_authorities",
+    "record_created",
+    "record_modified",
+    "accession_year",
+    "acquisition_method",
+    "acquisition_statement",
+    "credit_line",
+    "object_rights",
+    "object_rights_holders",
+    "dating",
+    "year_from",
+    "year_to",
+    "date_kind",
+    "date_source",
+    "source_dating",
+    "source_year_from",
+    "source_year_to",
+    "date_note",
+    "date_events",
+    "makers",
+    "maker_matches",
+    "maker_profiles",
+    "maker_status",
+    "attribution",
+    "culture",
+    "places",
+    "location_status",
+    "place_roles",
+    "place_relations",
+    "geographic_terms",
+    "medium",
+    "materials",
+    "materials_source",
+    "material_authorities",
+    "material_groups",
+    "techniques",
+    "search_terms",
+    "styles",
+    "legacy_style",
+    "legacy_type",
+    "legacy_page_url",
+    "height_cm",
+    "width_cm",
+    "depth_cm",
+    "measurement_source",
+    "measurement_text",
+    "dimension_readings",
+    "legacy_seat_height_cm",
+    "dimension_checks",
+    "weight_kg",
+    "weight_label",
+    "seat_height_cm",
+    "seat_height_label",
+    "seat_rail_height_cm",
+    "seat_rail_height_label",
+    "seat_width_cm",
+    "seat_width_label",
+    "seat_depth_cm",
+    "seat_depth_label",
+    "seat_front_width_cm",
+    "seat_front_width_label",
+    "seat_back_width_cm",
+    "seat_back_width_label",
+    "image_url",
+    "archived_image_url",
+    "image_credit",
+    "image_rights",
+    "image_sha256",
+    "pixel_sha256",
+    "phash",
+    "image_width_px",
+    "image_height_px",
+    "photo_palette",
+    "other_images",
+    "photo_group_id",
+    "photo_group_size",
+    "museum_model_url",
+    "museum_model_sha256",
+    "model_path",
+    "model_method",
+    "reconstruction_threshold",
+    "reconstruction_note",
+    "geometry_note",
+    "frame_repairs",
+    "foot_fit",
+    "foot_adjustments",
+    "model_units",
+    "model_up",
+    "model_sha256",
+    "model_bytes",
+    "source_mesh_sha256",
+    "source_mesh_url",
+    "shape_sha256",
+    "shape_neighbors",
+    "vertices",
+    "triangles",
+    "vertex_colors",
+    "components",
+    "largest_component_fraction",
+    "separate_parts_reviewed",
+    "component_note",
+    "scale_ratio",
+    "surface_area_m2",
+    "solid_fraction",
+    "model_volume_m3",
+    "hull_volume_m3",
+    "hull_box_fraction",
+    "model_hull_fraction",
+    "sphericity",
+    "inertia_ratio",
+    "model_centroid_x_cm",
+    "model_centroid_y_cm",
+    "model_centroid_z_cm",
+    "upward_area_fraction",
+    "downward_area_fraction",
+    "vertical_area_fraction",
+    "projection_pixel_mm",
+    "front_projection_cm2",
+    "side_projection_cm2",
+    "top_projection_cm2",
+    "preview_path",
+    "preview_sha256",
+    "preview_bytes",
+    "earlier_catalogue",
+    "earlier_catalogue_url",
+    "catalogue_differences",
+    "met_history_dating",
+    "met_history_changes"
+  ],
+  "title": "STOLAR 2.0.0",
+  "type": "object"
+}

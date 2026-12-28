@@ -1,0 +1,12 @@
+# Python 3.12. Direct dependencies for catalogue export, fetching, meshing and publication.
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+trimesh==5.2.6
+zstandard==0.25.0
+manifold3d==4.0.0
+fast-simplification==0.2.0
+pyarrow==27.0.0
+jsonschema==4.26.0
+requests==2.34.2
+huggingface-hub==0.36.2

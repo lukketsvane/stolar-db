@@ -1,0 +1,1580 @@
+{
+  "release": "stolar-v2.0.0",
+  "catalogue_sha256": "55d55ed435fe4550128d49a6fcf87231d6b1d3ca3754b2fea13a56b20647d1f2",
+  "grid_size": 96,
+  "patch_size": 48,
+  "constant_cm": 45.5,
+  "overall": {
+    "objects": 4241,
+    "labelled": 598,
+    "surfaces": 4224,
+    "paired": 596,
+    "unpaired_labels": 2,
+    "mean_signed_cm": -0.4989,
+    "mean_absolute_cm": 3.2175,
+    "median_absolute_cm": 2.1,
+    "p90_absolute_cm": 6.9,
+    "within_2_cm": 0.489933,
+    "within_5_cm": 0.855705,
+    "constant_mean_absolute_cm": 4.4489,
+    "groups": 442,
+    "group_mean_absolute_cm": 3.1384
+  },
+  "reviewed": {
+    "objects": 4241,
+    "labelled": 604,
+    "surfaces": 4222,
+    "paired": 600,
+    "unpaired_labels": 4,
+    "mean_signed_cm": -0.5102,
+    "mean_absolute_cm": 3.2107,
+    "median_absolute_cm": 2.1,
+    "p90_absolute_cm": 6.9,
+    "within_2_cm": 0.49,
+    "within_5_cm": 0.856667,
+    "constant_mean_absolute_cm": 4.4384,
+    "groups": 443,
+    "group_mean_absolute_cm": 3.1363
+  },
+  "review_flags": {
+    "large_gap": 26,
+    "near_floor": 1,
+    "near_top": 31,
+    "part_dimensions": 2,
+    "patch_shift": 12,
+    "sparse": 17
+  },
+  "reviewed_by_source": {
+    "AIC": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CH": {
+      "objects": 88,
+      "labelled": 0,
+      "surfaces": 86,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CMA": {
+      "objects": 54,
+      "labelled": 0,
+      "surfaces": 54,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "FI": {
+      "objects": 860,
+      "labelled": 66,
+      "surfaces": 856,
+      "paired": 64,
+      "unpaired_labels": 2,
+      "mean_signed_cm": 1.1281,
+      "mean_absolute_cm": 3.6875,
+      "median_absolute_cm": 2.025,
+      "p90_absolute_cm": 10.68,
+      "within_2_cm": 0.5,
+      "within_5_cm": 0.796875,
+      "constant_mean_absolute_cm": 4.0547,
+      "groups": 30,
+      "group_mean_absolute_cm": 2.629
+    },
+    "JPGM": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MET": {
+      "objects": 750,
+      "labelled": 16,
+      "surfaces": 749,
+      "paired": 16,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.6656,
+      "mean_absolute_cm": 4.5531,
+      "median_absolute_cm": 1.7,
+      "p90_absolute_cm": 12.15,
+      "within_2_cm": 0.625,
+      "within_5_cm": 0.875,
+      "constant_mean_absolute_cm": 3.7312,
+      "groups": 11,
+      "group_mean_absolute_cm": 3.7227
+    },
+    "MIA": {
+      "objects": 69,
+      "labelled": 0,
+      "surfaces": 69,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MKG": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MNF": {
+      "objects": 62,
+      "labelled": 0,
+      "surfaces": 62,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MV": {
+      "objects": 3,
+      "labelled": 0,
+      "surfaces": 3,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NM": {
+      "objects": 608,
+      "labelled": 0,
+      "surfaces": 606,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAAHC": {
+      "objects": 27,
+      "labelled": 0,
+      "surfaces": 27,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAH": {
+      "objects": 11,
+      "labelled": 0,
+      "surfaces": 11,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "RM": {
+      "objects": 517,
+      "labelled": 283,
+      "surfaces": 516,
+      "paired": 283,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.3251,
+      "mean_absolute_cm": 3.1216,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 5.2,
+      "within_2_cm": 0.515901,
+      "within_5_cm": 0.893993,
+      "constant_mean_absolute_cm": 4.5318,
+      "groups": 174,
+      "group_mean_absolute_cm": 3.2214
+    },
+    "VA": {
+      "objects": 1157,
+      "labelled": 235,
+      "surfaces": 1148,
+      "paired": 233,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.3206,
+      "mean_absolute_cm": 3.1283,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.36,
+      "within_2_cm": 0.437768,
+      "within_5_cm": 0.824034,
+      "constant_mean_absolute_cm": 4.5209,
+      "groups": 224,
+      "group_mean_absolute_cm": 3.1416
+    },
+    "WAM": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "WM": {
+      "objects": 18,
+      "labelled": 4,
+      "surfaces": 18,
+      "paired": 4,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.325,
+      "mean_absolute_cm": 1.325,
+      "median_absolute_cm": 1.4,
+      "p90_absolute_cm": 1.88,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 2.0,
+      "groups": 4,
+      "group_mean_absolute_cm": 1.325
+    }
+  },
+  "reviewed_by_method": {
+    "Hunyuan3D-2": {
+      "objects": 1423,
+      "labelled": 214,
+      "surfaces": 1413,
+      "paired": 212,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.5438,
+      "mean_absolute_cm": 3.0787,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.2,
+      "within_2_cm": 0.429245,
+      "within_5_cm": 0.830189,
+      "constant_mean_absolute_cm": 4.4984,
+      "groups": 204,
+      "group_mean_absolute_cm": 3.0842
+    },
+    "TripoSR": {
+      "objects": 2818,
+      "labelled": 390,
+      "surfaces": 2809,
+      "paired": 388,
+      "unpaired_labels": 2,
+      "mean_signed_cm": 0.0545,
+      "mean_absolute_cm": 3.2829,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 6.2,
+      "within_2_cm": 0.523196,
+      "within_5_cm": 0.871134,
+      "constant_mean_absolute_cm": 4.4057,
+      "groups": 240,
+      "group_mean_absolute_cm": 3.1744
+    }
+  },
+  "by_source": {
+    "AIC": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CH": {
+      "objects": 88,
+      "labelled": 0,
+      "surfaces": 86,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CMA": {
+      "objects": 54,
+      "labelled": 0,
+      "surfaces": 54,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "FI": {
+      "objects": 860,
+      "labelled": 60,
+      "surfaces": 858,
+      "paired": 60,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.35,
+      "mean_absolute_cm": 3.7867,
+      "median_absolute_cm": 2.025,
+      "p90_absolute_cm": 12.06,
+      "within_2_cm": 0.5,
+      "within_5_cm": 0.783333,
+      "constant_mean_absolute_cm": 4.1333,
+      "groups": 29,
+      "group_mean_absolute_cm": 2.6438
+    },
+    "JPGM": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MET": {
+      "objects": 750,
+      "labelled": 16,
+      "surfaces": 749,
+      "paired": 16,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.6656,
+      "mean_absolute_cm": 4.5531,
+      "median_absolute_cm": 1.7,
+      "p90_absolute_cm": 12.15,
+      "within_2_cm": 0.625,
+      "within_5_cm": 0.875,
+      "constant_mean_absolute_cm": 3.7312,
+      "groups": 11,
+      "group_mean_absolute_cm": 3.7227
+    },
+    "MIA": {
+      "objects": 69,
+      "labelled": 0,
+      "surfaces": 69,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MKG": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MNF": {
+      "objects": 62,
+      "labelled": 0,
+      "surfaces": 62,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MV": {
+      "objects": 3,
+      "labelled": 0,
+      "surfaces": 3,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NM": {
+      "objects": 608,
+      "labelled": 0,
+      "surfaces": 606,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAAHC": {
+      "objects": 27,
+      "labelled": 0,
+      "surfaces": 27,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAH": {
+      "objects": 11,
+      "labelled": 0,
+      "surfaces": 11,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "RM": {
+      "objects": 517,
+      "labelled": 283,
+      "surfaces": 516,
+      "paired": 283,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.3251,
+      "mean_absolute_cm": 3.1216,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 5.2,
+      "within_2_cm": 0.515901,
+      "within_5_cm": 0.893993,
+      "constant_mean_absolute_cm": 4.5318,
+      "groups": 174,
+      "group_mean_absolute_cm": 3.2214
+    },
+    "VA": {
+      "objects": 1157,
+      "labelled": 235,
+      "surfaces": 1148,
+      "paired": 233,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.3206,
+      "mean_absolute_cm": 3.1283,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.36,
+      "within_2_cm": 0.437768,
+      "within_5_cm": 0.824034,
+      "constant_mean_absolute_cm": 4.5209,
+      "groups": 224,
+      "group_mean_absolute_cm": 3.1416
+    },
+    "WAM": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "WM": {
+      "objects": 18,
+      "labelled": 4,
+      "surfaces": 18,
+      "paired": 4,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.325,
+      "mean_absolute_cm": 1.325,
+      "median_absolute_cm": 1.4,
+      "p90_absolute_cm": 1.88,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 2.0,
+      "groups": 4,
+      "group_mean_absolute_cm": 1.325
+    }
+  },
+  "by_method": {
+    "Hunyuan3D-2": {
+      "objects": 1423,
+      "labelled": 214,
+      "surfaces": 1413,
+      "paired": 212,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.5438,
+      "mean_absolute_cm": 3.0787,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.2,
+      "within_2_cm": 0.429245,
+      "within_5_cm": 0.830189,
+      "constant_mean_absolute_cm": 4.4984,
+      "groups": 204,
+      "group_mean_absolute_cm": 3.0842
+    },
+    "TripoSR": {
+      "objects": 2818,
+      "labelled": 384,
+      "surfaces": 2811,
+      "paired": 384,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.078,
+      "mean_absolute_cm": 3.2941,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 6.2,
+      "within_2_cm": 0.523438,
+      "within_5_cm": 0.869792,
+      "constant_mean_absolute_cm": 4.4216,
+      "groups": 239,
+      "group_mean_absolute_cm": 3.1784
+    }
+  },
+  "by_source_method": {
+    "AIC / TripoSR": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CH / TripoSR": {
+      "objects": 88,
+      "labelled": 0,
+      "surfaces": 86,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "CMA / TripoSR": {
+      "objects": 54,
+      "labelled": 0,
+      "surfaces": 54,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "FI / TripoSR": {
+      "objects": 860,
+      "labelled": 60,
+      "surfaces": 858,
+      "paired": 60,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.35,
+      "mean_absolute_cm": 3.7867,
+      "median_absolute_cm": 2.025,
+      "p90_absolute_cm": 12.06,
+      "within_2_cm": 0.5,
+      "within_5_cm": 0.783333,
+      "constant_mean_absolute_cm": 4.1333,
+      "groups": 29,
+      "group_mean_absolute_cm": 2.6438
+    },
+    "JPGM / TripoSR": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MET / TripoSR": {
+      "objects": 750,
+      "labelled": 16,
+      "surfaces": 749,
+      "paired": 16,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.6656,
+      "mean_absolute_cm": 4.5531,
+      "median_absolute_cm": 1.7,
+      "p90_absolute_cm": 12.15,
+      "within_2_cm": 0.625,
+      "within_5_cm": 0.875,
+      "constant_mean_absolute_cm": 3.7312,
+      "groups": 11,
+      "group_mean_absolute_cm": 3.7227
+    },
+    "MIA / TripoSR": {
+      "objects": 69,
+      "labelled": 0,
+      "surfaces": 69,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MKG / TripoSR": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MNF / TripoSR": {
+      "objects": 62,
+      "labelled": 0,
+      "surfaces": 62,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "MV / TripoSR": {
+      "objects": 3,
+      "labelled": 0,
+      "surfaces": 3,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NM / Hunyuan3D-2": {
+      "objects": 351,
+      "labelled": 0,
+      "surfaces": 350,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NM / TripoSR": {
+      "objects": 257,
+      "labelled": 0,
+      "surfaces": 256,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAAHC / TripoSR": {
+      "objects": 27,
+      "labelled": 0,
+      "surfaces": 27,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "NMAH / TripoSR": {
+      "objects": 11,
+      "labelled": 0,
+      "surfaces": 11,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "RM / TripoSR": {
+      "objects": 517,
+      "labelled": 283,
+      "surfaces": 516,
+      "paired": 283,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.3251,
+      "mean_absolute_cm": 3.1216,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 5.2,
+      "within_2_cm": 0.515901,
+      "within_5_cm": 0.893993,
+      "constant_mean_absolute_cm": 4.5318,
+      "groups": 174,
+      "group_mean_absolute_cm": 3.2214
+    },
+    "VA / Hunyuan3D-2": {
+      "objects": 1072,
+      "labelled": 214,
+      "surfaces": 1063,
+      "paired": 212,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.5438,
+      "mean_absolute_cm": 3.0787,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.2,
+      "within_2_cm": 0.429245,
+      "within_5_cm": 0.830189,
+      "constant_mean_absolute_cm": 4.4984,
+      "groups": 204,
+      "group_mean_absolute_cm": 3.0842
+    },
+    "VA / TripoSR": {
+      "objects": 85,
+      "labelled": 21,
+      "surfaces": 85,
+      "paired": 21,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.9333,
+      "mean_absolute_cm": 3.6286,
+      "median_absolute_cm": 1.9,
+      "p90_absolute_cm": 9.3,
+      "within_2_cm": 0.52381,
+      "within_5_cm": 0.761905,
+      "constant_mean_absolute_cm": 4.7476,
+      "groups": 21,
+      "group_mean_absolute_cm": 3.6286
+    },
+    "WAM / TripoSR": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "WM / TripoSR": {
+      "objects": 18,
+      "labelled": 4,
+      "surfaces": 18,
+      "paired": 4,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.325,
+      "mean_absolute_cm": 1.325,
+      "median_absolute_cm": 1.4,
+      "p90_absolute_cm": 1.88,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 2.0,
+      "groups": 4,
+      "group_mean_absolute_cm": 1.325
+    }
+  },
+  "by_status": {
+    "ok": {
+      "objects": 3567,
+      "labelled": 511,
+      "surfaces": 3567,
+      "paired": 511,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.793,
+      "mean_absolute_cm": 2.7493,
+      "median_absolute_cm": 2.1,
+      "p90_absolute_cm": 6.0,
+      "within_2_cm": 0.495108,
+      "within_5_cm": 0.882583,
+      "constant_mean_absolute_cm": 4.1568,
+      "groups": 378,
+      "group_mean_absolute_cm": 2.5867
+    },
+    "sparse": {
+      "objects": 17,
+      "labelled": 2,
+      "surfaces": 0,
+      "paired": 0,
+      "unpaired_labels": 2
+    },
+    "uneven": {
+      "objects": 657,
+      "labelled": 85,
+      "surfaces": 657,
+      "paired": 85,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.2689,
+      "mean_absolute_cm": 6.0322,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 11.84,
+      "within_2_cm": 0.458824,
+      "within_5_cm": 0.694118,
+      "constant_mean_absolute_cm": 6.2054,
+      "groups": 73,
+      "group_mean_absolute_cm": 6.053
+    }
+  },
+  "by_institution": {
+    "Art Institute of Chicago": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Cleveland Museum of Art": {
+      "objects": 54,
+      "labelled": 0,
+      "surfaces": 54,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Cooper Hewitt, Smithsonian Design Museum": {
+      "objects": 88,
+      "labelled": 0,
+      "surfaces": 86,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "ETELÄ-KARJALAN MUSEO": {
+      "objects": 33,
+      "labelled": 9,
+      "surfaces": 33,
+      "paired": 9,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.3889,
+      "mean_absolute_cm": 1.4333,
+      "median_absolute_cm": 1.2,
+      "p90_absolute_cm": 2.58,
+      "within_2_cm": 0.777778,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 1.9444,
+      "groups": 8,
+      "group_mean_absolute_cm": 1.4688
+    },
+    "HKM / Kulttuurihistoriallinen": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Heinolan museot": {
+      "objects": 21,
+      "labelled": 5,
+      "surfaces": 21,
+      "paired": 5,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 2.66,
+      "mean_absolute_cm": 2.66,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 4.94,
+      "within_2_cm": 0.6,
+      "within_5_cm": 0.8,
+      "constant_mean_absolute_cm": 5.5,
+      "groups": 4,
+      "group_mean_absolute_cm": 2.6375
+    },
+    "J. Paul Getty Museum": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Keravan museopalvelut Sinkka": {
+      "objects": 99,
+      "labelled": 0,
+      "surfaces": 99,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Keski-Suomen museo": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Koskipirtti ja Museotalo": {
+      "objects": 8,
+      "labelled": 0,
+      "surfaces": 8,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Kustavin museo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Kymenlaakson museo": {
+      "objects": 13,
+      "labelled": 0,
+      "surfaces": 13,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Lahden museot": {
+      "objects": 68,
+      "labelled": 10,
+      "surfaces": 68,
+      "paired": 10,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -2.095,
+      "mean_absolute_cm": 4.115,
+      "median_absolute_cm": 4.025,
+      "p90_absolute_cm": 6.34,
+      "within_2_cm": 0.2,
+      "within_5_cm": 0.7,
+      "constant_mean_absolute_cm": 6.1,
+      "groups": 9,
+      "group_mean_absolute_cm": 4.3056
+    },
+    "Lastentarhamuseo": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Lusto – Suomen Metsämuseo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Minneapolis Institute of Art": {
+      "objects": 69,
+      "labelled": 0,
+      "surfaces": 69,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Mobilier national": {
+      "objects": 62,
+      "labelled": 0,
+      "surfaces": 62,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Museum für Kunst und Gewerbe Hamburg": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Museums Victoria": {
+      "objects": 3,
+      "labelled": 0,
+      "surfaces": 3,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Naantalin museo": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Nasjonalmuseet": {
+      "objects": 608,
+      "labelled": 0,
+      "surfaces": 606,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "National Museum of African American History and Culture, Smithsonian Institution": {
+      "objects": 27,
+      "labelled": 0,
+      "surfaces": 27,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "National Museum of American History, Smithsonian Institution": {
+      "objects": 11,
+      "labelled": 0,
+      "surfaces": 11,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Pielisen museo": {
+      "objects": 9,
+      "labelled": 0,
+      "surfaces": 9,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Pohjanmaan museo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Porvoon museo": {
+      "objects": 14,
+      "labelled": 1,
+      "surfaces": 14,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -2.05,
+      "mean_absolute_cm": 2.05,
+      "median_absolute_cm": 2.05,
+      "p90_absolute_cm": 2.05,
+      "within_2_cm": 0.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 5.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 2.05
+    },
+    "Rauman museo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Rijksmuseum": {
+      "objects": 517,
+      "labelled": 283,
+      "surfaces": 516,
+      "paired": 283,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.3251,
+      "mean_absolute_cm": 3.1216,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 5.2,
+      "within_2_cm": 0.515901,
+      "within_5_cm": 0.893993,
+      "constant_mean_absolute_cm": 4.5318,
+      "groups": 174,
+      "group_mean_absolute_cm": 3.2214
+    },
+    "Salon historiallinen museo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Satakunnan Museo": {
+      "objects": 22,
+      "labelled": 21,
+      "surfaces": 22,
+      "paired": 21,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 3.8667,
+      "mean_absolute_cm": 6.9524,
+      "median_absolute_cm": 3.3,
+      "p90_absolute_cm": 16.2,
+      "within_2_cm": 0.238095,
+      "within_5_cm": 0.571429,
+      "constant_mean_absolute_cm": 4.2619,
+      "groups": 2,
+      "group_mean_absolute_cm": 5.2596
+    },
+    "Suomen kansallismuseo": {
+      "objects": 88,
+      "labelled": 14,
+      "surfaces": 86,
+      "paired": 14,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.4286,
+      "mean_absolute_cm": 0.8429,
+      "median_absolute_cm": 0.7,
+      "p90_absolute_cm": 1.41,
+      "within_2_cm": 0.928571,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 3.3571,
+      "groups": 5,
+      "group_mean_absolute_cm": 0.61
+    },
+    "Suomen käsityön museo": {
+      "objects": 3,
+      "labelled": 0,
+      "surfaces": 3,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Tekniikan museo": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "The Metropolitan Museum of Art": {
+      "objects": 750,
+      "labelled": 16,
+      "surfaces": 749,
+      "paired": 16,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 1.6656,
+      "mean_absolute_cm": 4.5531,
+      "median_absolute_cm": 1.7,
+      "p90_absolute_cm": 12.15,
+      "within_2_cm": 0.625,
+      "within_5_cm": 0.875,
+      "constant_mean_absolute_cm": 3.7312,
+      "groups": 11,
+      "group_mean_absolute_cm": 3.7227
+    },
+    "Turun kaupunginmuseo": {
+      "objects": 442,
+      "labelled": 0,
+      "surfaces": 442,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Vantaan kaupunginmuseo": {
+      "objects": 18,
+      "labelled": 0,
+      "surfaces": 18,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Victoria and Albert Museum": {
+      "objects": 1157,
+      "labelled": 235,
+      "surfaces": 1148,
+      "paired": 233,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -1.3206,
+      "mean_absolute_cm": 3.1283,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 7.36,
+      "within_2_cm": 0.437768,
+      "within_5_cm": 0.824034,
+      "constant_mean_absolute_cm": 4.5209,
+      "groups": 224,
+      "group_mean_absolute_cm": 3.1416
+    },
+    "Walters Art Museum": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Wien Museum": {
+      "objects": 18,
+      "labelled": 4,
+      "surfaces": 18,
+      "paired": 4,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.325,
+      "mean_absolute_cm": 1.325,
+      "median_absolute_cm": 1.4,
+      "p90_absolute_cm": 1.88,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 2.0,
+      "groups": 4,
+      "group_mean_absolute_cm": 1.325
+    }
+  },
+  "by_type": {
+    "Gripsholm chair": {
+      "objects": 6,
+      "labelled": 0,
+      "surfaces": 6,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Viennese chair": {
+      "objects": 26,
+      "labelled": 0,
+      "surfaces": 26,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "Windsor chair": {
+      "objects": 16,
+      "labelled": 8,
+      "surfaces": 16,
+      "paired": 8,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.7125,
+      "mean_absolute_cm": 2.8125,
+      "median_absolute_cm": 2.9,
+      "p90_absolute_cm": 4.58,
+      "within_2_cm": 0.375,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 2.3375,
+      "groups": 8,
+      "group_mean_absolute_cm": 2.8125
+    },
+    "armchair": {
+      "objects": 1319,
+      "labelled": 252,
+      "surfaces": 1309,
+      "paired": 250,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -0.3024,
+      "mean_absolute_cm": 4.0968,
+      "median_absolute_cm": 2.3,
+      "p90_absolute_cm": 8.4,
+      "within_2_cm": 0.436,
+      "within_5_cm": 0.792,
+      "constant_mean_absolute_cm": 4.8294,
+      "groups": 196,
+      "group_mean_absolute_cm": 3.8787
+    },
+    "backstool": {
+      "objects": 1,
+      "labelled": 1,
+      "surfaces": 1,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -2.1,
+      "mean_absolute_cm": 2.1,
+      "median_absolute_cm": 2.1,
+      "p90_absolute_cm": 2.1,
+      "within_2_cm": 0.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 1.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 2.1
+    },
+    "bishop's chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "bridal chair": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "cantilever chair": {
+      "objects": 3,
+      "labelled": 1,
+      "surfaces": 3,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -3.1,
+      "mean_absolute_cm": 3.1,
+      "median_absolute_cm": 3.1,
+      "p90_absolute_cm": 3.1,
+      "within_2_cm": 0.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 4.4,
+      "groups": 1,
+      "group_mean_absolute_cm": 3.1
+    },
+    "ceremonial chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "chair": {
+      "objects": 1740,
+      "labelled": 240,
+      "surfaces": 1735,
+      "paired": 240,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.7208,
+      "mean_absolute_cm": 2.455,
+      "median_absolute_cm": 2.0,
+      "p90_absolute_cm": 4.7,
+      "within_2_cm": 0.520833,
+      "within_5_cm": 0.908333,
+      "constant_mean_absolute_cm": 3.8192,
+      "groups": 164,
+      "group_mean_absolute_cm": 2.29
+    },
+    "child's chair": {
+      "objects": 70,
+      "labelled": 13,
+      "surfaces": 70,
+      "paired": 13,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.3077,
+      "mean_absolute_cm": 2.4462,
+      "median_absolute_cm": 1.9,
+      "p90_absolute_cm": 5.22,
+      "within_2_cm": 0.538462,
+      "within_5_cm": 0.846154,
+      "constant_mean_absolute_cm": 8.7846,
+      "groups": 10,
+      "group_mean_absolute_cm": 2.4225
+    },
+    "church chair": {
+      "objects": 8,
+      "labelled": 3,
+      "surfaces": 8,
+      "paired": 3,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.9333,
+      "mean_absolute_cm": 1.9333,
+      "median_absolute_cm": 1.9,
+      "p90_absolute_cm": 2.3,
+      "within_2_cm": 0.666667,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 5.1667,
+      "groups": 3,
+      "group_mean_absolute_cm": 1.9333
+    },
+    "cinema chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "commode chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "conference chair": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "corner chair": {
+      "objects": 4,
+      "labelled": 0,
+      "surfaces": 4,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "desk chair": {
+      "objects": 31,
+      "labelled": 3,
+      "surfaces": 31,
+      "paired": 3,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.0,
+      "mean_absolute_cm": 0.8,
+      "median_absolute_cm": 1.0,
+      "p90_absolute_cm": 1.16,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 5.5,
+      "groups": 3,
+      "group_mean_absolute_cm": 0.8
+    },
+    "dining chair": {
+      "objects": 99,
+      "labelled": 12,
+      "surfaces": 98,
+      "paired": 12,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.025,
+      "mean_absolute_cm": 2.3583,
+      "median_absolute_cm": 1.65,
+      "p90_absolute_cm": 3.47,
+      "within_2_cm": 0.583333,
+      "within_5_cm": 0.916667,
+      "constant_mean_absolute_cm": 2.0417,
+      "groups": 12,
+      "group_mean_absolute_cm": 2.3583
+    },
+    "folding chair": {
+      "objects": 42,
+      "labelled": 9,
+      "surfaces": 42,
+      "paired": 9,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 0.0778,
+      "mean_absolute_cm": 3.0111,
+      "median_absolute_cm": 2.9,
+      "p90_absolute_cm": 4.96,
+      "within_2_cm": 0.444444,
+      "within_5_cm": 0.888889,
+      "constant_mean_absolute_cm": 5.7222,
+      "groups": 8,
+      "group_mean_absolute_cm": 3.2437
+    },
+    "hall chair": {
+      "objects": 8,
+      "labelled": 2,
+      "surfaces": 8,
+      "paired": 2,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.95,
+      "mean_absolute_cm": 1.95,
+      "median_absolute_cm": 1.95,
+      "p90_absolute_cm": 2.47,
+      "within_2_cm": 0.5,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 0.25,
+      "groups": 2,
+      "group_mean_absolute_cm": 1.95
+    },
+    "high-back chair": {
+      "objects": 15,
+      "labelled": 7,
+      "surfaces": 15,
+      "paired": 7,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.4714,
+      "mean_absolute_cm": 1.4714,
+      "median_absolute_cm": 1.5,
+      "p90_absolute_cm": 2.26,
+      "within_2_cm": 0.857143,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 4.5,
+      "groups": 2,
+      "group_mean_absolute_cm": 2.025
+    },
+    "kneeling chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "library chair": {
+      "objects": 3,
+      "labelled": 1,
+      "surfaces": 3,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.8,
+      "mean_absolute_cm": 0.8,
+      "median_absolute_cm": 0.8,
+      "p90_absolute_cm": 0.8,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 4.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 0.8
+    },
+    "lounge chair": {
+      "objects": 93,
+      "labelled": 1,
+      "surfaces": 93,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -7.7,
+      "mean_absolute_cm": 7.7,
+      "median_absolute_cm": 7.7,
+      "p90_absolute_cm": 7.7,
+      "within_2_cm": 0.0,
+      "within_5_cm": 0.0,
+      "constant_mean_absolute_cm": 6.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 7.7
+    },
+    "reading chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "reclining chair": {
+      "objects": 2,
+      "labelled": 0,
+      "surfaces": 2,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "rocking chair": {
+      "objects": 22,
+      "labelled": 1,
+      "surfaces": 22,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -7.0,
+      "mean_absolute_cm": 7.0,
+      "median_absolute_cm": 7.0,
+      "p90_absolute_cm": 7.0,
+      "within_2_cm": 0.0,
+      "within_5_cm": 0.0,
+      "constant_mean_absolute_cm": 1.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 7.0
+    },
+    "school chair": {
+      "objects": 3,
+      "labelled": 1,
+      "surfaces": 3,
+      "paired": 1,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -1.4,
+      "mean_absolute_cm": 1.4,
+      "median_absolute_cm": 1.4,
+      "p90_absolute_cm": 1.4,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 7.5,
+      "groups": 1,
+      "group_mean_absolute_cm": 1.4
+    },
+    "sewing chair": {
+      "objects": 1,
+      "labelled": 0,
+      "surfaces": 1,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "sgabello": {
+      "objects": 42,
+      "labelled": 19,
+      "surfaces": 42,
+      "paired": 19,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 2.2447,
+      "mean_absolute_cm": 2.7079,
+      "median_absolute_cm": 0.7,
+      "p90_absolute_cm": 3.68,
+      "within_2_cm": 0.842105,
+      "within_5_cm": 0.947368,
+      "constant_mean_absolute_cm": 8.5895,
+      "groups": 15,
+      "group_mean_absolute_cm": 3.2267
+    },
+    "side chair": {
+      "objects": 415,
+      "labelled": 8,
+      "surfaces": 415,
+      "paired": 8,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -2.0375,
+      "mean_absolute_cm": 3.2125,
+      "median_absolute_cm": 2.2,
+      "p90_absolute_cm": 6.22,
+      "within_2_cm": 0.375,
+      "within_5_cm": 0.875,
+      "constant_mean_absolute_cm": 2.7875,
+      "groups": 8,
+      "group_mean_absolute_cm": 3.2125
+    },
+    "slat-back chair": {
+      "objects": 3,
+      "labelled": 2,
+      "surfaces": 3,
+      "paired": 2,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -0.75,
+      "mean_absolute_cm": 0.75,
+      "median_absolute_cm": 0.75,
+      "p90_absolute_cm": 1.03,
+      "within_2_cm": 1.0,
+      "within_5_cm": 1.0,
+      "constant_mean_absolute_cm": 1.0,
+      "groups": 1,
+      "group_mean_absolute_cm": 0.75
+    },
+    "slipper chair": {
+      "objects": 5,
+      "labelled": 0,
+      "surfaces": 5,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "spindle-back chair": {
+      "objects": 6,
+      "labelled": 0,
+      "surfaces": 6,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "stacking chair": {
+      "objects": 53,
+      "labelled": 12,
+      "surfaces": 53,
+      "paired": 12,
+      "unpaired_labels": 0,
+      "mean_signed_cm": -3.3417,
+      "mean_absolute_cm": 3.4583,
+      "median_absolute_cm": 3.4,
+      "p90_absolute_cm": 5.58,
+      "within_2_cm": 0.166667,
+      "within_5_cm": 0.833333,
+      "constant_mean_absolute_cm": 2.9417,
+      "groups": 12,
+      "group_mean_absolute_cm": 3.4583
+    },
+    "stool": {
+      "objects": 173,
+      "labelled": 0,
+      "surfaces": 172,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "swivel chair": {
+      "objects": 6,
+      "labelled": 0,
+      "surfaces": 6,
+      "paired": 0,
+      "unpaired_labels": 0
+    },
+    "throne": {
+      "objects": 7,
+      "labelled": 2,
+      "surfaces": 7,
+      "paired": 2,
+      "unpaired_labels": 0,
+      "mean_signed_cm": 14.95,
+      "mean_absolute_cm": 14.95,
+      "median_absolute_cm": 14.95,
+      "p90_absolute_cm": 19.47,
+      "within_2_cm": 0.0,
+      "within_5_cm": 0.0,
+      "constant_mean_absolute_cm": 3.0,
+      "groups": 2,
+      "group_mean_absolute_cm": 14.95
+    },
+    "wing chair": {
+      "objects": 7,
+      "labelled": 0,
+      "surfaces": 7,
+      "paired": 0,
+      "unpaired_labels": 0
+    }
+  },
+  "by_patch": {
+    "inner_cm": {
+      "objects": 4241,
+      "labelled": 598,
+      "surfaces": 4219,
+      "paired": 596,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -0.522,
+      "mean_absolute_cm": 3.2414,
+      "median_absolute_cm": 2.1,
+      "p90_absolute_cm": 6.95,
+      "within_2_cm": 0.488255,
+      "within_5_cm": 0.850671,
+      "constant_mean_absolute_cm": 4.4489,
+      "groups": 442,
+      "group_mean_absolute_cm": 3.1855
+    },
+    "surface_cm": {
+      "objects": 4241,
+      "labelled": 598,
+      "surfaces": 4224,
+      "paired": 596,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -0.4989,
+      "mean_absolute_cm": 3.2175,
+      "median_absolute_cm": 2.1,
+      "p90_absolute_cm": 6.9,
+      "within_2_cm": 0.489933,
+      "within_5_cm": 0.855705,
+      "constant_mean_absolute_cm": 4.4489,
+      "groups": 442,
+      "group_mean_absolute_cm": 3.1384
+    },
+    "outer_cm": {
+      "objects": 4241,
+      "labelled": 598,
+      "surfaces": 4226,
+      "paired": 596,
+      "unpaired_labels": 2,
+      "mean_signed_cm": -0.4004,
+      "mean_absolute_cm": 3.1621,
+      "median_absolute_cm": 2.1,
+      "p90_absolute_cm": 6.65,
+      "within_2_cm": 0.493289,
+      "within_5_cm": 0.854027,
+      "constant_mean_absolute_cm": 4.4489,
+      "groups": 442,
+      "group_mean_absolute_cm": 3.0475
+    }
+  },
+  "parts": {
+    "objects": 751,
+    "readings": 1498,
+    "by_field": {
+      "dimension_readings": 6,
+      "measurement_text": 301,
+      "seat_back_width_cm": 6,
+      "seat_depth_cm": 307,
+      "seat_front_width_cm": 8,
+      "seat_height_cm": 598,
+      "seat_rail_height_cm": 77,
+      "seat_width_cm": 195
+    },
+    "additional": 301,
+    "additional_objects": 134,
+    "additional_by_source": {
+      "FI": 33,
+      "MET": 60,
+      "NMAAHC": 3,
+      "RM": 3,
+      "VA": 202
+    }
+  },
+  "flagged": 83
+}

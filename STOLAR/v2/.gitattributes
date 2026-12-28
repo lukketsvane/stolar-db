@@ -1,0 +1,4 @@
+*.glb -filter -diff -merge -text
+*.webp -filter -diff -merge -text
+*.parquet -filter -diff -merge -text
+*.jsonl -text
