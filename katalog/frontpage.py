@@ -11,7 +11,7 @@ from .publish import MINIMUM
 from .schema import GALLERY, RELEASE, REPOSITORY, TAG, VERSION
 
 
-def render(rows, index, stats, hub=None):
+def render(rows, index, stats, hub=None, *, extension=None):
     n = len(rows)
     if (index["pilot"] or n < MINIMUM or index["tag"] != TAG or index["version"] != VERSION
             or stats["entries"] != n or index["entries"] != n
@@ -27,11 +27,23 @@ def render(rows, index, stats, hub=None):
     compact_size = size(index["files"]["stolar-compact.zip"]["bytes"])
     db_size = size(index["files"]["stolar.sqlite"]["bytes"])
     extra = f" · [Hugging Face]({hub})" if hub else ""
+    newer = ""
+    if extension:
+        if (extension["model_schema"] != VERSION or extension["models"] + extension["catalogue_only"]
+                != extension["objects"] or sum(extension["institutions"].values()) != extension["objects"]):
+            raise ValueError("Inconsistent extension and gallery editions")
+        newer = f"""**[STOLAR {extension['version']}](STOLAR/hub/README.md) · {amount(extension['objects'])} katalogpostar frå {len(extension['institutions'])} institusjonar.** {amount(extension['models'])} postar har ein 3D-modell, og {amount(extension['seat_heights'])} har dokumentert setehøgd.
+
+[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
+
+## Galleri og modellar i {VERSION}
+
+"""
     counted = stats["populated"]
     retained = counted["legacy_page_url"]
     return f"""# STOLAR
 
-**{amount(n)} sitjemøblar frå {len(stats['institutions'])} institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
+{newer}**{amount(n)} sitjemøblar frå {len(stats['institutions'])} institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
 [Katalogen i éi fil · {compact_size}]({DOWNLOAD}stolar-compact.zip) · [Galleri med alle modellane]({GALLERY}) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve {VERSION}]({RELEASE}){extra}
 
@@ -47,6 +59,7 @@ Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet 
 
 | Eg vil | Fil eller rettleiing |
 |---|---|
+| Undersøkje setehøgd og overflata til modellane | [Målerutenett, delmål og samanlikning med museumsmåla](STOLAR/surfaces/README.md) |
 | Undersøkje ein stol i Python | [Opne i Colab]({COLAB}{EXPLORE}) · [Last ned for Jupyter](STOLAR/v2/{EXPLORE}) |
 | Søkje og analysere lokalt | [SQLite med fritekstsøk · {db_size}]({DOWNLOAD}stolar.sqlite) |
 | Opne tabellen i eit rekneark | [CSV og dei andre tabellformata]({DOWNLOAD}catalogue.zip) |
@@ -99,7 +112,9 @@ def main():
     for row in rows:
         if row["id"] in FEATURED and hashfile(DATA / row["preview_path"]) != row["preview_sha256"]:
             raise ValueError("Preview mismatch for " + row["id"])
-    print(render(rows, index, read_json(DATA / "stats.json"), info.get("hub")), end="")
+    extension = DATA.parent / "hub" / "release.json"
+    print(render(rows, index, read_json(DATA / "stats.json"), info.get("hub"),
+                 extension=read_json(extension) if extension.exists() else None), end="")
 
 
 if __name__ == "__main__":

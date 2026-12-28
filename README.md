@@ -1,5 +1,11 @@
 # STOLAR
 
+**[STOLAR 2.1.0](STOLAR/hub/README.md) · 6 483 katalogpostar frå 54 institusjonar.** 4 248 postar har ein 3D-modell, og 754 har dokumentert setehøgd.
+
+[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
+
+## Galleri og modellar i 2.0.0
+
 **4 241 sitjemøblar frå 39 institusjonar.** Kvar post har ein eigen 3D-modell, ei førehandsvising, mål, datering, materiale, inventarnummer og lenkjer til kjeldene.
 
 [Katalogen i éi fil · 33,0 MiB](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar-compact.zip) · [Galleri med alle modellane](https://github.com/lukketsvane/stolar-db/archive/refs/tags/stolar-v2.0.0-gallery.zip) · [Vel filer og museum](STOLAR/v2/README.md) · [Utgåve 2.0.0](https://github.com/lukketsvane/stolar-db/releases/tag/stolar-v2.0.0)
@@ -25,6 +31,7 @@ Vil du bruke alle 3D-modellane utan nettilgang, kan du pakke ut heile galleriet 
 
 | Eg vil | Fil eller rettleiing |
 |---|---|
+| Undersøkje setehøgd og overflata til modellane | [Målerutenett, delmål og samanlikning med museumsmåla](STOLAR/surfaces/README.md) |
 | Undersøkje ein stol i Python | [Opne i Colab](https://colab.research.google.com/github/lukketsvane/stolar-db/blob/stolar-v2.0.0/STOLAR/v2/Explore.ipynb) · [Last ned for Jupyter](STOLAR/v2/Explore.ipynb) |
 | Søkje og analysere lokalt | [SQLite med fritekstsøk · 66,5 MiB](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/stolar.sqlite) |
 | Opne tabellen i eit rekneark | [CSV og dei andre tabellformata](https://raw.githubusercontent.com/lukketsvane/stolar-db/stolar-v2.0.0-files/catalogue.zip) |

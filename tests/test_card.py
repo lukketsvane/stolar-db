@@ -3,9 +3,10 @@
 import unittest
 from unittest.mock import patch
 
+from test_database import sample
+
 from katalog import card, frontpage
 from katalog.records import summary
-from test_database import sample
 
 
 class DatasetCard(unittest.TestCase):
@@ -52,6 +53,14 @@ class DatasetCard(unittest.TestCase):
             self.assertIn(frontpage.DOWNLOAD + "stolar-compact.zip", page)
             self.assertIn("WHERE s.chair_id = '" + self.row["id"] + "'", page)
             self.assertNotIn("Hugging Face", page)
+            self.assertNotIn("STOLAR/hub/", page)
+            extension = dict(model_schema=card.VERSION, version="2.1.0", models=2, catalogue_only=1,
+                             objects=3, institutions={"Rijksmuseum": 3}, seat_heights=1)
+            expanded = frontpage.render(rows, index, stats, extension=extension)
+            self.assertIn("STOLAR/hub/stolar-data.zip", expanded)
+            self.assertIn("STOLAR/hub/Explore.ipynb", expanded)
+            with self.assertRaisesRegex(ValueError, "Inconsistent extension"):
+                frontpage.render(rows, index, stats, extension=dict(extension, models=3))
             hub = "https://huggingface.co/datasets/account/stolar-db"
             self.assertIn(hub, frontpage.render(rows, index, stats, hub))
             for changed in (dict(pilot=True), dict(sources={"RM": 2}), dict(tag="other")):

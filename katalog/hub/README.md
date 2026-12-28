@@ -67,4 +67,8 @@ HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 "$W/client/bin/python" tests/hub_load.py 
 
 [hub_load.py](../../tests/hub_load.py) opens all six configurations through `datasets`, checks their joins and decodes sample images. The transport keeps the original models in the versioned 2.0.0 archives. [restore.py](restore.py) accepts only whitelisted members and checks the reassembled files against `SHA256SUMS`. Use PyArrow 27.0.0 for identical elevation bytes. A fresh export on another system can differ at the byte level, particularly in SQLite. Restore from the transport to get the exact published files.
 
-The maintainer notebook is generated with `python -m katalog.hub.notebooks STOLAR/hub <commit>` after the verified transport is available at that GitHub commit. A new build must be reviewed before replacing the pinned files. Upload requires an explicit mode and the matching manifest. The publisher refuses to overwrite a different release or a dataset it does not recognize.
+Generate the reader and maintainer notebooks with `python -m katalog.hub.notebooks STOLAR/hub <commit>` after the verified transport is available at that GitHub commit. A new build must be reviewed before replacing the pinned files. Upload requires an explicit mode and the matching manifest. The publisher refuses to overwrite a different release or a dataset it does not recognize.
+
+## Compare editions
+
+Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the published CSVs. Use a new directory without `--check` to generate another copy. The comparison reads the original catalogue and checks the digest of every retained model and preview against the new manifest. It also checks the current object and axis tables before grouping by institution. The [three CSVs](../../STOLAR/hub/review/) are review aids outside the sealed Hub tree.
