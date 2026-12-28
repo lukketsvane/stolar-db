@@ -16,7 +16,7 @@ Some objects appear only in the object register. These rows contain catalogue fa
 * **FI** · Finna.fi and the individual providing institutions in `institution`. [Finna API terms](https://www.kiwi.fi/spaces/Finna/pages/53839699/Finna+API+Terms+of+Use) dedicate API metadata to the public domain under CC0. STOLAR selected object measurements, normalized names and preserved short material terms. Linked resources have their own conditions. No new Finnish images were used.
 * **Earlier museum register** · Catalogue facts from the original STOLAR sources follow the individual notices below. Objects added from that register were checked separately from any previous decision about a photograph or a 3D reconstruction.
 
-If citing this edition, give the STOLAR version, object ID, institution, accession, museum link and the dataset revision. The [processing code and review records](https://github.com/lukketsvane/stolar-db/tree/codex/expand-stolar/katalog/hub) show how the selection was made.
+If citing this edition, give the STOLAR version, object ID, institution, accession, museum link and the dataset revision. The [processing code and review records](https://github.com/lukketsvane/stolar-db/tree/c0f45dde055b08f88b9ac77ad0dd22ac4a620578/katalog/hub) show how the selection was made.
 
 ## Source material
 

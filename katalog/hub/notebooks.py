@@ -1,4 +1,4 @@
-"""Build a maintainer notebook pinned to a reviewed GitHub commit."""
+"""Build reader and maintainer notebooks pinned to a reviewed GitHub commit."""
 
 import argparse
 import re
@@ -10,6 +10,7 @@ from ..notebooks import cell
 from . import catalogue, package, restore
 
 PUBLISH = "Publish.ipynb"
+EXPLORE = "Explore.ipynb"
 HUB_VERSION = "2.8.0"
 
 
@@ -21,7 +22,9 @@ def publish_cells(directory, revision):
     names = (package.CLIENT, restore.ARCHIVE, restore.ASSETS)
     files = {name: manifest["files"][name] for name in names}
     if (stats["version"] != catalogue.VERSION or manifest["version"] != catalogue.VERSION
-            or any(hashfile(directory / name) != d["sha256"] for name, d in files.items())):
+            or any(stats[key] != manifest[key] for key in ("objects", "models"))
+            or any((directory / name).stat().st_size != d["bytes"] or hashfile(directory / name) != d["sha256"]
+                   for name, d in files.items())):
         raise ValueError("Notebook inputs differ from the verified release")
     yield cell("intro", f"""
         # Publish STOLAR {catalogue.VERSION} to Hugging Face
@@ -125,13 +128,151 @@ def publish_cells(directory, revision):
     ''', code=True)
 
 
-def write(directory, revision):
-    cells = list(publish_cells(directory, revision))
+def explore_cells(directory, revision):
+    """Make the compact tables and nine sets of views available without an account."""
+    stats = read_json(directory / "release.json")
+    files = read_json(directory / package.TRANSPORT)["files"]
+    names = ("objects", "creators", "measurements", "axis_checks", "new-views")
+    expected = {name: files[name + ".parquet"] for name in names}
+    if any((directory / (name + ".parquet")).stat().st_size != spec["bytes"]
+           or hashfile(directory / (name + ".parquet")) != spec["sha256"] for name, spec in expected.items()):
+        raise ValueError("Notebook table inputs differ from the transport")
+    size = sum(spec["bytes"] for spec in expected.values()) / (1 << 20)
+    n = stats["models"] - stats["origins"]["stolar_2_0"]
+    yield cell("about", f"""
+        # Explore STOLAR {catalogue.VERSION}
+
+        Search **{stats['objects']:,} museum records**, check who received credit for a design,
+        and compare museum measurements with the printed labels. The last section shows the
+        **{n} new reconstructions**.
+
+        Run the cells in order. The first downloads {size:.1f} MiB of verified tables and views.
+        No account or GPU is needed. Colab includes the required packages. In a local Jupyter
+        environment install `pandas`, `pyarrow` and `Pillow` first.
+
+        [Source data](https://github.com/lukketsvane/stolar-db/tree/{revision}/STOLAR/hub)
+        · [Rights and credits](https://github.com/lukketsvane/stolar-db/blob/{revision}/STOLAR/hub/TERMS.md)
+    """)
+    yield cell("read", f'''
+        from hashlib import sha256
+        from io import BytesIO
+        from urllib.request import Request, urlopen
+
+        import pandas as pd
+        import pyarrow.parquet as pq
+        from IPython.display import display
+        from PIL import Image
+
+        base = "https://raw.githubusercontent.com/lukketsvane/stolar-db/{revision}/STOLAR/hub/"
+        files = {expected!r}
+
+        def table(name):
+            spec = files[name]
+            request = Request(base + name + ".parquet", headers={{"User-Agent": "STOLAR/{catalogue.VERSION}"}})
+            with urlopen(request, timeout=120) as response:
+                data = response.read(spec["bytes"] + 1)
+            if len(data) != spec["bytes"] or sha256(data).hexdigest() != spec["sha256"]:
+                raise ValueError("Check the download for " + name)
+            return pq.read_table(BytesIO(data))
+
+        objects = table("objects").to_pandas().set_index("id", verify_integrity=True)
+        creators = table("creators").to_pandas()
+        parts = table("measurements").to_pandas()
+        checks = table("axis_checks").to_pandas()
+        views = table("new-views").to_pylist()
+        assert len(objects) == {stats['objects']} and objects.has_3d.sum() == {stats['models']}
+        assert all(t.id.isin(objects.index).all() for t in (creators, parts, checks))
+        print(f"{{len(objects):,}} museum records across {{objects.institution.nunique()}} institutions")
+        print(f"{{objects.has_3d.sum():,}} models and {{objects.seat_height_cm.count():,}} documented seat heights")
+    ''', code=True)
+    yield cell("credits", """
+        ## Find a designer across museums
+
+        Change the name and rerun the next cell. Each row is a credit. A single object can
+        have a designer, manufacturer and distributor. Look at the role and qualifier before
+        combining matches. A name match alone cannot establish a shared identity.
+    """)
+    yield cell("find", '''
+        name = "Wegner"  # @param {type:"string"}
+        hits = creators[creators.name.str.contains(name, case=False, regex=False, na=False)]
+        columns = ["title", "institution", "accession", "dating", "has_3d"]
+        matches = hits.join(objects[columns], on="id", validate="many_to_one")
+        print(len(hits), "credits across", matches.institution.nunique(), "institutions")
+        display(matches[["id", "name", "role", "qualifier", *columns, "museum_url"]].head(35))
+    ''', code=True)
+    yield cell("seats", """
+        ## Compare documented seat heights
+
+        All lengths below are in centimetres. Unknown seat heights stay empty. Use the
+        count alongside each median. This sample reflects what the museums measured.
+        Each record has the same weight, including records for a pair or set.
+    """)
+    yield cell("summarize", '''
+        groups = objects.groupby("type_en")["seat_height_cm"]
+        heights = groups.agg(records="size", measured="count", median_cm="median")
+        heights["coverage_pct"] = 100 * heights.measured / heights.records
+        display(heights[heights.measured >= 5].sort_values("measured", ascending=False).round(1))
+    ''', code=True)
+    yield cell("record", '''
+        object_id = "MOMA-3240"  # @param {type:"string"}
+        item = objects.loc[object_id]
+        print(item.title, "·", item.institution, "·", item.accession)
+        print("Height × width × depth (cm)", item.height_cm, item.width_cm, item.depth_cm)
+        print(item.measurement_text)
+        print(item.museum_url)
+        display(parts.loc[parts.id.eq(object_id), ["kind", "value_cm", "label"]])
+        display(checks.loc[checks.id.eq(object_id),
+                           ["axis", "inches_text", "converted_cm", "printed_cm", "catalogue_cm", "status"]])
+    ''', code=True)
+    yield cell("discrepancies", """
+        ## Inspect measurement flags
+
+        `converted_cm` converts the printed inches. `printed_cm` is the adjacent metric value.
+        `catalogue_cm` records the value used by STOLAR. For example, the Met's named overall
+        depth for `MET-1732` differs from the caption. The table also flags inferred axis labels
+        and unusual axis order.
+    """)
+    yield cell("flags", f'''
+        flagged = checks[checks.status.ne("consistent")]
+        assert len(flagged) == {stats['flagged_axes']} and flagged.id.nunique() == {stats['flagged_dimensions']}
+        display(flagged[["id", "axis", "inches_text", "converted_cm", "printed_cm",
+                         "catalogue_cm", "status", "museum_url"]])
+    ''', code=True)
+    yield cell("model-info", f"""
+        ## New reconstructions
+
+        Each strip shows front, side and top views of an estimated 3D model at its own scale.
+        Hidden details and thin supports can be inaccurate. Use the museum links for identification.
+        The source image credits and terms apply separately. The `elevations` configuration
+        in the full release contains these views for all {stats['models']:,} models.
+    """)
+    yield cell("gallery", f'''
+        assert len(views) == {n}
+        for row in views:
+            assert objects.at[row["id"], "model_path"] == row["model_path"]
+            image = row["views"]["bytes"]
+            assert sha256(image).hexdigest() == row["views_sha256"]
+            print(row["id"], "·", row["title"], "·", row["dating"])
+            display(Image.open(BytesIO(image)))
+            print(row["museum_url"])
+            print("Source photograph", row["image_credit"], row["image_rights"])
+    ''', code=True)
+
+
+def write_one(directory, name, cells):
+    cells = list(cells)
     for item in cells:
         if item["cell_type"] == "code":
             compile("".join(item["source"]), item["id"], "exec")
     kernel = dict(display_name="Python 3", language="python", name="python3")
-    write_json(directory / PUBLISH, dict(nbformat=4, nbformat_minor=5, metadata={"kernelspec": kernel}, cells=cells))
+    write_json(directory / name, dict(nbformat=4, nbformat_minor=5, metadata={"kernelspec": kernel}, cells=cells))
+
+
+def write(directory, revision):
+    maintainer = list(publish_cells(directory, revision))
+    reader = list(explore_cells(directory, revision))
+    write_one(directory, PUBLISH, maintainer)
+    write_one(directory, EXPLORE, reader)
 
 
 def main():

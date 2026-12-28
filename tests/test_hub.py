@@ -1,6 +1,7 @@
 """Release regressions for the extended register. No external requests."""
 
 import io
+import json
 import sqlite3
 import unittest
 from contextlib import closing
@@ -325,6 +326,45 @@ class RegisterTests(unittest.TestCase):
                 self.assertEqual(send.call_count, int(bool(mode)))
                 if mode:
                     self.assertEqual(send.call_args.kwargs["public"], mode == ["--public"])
+
+
+class NotebookTests(unittest.TestCase):
+    def test_reader_and_publisher_pin_inputs_and_default_to_no_upload(self):
+        from katalog.hub import notebooks, package
+
+        revision = "abc12345" * 5
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            names = [package.CLIENT, restore.ARCHIVE, restore.ASSETS, restore.VIEWS]
+            names.extend(name + ".parquet" for name in tables.TABLES)
+            files = {}
+            for name in names:
+                data = name.encode("utf8")
+                (root / name).write_bytes(data)
+                files[name] = dict(bytes=len(data), sha256=digest(data))
+            info = dict(version=catalogue.VERSION, models=2, objects=3, flagged_axes=0,
+                        flagged_dimensions=0, origins={catalogue.ORIGINAL: 1})
+            (root / "release.json").write_text(json.dumps(info))
+            (root / package.TRANSPORT).write_text(json.dumps(dict(info, files=files)))
+            with self.assertRaisesRegex(ValueError, "commit identifier"):
+                notebooks.write(root, "main")
+            notebooks.write(root, revision)
+            for book in (notebooks.EXPLORE, notebooks.PUBLISH):
+                cells = json.loads((root / book).read_text())["cells"]
+                code = ["".join(c["source"]) for c in cells if c["cell_type"] == "code"]
+                self.assertTrue(all(c["execution_count"] is None and not c["outputs"] for c in cells
+                                    if c["cell_type"] == "code"))
+                self.assertIn("/" + revision + "/", code[0])
+                if book == notebooks.PUBLISH:
+                    self.assertIn('action = ""', code[-1])
+                    with patch("sys.stdout", io.StringIO()):
+                        exec(code[-1], {})
+                else:
+                    self.assertNotIn("subprocess", "".join(code))
+                    self.assertNotIn("auth", "".join(code))
+            (root / "objects.parquet").write_bytes(b"edited")
+            with self.assertRaisesRegex(ValueError, "table inputs"):
+                notebooks.write(root, revision)
 
 
 class SnapshotTests(unittest.TestCase):

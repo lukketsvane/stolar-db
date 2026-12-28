@@ -1,0 +1,93 @@
+{
+  "base": "stolar-v2.0.0",
+  "files": {
+    "DATASET.md": {
+      "bytes": 12342,
+      "sha256": "aa6719a776db14a78e92c2ca210ce67b16d80eb15ddf4339437897988d4478f3"
+    },
+    "FIELDS.md": {
+      "bytes": 36880,
+      "sha256": "e9e4f7126072e1d95985594106501f91809121af2a0a7efb908f172157873d4b"
+    },
+    "SHA256SUMS": {
+      "bytes": 811211,
+      "sha256": "745588428f05a547117a2f4f0a675f8d1a438c0822ed2f2f5a1dae669416723c"
+    },
+    "TERMS.md": {
+      "bytes": 15266,
+      "sha256": "97b655e7e626250a7ac616eca6b24d8a651c66cf7406967aaa4fca74c3439032"
+    },
+    "axis_checks.csv": {
+      "bytes": 919208,
+      "sha256": "9bb8d354bd2c0c0af345e9f22d4ea7d073320a294ddf3913dafd4660f3fd2526"
+    },
+    "axis_checks.parquet": {
+      "bytes": 158606,
+      "sha256": "e50876291ed1fa7c295d2782abe3cee310594cfee3dff3bfb8ddc6303ad51bca"
+    },
+    "creators.csv": {
+      "bytes": 702089,
+      "sha256": "4e71c2cf20c738d6eaa162db7766eaf815c3f75717a5a2bfbce4c5b51e88cad9"
+    },
+    "creators.parquet": {
+      "bytes": 121282,
+      "sha256": "9d11807b8ff071b7ac16c8c573ec0619bc5c5b6919e38074c7a1eae7d1877fe6"
+    },
+    "measurements.csv": {
+      "bytes": 266872,
+      "sha256": "89fed6bb0ae7f900164baf81da1e38c8ce29c86c2254e207dc0924d8795490bd"
+    },
+    "measurements.parquet": {
+      "bytes": 45105,
+      "sha256": "3fd2e4a453d63270c19df65c5e47c4ffe44eabdba9b9533acc82726f1ce960a2"
+    },
+    "new-views.parquet": {
+      "bytes": 128388,
+      "sha256": "0f8e1f04d4ce03ffdc36f09de2a3b03414e45cdee2421dc17990cba1a7125877"
+    },
+    "objects.csv": {
+      "bytes": 4025260,
+      "sha256": "7b5403771b9f4b74fbdf115bfc69c27206d9f9a3688580a6316bfcda56501e58"
+    },
+    "objects.jsonl": {
+      "bytes": 7062727,
+      "sha256": "9a6b75050bcf1772cbbb45ddbdf57a400df91f706f33603f269d5dee29c8d6d7"
+    },
+    "objects.parquet": {
+      "bytes": 688905,
+      "sha256": "271ef5e39967be5d4d5af03c78d23e96d97303195b6287db34ddd056416be3d6"
+    },
+    "reconstructions.zip": {
+      "bytes": 5200296,
+      "sha256": "a13c1ad7d486d1fa7bef34f52902d3fad44ffacc3e2fc4b2c2494caffd7cff10"
+    },
+    "release.json": {
+      "bytes": 7357,
+      "sha256": "9be73f7bedc3f43cdb2d8879c17c301257ef84def6dba251140b4aed44e61fcb"
+    },
+    "schema.json": {
+      "bytes": 76480,
+      "sha256": "18ae06637a82ca501499bcab47dd78b3333ec2b74e07b90b9ba4d5d29a0b6d8f"
+    },
+    "stats.json": {
+      "bytes": 26996,
+      "sha256": "abae4e352d94de36a58559dae431b9d1239db91622812f5e82f1e37c226be0d5"
+    },
+    "stolar-data.zip": {
+      "bytes": 37745757,
+      "sha256": "f40ac41ccde99cb6bd1fd887547433beb7ada3fc8769cc24e0df2734bddfe927"
+    },
+    "stolar-tools.zip": {
+      "bytes": 935437,
+      "sha256": "fe0382e3fc9a9c49b590327d4f79bb17984bb516a6bd8dc55dccb84e86fdb737"
+    },
+    "validator.jsonl": {
+      "bytes": 785960,
+      "sha256": "0c709d8acf9a6fe83aa44c94b26e08b57ff44ac889309bd977ea36e593e81bb1"
+    }
+  },
+  "manifest_sha256": "745588428f05a547117a2f4f0a675f8d1a438c0822ed2f2f5a1dae669416723c",
+  "models": 4248,
+  "objects": 6483,
+  "version": "2.1.0"
+}

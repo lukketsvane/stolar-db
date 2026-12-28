@@ -4,8 +4,9 @@ from ..common import DATA, MUSEUMS
 from ..schema import REPOSITORY
 from . import catalogue, cleveland, cooper, finna, met, minneapolis, moma, smithsonian, tables
 
-SOURCE = REPOSITORY + "/tree/codex/expand-stolar"
-TERMS_LINK = REPOSITORY + "/blob/codex/expand-stolar/STOLAR/hub/TERMS.md"
+SOURCE_REVISION = "c0f45dde055b08f88b9ac77ad0dd22ac4a620578"
+SOURCE = REPOSITORY + "/tree/" + SOURCE_REVISION
+TERMS_LINK = REPOSITORY + "/blob/" + SOURCE_REVISION + "/STOLAR/hub/TERMS.md"
 CONFIGS = tables.PARQUET | {"models": card.PARQUET, "elevations": publish.ELEVATIONS}
 
 

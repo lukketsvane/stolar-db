@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 from zipfile import ZipFile
 
-from .. import download, publish
+from .. import card, download, publish
 from ..common import DATA, ROOT, by_id, digest, hashfile, read_rows
 from ..distribute import zip_files
 from ..inputs import write_json
@@ -15,7 +15,25 @@ from .publish import verify
 CLIENT = "stolar-tools.zip"
 TRANSPORT = "transport.json"
 README = "DATASET.md"
-DIRECT = ("TERMS.md", "release.json", publish.MANIFEST, *(name + ".csv" for name in tables.TABLES))
+DIRECT = ("TERMS.md", "FIELDS.md", "schema.json", "stats.json", "release.json",
+          "validator.jsonl", "objects.jsonl", publish.MANIFEST, *(name + ".csv" for name in tables.TABLES))
+
+
+def reader_guide(text):
+    """Resolve the Hub card's file links in the smaller GitHub distribution."""
+    body = text.split("\n---\n", 1)[1].lstrip()
+    body = body.replace("](./preview/", "](../v2/preview/")
+    for name, path in tables.PARQUET.items():
+        body = body.replace(f"]({path})", f"]({name}.parquet)")
+    for path in ("STOLAR.csv", "catalogue.jsonl", "stolar.sqlite", card.PARQUET):
+        body = body.replace(f"]({path})", f"]({restore.ARCHIVE})")
+    body = body.replace(f"]({publish.ELEVATIONS})", "](README.md#restore-the-complete-release)")
+    body = body.replace("Set `repo_id` to the dataset ID shown at the top of this page.",
+                        "When using the Hugging Face release, set `repo_id` to its dataset ID.")
+    return body.replace("## Choose a table", "## Choose a table\n\n"
+                        "The GitHub links for SQLite and the full model catalogue download "
+                        "[the data archive](stolar-data.zip). The complete elevation table is part of the "
+                        "[restored release](README.md#restore-the-complete-release).")
 
 
 def new_views(folder, target, added):
@@ -61,7 +79,7 @@ def pack(folder, output):
     shutil.copyfile(models.BUNDLE, output / restore.ASSETS)
     for file in DIRECT:
         shutil.copyfile(folder / file, output / file)
-    shutil.copyfile(folder / "README.md", output / README)
+    (output / README).write_text(reader_guide((folder / "README.md").read_text(encoding="utf8")), encoding="utf8")
     for name, path in tables.PARQUET.items():
         shutil.copyfile(folder / path, output / (name + ".parquet"))
     print("Packing the typed tables, database and credits", flush=True)
