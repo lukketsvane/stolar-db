@@ -18,7 +18,7 @@ from . import (
     tables,
 )
 
-SOURCE_REVISION = "555adeaf33d4b5edda07db7bf4fca8083ca5ecf6"
+SOURCE_REVISION = "b8c9389373fd3fa9af89f6e7d5dcd861ee33e424"
 SOURCE = REPOSITORY + "/tree/" + SOURCE_REVISION
 TERMS_LINK = REPOSITORY + "/blob/" + SOURCE_REVISION + "/STOLAR/hub/TERMS.md"
 PREVIOUS = REPOSITORY + "/tree/b2bcd0d6db1afc23cbb49d270d6da217c14d6e79/STOLAR/hub"

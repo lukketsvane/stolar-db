@@ -86,7 +86,7 @@
         "accession",
         "museum_url"
       ],
-      "title": "STOLAR 2.2.0 · axis_checks",
+      "title": "STOLAR 2.3.0 · axis_checks",
       "type": "object"
     },
     "creators": {
@@ -154,7 +154,7 @@
         "museum",
         "museum_url"
       ],
-      "title": "STOLAR 2.2.0 · creators",
+      "title": "STOLAR 2.3.0 · creators",
       "type": "object"
     },
     "measurements": {
@@ -219,7 +219,7 @@
         "accession",
         "museum_url"
       ],
-      "title": "STOLAR 2.2.0 · measurements",
+      "title": "STOLAR 2.3.0 · measurements",
       "type": "object"
     },
     "objects": {
@@ -478,7 +478,8 @@
             "museum_register",
             "science_museum_group",
             "smithsonian_open_access",
-            "stolar_2_0"
+            "stolar_2_0",
+            "swedish_history_museums"
           ],
           "minLength": 1,
           "type": "string"
@@ -689,7 +690,7 @@
         "preview_path",
         "origin"
       ],
-      "title": "STOLAR 2.2.0 · objects",
+      "title": "STOLAR 2.3.0 · objects",
       "type": "object"
     }
   },

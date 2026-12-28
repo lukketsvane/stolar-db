@@ -1,4 +1,4 @@
-# STOLAR 2.2.0 · 12 additional reconstructions
+# STOLAR 2.3.0 · 12 additional reconstructions
 
 [Browse the register](../../README.md) · [Download GLBs and previews](../../reconstructions.zip) · [Photo credits and terms](../../TERMS.md)
 

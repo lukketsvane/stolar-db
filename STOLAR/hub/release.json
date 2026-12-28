@@ -1,15 +1,15 @@
 {
   "axis_checks": 7978,
-  "catalogue_only": 2795,
+  "catalogue_only": 2919,
   "checked_objects": 2660,
-  "credited_objects": 3654,
-  "credits": 5791,
+  "credited_objects": 3665,
+  "credits": 5803,
   "dimension_status": {
     "axes_and_units_agree": 998,
     "axis_inferred": 2,
     "axis_order": 1,
     "overall_differs": 4,
-    "reported": 4386,
+    "reported": 4510,
     "unit_conflict": 6,
     "units_agree": 1649
   },
@@ -24,6 +24,7 @@
     "Espoon kaupunginmuseo": 13,
     "HKM / Kulttuurihistoriallinen": 1,
     "HUS": 19,
+    "Hallwylska museet": 5,
     "Heinolan museot": 27,
     "Hotelli- ja ravintolamuseo": 2,
     "Hyvinkään kaupunginmuseo": 2,
@@ -87,6 +88,7 @@
     "Salon historiallinen museo": 1,
     "Satakunnan Museo": 26,
     "Science Museum Group": 23,
+    "Skoklosters slott": 119,
     "Suomen Rautatiemuseo": 14,
     "Suomen kansallismuseo": 101,
     "Suomen käsityön museo": 4,
@@ -109,24 +111,24 @@
     "composite": 10,
     "glass": 37,
     "horn and antler": 3,
-    "leather": 687,
+    "leather": 701,
     "metal": 1667,
     "padding": 964,
     "paper": 81,
-    "plant fibre": 667,
+    "plant fibre": 671,
     "polymer": 624,
     "shell": 49,
     "stone": 11,
     "surface finish": 1491,
     "synthetic leather": 76,
-    "textile": 2529,
-    "wood": 6278
+    "textile": 2590,
+    "wood": 6402
   },
   "measured_objects": 919,
   "measurement_scopes": {
     "each": 40,
     "first_member": 2,
-    "unmarked": 7004
+    "unmarked": 7128
   },
   "model_schema": "2.0.0",
   "models": 4251,
@@ -149,7 +151,7 @@
     "WAM": 2,
     "WM": 18
   },
-  "objects": 7046,
+  "objects": 7170,
   "origins": {
     "chicago": 284,
     "cleveland": 24,
@@ -163,7 +165,8 @@
     "museum_register": 548,
     "science_museum_group": 23,
     "smithsonian_open_access": 216,
-    "stolar_2_0": 4239
+    "stolar_2_0": 4239,
+    "swedish_history_museums": 124
   },
   "part_kinds": {
     "across_arm_ends_width": 8,
@@ -283,28 +286,29 @@
     "NMAAHC": 62,
     "NMAH": 198,
     "RM": 607,
+    "SHM": 124,
     "SMG": 23,
     "VA": 1259,
     "WAM": 3,
     "WM": 21
   },
   "title_scopes": {
-    "group": 71,
-    "member": 280,
-    "unmarked": 6695
+    "group": 74,
+    "member": 325,
+    "unmarked": 6771
   },
   "types": {
     "Gripsholm chair": 6,
     "Viennese chair": 29,
     "Windsor chair": 24,
-    "armchair": 2073,
+    "armchair": 2115,
     "backstool": 1,
     "bishop's chair": 1,
     "bridal chair": 2,
     "cantilever chair": 8,
     "captain's chair": 2,
     "ceremonial chair": 1,
-    "chair": 2756,
+    "chair": 2830,
     "child's chair": 128,
     "church chair": 9,
     "cinema chair": 1,
@@ -313,7 +317,7 @@
     "corner chair": 6,
     "desk chair": 61,
     "dining chair": 119,
-    "folding chair": 61,
+    "folding chair": 63,
     "hall chair": 9,
     "high-back chair": 17,
     "kneeling chair": 1,
@@ -321,19 +325,19 @@
     "lounge chair": 170,
     "reading chair": 4,
     "reclining chair": 3,
-    "rocking chair": 82,
+    "rocking chair": 83,
     "school chair": 3,
     "sewing chair": 1,
-    "sgabello": 45,
+    "sgabello": 47,
     "side chair": 885,
     "slat-back chair": 3,
     "slipper chair": 10,
     "spindle-back chair": 19,
     "stacking chair": 81,
-    "stool": 386,
+    "stool": 389,
     "swivel chair": 12,
     "throne": 9,
     "wing chair": 8
   },
-  "version": "2.2.0"
+  "version": "2.3.0"
 }
