@@ -388,6 +388,16 @@ def cma_dimensions(r):
     return text_dimensions(text, "CMA · measurements")
 
 
+def finna_seat(text):
+    """An explicit height from the floor to a seat, even in a part-only record."""
+    match = re.fullmatch(
+        rf"(?:istumakorkeus,?|istuinkorkeus(?:,\s*korkeus)?|istuimen korkeus|(?:etu)?korkeus,?\s*"
+        rf"\(?istu(?:in|inosa|inkorkeus|imen|imen etureuna|imen keskeltä)\)?)"
+        rf"\s*:?\s*({NUM})\s*(cm|mm|m)\.?", clean(text), re.I)
+    if match:
+        return converted(*match.groups())
+
+
 def finna_dimensions(lines):
     """Finnish LIDO statements. Use the largest unqualified whole axis.
 
@@ -398,12 +408,12 @@ def finna_dimensions(lines):
     axes = {"korkeus": "height", "leveys": "width", "syvyys": "depth", "pituus": "length",
             "takakorkeus": "rear_height", "etukorkeus": "front_height",
             "takaleveys": "rear_width", "etuleveys": "front_width"}
-    # Some institutions put several named dimensions on one line. Only
-    # split at an axis name. Decimal commas must remain part of the number.
+    # Split successive measurements only after a unit. In "selkänoja, korkeus"
+    # the comma introduces the axis of the backrest, not the whole chair.
     parts = [part for line in lines for part in re.split(
-        r"(?:[,;]\s*|(?<=cm)\s+|(?<=mm)\s+)(?=(?:(?:etu|taka)?(?:korkeus|leveys)|syvyys|pituus|"
-        r"istuin(?:korkeus|leveys|syvyys)|"
-        r"istuimen korkeus|paino)\b)",
+        r"(?:(?<=cm)|(?<=mm)|(?<=\bm)|(?<=kg)|(?<=\bg)|(?<=\(koko esine\)))"
+        r"(?:\.?[,;]\s*|\.?\s+)(?=(?:(?:etu|taka)?(?:korkeus|leveys)|syvyys|pituus|"
+        r"istuin(?:korkeus|leveys|syvyys)|istumakorkeus|istuimen korkeus|paino)\b)",
         clean(line), flags=re.I)]
     for item in parts:
         text = clean(item).lower()
@@ -411,18 +421,14 @@ def finna_dimensions(lines):
             rf"((?:etu|taka)?(?:korkeus|leveys)|syvyys|pituus)"
             rf"(?:(?:,\s*|\s+)(?:suurin|edessä|max\.?|maksimi|takana|ylhäältä|tuoli|palli|etu|taka|\(kokonais\)))?"
             rf"\s*:?\s*({NUM})\s*(cm|mm|m)(?:\s*\(koko esine\))?\.?", text)
-        seat_match = re.fullmatch(
-            rf"(?:istuinkorkeus|istuimen korkeus|(?:etu)?korkeus,?\s*"
-            rf"\(?istu(?:in|inosa|inkorkeus|imen|imen etureuna|imen keskeltä)\)?)"
-            rf"\s*:?\s*({NUM})\s*(cm|mm|m)", text)
         weight = re.fullmatch(rf"paino\s*:?\s*({NUM})\s*(kg|g)", text)
         if match:
             axis = axes[match[1]]
             n = converted(match[2], match[3])
             if n is not None:
                 values[axis] = max(values.get(axis, 0), n)
-        elif seat_match:
-            seats[converted(*seat_match.groups())] = clean(item)
+        elif seat_cm := finna_seat(text):
+            seats[seat_cm] = clean(item)
         elif weight:
             values["weight"] = converted(*weight.groups(), weight=True)
     basis = "Finna · measurements (max per whole axis)"

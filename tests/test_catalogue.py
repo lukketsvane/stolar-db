@@ -348,6 +348,19 @@ class Dimensions(unittest.TestCase):
         row = finna_dimensions(["korkeus: 92 cm", "korkeus, istuinosa: 47 cm", "istuinkorkeus: 49 cm"])
         self.assertIsNone(row["seat_height_cm"])
 
+    def test_finna_vantaa_keeps_part_before_axis_and_separate_seat_terms(self):
+        parts = ["selkänoja, korkeus 98 cm", "istuinkorkeus, korkeus 46,5 cm",
+                 "istuin edestä, leveys 47 cm", "selkänoja, leveys 41 cm", "istuin, syvyys 44,5 cm"]
+        result = finna_dimensions(parts)
+        self.assertTrue(all(result[k + "_cm"] is None for k in ("height", "width", "depth", "seat_height")))
+        valid = finna_dimensions(parts + ["korkeus 100 cm", "leveys 53 cm", "syvyys 51 cm"])
+        self.assertEqual((valid["height_cm"], valid["width_cm"], valid["depth_cm"]), (100, 53, 51))
+        self.assertEqual((valid["seat_height_cm"], valid["seat_height_label"]), (46.5, parts[1]))
+        d = finna_dimensions(["korkeus 85,5 cm, leveys 37,5 cm, istumakorkeus, 43,5 cm"])
+        self.assertEqual((d["height_cm"], d["seat_height_cm"]), (85.5, 43.5))
+        self.assertIsNone(finna_dimensions(["korkeus 92 cm", "istumakorkeus, 43 cm",
+                                            "istuinkorkeus, korkeus 45 cm"])["seat_height_cm"])
+
     def test_weight_source_and_qualifiers(self):
         for text, kg in [
             ("wt. approximated: 44 × 18 × 18 in., 10 lb. (112.7 × 47.6 × 46.4 cm, 4.5 kg)", 4.5),
