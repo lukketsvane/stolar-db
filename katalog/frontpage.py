@@ -34,7 +34,7 @@ def render(rows, index, stats, hub=None, *, extension=None):
             raise ValueError("Inconsistent extension and gallery editions")
         newer = f"""**[STOLAR {extension['version']}](STOLAR/hub/README.md) · {amount(extension['objects'])} katalogpostar frå {len(extension['institutions'])} institusjonar.** {amount(extension['models'])} postar har ein 3D-modell, og {amount(extension['seat_heights'])} har dokumentert setehøgd.
 
-[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
+[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Kontroller mål og kjelder utan nett](STOLAR/review/) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
 
 ## Galleri og modellar i {VERSION}
 
