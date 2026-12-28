@@ -23,6 +23,8 @@
 
 ## Search the collection
 
+[Download the offline reviewer · 39 MiB](https://raw.githubusercontent.com/lukketsvane/stolar-db/771c087733a1f145364b66de81a5210cdb34891e/STOLAR/review/stolar-review.zip). Extract the ZIP and open `stolar-review.html` in Firefox or Chromium. Compare unit conflicts, title changes and Swedish source decisions. The file includes all 7,170 records and the 4,251 sets of rendered views. Use **Export CSV** to save notes and **Import review CSV** to continue later.
+
 In [Explore.ipynb](https://raw.githubusercontent.com/lukketsvane/stolar-db/ea73646c67e64f766b3f03cf20b8aca24d92dae0/STOLAR/hub/Explore.ipynb), the first search shows the 124 records added in 2.3.0. Try `björk` for birch or `1888_SKO` for a specific chair. Select **All** for earlier records and models, or choose any museum code. Select **member** or **group** to check how titles describe sets. Use the width and seat-height filters together to narrow the results. This notebook needs no sign-in.
 
 Open `stolar.sqlite` with SQLite 3.37 or newer and FTS5. The `objects` table includes the 2,919 records with no model. The `chairs` table contains the modelled subset. Run the first query to search across titles, maker names, materials, institutions and accession numbers.

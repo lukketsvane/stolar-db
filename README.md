@@ -2,7 +2,7 @@
 
 **[STOLAR 2.3.0](STOLAR/hub/README.md) · 7 170 katalogpostar frå 88 institusjonar.** 4 251 postar har ein 3D-modell, og 756 har dokumentert setehøgd.
 
-[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
+[Last ned tabellane og SQLite](STOLAR/hub/stolar-data.zip) · [Opne CSV](STOLAR/hub/objects.csv) · [Kontroller mål og kjelder utan nett](STOLAR/review/) · [Undersøk i Python](STOLAR/hub/Explore.ipynb) · [Kjelder og kontrollar](katalog/data/hub/)
 
 ## Galleri og modellar i 2.0.0
 
