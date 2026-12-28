@@ -1,0 +1,76 @@
+"""Check the edition crosswalk and the small tables that support manual review."""
+
+import csv
+import io
+import unittest
+from collections import Counter
+
+from katalog.hub import catalogue, review
+
+
+def decode(data):
+    return list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+
+
+class ReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = review.reports()
+        cls.changes = decode(cls.data["changes.csv"])
+        cls.flags = decode(cls.data["dimension-review.csv"])
+        cls.institutions = decode(cls.data["coverage.csv"])
+
+    def test_downloads_are_reproducible(self):
+        for name, content in self.data.items():
+            with self.subTest(name=name):
+                self.assertEqual(content, (review.DIRECTORY / "review" / name).read_bytes())
+
+    def test_each_edition_reconciles_with_the_change_log(self):
+        self.assertEqual(len({r["id"] for r in self.changes}), 6485)
+        self.assertEqual(Counter(r["change"] for r in self.changes),
+                         dict(retained=4235, added_catalogue_only=2235, added_with_model=9,
+                              seat_height_added=4, excluded_part_dimensions=2))
+        self.assertEqual({r["id"] for r in self.changes if r["in_2_1"] == "false"}, catalogue.PART_ONLY)
+        self.assertEqual(sum(r["in_2_0"] == "true" for r in self.changes), 4241)
+        self.assertEqual(sum(r["in_2_1"] == "true" for r in self.changes), 6483)
+        self.assertEqual({r["id"]: float(r["seat_height_2_1_cm"]) for r in self.changes
+                          if r["change"] == "seat_height_added" and not r["seat_height_2_0_cm"]},
+                         {f"FI-vantaa.esine-705-{k}": value for k, value in enumerate((43, 43.5, 42.5, 41.5), 49)})
+
+    def test_coverage_sums_count_records_once(self):
+        self.assertEqual(len({r["institution"] for r in self.institutions}), 54)
+        totals = Counter()
+        for row in self.institutions:
+            n = {k: int(v) for k, v in row.items() if k != "institution"}
+            self.assertEqual(n["records_2_1"], n["records_2_0"] + n["added"] - n["excluded"])
+            self.assertEqual(n["records_2_1"], n["models"] + n["catalogue_only"])
+            totals.update(n)
+        self.assertEqual(totals, dict(records_2_0=4241, records_2_1=6483, added=2244, excluded=2,
+                                      models=4248, catalogue_only=2235, with_credit=3388, with_seat_height=754,
+                                      with_axis_checks=2637, dimension_review=13))
+
+    def test_discrepancies_preserve_values_and_order(self):
+        self.assertEqual(len(self.flags), 18)
+        self.assertEqual(len({r["id"] for r in self.flags}), 13)
+        self.assertTrue(all(r["measurement_text"] and r["museum_url"] and r["status"] != "consistent"
+                            for r in self.flags))
+        depth, = [r for r in self.flags if r["id"] == "MET-1732"]
+        self.assertEqual((depth["printed_cm"], depth["catalogue_cm"]), ("40.0", "36.2"))
+        self.assertEqual([r["axis"] for r in self.flags if r["id"] == "MET-822455"], ["width", "height"])
+
+    def test_missing_and_changed_assets_fail_closed(self):
+        old = {k: {} for k in catalogue.PART_ONLY}
+        with self.assertRaisesRegex(ValueError, "exclusions"):
+            list(review.changes({}, {}, {}))
+        old["A"] = dict(model_sha256="a", preview_sha256="b")
+        new = {"A": dict(model_path="p", preview_path="q")}
+        with self.assertRaisesRegex(ValueError, "model or preview"):
+            list(review.changes(old, new, {"p": "a", "q": "different"}))
+
+    def test_missing_axes_and_unsafe_export_fail(self):
+        with self.assertRaisesRegex(ValueError, "Missing dimension"):
+            list(review.flagged({"X": {"dimension_status": "unit_conflict"}}, []))
+        with self.assertRaisesRegex(ValueError, "Unsafe"):
+            review.encode([{"id": "X", "title": " =1+2"}])
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            review.encode([{"id": "X"}, {"title": "Y"}])

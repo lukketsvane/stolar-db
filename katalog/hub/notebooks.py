@@ -2,9 +2,12 @@
 
 import argparse
 import re
+from inspect import getsource
 from pathlib import Path
+from textwrap import indent
 
 from ..common import hashfile
+from ..download import transfer
 from ..inputs import read_json, write_json
 from ..notebooks import cell
 from . import catalogue, package, restore
@@ -12,6 +15,13 @@ from . import catalogue, package, restore
 PUBLISH = "Publish.ipynb"
 EXPLORE = "Explore.ipynb"
 HUB_VERSION = "2.8.0"
+
+
+def fetch_code():
+    """Reuse the downloader's tested retry policy before its archive is available."""
+    imports = ("import socket, time\nfrom http.client import IncompleteRead\n"
+               "from urllib.error import HTTPError, URLError\n\n")
+    return indent(imports + getsource(transfer).strip(), " " * 8).lstrip()
 
 
 def publish_cells(directory, revision):
@@ -43,6 +53,8 @@ def publish_cells(directory, revision):
         from urllib.request import Request, urlopen
         from zipfile import ZipFile
 
+        {fetch_code()}
+
         if sys.version_info < (3, 11):
             raise RuntimeError("Use Python 3.11 or newer.")
         work = Path(tempfile.mkdtemp(prefix="stolar-"))
@@ -55,8 +67,10 @@ def publish_cells(directory, revision):
         def checked(name):
             spec = expected[name]
             request = Request(base + name, headers={{"User-Agent": "stolar/{catalogue.VERSION}"}})
-            with urlopen(request, timeout=180) as response:
-                data = response.read(spec["bytes"] + 1)
+            def fetch():
+                with urlopen(request, timeout=180) as response:
+                    return response.read(spec["bytes"] + 1)
+            data = transfer(name, fetch)
             if len(data) != spec["bytes"] or hashlib.sha256(data).hexdigest() != spec["sha256"]:
                 raise ValueError("Unexpected file " + name)
             return data
@@ -163,14 +177,18 @@ def explore_cells(directory, revision):
         from IPython.display import display
         from PIL import Image
 
+        {fetch_code()}
+
         base = "https://raw.githubusercontent.com/lukketsvane/stolar-db/{revision}/STOLAR/hub/"
         files = {expected!r}
 
         def table(name):
             spec = files[name]
             request = Request(base + name + ".parquet", headers={{"User-Agent": "STOLAR/{catalogue.VERSION}"}})
-            with urlopen(request, timeout=120) as response:
-                data = response.read(spec["bytes"] + 1)
+            def fetch():
+                with urlopen(request, timeout=120) as response:
+                    return response.read(spec["bytes"] + 1)
+            data = transfer(name, fetch)
             if len(data) != spec["bytes"] or sha256(data).hexdigest() != spec["sha256"]:
                 raise ValueError("Check the download for " + name)
             return pq.read_table(BytesIO(data))
