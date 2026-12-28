@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'unsafe-inline'">
+<title>Stolar · Setehøgder</title>
+<link rel="icon" href="<!--ICON-->">
+<style><!--STYLES--></style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <img src="<!--ICON-->" width="32" height="38" alt="">
+    <strong>Stolar</strong><span class="version">2.0</span>
+    <div class="actions">
+      <button id="how" data-en="Method">Metode</button>
+      <div class="segments" role="group" aria-label="Language">
+        <button id="nn" aria-label="Nynorsk" aria-pressed="true">NN</button>
+        <button id="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1 data-en="Seat heights">Setehøgder</h1>
+      <p data-en="Compare the museum’s seat height with the surface at the centre of the 3D model.">Samanlikn setehøgda frå museet med flata midt i 3D-modellen.</p>
+    </div>
+    <button class="primary" id="download">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
+      <span data-en="Export selection">Last ned utval</span> <span>CSV</span>
+    </button>
+  </div>
+  <div class="toolbar">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.7"/><path d="M13 13l5 5"/></svg>
+      <input id="find" type="search" autocomplete="off" maxlength="200">
+    </label>
+    <select id="edition"></select>
+    <select id="source"></select>
+    <select id="scope"></select>
+    <button id="clear" data-en="Reset">Nullstill</button>
+  </div>
+  <section id="stats" aria-live="polite">
+    <div><span data-en="Objects">Gjenstandar</span><b id="count"></b></div>
+    <div><span data-en="Paired measurements">Målepar</span><b id="pairs"></b></div>
+    <div><span data-en="Median absolute difference">Median absolutt skilnad</span><b id="median"></b></div>
+    <div><span data-en="Within 2 cm">Innanfor 2 cm</span><b id="close"></b></div>
+    <div class="chart"><span data-en="Model minus museum">Modell minus museum</span><svg id="plot" viewBox="0 0 260 58" role="img"></svg></div>
+  </section>
+  <p hidden id="empty" data-en="No chairs match. Reset the filters or try another name.">Ingen treff. Nullstill filtra eller prøv eit anna namn.</p>
+  <div id="layout">
+    <article aria-labelledby="name">
+      <div class="heading">
+        <div class="label"><span id="object"></span> <span id="dating"></span></div>
+        <div class="step">
+          <button id="prev"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+          <button id="next"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <h2 id="name"></h2>
+      <p class="metadata"><span id="collection"></span> · <a id="museum" target="_blank" rel="noopener noreferrer"></a> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 10l8-8m-7 0h7v7"/></svg></p>
+      <div class="figures">
+        <figure>
+          <figcaption>
+            <div class="segments">
+              <button id="side" aria-pressed="true" data-en="Side">Side</button>
+              <button id="front" aria-pressed="false" data-en="Front">Front</button>
+            </div>
+            <span id="total"></span>
+          </figcaption>
+          <canvas id="silhouette" width="700" height="600" role="img"></canvas>
+        </figure>
+        <figure>
+          <figcaption><b data-en="From above">Ovanfrå</b><span id="footprint"></span></figcaption>
+          <canvas id="map" width="700" height="600" role="img" tabindex="0"></canvas>
+          <output id="readout"></output>
+        </figure>
+      </div>
+      <dl>
+        <div class="museum"><dt data-en="Museum seat">Sete frå museet</dt><dd id="seat"></dd></div>
+        <div class="model"><dt data-en="Model surface">Modellflate</dt><dd id="surface"></dd></div>
+        <div><dt data-en="Difference">Skilnad</dt><dd id="diff"></dd></div>
+      </dl>
+      <p class="note" id="explanation"></p>
+      <section id="reference" hidden>
+        <h3 data-en="Compare two 3D models">Samanlikn to 3D-modellar</h3>
+        <p><a id="reference-link" target="_blank" rel="noopener noreferrer"></a></p>
+        <p id="reference-result"></p>
+        <img id="overlay" width="960" height="320" alt="">
+        <div id="overlap"></div>
+        <p data-en="Charcoal shows the overlap, teal the museum alone and orange STOLAR alone. All views use the same scale. These models are separate from the seat measurements above.">Mørkegrått viser overlapp. Grønt viser berre museumsmodellen og oransje berre STOLAR. Alle opprissa har same målestokk. Samanlikninga av modellane er skild frå setemåla ovanfor.</p>
+      </section>
+      <details id="evidence">
+        <summary data-en="Evidence and sample coverage">Kjelde og målepunkt</summary>
+        <div id="facts"></div>
+      </details>
+      <p class="credits"><span data-en="Source photo">Kjeldefoto</span> · <a id="rights" target="_blank" rel="noopener noreferrer"></a> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 10l8-8m-7 0h7v7"/></svg></p>
+    </article>
+    <aside>
+      <div class="list-header"><h2 data-en="Objects">Gjenstandar</h2><select id="order"></select></div>
+      <div class="row legend" aria-hidden="true"><span data-en="Object">Gjenstand</span><span data-en="Museum">Museum</span><span data-en="Model">Modell</span><span>Δ cm</span></div>
+      <div id="list"></div>
+      <div class="pager"><button id="back" data-en="Previous">Førre</button><span id="page"></span><button id="more" data-en="Next">Neste</button></div>
+    </aside>
+  </div>
+  <footer>STOLAR 2.0.0 &ensp; / &ensp; <span data-en="The models are approximate AI reconstructions. Missing museum measurements remain blank.">Modellane er omtrentlege KI-rekonstruksjonar. Manglande museumsmål står tomme.</span></footer>
+</main>
+<dialog id="method">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 data-en="How to read the comparison">Slik les du samanlikninga</h2>
+  <div lang="nn">
+    <p>Vel mellom utgåve 2.0.0 og den nye gjennomgangen. Vi har funne seks setehøgder til hos Vantaan kaupunginmuseo i Finna. To av desse postane har berre delmål. Vi held modellane deira utanfor samanlikninga. CSV-fila viser begge utgåvene.</p>
+    <p>Høgd, breidd og djupn på heile møbelet kjem frå museumsposten. Desse måla bestemmer skalaen til 3D-modellen. Vi brukar setehøgda frå museet først når vi samanliknar resultata.</p>
+    <p>Vi sender strålar ovanfrå og ned mot golvet i eit rutenett på 96 × 96 punkt. Kvart punkt viser høgda over golvet ved første treff. Lyse punkt ligg høgt. Kvitt tyder at vi ikkje trefte modellen.</p>
+    <p>Den stipla ruta dekkjer den midtre halvparten av både breidda og djupna. Vi brukar medianen av treffa her. Når færre enn halvparten av strålane treffer, står målet tomt. Stor høgdeskilnad i ruta kan tyde på at vi treff eit armlene eller ein rygg.</p>
+    <p>Ein positiv skilnad tyder at modellen er høgare ved målepunktet. Histogrammet viser talet på par i kvar heile centimeter, avrunda til næraste centimeter. Ytterkantane samlar avvik frå 10 cm og oppover. Talet for 2 cm byggjer på skilnaden før avrunding.</p>
+    <p>Utvalet med kjende setehøgder er skeivt fordelt mellom musea. Dei to modellmetodane dekkjer ulike stolar. Måla eignar seg til å undersøkje desse gjenstandane, og kan ikkje føreseie nøyaktigheita for alle stolar.</p>
+    <p>Vel «3D-modell frå museet» for å sjå dei tre gjenstandane som Cleveland Museum of Art har publisert eigne modellar av. Prosentane viser overlappen mellom silhuettane som del av det samla arealet dei dekkjer.</p>
+  </div>
+  <div lang="en" hidden>
+    <p>Switch between release 2.0.0 and the reviewed data. We found six more seat heights from Vantaan kaupunginmuseo in Finna. Two of those records give only part dimensions, so we withhold the comparison. The CSV includes both sets of measurements.</p>
+    <p>The museum’s overall height, width and depth set the scale of each 3D model. The comparison uses the museum’s seat height only after measuring the mesh.</p>
+    <p>We cast rays downwards through a 96 × 96 grid, recording the height above the floor at the first hit. Lighter colours mean higher surfaces. White means the ray missed.</p>
+    <p>The dashed rectangle covers the middle half of the width and depth. We take the median of the hits inside it. If fewer than half the rays hit, the measurement stays blank. Large variation can mean the patch includes part of an arm or back.</p>
+    <p>A positive difference means the model surface is higher. The histogram counts pairs by difference rounded to the nearest centimetre. The end bins include all differences of 10 cm or more in either direction. The 2 cm statistic uses unrounded differences.</p>
+    <p>Seat heights are unevenly documented across museums. The reconstruction methods cover different objects. These measurements describe the selected chairs and cannot predict accuracy across the collection.</p>
+    <p>Choose “Museum 3D model” to see the three objects with independent models from the Cleveland Museum of Art. Overlap measures the area common to both silhouettes as a percentage of the area covered by either.</p>
+  </div>
+</dialog>
+<pre id="licences" hidden><!--LICENCES--></pre>
+<script type="application/json" id="data"><!--DATA--></script>
+<script><!--JS--></script>
+</body>
+</html>
