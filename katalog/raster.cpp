@@ -38,11 +38,11 @@ extern "C" void raster(int size, int count, const float *positions, const int *f
     }
 }
 
-// Binary orthographic union of projected triangles. Sample pixel centres and
-// include edges, so adjacent faces and reversed windings give the same mask.
-// Overlapping surfaces count once, regardless of their distance from the eye.
-extern "C" void silhouette(int size, int count, const double *xy, const int *faces,
-                           unsigned char *pixels) {
+// Sample pixel centres and include shared edges for either winding. A silhouette
+// needs only the first hit. For a height map compare all hits along the ray.
+template<bool heights>
+static void project(int size, int count, const double *xy, const int *faces,
+                    unsigned char *pixels, const double *y_mm, double *top) {
     for (int t = 0; t < 3 * count; t += 3) {
         const double *a = xy + 2 * faces[t];
         const double *b = xy + 2 * faces[t + 1];
@@ -58,13 +58,30 @@ extern "C" void silhouette(int size, int count, const double *xy, const int *fac
         int ymax = std::min(size - 1, int(std::max({a[1], b[1], c[1]})));
         for (int y = ymin; y <= ymax; ++y) {
             for (int x = xmin; x <= xmax; ++x) {
-                if (pixels[y * size + x]) continue;
+                const int p = y * size + x;
+                if (!heights && pixels[p]) continue;
                 const double dx = x + .5 - a[0], dy = y + .5 - a[1];
                 const double u = sign * (dx * acy - dy * acx);
                 const double v = sign * (abx * dy - aby * dx);
-                if (u >= -1e-10 && v >= -1e-10 && u + v <= std::abs(det) + 1e-10)
-                    pixels[y * size + x] = 255;
+                if (u < -1e-10 || v < -1e-10 || u + v > std::abs(det) + 1e-10) continue;
+                if constexpr (heights) {
+                    const double h = y_mm[faces[t]];
+                    const double dh = u * (y_mm[faces[t+1]] - h) + v * (y_mm[faces[t+2]] - h);
+                    top[p] = std::max(top[p], h + dh / std::abs(det));
+                } else {
+                    pixels[p] = 255;
+                }
             }
         }
     }
+}
+
+extern "C" void silhouette(int size, int count, const double *xy, const int *faces,
+                           unsigned char *pixels) {
+    project<false>(size, count, xy, faces, pixels, nullptr, nullptr);
+}
+
+extern "C" void heightmap(int size, int count, const double *xz, const int *faces,
+                          const double *y_mm, double *top) {
+    project<true>(size, count, xz, faces, nullptr, y_mm, top);
 }
