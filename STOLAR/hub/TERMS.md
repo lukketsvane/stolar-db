@@ -2,7 +2,7 @@
 
 STOLAR combines research code, collection facts, object links and digital reconstructions. Permissions depend on the material being used. The project [MIT licence](https://github.com/lukketsvane/stolar-db/blob/main/LICENSE) covers project software. It does not give permission to use third-party photographs, protected designs or other institutions’ material.
 
-## Additional object records in 2.2.0
+## Additional object records in 2.3.0
 
 Some objects appear only in the object register. These rows contain catalogue facts, credits and source links. No museum photographs, thumbnails, design files or descriptive essays accompany them. The rights in each depicted object, the museum photography and the factual metadata are separate.
 
@@ -17,6 +17,7 @@ Some objects appear only in the object register. These rows contain catalogue fa
 * **JOC** · Ministère de la Culture, France, and the museums named in `institution` and `credit_line`. [Collections des musées de France, base Joconde](https://www.data.gouv.fr/datasets/collections-des-musees-de-france-base-joconde), export dated 23 December 2026, [Licence Ouverte / Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). STOLAR selected seating, checked the public POP notices, parsed the French date and dimension labels, separated creator roles and added type and material tags. Preserve the source, institution and update date when reusing these facts.
 * **MPLUS** · M+, Hong Kong. [M+ Collection Data](https://github.com/mplusmuseum/collection-data/tree/e6c7792335589b5507c3dee202a65a8348b6f8c0), CC0. STOLAR checked the English and Traditional Chinese titles where available, the overall dimensions and named roles against the public object pages and archived records. Catalogue credits remain attached. Media and essays are excluded.
 * **SMG** · [Science Museum Group](https://collection.sciencemuseumgroup.org.uk). © The Board of Trustees of the Science Museum. The [collection export and reuse guidance](https://coimages.sciencemuseumgroup.org.uk/datasets/index.html) of 9 April 2025 identify title, made, maker and details data as CC0. Other text is covered by [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). STOLAR used the factual fields, linked creator authorities and converted named millimetres to centimetres. No photographs or descriptions are included.
+* **SHM** · [Statens historiska museer](https://samlingar.shm.se), Skoklosters slott and Hallwylska museet. Object-page text and the [earlier LSH catalogue](https://github.com/lshSWE/collection/tree/94dda6b3977ac740c7b46ddf90d7140daa06c84a) are CC0. STOLAR selected the records, matched the two editions, assigned English and Norwegian seat types and converted millimetres to centimetres where needed. `Tillverkare` preserves the museum’s maker credit. Photographs have separate terms and are excluded from this import.
 * **Earlier museum register** · Catalogue facts from the original STOLAR sources follow the individual notices below. Objects added from that register were checked separately from any previous decision about a photograph or a 3D reconstruction.
 
 If citing this edition, give the STOLAR version, object ID, institution, accession, museum link and the dataset revision. The dataset card links to the processing code and review records for this edition.

@@ -30,6 +30,7 @@ from katalog.hub import (
     restore,
     science,
     smithsonian,
+    swedish,
     tables,
 )
 
@@ -382,7 +383,7 @@ class NotebookTests(unittest.TestCase):
                 (root / name).write_bytes(data)
                 files[name] = dict(bytes=len(data), sha256=digest(data))
             info = dict(version=catalogue.VERSION, models=2, objects=3, flagged_axes=0,
-                        flagged_dimensions=0, origins={catalogue.ORIGINAL: 1})
+                        flagged_dimensions=0, origins={catalogue.ORIGINAL: 1}, sources={"SHM": 2, "MET": 1})
             (root / "release.json").write_text(json.dumps(info))
             (root / package.TRANSPORT).write_text(json.dumps(dict(info, files=files)))
             with self.assertRaisesRegex(ValueError, "commit identifier"):
@@ -399,6 +400,7 @@ class NotebookTests(unittest.TestCase):
                     with patch("sys.stdout", io.StringIO()):
                         exec(code[-1], {})
                 else:
+                    self.assertIn('["New in 2.3", "All", "New in 2.2", "MET", "SHM"]', "".join(code))
                     self.assertNotIn("subprocess", "".join(code))
                     self.assertNotIn("auth", "".join(code))
             (root / "objects.parquet").write_bytes(b"edited")
@@ -414,7 +416,7 @@ class SnapshotTests(unittest.TestCase):
                   (cooper, catalogue.COOPER, 134, 0), (smithsonian, catalogue.SMITHSONIAN, 216, 0),
                   (minneapolis, catalogue.MINNEAPOLIS, 172, 0), (cleveland, catalogue.CLEVELAND, 24, 0),
                   (joconde, catalogue.JOCONDE, 481, 0), (mplus, catalogue.MPLUS, 59, 0),
-                  (science, catalogue.SCIENCE, 23, 0))
+                  (science, catalogue.SCIENCE, 23, 0), (swedish, catalogue.SWEDISH, 124, 0))
         for module, origin, count, heights in groups:
             with self.subTest(origin=origin):
                 rows = list(read_rows(module.SNAPSHOT))
@@ -438,10 +440,11 @@ class SnapshotTests(unittest.TestCase):
         tables.validate(*values)
         totals = tables.statistics(*values)
         records = by_id(values[0])
-        self.assertEqual(totals["objects"], 7046)
-        self.assertEqual(len(totals["institutions"]), 86)
+        self.assertEqual(totals["objects"], 7170)
+        self.assertEqual(len(totals["institutions"]), 88)
+        self.assertEqual(totals["title_scopes"], {"member": 325, "group": 74, "unmarked": 6771})
         self.assertEqual(totals["origins"]["museum_register"], 548)
-        self.assertEqual(totals["measurement_scopes"], {"each": 40, "first_member": 2, "unmarked": 7004})
+        self.assertEqual(totals["measurement_scopes"], {"each": 40, "first_member": 2, "unmarked": 7128})
         for key in ("MET-191524", "MET-198984", "MET-203708", "MET-205508"):
             self.assertEqual(records[key]["title_scope"], "group")
             self.assertEqual(records[key]["measurement_scope"], "each")
@@ -449,7 +452,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(records["MET-200544"]["measurement_scope"], "first_member")
         with self.assertRaisesRegex(ValueError, "separately measured"):
             catalogue.measurement_scope(dict(records["MET-200544"], height_cm=90.5))
-        self.assertEqual((totals["credits"], totals["seat_heights"], totals["part_measurements"]), (5791, 756, 1767))
+        self.assertEqual((totals["credits"], totals["seat_heights"], totals["part_measurements"]), (5803, 756, 1767))
         self.assertEqual((totals["axis_checks"], totals["flagged_axes"], totals["flagged_dimensions"]), (7978, 18, 13))
         self.assertEqual(records["MOMA-1981"]["seat_height_cm"], 96.2)
         self.assertEqual(records["MET-484197"]["seat_height_cm"], 36.8)

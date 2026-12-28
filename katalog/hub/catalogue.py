@@ -16,7 +16,7 @@ from ..inputs import read_json, select_snapshot
 from ..measurements import finna_dimensions, va_dimensions
 from . import aic, cooper, moma
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 BASE = "stolar-v2.0.0"
 BASE_MANIFEST = "d57b2cf8e52eadaa8972df5768fa76b91e2de112cbc9f5714fa8cf8edab17ca7"
 ORIGINAL = "stolar_2_0"
@@ -32,8 +32,9 @@ CLEVELAND = "cleveland"
 MPLUS = "mplus"
 JOCONDE = "joconde"
 SCIENCE = "science_museum_group"
+SWEDISH = "swedish_history_museums"
 ORIGINS = {MOMA, AIC, COOPER, NEW, MET, SMITHSONIAN, MINNEAPOLIS, CLEVELAND,
-           MPLUS, JOCONDE, SCIENCE, ORIGINAL, EXTENDED}
+           MPLUS, JOCONDE, SCIENCE, SWEDISH, ORIGINAL, EXTENDED}
 AXES = ("height_cm", "width_cm", "depth_cm")
 KEYS = ("id", "title", "type_en", "type", "institution", "museum", "accession", "dating", "year_from",
         "year_to", "date_source", "medium", *AXES, "seat_height_cm", "seat_height_label", "measurement_source",
@@ -78,6 +79,18 @@ def normalized(value):
     return unicodedata.normalize("NFC", " ".join(value.split())) if isinstance(value, str) else value
 
 
+def suite_scope(title):
+    """Identify explicit furniture-suite wording. A design series or a room name alone is insufficient."""
+    if re.search(r"\b(?:suite of furniture|neuvotteluhuoneen tuolit)\b", title, re.I):
+        return "group"
+    if re.search(r"\b(?:from a six-piece dining room suite|appartenant au mobilier de|"
+                 r"kalustoon kuuluva|(?:ruokailuhuoneen|makuuhuoneen) kalusto|"
+                 r"onderdeel van een ameublement|serie van (?:4 stoelen|acht stuks)|"
+                 r"(?:arm)?stoel Kops-ameublement)\b", title, re.I):
+        return "member"
+    return None
+
+
 def title_scope(title):
     """Identify literal group wording. Do not infer a number of physical chairs."""
     if re.match(r"^(?:pair of |set of |(?:two|four) (?:arm)?chairs?\b|two stools?\b)", title, re.I):
@@ -87,7 +100,7 @@ def title_scope(title):
         return "member"
     if re.search(r"\b(?:(?:arm|side)?chairs|stools|set of \w+|\d+ *kpl)\b", title, re.I):
         return "group"
-    return "unmarked"
+    return suite_scope(title) or "unmarked"
 
 
 def measurement_scope(row):
@@ -345,7 +358,7 @@ def validate(rows):
 
 def registry(models, original, *, new=None):
     """Build the register, credits, measurements and unit checks for one accession set."""
-    from . import cleveland, finna, joconde, met, minneapolis, mplus, science, smithsonian
+    from . import cleveland, finna, joconde, met, minneapolis, mplus, science, smithsonian, swedish
 
     if new is None:
         new = read_rows(finna.SNAPSHOT)
@@ -357,7 +370,7 @@ def registry(models, original, *, new=None):
                            (read_rows(minneapolis.SNAPSHOT), MINNEAPOLIS),
                            (read_rows(cleveland.SNAPSHOT), CLEVELAND), (new, NEW),
                            (read_rows(mplus.SNAPSHOT), MPLUS), (read_rows(joconde.SNAPSHOT), JOCONDE),
-                           (read_rows(science.SNAPSHOT), SCIENCE)):
+                           (read_rows(science.SNAPSHOT), SCIENCE), (read_rows(swedish.SNAPSHOT), SWEDISH)):
         for row in source:
             key = row["id"]
             if key in index or key in original:

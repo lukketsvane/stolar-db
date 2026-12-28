@@ -1,6 +1,6 @@
 # Slik byggjer vi STOLAR
 
-[STOLAR 2.1.0](../STOLAR/hub/README.md) samlar fleire museum og skil katalogpostar frå modellane. Sjå [bygging og kontroll for Hugging Face](hub/README.md) og [dei nye kjeldeuttrekka](data/hub/README.md). Rettleiinga nedanfor gjeld 2.0.0.
+[Det utvida STOLAR-registeret](../STOLAR/hub/README.md) samlar fleire museum og skil katalogpostar frå modellane. Sjå [bygging og kontroll for Hugging Face](hub/README.md), [dei nye kjeldeuttrekka](data/hub/README.md) og [endringar per post](../STOLAR/hub/review/changes.csv). Rettleiinga nedanfor gjeld 2.0.0.
 
 Vil du bruke samlinga? [Nedlastingsrettleiinga](CLIENT.md) viser korleis du kan hente til dømes éin stol, alle modellane frå eit museum eller heile databasen. Du treng berre Python for å hente og kontrollere filene. Les [vilkår og kreditering](TERMS.md) før du brukar materiale vidare.
 

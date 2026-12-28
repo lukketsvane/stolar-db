@@ -1,6 +1,7 @@
 """Build reader and maintainer notebooks pinned to a reviewed GitHub commit."""
 
 import argparse
+import json
 import re
 from inspect import getsource
 from pathlib import Path
@@ -208,7 +209,9 @@ def explore_cells(directory, revision):
         ## Search the register
 
         The summary shows the catalogue batches and their coverage. To explore a batch, choose a
-        source or enter a word, inventory number or ID. Try **fauteuil**, **椅** or **2005-127**.
+        source or enter a word, inventory number or ID. The initial search covers the Swedish additions.
+        Try **björk** for birch or **1888_SKO** for a specific chair. Choose **All** to find **fauteuil**
+        or **椅** across the collection. You can also select group titles or individual members of sets.
         Results include catalogue-only records unless you tick the model filter. The width limit
         is the overall width of the furniture. A measured seat height is a separate option.
     """)
@@ -220,11 +223,13 @@ def explore_cells(directory, revision):
         assert coverage.records.sum() == len(objects)
         display(coverage.sort_values("records", ascending=False))
     ''', code=True)
+    choices = ["New in 2.3", "All", "New in 2.2", *sorted(stats["sources"])]
     yield cell("search", '''
         from unicodedata import combining, normalize
 
         query = ""  # @param {type:"string"}
-        source = "New in 2.2"  # @param ["New in 2.2", "All", "JOC", "MPLUS", "SMG"]
+        source = "New in 2.3"  # @param SOURCE_LIST
+        title_scope = "All"  # @param ["All", "member", "group", "unmarked"]
         maximum_width_cm = 210  # @param {type:"number"}
         models_only = False  # @param {type:"boolean"}
         measured_seats_only = False  # @param {type:"boolean"}
@@ -233,9 +238,13 @@ def explore_cells(directory, revision):
         def search_key(text):
             return "".join(c for c in normalize("NFKD", text.casefold()) if not combining(c))
 
-        def find_objects(data, text, batch, width, need_model, need_seat, omit_flags):
+        def find_objects(data, text, batch, width, need_model, need_seat, omit_flags, scope="All"):
             keep = data.width_cm.le(width)
-            if batch == "New in 2.2":
+            if scope != "All":
+                keep &= data.title_scope.eq(scope)
+            if batch == "New in 2.3":
+                keep &= data.origin.eq("swedish_history_museums")
+            elif batch == "New in 2.2":
                 keep &= data.origin.isin(["joconde", "mplus", "science_museum_group"])
             elif batch != "All":
                 keep &= data.museum.eq(batch)
@@ -255,14 +264,14 @@ def explore_cells(directory, revision):
             return found.sort_values(["width_cm", "height_cm"])
 
         results = find_objects(objects, query, source, maximum_width_cm, models_only,
-                               measured_seats_only, exclude_flagged)
+                               measured_seats_only, exclude_flagged, title_scope)
         print(f"{len(results):,} matches. Showing up to 30, narrowest first.")
         if results.empty:
-            print("Try All and clear a filter. The three new batches contain catalogue records only.")
+            print("Try All and clear a filter. The Swedish additions have catalogue records only.")
         else:
             display(results[["title", "institution", "accession", "dating", "width_cm", "height_cm",
-                             "depth_cm", "seat_height_cm", "has_3d", "museum_url"]].head(30))
-    ''', code=True)
+                             "depth_cm", "seat_height_cm", "title_scope", "has_3d", "museum_url"]].head(30))
+    '''.replace("SOURCE_LIST", json.dumps(choices)), code=True)
     yield cell("credits", """
         ## Find a designer across museums
 

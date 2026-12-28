@@ -1,8 +1,8 @@
-# Kjeldene til STOLAR 2.2.0
+# Kjeldene til STOLAR 2.3.0
 
 [Register og 3D-modellar](../../../STOLAR/hub/) · [Bygg og kontroll](../../hub/) · [Vilkår](../../../STOLAR/hub/TERMS.md)
 
-Kvar linje i `*.jsonl.gz` er eit JSON-objekt. Dei elleve museumsfilene gjev **2 259 nye katalogpostar**. Vi har henta ut korte katalogopplysningar frå opne metadata. Vi har halde foto, biletadresser, biografiar og lengre omtalar utanfor desse filene. Den opphavlege [kjeldefila](../observations.jsonl.gz) er uendra.
+Kvar linje i `*.jsonl.gz` er eit JSON-objekt. Dei tolv museumsfilene gjev **2 383 nye katalogpostar**. Vi har henta ut korte katalogopplysningar frå opne metadata. Vi har halde foto, biletadresser, biografiar og lengre omtalar utanfor desse filene. Den opphavlege [kjeldefila](../observations.jsonl.gz) er uendra.
 
 | Fil | Postar | Kva vi kontrollerte |
 |---|---:|---|
@@ -14,6 +14,7 @@ Kvar linje i `*.jsonl.gz` er eit JSON-objekt. Dei elleve museumsfilene gjev **2 
 | [finna](finna.jsonl.gz) | 199 | [Finna.fi](https://www.kiwi.fi/spaces/Finna/pages/53839699/Finna+API+Terms+of+Use) og institusjonane i `institution`. Vi sjekka både dei indekserte opplysningane og LIDO-posten. For inventarnummer `tk_45814` heldt vi på `FI-werstas.we-1546063` med utfyllande opplysningar. `FI-werstas.we-1469986` ville ha talt same nummer to gonger. |
 | [minneapolis](minneapolis.jsonl.gz) | 172 | [Minneapolis Institute of Art](https://github.com/artsmia/collection/tree/790eb625934680f2eeccb262391618d2ca948486). Vi samla kopiar etter museums-ID og kravde samsvar med museet for inventarnummer, tittel, opphav, datering, materiale og mål. 161 har begge måleiningane. 11 har tre uttrykkelege aksemerke i tommar. |
 | [cooper](cooper.jsonl.gz) | 134 | [Cooper Hewitt, Smithsonian Design Museum](https://github.com/cooperhewitt/collection/tree/4272b8fa73697845507ff40cafeb19310218c896), 13. november 2015. `record_url` er den arkiverte JSON-posten. `museum_url` bruker TMS-nummeret til museet. Nyare opplysningar kan avvike. |
+| [swedish](swedish.jsonl.gz) | 124 | [Statens historiska museer](https://samlingar.shm.se/), 28. desember 2026. Vi samanlikna dei svenske katalogpostane med [den eldre LSH-katalogen](https://github.com/lshSWE/collection/tree/94dda6b3977ac740c7b46ddf90d7140daa06c84a). Metadata er CC0. |
 | [mplus](mplus.jsonl.gz) | 59 | [M+, Hongkong](https://github.com/mplusmuseum/collection-data/tree/e6c7792335589b5507c3dee202a65a8348b6f8c0). Vi jamførte CSV, JSON og objektsida, med mål, namn, roller og engelske og kinesiske titlar der begge finst. 86 krediteringar viser til 54 ulike opphavspersonar eller verksemder. |
 | [cleveland](cleveland.jsonl.gz) | 24 | [Cleveland Museum of Art](https://github.com/ClevelandMuseumArt/openaccess/tree/b71b24926e00e43beaca17744fe430a7b7897237). Vi samanlikna API og kataloguttrekk, også roller og person-ID-ar. Namngjevne mål i meter og tommar må stemme med begge einingane i målteksten. |
 | [science](science.jsonl.gz) | 23 | [Science Museum Group](https://coimages.sciencemuseumgroup.org.uk/datasets/index.html), 9. april 2025. Høgd, breidd og djupn i millimeter stemmer med dei offentlege sidene og brøkane i tommar. © The Board of Trustees of the Science Museum, [museumssamlinga](https://collection.sciencemuseumgroup.org.uk). |
@@ -23,6 +24,19 @@ Kvar linje i `*.jsonl.gz` er eit JSON-objekt. Dei elleve museumsfilene gjev **2 
 [mplus-links.json](mplus-links.json) inneheld kontrollerte objektlenkjer frå M+. [science-selection.json](science-selection.json) tek vare på museums-ID, inventarnummer, gjenstandsnamn og engelsk type for dei britiske postane. Vi utelét mellom anna skinnefeste, delmål og `co8356520`, der to målfelt i same arkiv har ulike tal. Vi sjekka alle 424 565 postane for gjentekne inventarnummer. `printed_cm` for SMG er millimetermålet delt på ti.
 
 [finna-selection.jsonl.gz](finna-selection.jsonl.gz) inneheld inventarnummer og dei materialorda som trong manuell kontroll. [smithsonian-files.jsonl.gz](smithsonian-files.jsonl.gz) inneheld linjetal og SHA-256 for kvar av 512 delar. Kontrollsummane gjeld ukomprimert innhald. Den lokale kopien kan vere pakka med gzip.
+
+## Svenske katalogpostar i 2.3.0
+
+[Kontrolltabellen](swedish-review.csv) viser alle dei 242 kandidatane med institusjon, inventarnummer, eldre ID, direkte lenkje, oppgjeven mengd og grunnen til at vi tok med eller utelét posten. Av dei 124 postane vi tok med, kjem 119 frå Skoklosters slott og fem frå Hallwylska museet. Desse postane har katalogdata utan foto og 3D-modellar.
+
+Vi las 646 postar i [Sittmöbler](https://samlingar.shm.se/download/csv?type=object&category=Sittm%C3%B6bler) og 33 i [Fåtöljer](https://samlingar.shm.se/download/csv?type=object&category=F%C3%A5t%C3%B6ljer). Vi valde stol- og krakktypar med materiale og eigne felt for `Höjd`, `Bredd` og `Djup`. Vi kopla kvar akse til talet og eininga i eksporten. Vi kontrollerte desse opplysningane mot museumssida og `ObjMass` i den eldre katalogen. Rekkefølgja på måla varierer. `VI:K.III:B.a.01._HWY` har djupn 57 cm, breidd 63,5 cm og høgd 140 cm.
+
+* Vi utelét 101 grupper som manglar mål for ein einskild stol, tolv postar utan datering og to der årstala har endra seg mellom kjeldene.
+* `11760_SKO` har inga talfesta breidd. `1389_SKO` har ti stolar i tittelen og éin i mengdefeltet. Høgda på 215 cm i `10335_SKO` er over grensa på 210 cm. Desse tre er òg utelatne.
+* For Skokloster krev vi at begge kjeldene oppgir éin gjenstand. Hallwyl har ikkje mengdetal for dei fem postane. Kvar av dei har ein tittel i eintal, eit eige inventarnummer og eigne mål. Vi fyller ikkje inn eit mengdetal.
+* Vi tek vare på dateringsteksten og dei talfesta grensene som kjeldene har felles. `1650 cirka` har inga øvre grense i LSH. Vi tek vare på svenske materialord og rolla `Tillverkare` med lenkje til namneposten.
+
+For å gjenta kontrollen legg du dei to CSV-filene som `Sittmöbler.csv` og `Fåtöljer.csv` i `$E/lsh`, saman med [LSH-arkivet](https://codeload.github.com/lshSWE/collection/tar.gz/94dda6b3977ac740c7b46ddf90d7140daa06c84a) som `source.tar.gz`. `$E/lsh/live` inneheld offentlege museumssider som `<UUID>.html`. Bruk gjeldande sider ved å utelate `--cached`. Dersom museet har endra ein post, skal han kontrollerast på nytt.
 
 ## Kva har endra seg sidan 2.0.0?
 
@@ -48,6 +62,7 @@ Køyr frå prosjektrota med eigne lokale kopiar. `E` peikar til kjeldearkiva, og
 ```sh
 E=../sources
 H=katalog/data/hub
+python -m katalog.hub.swedish "$E/lsh" "$H/swedish.jsonl.gz" "$H/swedish-review.csv" --cached "$E/lsh/live"
 python -m katalog.hub.joconde "$E/joconde/joconde.csv" "$H/joconde.jsonl.gz" --cached "$E/joconde/live"
 python -m katalog.hub.mplus "$E/mplus/src.tar.gz" "$H/mplus.jsonl.gz" --cached "$E/mplus/live"
 python -m katalog.hub.science "$E/science/smg_object_records_all_09_04_2025.json.zip" "$H/science.jsonl.gz" --cached "$E/science/live"

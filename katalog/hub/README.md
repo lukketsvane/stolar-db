@@ -1,4 +1,4 @@
-# Rebuild STOLAR 2.2.0
+# Rebuild STOLAR 2.3.0
 
 [Downloads](../../STOLAR/hub/) · [Selection and sources](../data/hub/) · [Terms](../../STOLAR/hub/TERMS.md)
 
@@ -21,7 +21,7 @@ python -m katalog.hub.build "$W/v2" "$W/hub" \
 python -m katalog.hub.publish "$W/hub"
 ```
 
-The build requires a new output directory. With no model cache it computes all shape features from the GLBs. The cache key includes the model digest. The final command runs a read-only integrity check. See the [source list](../data/hub/README.md) to repeat the eleven imports. Only the checked snapshots are needed here.
+The build requires a new output directory. With no model cache it computes all shape features from the GLBs. The cache key includes the model digest. The final command runs a read-only integrity check. See the [source list](../data/hub/README.md) to repeat the twelve imports. Only the checked snapshots are needed here.
 
 1. [models.py](models.py) checks the original release manifest, retains 4,239 models and reads the twelve new GLB and WebP pairs. It matches each photo to the archived museum facts, checks geometry and colours, tests for repeated images, then recomputes groups and nearest shapes over the new population.
 2. [catalogue.py](catalogue.py) reviews any earlier exclusions, applies the documented Vantaa corrections and builds the register. It checks all four identity keys, every required field, date and measurement ranges, the labelling of component dimensions and the completeness of model links.
@@ -77,6 +77,12 @@ Generate the reader and maintainer notebooks with `python -m katalog.hub.noteboo
 
 ## Compare editions
 
-Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the published CSVs. Use a new directory without `--check` to generate another copy. The `change` column compares 2.2.0 with 2.0.0. The `change_since_2_1` column compares it with the [2.1.0 register](https://github.com/lukketsvane/stolar-db/tree/5647642a07c89b1487f803f7d44efdd661589338/STOLAR/hub). To check that transition offline, the script reverses the documented additions in memory, checks the exact prior JSONL digest and verifies all 8,496 prior GLB and preview hashes in path order. The comparison also reads the original catalogue and checks the digest of every retained model and preview against the new manifest. It also checks the current object and axis tables before grouping by institution. The [three CSVs](../../STOLAR/hub/review/) are review aids outside the sealed Hub tree.
+Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the [three CSVs](../../STOLAR/hub/review/). Use a new directory without `--check` to generate copies. All three tables sit outside the sealed Hub directory.
+
+* `change` compares the original 2.0.0 objects with 2.3.0, applying the same title classification to the shared fields. `change_since_2_1` covers the transition from [2.1.0](https://github.com/lukketsvane/stolar-db/tree/bc2bf36e442d9be25a70ec5b325500e46b1725d7/STOLAR/hub) to [2.2.0](https://github.com/lukketsvane/stolar-db/tree/b2bcd0d6db1afc23cbb49d270d6da217c14d6e79/STOLAR/hub). `not_yet_present` marks the Swedish additions, which were absent from both.
+* `change_since_2_2` compares 2.2.0 with 2.3.0. It separates 124 additions from 48 changes to `title_scope`. We marked furniture-suite wording in Dutch, English, Finnish and French. This does not establish how many chairs a museum measured.
+* [review.py](review.py) reverses only the reviewed changes in memory and requires the exact JSONL digest of each earlier register. It checks every GLB and preview hash for all 4,251 modelled records in 2.2.0 and all 4,248 in 2.1.0. It also checks the two documented exclusions and the retained asset hashes against 2.0.0.
+
+[swedish.py](swedish.py) compares current collection exports, individual CC0 object pages and historical measurements. See [source and review instructions](../data/hub/README.md#svenske-katalogpostar-i-230) and the [242 inclusion decisions](../data/hub/swedish-review.csv). Neither raw HTML nor museum photographs are part of the import.
 
 The [review gallery](../../STOLAR/hub/review/models/) pairs each preview from `reconstructions.zip` with its views from `new-views.parquet`. Run `python -m katalog.hub.gallery STOLAR/hub/review/models --check` to verify its renderings, photo credits, links and reconstruction notes against the transport.
