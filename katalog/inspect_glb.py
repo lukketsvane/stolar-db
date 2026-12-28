@@ -165,7 +165,7 @@ def inspect(blob, row, *, measure_shape=True):
         "vertices": len(v),
         "triangles": len(faces),
         "vertex_colors": color is not None,
-        "solid_fraction": round(volume / np.prod(target), 6),
+        "solid_fraction": round(float(volume / np.prod(target)), 6),
         "surface_area_m2": round(float(areas.sum()), 6),
         **surface_parts(len(v), faces, areas),
         **(morphology.measure(pos, faces, normal, areas, volume) if measure_shape else {}),

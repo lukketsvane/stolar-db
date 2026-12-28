@@ -156,7 +156,7 @@ def met(record, maker):
     return None
 
 
-def met_contributions(record, bulk):
+def met_contributions(record, bulk, *, metadata_only=False):
     """Join the Met's constituent list to its Open Access artist columns.
 
     A bulk row stores the fields for several contributors in parallel, with
@@ -164,7 +164,8 @@ def met_contributions(record, bulk):
     that the first artist or even the first maker is the same in both sources.
     """
     key = clean(record["objectID"])
-    if (not key.isdecimal() or not record["isPublicDomain"] or bulk["Is Public Domain"] != "True"
+    if (not key.isdecimal() or (not metadata_only and
+            (not record["isPublicDomain"] or bulk["Is Public Domain"] != "True"))
             or key != clean(bulk["Object ID"]) or record["accessionNumber"] != bulk["Object Number"]):
         raise ValueError("Met contributor source mismatch")
     entries = record.get("constituents") or []

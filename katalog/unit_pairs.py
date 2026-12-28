@@ -8,7 +8,7 @@ import re
 
 from .measurements import AXES, NUM, converted, va_value
 
-PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA", "WAM", "AIC"}
+PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA", "WAM", "AIC", "MOMA"}
 # Allow rounding to the nearest quarter inch plus the last displayed metric decimal.
 TOLERANCE_CM = .37
 INCH = r"\d+(?:\.\d+|[ -]\d+\s*/\s*\d+|[¼½¾⅛⅜⅝⅞])?"

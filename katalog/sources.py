@@ -251,21 +251,25 @@ def rijks(r):
     return rec
 
 
-def met(r, bulk):
+def met(r, bulk, *, metadata_only=False):
+    """Join Open Access facts. Only the original public-domain path can return media."""
     from .makers import met_contributions
 
     code = str(r["objectID"])
     key = "MET-" + code
-    if not r.get("isPublicDomain"):
+    if not metadata_only and not r.get("isPublicDomain"):
         raise ValueError(key)
+    image = ("", "", "") if metadata_only else (r.get("primaryImageSmall"), CC0,
+                                               "The Metropolitan Museum of Art, New York")
     rec = base(key, "MET", code, r["accessionNumber"], r["title"], r["objectName"], r["objectURL"],
                "https://collectionapi.metmuseum.org/public/collection/v1/objects/" + code,
-               r.get("primaryImageSmall"), CC0, "The Metropolitan Museum of Art, New York")
-    credits = met_contributions(r, bulk)
+               *image)
+    credits = met_contributions(r, bulk, metadata_only=metadata_only)
     makers = [maker for maker, _, _ in credits]
-    if bulk["Object Number"] != r["accessionNumber"] or bulk["Is Public Domain"] != "True":
+    if bulk["Object Number"] != r["accessionNumber"] or (not metadata_only and bulk["Is Public Domain"] != "True"):
         raise ValueError("Met accession/rights mismatch: " + code)
-    rec["object_rights"] = "Public Domain"
+    if not metadata_only:
+        rec["object_rights"] = "Public Domain"
     # The bulk export can include several alternatives while the API exposes
     # a single place. Retain both and never combine alternatives into one address.
     place = []
@@ -304,19 +308,25 @@ def met(r, bulk):
     return rec
 
 
-def cleveland(r):
+def cleveland(r, *, metadata_only=False):
     code = str(r["id"])
     key = "CMA-" + code
-    if r.get("share_license_status") != "CC0":
+    if not metadata_only and r.get("share_license_status") != "CC0":
         raise ValueError(key)
+    image = None if metadata_only else r["images"]["web"]["url"]
     rec = base(key, "CMA", code, r["accession_number"], r["title"], r["title"], r["url"],
                "https://openaccess-api.clevelandart.org/api/artworks/" + code,
-               r["images"]["web"]["url"], CC0, "Cleveland Museum of Art")
-    makers = [person(p["name"], join([p["qualifier"], p["role"]], " "), p.get("id")) for p in r["creators"]]
+               image, CC0 if image else None, "Cleveland Museum of Art" if image else None)
+    if metadata_only:
+        makers = [person(p["name"], p.get("role"), p.get("id"), p.get("qualifier")) for p in r["creators"]]
+    else:
+        makers = [person(p["name"], join([p["qualifier"], p["role"]], " "), p.get("id")) for p in r["creators"]]
     origin(rec, r.get("creation_date"), r.get("creation_date_earliest"), r.get("creation_date_latest"),
            "creation_date", makers, [], [], r.get("technique"), culture=join(many(r.get("culture"))),
            keywords=[r["type"]], credit=r.get("creditline"))
     rec.update(cma_dimensions(r))
+    if metadata_only:
+        return rec
     rec["object_rights"] = clean(r.get("copyright")) or None
     rec["collections"] = unique([r.get("department"), r.get("collection")])
     rec["other_numbers"] = [dict(number=n, kind="Former accession number")
@@ -369,18 +379,30 @@ def smithsonian_number(freetext):
                  if v["label"].lower() in {"id number", "accession number", "object number"}), "")
 
 
-def smithsonian(obj):
+def smithsonian_dimensions(text, basis="Smithsonian · physicalDescription"):
+    """Read repeated metric units while preserving the exact museum caption."""
+    converted = re.sub(r"(?<=\d)\s*cm\s*(?=[×x])", " ", text, flags=re.I)
+    return text_dimensions(converted, basis) | {"measurement_text": text or None}
+
+
+def smithsonian(obj, *, metadata_only=False):
     ft = obj["content"]["freetext"]
     ds = obj["content"]["descriptiveNonRepeating"]
     unit = ds["unit_code"].upper()
     code = "CH" if unit == "CHNDM" else unit
     source_id = ds["record_ID"]
     key = code + "-" + source_id.split("_", 1)[-1]
-    media = [v for v in ds.get("online_media", {}).get("media", []) if v["type"] == "Images"
+    media = [] if metadata_only else [v for v in ds.get("online_media", {}).get("media", []) if v["type"] == "Images"
              and v.get("usage", {}).get("access") == "CC0"
              and v["content"].startswith("https://ids.si.edu/ids/deliveryService?id=")]
-    if not media:
+    if metadata_only:
+        if ds.get("metadata_usage", {}).get("access") != "CC0":
+            return None
+        image, rights, credit = "", "", ""
+    elif not media:
         return None
+    else:
+        image, rights, credit = media[0]["content"] + "&max=950", CC0, ds["data_source"]
 
     def labels(field, *names):
         return [v["content"] for v in ft.get(field, []) if not names or v["label"].lower() in names]
@@ -391,11 +413,10 @@ def smithsonian(obj):
     if not re.search("chair|stool|tabouret|sgabello|fauteuil|berg.re|throne", obj_type, re.I):
         return None
     number = smithsonian_number(ft)
-    image = media[0]["content"] + "&max=950"
     guid = ds["guid"].replace("http://n2t.net", "https://n2t.net")
     link = ds.get("record_link") or "https://www.si.edu/object/" + quote(source_id)
     rec = base(key, code, source_id, number, obj["title"], obj_type, link.replace("http://", "https://"),
-               guid, image, CC0, ds["data_source"])
+               guid, image, rights, credit)
     people = [person(a["content"], a["label"]) for a in ft.get("name", []) if
               re.fullmatch(r"manufacturer|manufactured by|created by|designed by|designer|artist|"
                            r"attributed to|maker|made by|after|producer", clean(a["label"]), re.I)]
@@ -409,9 +430,7 @@ def smithsonian(obj):
            materials if code != "CH" else [], join(materials), keywords=labels("topic"),
            credit=join(labels("creditLine")))
     text = join(labels("physicalDescription", "measurements", "dimensions"), " | ")
-    converted = re.sub(r"(?<=\d)\s*cm\s*(?=[×x])", " ", text, flags=re.I)
-    rec.update(text_dimensions(converted, "Smithsonian · physicalDescription"))
-    rec["measurement_text"] = text or None
+    rec.update(smithsonian_dimensions(text))
     rec["collections"] = unique(labels("setName"))
     rec["object_rights"] = join(labels("objectRights"), " · ") or None
     rec["object_authorities"] = unique([source_id, guid, *labels("identifier", "catalog number")])
@@ -432,28 +451,31 @@ def smithsonian(obj):
     return rec
 
 
-def finna(r, *, full_record=None, material_review=None):
-    """Finna records after selection of a reusable image and original credit."""
+def finna(r, *, full_record=None, material_review=None, metadata_only=False):
+    """Read Finna facts. The metadata path can't supply a reference photograph."""
     from . import lido
     from .measurements import finna_dimensions
 
     raw = r["rawData"]
     source_id = r["id"]
     key = "FI-" + re.sub(r"[^A-Za-z0-9_.-]", "-", source_id)
-    img = r["imagesExtended"][0]
-    rights = img["rights"]
-    licence = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
-               "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}.get(rights.get("copyright"))
-    if not licence:
-        return None
     institution = join(i["value"] for i in r.get("institutions", []))
-    credit = unique(x.get("name") for x in rights.get("rightsHolders", []))
-    credit = join(credit + [institution] + r.get("collections", []), " · ")
+    image = licence = credit = ""
+    if not metadata_only:
+        img = r["imagesExtended"][0]
+        rights = img["rights"]
+        licence = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+                   "CC0 1.0": CC0, "CC0": CC0, "Public Domain Mark": PDM}.get(rights.get("copyright"))
+        if not licence:
+            return None
+        image = img["url"]
+        holders = unique(x.get("name") for x in rights.get("rightsHolders", []))
+        credit = join(holders + [institution] + r.get("collections", []), " · ")
     title = join(r.get("title", "").split(";"), " · ")
     rec = base(key, "FI", source_id, raw["identifier"][0], title, title.split(" · ")[0],
                "https://www.finna.fi/Record/" + quote(source_id, safe=":"),
                "https://api.finna.fi/v1/record?id=" + quote(source_id, safe=":"),
-               img["url"], licence, credit)
+               image, licence, credit)
     rec["institution"] = institution
     mats = unique(vocabulary.material_label(m) for m in raw.get("material", []))
     medium, design = join(mats), None

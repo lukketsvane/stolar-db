@@ -391,7 +391,8 @@ def cma_dimensions(r):
 def finna_seat(text):
     """An explicit height from the floor to a seat, even in a part-only record."""
     match = re.fullmatch(
-        rf"(?:istumakorkeus,?|istuinkorkeus(?:,\s*korkeus)?|istuimen korkeus|(?:etu)?korkeus,?\s*"
+        rf"(?:istumakorkeus,?|istuinkorkeus(?:,?\s+korkeus|,korkeus)?|istuimen korkeus(?: korkeus)?|"
+        rf"istuin korkeus|korkeus, istuimen korkeus|(?:etu)?korkeus,?\s*"
         rf"\(?istu(?:in|inosa|inkorkeus|imen|imen etureuna|imen keskeltä)\)?)"
         rf"\s*:?\s*({NUM})\s*(cm|mm|m)\.?", clean(text), re.I)
     if match:

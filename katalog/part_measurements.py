@@ -6,10 +6,17 @@ statements are read only from the museum measurement text, never the mesh.
 import re
 
 from .measurements import NUM, converted, finna_dimensions, finna_seat
+from .unit_pairs import IMPERIAL, METRIC, comparison
 
 SEAT_FIELDS = ("seat_height", "seat_rail_height", "seat_width", "seat_depth",
                "seat_front_width", "seat_back_width")
 FI = {
+    "istuin syvyys": "seat_depth",
+    "istuin edestä leveys": "seat_front_width",
+    "istuin takaa leveys": "seat_back_width",
+    "istuimen leveys leveys": "seat_width",
+    "leveys, istuimen leveys": "seat_width",
+    "hartia leveys": "shoulder_width",
     "leveys, pienin, istuin": "seat_min_width",
     "istuin edestä, leveys": "seat_front_width",
     "istuin, syvyys": "seat_depth",
@@ -84,6 +91,9 @@ MET_PAIR = re.compile(rf"\b(back|seat|cushion):?\s+({NUM})\s*[x×]\s*({NUM})\s+c
                       r"(?: \(including fringe\))?(?=\.|;|,|$)", re.I)
 SMITHSONIAN_CUSHION = re.compile(r"H x W x D \(Cushion\): [\d /×]+ in\. "
                                   rf"\(({NUM}) × ({NUM}) × ({NUM}) cm\)")
+MIA_COMPONENT = re.compile(
+    rf"{IMPERIAL}\s*\({METRIC}\) \((?:(seat cushion|back cushion)|"
+    r"object part, (chair body|chair back|chair seat) \([a-z]\))\)", re.I)
 
 
 def extra(source, text):
@@ -133,6 +143,16 @@ def readings(row):
             if all(values):
                 for axis, cm in zip(("height", "width", "depth"), values, strict=True):
                     yield "cushion_" + axis, cm, "measurement_text", text
+        if row["museum"] == "MIA":
+            for match in MIA_COMPONENT.finditer(text):
+                # These component triples have no explicit axis labels.
+                # A seat panel's thickness is not a height from the floor.
+                part = (match[7] or match[8]).lower().replace(" ", "_")
+                values = [converted(v, "cm") for v in match.groups()[3:6]]
+                if all(values) and all((comparison("extent", inch, cm, cm) or {}).get("status") == "consistent"
+                                       for inch, cm in zip(match.groups()[:3], values, strict=True)):
+                    for index, cm in enumerate(values, 1):
+                        yield f"{part}_extent_{index}", cm, "measurement_text", match[0]
         # V&A includes independent statements in a single measurement note.
         if row["museum"] == "VA" and ";" in text:
             points = {"depth of seat": "seat_depth", "width of seat within the arm supports": "seat_inner_width",

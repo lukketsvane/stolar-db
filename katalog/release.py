@@ -96,8 +96,8 @@ def check_tables(folder, rows):
         raise ValueError("Field descriptions or coverage differ from the records")
 
 
-def manifest(folder, rows):
-    filenames = set(ROOT_FILES)
+def manifest(folder, rows, *, extra_files=()):
+    filenames = ROOT_FILES.union(extra_files)
     for row in rows:
         filenames.update([row["model_path"], row["preview_path"]])
     with (folder / MANIFEST).open("x", encoding="ascii", newline="\n") as stream:

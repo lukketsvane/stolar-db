@@ -42,7 +42,7 @@ def check_path(folder, name):
     return path
 
 
-def verify(folder, *, minimum=MINIMUM):
+def verify(folder, *, minimum=MINIMUM, extra_files=()):
     """Check for incomplete copies, mixed releases and unlisted assets, offline."""
     folder = folder.resolve()
     manifest = check_path(folder, MANIFEST)
@@ -54,14 +54,15 @@ def verify(folder, *, minimum=MINIMUM):
         check(key not in hashes and key != MANIFEST and ".." not in key
               and not key.startswith("/") and str(Path(key)) == key, f"Unsafe or repeated path: {key}")
         hashes[key] = m[1]
-    check(ROOT_FILES <= set(hashes), "Missing release metadata")
+    required = ROOT_FILES.union(extra_files)
+    check(required <= set(hashes), "Missing release metadata")
     check(set(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
           == {*hashes, MANIFEST}, "Release folder differs from the file list")
     for path, sha in hashes.items():
         check(digest(check_path(folder, path)) == sha, "Invalid checksum: " + path)
     ids, shapes, photos, inventory, models = set(), set(), set(), set(), set()
     pixels, original_meshes, previews = set(), set(), set()
-    paths = set(ROOT_FILES)
+    paths = set(required)
     validated = {}
     with (folder / "validator.jsonl").open(encoding="utf8") as records:
         for line in records:

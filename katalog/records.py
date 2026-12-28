@@ -25,7 +25,7 @@ def validator():
     return Draft202012Validator(schema)
 
 
-def check_row(row, *, parts=None, corrections=None):
+def check_row(row, *, parts=None, corrections=None, palettes=None):
     key = safe_id(row["id"])
 
     def expect(ok, why):
@@ -95,7 +95,7 @@ def check_row(row, *, parts=None, corrections=None):
     editions.validate(row)
     views.distinct(row, row, row["other_images"], strict=True)
     colours.validate(row["photo_palette"])
-    expect(row["photo_palette"] == colours.for_chair(row), "Palette differs from the reference photograph")
+    expect(row["photo_palette"] == colours.for_chair(row, palettes), "Palette differs from the reference photograph")
     expect(row["search_terms"] == search_terms(row), "Search terms differ from source evidence")
     expect(row["dimension_checks"] == unit_pairs.compare(row), "Dimension checks differ from the source measurements")
     expect(row["accession"] not in row["part_numbers"], "Part number repeats main accession")
@@ -173,7 +173,7 @@ def check_row(row, *, parts=None, corrections=None):
     expect(row["preview_path"] == f"preview/{row['museum']}/{key}.webp", "Wrong preview path")
 
 
-def validate(rows):
+def validate(rows, *, palettes=None, corrections=None):
     """Validate all records together, including hashes and photo grouping."""
     from . import similarity
 
@@ -183,9 +183,10 @@ def validate(rows):
     exhibitions = {}
     memberships = groups.memberships(rows)
     parts = component_reviews()
-    corrections = geometry_reviews()
+    if corrections is None:
+        corrections = geometry_reviews()
     for row in rows:
-        check_row(row, parts=parts, corrections=corrections)
+        check_row(row, parts=parts, corrections=corrections, palettes=palettes)
         key = row["id"]
         if row["catalogue_groups"] != memberships[key]:
             raise ValueError(f"Inconsistent catalogue group at {key}")
@@ -216,7 +217,7 @@ def validate(rows):
 
 def summary(rows):
     def count(field):
-        return sum(1 for r in rows if r[field] is not None and r[field] != [])
+        return sum(1 for r in rows if r[field] is not None and not (isinstance(r[field], list) and not r[field]))
 
     def histogram(values):
         return dict(sorted(Counter(values).items()))
