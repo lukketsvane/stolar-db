@@ -1,0 +1,15 @@
+{
+  "AIC-7716": "The depth of 19 5/8 inches converts to 49.848 cm. The museum prints 49 cm, a difference greater than the 0.37 cm rounding allowance. STOLAR retains the printed metric value.",
+  "CH-1938-58-1092": "The museum labels the three measurements L × W × D. STOLAR treats the first as the overall height of 85 cm. The units agree, but the source does not explicitly label a height.",
+  "MET-1732": "The caption gives a depth of 40 cm and the inches agree with it. The museum’s structured Overall field gives 36.2 cm. STOLAR uses the named Overall field and keeps the caption for comparison.",
+  "MET-42746": "The depth of 29 15/16 inches converts to 76.041 cm. The museum prints 53.2 cm for both width and depth. The structured depth also rounds to 53.2 cm. Check the depth in inches against the original record.",
+  "MET-453233": "Three chairs in this set share a caption of 89.9 × 55.6 × 45.1 cm. For this accession, the museum’s Overall field gives 90.5 cm high and 49.5 cm wide. STOLAR keeps the measurements for this accession.",
+  "MET-453235": "The caption for this chair and two others in the set gives a height of 89.9 cm. The museum’s Overall field for this accession gives 90.8 cm. STOLAR keeps the latter.",
+  "MET-453236": "The caption for this chair and two others in the set gives a height of 89.9 cm. The museum’s Overall field for this accession gives 95.6 cm. STOLAR keeps the latter.",
+  "MET-822455": "The caption lists width before height. Matching the values to the named museum fields gives a height of 44.5 cm, width of 57.2 cm and depth of 56.5 cm. The first two positions are flagged so the unusual order remains visible.",
+  "NMAAHC-2010.19.2": "The museum lists three values under H × W. STOLAR interprets the third as a depth of 30.5 cm. Both units agree, but the museum does not explicitly label this axis.",
+  "O135628": "The width and depth in inches convert to 33.02 and 30.48 cm. The museum’s metric entries give 34.3 and 35 cm respectively. STOLAR retains the complete metric set.",
+  "O1486810": "The museum gives a height of 438 mm and describes the original height as 17 1/2 inches. These readings differ by 0.65 cm. STOLAR retains the metric measurement of 43.8 cm.",
+  "O181599": "All three converted values differ from the labelled metric entries. The inch width is close to the metric depth, and the inch depth is close to the metric width. That pattern cannot explain the height discrepancy. STOLAR retains the museum’s metric labels.",
+  "O22884": "The overall width of 28 inches converts to 71.12 cm. The museum also gives a width of 700 mm. STOLAR keeps 70 cm for the overall width and treats the 17-inch seat width separately."
+}

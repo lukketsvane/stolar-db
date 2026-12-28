@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>STOLAR · Catalogue review</title>
+<style>
+{{FONTS}}
+{{STYLE}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M12 3l9 9-9 9"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M2 16v6h20v-6"/></symbol>
+  <symbol id="record" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8M8 15h8M8 19h5"/></symbol>
+</svg>
+<header>
+  <div class="brand">STOLAR</div>
+  <h1>Catalogue review</h1><span class="version mono">{{EDITION}}</span>
+  <a id="guide" rel="noopener noreferrer" target="_blank" href="{{GUIDE}}">Release guide <svg><use href="#external"/></svg></a>
+  <button id="export" class="solid"><svg><use href="#download"/></svg>Export CSV</button>
+</header>
+<nav aria-label="Review queues" id="tabs"></nav>
+<label class="select" id="compact">
+  <select aria-label="Review queue" id="queue-menu"></select><svg><use href="#chevron"/></svg>
+</label>
+<main>
+  <section id="master" aria-label="Record list">
+    <div id="filters">
+      <label class="search"><svg><use href="#magnifier"/></svg>
+        <input type="search" id="query" aria-label="Search title, ID, maker, museum or accession" placeholder="Search title, ID or maker" autocomplete="off">
+      </label>
+      <label class="select">
+        <select id="filter" aria-label="Filter by review state">
+          <option value="">All states</option><option>Open</option><option>Checked</option><option>Follow up</option>
+        </select><svg><use href="#chevron"/></svg>
+      </label>
+    </div>
+    <div class="sr-only" role="status" id="count"></div>
+    <div id="list" aria-label="Matching records"></div>
+  </section>
+  <section id="detail" aria-labelledby="title" tabindex="-1">
+    <div id="navigation">
+      <button class="mobile" id="show-list"><svg><use href="#magnifier"/></svg>List</button>
+      <span id="identity" class="mono"></span>
+      <button id="previous" title="Previous record" aria-label="Previous record"><svg class="reverse"><use href="#arrow"/></svg></button>
+      <span class="mono" aria-live="polite" id="position"></span>
+      <button id="next" title="Next record" aria-label="Next record"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <h2 id="title"></h2>
+    <div id="museum"></div>
+    <figure id="art"></figure>
+    <section id="evidence" aria-label="Review evidence"></section>
+    <div id="form">
+      <div class="fields">
+        <label>Review note<textarea id="note" rows="1" maxlength="6000" placeholder="Add a note…"></textarea></label>
+        <label>State<span class="select">
+          <select id="state"><option>Open</option><option>Checked</option><option>Follow up</option></select>
+          <svg><use href="#chevron"/></svg>
+        </span></label>
+      </div>
+      <div id="reminder" class="mono">Export to keep your notes.</div>
+    </div>
+    <div id="more"></div>
+    <footer>
+      <button id="rights">Rights and credits</button>
+      <button id="import">Import review CSV</button>
+      <input hidden type="file" id="file" accept=".csv,text/csv">
+    </footer>
+  </section>
+</main>
+<dialog id="options" aria-labelledby="export-title">
+  <form method="dialog">
+    <h2 id="export-title">Export CSV</h2>
+    <p>A review file keeps the source data, your notes and each review state. Reopen it here with <strong>Import review CSV</strong>.</p>
+    <div id="choices"></div>
+    <p id="summary"></p>
+    <div class="actions"><button value="cancel">Cancel</button><button id="save" class="solid" value="save"><svg><use href="#download"/></svg>Download CSV</button></div>
+  </form>
+</dialog>
+<dialog id="terms" aria-label="Rights and credits">
+  <form method="dialog" class="term-head"><h2>Rights and credits</h2><button>Close</button></form>
+  <p>The source photograph for each model is credited under the record. STOLAR generated the mesh and rendered the views. Check the separate permissions for the object, photograph and data before reuse.</p>
+  <pre>{{TERMS}}</pre>
+  <details><summary>Software and fonts</summary><pre>{{LICENSES}}</pre></details>
+</dialog>
+<div id="notification" role="status" hidden></div>
+<noscript>Enable JavaScript to open the local catalogue.</noscript>
+<script type="application/json" id="records">{{RECORDS}}</script>
+<script type="application/octet-stream" id="images">{{IMAGES}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
