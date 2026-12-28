@@ -195,3 +195,42 @@ class Comparisons(unittest.TestCase):
                     d.check_tables(db, rows)
             with self.assertRaisesRegex(ValueError, "evidence"):
                 d.comparison(dict(rows[0], seat_height_label=""), grid, "g")
+
+
+@unittest.skipUnless(MESH, "Cleveland controls require mesh packages")
+class MuseumModels(unittest.TestCase):
+    def test_floor_and_box_alignment_preserve_units(self):
+        import numpy as np
+        from katalog.cleveland import align, reference
+
+        corners = np.array([[2.4, -1., .1], [3., .2, .3]])
+        result = align(corners)
+        np.testing.assert_allclose(result, [[-.3, 0, -.1], [.3, 1.2, .1]])
+        np.testing.assert_allclose(np.ptp(corners, axis=0), np.ptp(result, axis=0))
+        with self.assertRaisesRegex(ValueError, "Clipped"):
+            align(corners * 2)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            reference(b"altered", "missing")
+
+    def test_three_published_references_have_matching_objects_and_projections(self):
+        import json
+        import numpy as np
+        from PIL import Image
+        from katalog.common import DATA, read_rows
+
+        root = DATA.parent / "surfaces" / "cleveland"
+        catalogue = {r["id"]: r for r in read_rows(DATA / "catalogue.jsonl") if r["museum_model_url"]}
+        results = json.loads((root / "cleveland.json").read_bytes())
+        self.assertEqual({r["id"] for r in results}, set(catalogue))
+        for item in results:
+            row = catalogue[item["id"]]
+            for k in ("model_sha256", "accession", "museum_url", "museum_model_url", "museum_model_sha256"):
+                self.assertEqual(item[k], row[k])
+            self.assertIsNone(row["seat_height_cm"])
+            self.assertEqual(item["stolar_cm"], [row[k + "_cm"] for k in ("width", "height", "depth")])
+            with Image.open(root / (item["id"] + ".png")) as image:
+                self.assertEqual(image.size, (960, 320))
+                for name, tile in zip(("front", "side", "top"), np.hsplit(np.asarray(image), 3)):
+                    common = np.all(tile == [38, 48, 51], axis=2).sum()
+                    either = np.any(tile != [250, 249, 246], axis=2).sum()
+                    self.assertEqual(item["iou"][name], round(common / either, 5))

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "CMA-151452",
+    "title": "Prestige Chair",
+    "accession": "1983.33",
+    "museum_url": "https://clevelandart.org/art/1983.33",
+    "model_sha256": "744493ec134c4362f9315b46891e9bb93d2e653ec4c842fa694b6adaa1f761be",
+    "museum_model_url": "https://3d.clevelandart.org/1983.33/mobile/1983.33.glb",
+    "museum_model_sha256": "203fc3bd36673d3f49efe5a76f1675671eed5264382e333cb60c1e3b05cad060",
+    "stolar_cm": [
+      53.3,
+      80.7,
+      44.5
+    ],
+    "museum_cm": [
+      55.36,
+      80.2,
+      48.24
+    ],
+    "stolar_surface": {
+      "central_hits": 2304,
+      "surface_status": "uneven",
+      "p10_cm": 41.8,
+      "surface_cm": 42.2,
+      "p90_cm": 52.9,
+      "inner_cm": 42.2,
+      "outer_cm": 42.3
+    },
+    "museum_surface": {
+      "central_hits": 2304,
+      "surface_status": "ok",
+      "p10_cm": 36.9,
+      "surface_cm": 37.4,
+      "p90_cm": 38.0,
+      "inner_cm": 37.2,
+      "outer_cm": 37.7
+    },
+    "iou": {
+      "front": 0.7847,
+      "side": 0.76539,
+      "top": 0.8806
+    }
+  },
+  {
+    "id": "CMA-164629",
+    "title": "Prestige stool (Kuo fo)",
+    "accession": "2006.138",
+    "museum_url": "https://clevelandart.org/art/2006.138",
+    "model_sha256": "534df186407c7587f75afe8d9ce5e7962e7da4e6ce5ca4d00fdd59e628bfe38b",
+    "museum_model_url": "https://3d.clevelandart.org/2006.138/mobile/2006.138.glb",
+    "museum_model_sha256": "448c5a4345425be0359d464921091a12a1966786f8d6c660b5c949d242da9808",
+    "stolar_cm": [
+      38.0,
+      51.0,
+      43.0
+    ],
+    "museum_cm": [
+      37.91,
+      50.83,
+      40.05
+    ],
+    "stolar_surface": {
+      "central_hits": 2304,
+      "surface_status": "ok",
+      "p10_cm": 49.7,
+      "surface_cm": 50.3,
+      "p90_cm": 50.7,
+      "inner_cm": 50.3,
+      "outer_cm": 50.3
+    },
+    "museum_surface": {
+      "central_hits": 2304,
+      "surface_status": "ok",
+      "p10_cm": 48.2,
+      "surface_cm": 48.5,
+      "p90_cm": 48.9,
+      "inner_cm": 48.3,
+      "outer_cm": 48.8
+    },
+    "iou": {
+      "front": 0.76175,
+      "side": 0.7507,
+      "top": 0.91479
+    }
+  },
+  {
+    "id": "CMA-678264",
+    "title": "Ceremonial Chair or Throne (citwamo ca mangu)",
+    "accession": "2024.140",
+    "museum_url": "https://clevelandart.org/art/2024.140",
+    "model_sha256": "8c9ec372dcf426bf485d3fd8b4f07e00d509d2a841baa4001ea878b8663a407b",
+    "museum_model_url": "https://3d.clevelandart.org/2024.140/mobile/2024.140.glb",
+    "museum_model_sha256": "83791ac9bf80633ab9d3fc46d37371fbf6863bf72711e4e8645a4a74f04c8cbc",
+    "stolar_cm": [
+      55.0,
+      107.0,
+      55.0
+    ],
+    "museum_cm": [
+      54.86,
+      107.0,
+      55.93
+    ],
+    "stolar_surface": {
+      "central_hits": 2304,
+      "surface_status": "ok",
+      "p10_cm": 47.3,
+      "surface_cm": 47.5,
+      "p90_cm": 47.6,
+      "inner_cm": 47.5,
+      "outer_cm": 47.5
+    },
+    "museum_surface": {
+      "central_hits": 2304,
+      "surface_status": "ok",
+      "p10_cm": 48.6,
+      "surface_cm": 48.8,
+      "p90_cm": 49.1,
+      "inner_cm": 48.8,
+      "outer_cm": 48.9
+    },
+    "iou": {
+      "front": 0.70924,
+      "side": 0.5343,
+      "top": 0.84456
+    }
+  }
+]
