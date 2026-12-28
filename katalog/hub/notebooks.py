@@ -328,7 +328,8 @@ def explore_cells(directory, revision):
     yield cell("model-info", f"""
         ## New reconstructions
 
-        Each strip shows front, side and top views of an estimated 3D model at its own scale.
+        Each WebP strip shows front, side and back views of an estimated 3D model at its own scale.
+        The separate PNG silhouettes in the full release show the front, side and top.
         Hidden details and thin supports can be inaccurate. Use the museum links for identification.
         The source image credits and terms apply separately. The `elevations` configuration
         in the full release contains these views for all {stats['models']:,} models.

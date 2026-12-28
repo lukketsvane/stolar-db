@@ -34,9 +34,9 @@ def caption(row, prefix):
     return [
         f"## [{title}]({url}) · {cell(row['dating'])}", "",
         f"{item} · **{sizes} cm**{extra}", "",
-        "| Perspective | Front · Side · Top |", "|:---:|:---:|",
+        "| Perspective | Front · Side · Back |", "|:---:|:---:|",
         f"| [![Render of {title}]({prefix}-preview.webp)]({url}) "
-        f"| ![Front, side and top of {title}]({prefix}-views.webp) |", "",
+        f"| ![Front, side and back of {title}]({prefix}-views.webp) |", "",
         " ".join(notes), "",
         f"Source photograph credited to [{cell(row['image_credit'])}]({image}) · [{TERMS[terms]}]({terms})", "",
         f"`{row['model_path']}`", "",

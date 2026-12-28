@@ -33,6 +33,8 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(set(files), {p.name for p in directory.iterdir()})
         self.assertEqual(len(files), 25)
         self.assertEqual(files["README.md"].count(b"Source photograph credited to"), 12)
+        self.assertEqual(files["README.md"].count("Front · Side · Back".encode()), 12)
+        self.assertEqual(files["README.md"].count(b"Front, side and back of "), 12)
         self.assertEqual(files["README.md"].count(b"CC BY 4.0"), 3)
         for name, data in files.items():
             self.assertEqual((directory / name).read_bytes(), data)

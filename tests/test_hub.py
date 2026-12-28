@@ -400,6 +400,9 @@ class NotebookTests(unittest.TestCase):
                     with patch("sys.stdout", io.StringIO()):
                         exec(code[-1], {})
                 else:
+                    caption = "".join(next(c["source"] for c in cells if c["id"] == "model-info"))
+                    self.assertIn("WebP strip shows front, side and back", caption)
+                    self.assertIn("PNG silhouettes in the full release show the front, side and top", caption)
                     self.assertIn('["New in 2.3", "All", "New in 2.2", "MET", "SHM"]', "".join(code))
                     self.assertNotIn("subprocess", "".join(code))
                     self.assertNotIn("auth", "".join(code))
