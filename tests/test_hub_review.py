@@ -4,8 +4,9 @@ import csv
 import io
 import unittest
 from collections import Counter
+from importlib.util import find_spec
 
-from katalog.hub import catalogue, review
+from katalog.hub import catalogue, gallery, review
 
 
 def decode(data):
@@ -24,6 +25,19 @@ class ReviewTests(unittest.TestCase):
         for name, content in self.data.items():
             with self.subTest(name=name):
                 self.assertEqual(content, (review.DIRECTORY / "review" / name).read_bytes())
+
+    @unittest.skipUnless(find_spec("pyarrow"), "Checking the gallery requires PyArrow")
+    def test_gallery_uses_exact_published_views_previews_and_photo_credits(self):
+        directory = review.DIRECTORY / "review" / "models"
+        files = gallery.files()
+        self.assertEqual(set(files), {p.name for p in directory.iterdir()})
+        self.assertEqual(len(files), 25)
+        self.assertEqual(files["README.md"].count(b"Source photograph credited to"), 12)
+        self.assertEqual(files["README.md"].count(b"CC BY 4.0"), 3)
+        for name, data in files.items():
+            self.assertEqual((directory / name).read_bytes(), data)
+            if name.endswith(".webp"):
+                self.assertEqual(data[8:12], b"WEBP")
 
     def test_each_edition_reconciles_with_the_change_log(self):
         self.assertEqual(len({r["id"] for r in self.changes}), 7048)

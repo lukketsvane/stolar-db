@@ -7899,6 +7899,75 @@ O181599,0,height,23¼,59.055,54.8,54.8,unit_conflict,VA,CIRC.155-1950,https://co
 O181599,1,width,13,33.02,28.5,28.5,unit_conflict,VA,CIRC.155-1950,https://collections.vam.ac.uk/item/O181599/
 O181599,2,depth,11¼,28.575,33.0,33.0,unit_conflict,VA,CIRC.155-1950,https://collections.vam.ac.uk/item/O181599/
 O22884,0,width,28,71.12,70.0,70.0,unit_conflict,VA,W.6-1992,https://collections.vam.ac.uk/item/O22884/
+SMG-co121492,0,height,22 1/16,56.039,56.0,56.0,consistent,SMG,A664146,https://collection.sciencemuseumgroup.org.uk/objects/co121492
+SMG-co121492,1,width,11 5/8,29.527,29.5,29.5,consistent,SMG,A664146,https://collection.sciencemuseumgroup.org.uk/objects/co121492
+SMG-co121492,2,depth,10 7/16,26.511,26.5,26.5,consistent,SMG,A664146,https://collection.sciencemuseumgroup.org.uk/objects/co121492
+SMG-co121667,0,height,26 3/16,66.516,66.5,66.5,consistent,SMG,A602094,https://collection.sciencemuseumgroup.org.uk/objects/co121667
+SMG-co121667,1,width,17 1/8,43.498,43.5,43.5,consistent,SMG,A602094,https://collection.sciencemuseumgroup.org.uk/objects/co121667
+SMG-co121667,2,depth,14 15/16,37.941,38.0,38.0,consistent,SMG,A602094,https://collection.sciencemuseumgroup.org.uk/objects/co121667
+SMG-co121955,0,height,26 7/8,68.263,68.2,68.2,consistent,SMG,1982-561/94,https://collection.sciencemuseumgroup.org.uk/objects/co121955
+SMG-co121955,1,width,13 1/2,34.29,34.3,34.3,consistent,SMG,1982-561/94,https://collection.sciencemuseumgroup.org.uk/objects/co121955
+SMG-co121955,2,depth,11,27.94,27.9,27.9,consistent,SMG,1982-561/94,https://collection.sciencemuseumgroup.org.uk/objects/co121955
+SMG-co122219,0,height,33 1/8,84.138,84.2,84.2,consistent,SMG,1982-561/136,https://collection.sciencemuseumgroup.org.uk/objects/co122219
+SMG-co122219,1,width,20 1/16,50.959,51.0,51.0,consistent,SMG,1982-561/136,https://collection.sciencemuseumgroup.org.uk/objects/co122219
+SMG-co122219,2,depth,13 3/4,34.925,35.0,35.0,consistent,SMG,1982-561/136,https://collection.sciencemuseumgroup.org.uk/objects/co122219
+SMG-co125147,0,height,20 3/16,51.276,51.3,51.3,consistent,SMG,A657069,https://collection.sciencemuseumgroup.org.uk/objects/co125147
+SMG-co125147,1,width,16 1/8,40.958,41.0,41.0,consistent,SMG,A657069,https://collection.sciencemuseumgroup.org.uk/objects/co125147
+SMG-co125147,2,depth,10 5/16,26.194,26.2,26.2,consistent,SMG,A657069,https://collection.sciencemuseumgroup.org.uk/objects/co125147
+SMG-co146405,0,height,31 1/8,79.058,79.0,79.0,consistent,SMG,1993-27,https://collection.sciencemuseumgroup.org.uk/objects/co146405
+SMG-co146405,1,width,22 1/16,56.039,56.0,56.0,consistent,SMG,1993-27,https://collection.sciencemuseumgroup.org.uk/objects/co146405
+SMG-co146405,2,depth,22 7/16,56.991,57.0,57.0,consistent,SMG,1993-27,https://collection.sciencemuseumgroup.org.uk/objects/co146405
+SMG-co156636,0,height,18 1/8,46.038,46.0,46.0,consistent,SMG,A654513,https://collection.sciencemuseumgroup.org.uk/objects/co156636
+SMG-co156636,1,width,13 9/16,34.449,34.5,34.5,consistent,SMG,A654513,https://collection.sciencemuseumgroup.org.uk/objects/co156636
+SMG-co156636,2,depth,10 5/8,26.988,27.0,27.0,consistent,SMG,A654513,https://collection.sciencemuseumgroup.org.uk/objects/co156636
+SMG-co217523,0,height,36,91.44,91.4,91.4,consistent,SMG,1984-7072,https://collection.sciencemuseumgroup.org.uk/objects/co217523
+SMG-co217523,1,width,20,50.8,50.8,50.8,consistent,SMG,1984-7072,https://collection.sciencemuseumgroup.org.uk/objects/co217523
+SMG-co217523,2,depth,20,50.8,50.8,50.8,consistent,SMG,1984-7072,https://collection.sciencemuseumgroup.org.uk/objects/co217523
+SMG-co217524,0,height,36,91.44,91.4,91.4,consistent,SMG,1984-7073,https://collection.sciencemuseumgroup.org.uk/objects/co217524
+SMG-co217524,1,width,20,50.8,50.8,50.8,consistent,SMG,1984-7073,https://collection.sciencemuseumgroup.org.uk/objects/co217524
+SMG-co217524,2,depth,20,50.8,50.8,50.8,consistent,SMG,1984-7073,https://collection.sciencemuseumgroup.org.uk/objects/co217524
+SMG-co217525,0,height,36,91.44,91.4,91.4,consistent,SMG,1984-7074,https://collection.sciencemuseumgroup.org.uk/objects/co217525
+SMG-co217525,1,width,20,50.8,50.8,50.8,consistent,SMG,1984-7074,https://collection.sciencemuseumgroup.org.uk/objects/co217525
+SMG-co217525,2,depth,20,50.8,50.8,50.8,consistent,SMG,1984-7074,https://collection.sciencemuseumgroup.org.uk/objects/co217525
+SMG-co217526,0,height,36,91.44,91.4,91.4,consistent,SMG,1984-7075,https://collection.sciencemuseumgroup.org.uk/objects/co217526
+SMG-co217526,1,width,20,50.8,50.8,50.8,consistent,SMG,1984-7075,https://collection.sciencemuseumgroup.org.uk/objects/co217526
+SMG-co217526,2,depth,20,50.8,50.8,50.8,consistent,SMG,1984-7075,https://collection.sciencemuseumgroup.org.uk/objects/co217526
+SMG-co217613,0,height,37 3/16,94.456,94.5,94.5,consistent,SMG,1986-7848,https://collection.sciencemuseumgroup.org.uk/objects/co217613
+SMG-co217613,1,width,20 1/2,52.07,52.0,52.0,consistent,SMG,1986-7848,https://collection.sciencemuseumgroup.org.uk/objects/co217613
+SMG-co217613,2,depth,19 7/8,50.483,50.5,50.5,consistent,SMG,1986-7848,https://collection.sciencemuseumgroup.org.uk/objects/co217613
+SMG-co217635,0,height,21 5/8,54.928,55.0,55.0,consistent,SMG,1986-7870,https://collection.sciencemuseumgroup.org.uk/objects/co217635
+SMG-co217635,1,width,12 3/16,30.956,31.0,31.0,consistent,SMG,1986-7870,https://collection.sciencemuseumgroup.org.uk/objects/co217635
+SMG-co217635,2,depth,14 15/16,37.941,38.0,38.0,consistent,SMG,1986-7870,https://collection.sciencemuseumgroup.org.uk/objects/co217635
+SMG-co417846,0,height,34 5/8,87.948,88.0,88.0,consistent,SMG,1997-38,https://collection.sciencemuseumgroup.org.uk/objects/co417846
+SMG-co417846,1,width,18 1/8,46.038,46.0,46.0,consistent,SMG,1997-38,https://collection.sciencemuseumgroup.org.uk/objects/co417846
+SMG-co417846,2,depth,20 1/4,51.435,51.5,51.5,consistent,SMG,1997-38,https://collection.sciencemuseumgroup.org.uk/objects/co417846
+SMG-co499159,0,height,35 1/16,89.059,89.0,89.0,consistent,SMG,1997-2439,https://collection.sciencemuseumgroup.org.uk/objects/co499159
+SMG-co499159,1,width,16 15/16,43.021,43.0,43.0,consistent,SMG,1997-2439,https://collection.sciencemuseumgroup.org.uk/objects/co499159
+SMG-co499159,2,depth,17 1/2,44.45,44.5,44.5,consistent,SMG,1997-2439,https://collection.sciencemuseumgroup.org.uk/objects/co499159
+SMG-co8063728,0,height,42 11/16,108.426,108.5,108.5,consistent,SMG,2005-127,https://collection.sciencemuseumgroup.org.uk/objects/co8063728
+SMG-co8063728,1,width,26,66.04,66.0,66.0,consistent,SMG,2005-127,https://collection.sciencemuseumgroup.org.uk/objects/co8063728
+SMG-co8063728,2,depth,22 13/16,57.944,58.0,58.0,consistent,SMG,2005-127,https://collection.sciencemuseumgroup.org.uk/objects/co8063728
+SMG-co8079669,0,height,35 7/16,90.011,90.0,90.0,consistent,SMG,2006-188,https://collection.sciencemuseumgroup.org.uk/objects/co8079669
+SMG-co8079669,1,width,16 15/16,43.021,43.0,43.0,consistent,SMG,2006-188,https://collection.sciencemuseumgroup.org.uk/objects/co8079669
+SMG-co8079669,2,depth,18 7/8,47.943,48.0,48.0,consistent,SMG,2006-188,https://collection.sciencemuseumgroup.org.uk/objects/co8079669
+SMG-co8398748,0,height,38 9/16,97.949,98.0,98.0,consistent,SMG,2013-157/86,https://collection.sciencemuseumgroup.org.uk/objects/co8398748
+SMG-co8398748,1,width,17 1/2,44.45,44.5,44.5,consistent,SMG,2013-157/86,https://collection.sciencemuseumgroup.org.uk/objects/co8398748
+SMG-co8398748,2,depth,20 1/2,52.07,52.0,52.0,consistent,SMG,2013-157/86,https://collection.sciencemuseumgroup.org.uk/objects/co8398748
+SMG-co8415637,0,height,30 11/16,77.946,78.0,78.0,consistent,SMG,Y2013.11.1,https://collection.sciencemuseumgroup.org.uk/objects/co8415637
+SMG-co8415637,1,width,14,35.56,35.5,35.5,consistent,SMG,Y2013.11.1,https://collection.sciencemuseumgroup.org.uk/objects/co8415637
+SMG-co8415637,2,depth,14,35.56,35.5,35.5,consistent,SMG,Y2013.11.1,https://collection.sciencemuseumgroup.org.uk/objects/co8415637
+SMG-co8459102,0,height,39,99.06,99.0,99.0,consistent,SMG,1982-515,https://collection.sciencemuseumgroup.org.uk/objects/co8459102
+SMG-co8459102,1,width,20 1/4,51.435,51.5,51.5,consistent,SMG,1982-515,https://collection.sciencemuseumgroup.org.uk/objects/co8459102
+SMG-co8459102,2,depth,22 5/8,57.468,57.5,57.5,consistent,SMG,1982-515,https://collection.sciencemuseumgroup.org.uk/objects/co8459102
+SMG-co8538067,0,height,26 3/8,66.993,67.0,67.0,consistent,SMG,2015-486,https://collection.sciencemuseumgroup.org.uk/objects/co8538067
+SMG-co8538067,1,width,23 5/8,60.008,60.0,60.0,consistent,SMG,2015-486,https://collection.sciencemuseumgroup.org.uk/objects/co8538067
+SMG-co8538067,2,depth,25 9/16,64.929,65.0,65.0,consistent,SMG,2015-486,https://collection.sciencemuseumgroup.org.uk/objects/co8538067
+SMG-co8610248,0,height,42 1/8,106.998,107.0,107.0,consistent,SMG,2017-5004/8,https://collection.sciencemuseumgroup.org.uk/objects/co8610248
+SMG-co8610248,1,width,27 3/4,70.485,70.5,70.5,consistent,SMG,2017-5004/8,https://collection.sciencemuseumgroup.org.uk/objects/co8610248
+SMG-co8610248,2,depth,27 3/4,70.485,70.5,70.5,consistent,SMG,2017-5004/8,https://collection.sciencemuseumgroup.org.uk/objects/co8610248
+SMG-co8863453,0,height,28 15/16,73.501,73.5,73.5,consistent,SMG,2021-561/676,https://collection.sciencemuseumgroup.org.uk/objects/co8863453
+SMG-co8863453,1,width,16 5/16,41.434,41.5,41.5,consistent,SMG,2021-561/676,https://collection.sciencemuseumgroup.org.uk/objects/co8863453
+SMG-co8863453,2,depth,12 11/16,32.226,32.3,32.3,consistent,SMG,2021-561/676,https://collection.sciencemuseumgroup.org.uk/objects/co8863453
 WAM-18084,0,height,30 11/16,77.946,78.0,78.0,consistent,WAM,65.118,https://purl.thewalters.org/art/65.118
 WAM-18084,1,width,19 7/8,50.483,50.5,50.5,consistent,WAM,65.118,https://purl.thewalters.org/art/65.118
 WAM-18084,2,depth,22 7/16,56.991,57.0,57.0,consistent,WAM,65.118,https://purl.thewalters.org/art/65.118

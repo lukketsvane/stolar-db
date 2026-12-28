@@ -165,6 +165,7 @@ def explore_cells(directory, revision):
         environment install `pandas`, `pyarrow` and `Pillow` first.
 
         [Source data](https://github.com/lukketsvane/stolar-db/tree/{revision}/STOLAR/hub)
+        · [Fields and coverage](https://github.com/lukketsvane/stolar-db/blob/{revision}/STOLAR/hub/REGISTRY.md)
         · [Rights and credits](https://github.com/lukketsvane/stolar-db/blob/{revision}/STOLAR/hub/TERMS.md)
     """)
     yield cell("read", f'''
@@ -203,6 +204,65 @@ def explore_cells(directory, revision):
         print(f"{{len(objects):,}} museum records across {{objects.institution.nunique()}} institutions")
         print(f"{{objects.has_3d.sum():,}} models and {{objects.seat_height_cm.count():,}} documented seat heights")
     ''', code=True)
+    yield cell("browse-intro", """
+        ## Search the register
+
+        The summary shows the catalogue batches and their coverage. To explore a batch, choose a
+        source or enter a word, inventory number or ID. Try **fauteuil**, **椅** or **2005-127**.
+        Results include catalogue-only records unless you tick the model filter. The width limit
+        is the overall width of the furniture. A measured seat height is a separate option.
+    """)
+    yield cell("coverage", '''
+        coverage = objects.groupby("origin").agg(
+            records=("title", "size"), institutions=("institution", "nunique"),
+            models=("has_3d", "sum"), seat_heights=("seat_height_cm", "count")
+        )
+        assert coverage.records.sum() == len(objects)
+        display(coverage.sort_values("records", ascending=False))
+    ''', code=True)
+    yield cell("search", '''
+        from unicodedata import combining, normalize
+
+        query = ""  # @param {type:"string"}
+        source = "New in 2.2"  # @param ["New in 2.2", "All", "JOC", "MPLUS", "SMG"]
+        maximum_width_cm = 210  # @param {type:"number"}
+        models_only = False  # @param {type:"boolean"}
+        measured_seats_only = False  # @param {type:"boolean"}
+        exclude_flagged = True  # @param {type:"boolean"}
+
+        def search_key(text):
+            return "".join(c for c in normalize("NFKD", text.casefold()) if not combining(c))
+
+        def find_objects(data, text, batch, width, need_model, need_seat, omit_flags):
+            keep = data.width_cm.le(width)
+            if batch == "New in 2.2":
+                keep &= data.origin.isin(["joconde", "mplus", "science_museum_group"])
+            elif batch != "All":
+                keep &= data.museum.eq(batch)
+            if need_model:
+                keep &= data.has_3d
+            if need_seat:
+                keep &= data.seat_height_cm.notna()
+            if omit_flags:
+                keep &= data.dimension_status.isin(["reported", "axes_and_units_agree", "units_agree"])
+            found = data.loc[keep]
+            if text.strip() and len(found):
+                needle = search_key(text.strip())
+                fields = ["id", "title", "institution", "type_en", "type", "museum", "accession",
+                          "source_id", "dating", "medium", "makers", "material_groups"]
+                searchable = found.reset_index()[fields].astype(str).agg(" ".join, axis=1)
+                found = found.loc[searchable.map(lambda s: needle in search_key(s)).to_numpy()]
+            return found.sort_values(["width_cm", "height_cm"])
+
+        results = find_objects(objects, query, source, maximum_width_cm, models_only,
+                               measured_seats_only, exclude_flagged)
+        print(f"{len(results):,} matches. Showing up to 30, narrowest first.")
+        if results.empty:
+            print("Try All and clear a filter. The three new batches contain catalogue records only.")
+        else:
+            display(results[["title", "institution", "accession", "dating", "width_cm", "height_cm",
+                             "depth_cm", "seat_height_cm", "has_3d", "museum_url"]].head(30))
+    ''', code=True)
     yield cell("credits", """
         ## Find a designer across museums
 
@@ -232,7 +292,7 @@ def explore_cells(directory, revision):
         display(heights[heights.measured >= 5].sort_values("measured", ascending=False).round(1))
     ''', code=True)
     yield cell("record", '''
-        object_id = "MOMA-3240"  # @param {type:"string"}
+        object_id = "MOMA-1981"  # @param {type:"string"}
         item = objects.loc[object_id]
         print(item.title, "·", item.institution, "·", item.accession)
         print("Height × width × depth (cm)", item.height_cm, item.width_cm, item.depth_cm)

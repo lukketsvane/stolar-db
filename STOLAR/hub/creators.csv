@@ -1103,7 +1103,7 @@ FI-museovirasto.35A0DB9FF8E14DCFC291702E59BE3F1C,0,"Saarinen, Eliel",suunnitteli
 FI-museovirasto.4113B25A1893F687D778827BA5783DBA,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.4113B25A1893F687D778827BA5783DBA
 FI-museovirasto.4113B25A1893F687D778827BA5783DBA,1,N. Bomanin höyrypuusepäntehdas,valmistaja,,,FI,https://www.finna.fi/Record/museovirasto.4113B25A1893F687D778827BA5783DBA
 FI-museovirasto.429767FF3B5CE3A23346D34D74F5D041,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.429767FF3B5CE3A23346D34D74F5D041
-FI-museovirasto.452EC4BB678294A2009D5431ABDA9593,0,"Saarinen, Eliel",suunnittelija,,,FI,https://www.finna.fi/Record/museovirasto.452EC4BB678294A2009D5431ABDA9593
+FI-museovirasto.452EC4BB678294A2009D5431ABDA9593,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.452EC4BB678294A2009D5431ABDA9593
 FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.49F00908EF6496EC0C07C28DFF43BF69
 FI-museovirasto.49F00908EF6496EC0C07C28DFF43BF69,1,N. Bomanin höyrypuusepäntehdas,valmistaja,,,FI,https://www.finna.fi/Record/museovirasto.49F00908EF6496EC0C07C28DFF43BF69
 FI-museovirasto.4CE581A2469F1A15929780D3080D23A6,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.4CE581A2469F1A15929780D3080D23A6
@@ -1149,7 +1149,7 @@ FI-museovirasto.CAF8C6A4D900EFA74D77DA25A41F006C,1,N. Bomanin höyrypuusepänteh
 FI-museovirasto.CB0C0CCA155D8EF0E5703AAC97082166,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.CB0C0CCA155D8EF0E5703AAC97082166
 FI-museovirasto.CB0C0CCA155D8EF0E5703AAC97082166,1,N. Bomanin höyrypuusepäntehdas,valmistaja,,,FI,https://www.finna.fi/Record/museovirasto.CB0C0CCA155D8EF0E5703AAC97082166
 FI-museovirasto.CE82193530C53D0B5E4DF88FCE7C37E8,0,"Lindgren, Johan",tekijä,,,FI,https://www.finna.fi/Record/museovirasto.CE82193530C53D0B5E4DF88FCE7C37E8
-FI-museovirasto.DC742C9A49BFA251B1A03161C9EBFABD,0,"Saarinen, Eliel",suunnittelija,,,FI,https://www.finna.fi/Record/museovirasto.DC742C9A49BFA251B1A03161C9EBFABD
+FI-museovirasto.DC742C9A49BFA251B1A03161C9EBFABD,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.DC742C9A49BFA251B1A03161C9EBFABD
 FI-museovirasto.EA254ED0E984695E370B277CF32606C6,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.EA254ED0E984695E370B277CF32606C6
 FI-museovirasto.EEE2BF230174B8C586B136625BC31EF9,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.EEE2BF230174B8C586B136625BC31EF9
 FI-museovirasto.F070AE60CFB7D42F9672DF5F6C0EC4CF,0,"Saarinen, Eliel",suunnittelija,,STOLAR:KANTO:000057712,FI,https://www.finna.fi/Record/museovirasto.F070AE60CFB7D42F9672DF5F6C0EC4CF
@@ -1405,6 +1405,242 @@ FI-werstas.we-1469992,0,Valdemar Holmberg,tekijä,,,FI,https://www.finna.fi/Reco
 FI-werstas.we-1469994,0,Valdemar Holmberg,tekijä,,,FI,https://www.finna.fi/Record/werstas.we-1469994
 FI-werstas.we-1546063,0,Valdemar Holmberg,tekijä,,,FI,https://www.finna.fi/Record/werstas.we-1546063
 FI-werstas.we-1546184,0,Frans Leijon,tekijä,,,FI,https://www.finna.fi/Record/werstas.we-1546184
+JOC-00660000138,0,JEAN Paul François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660000138
+JOC-00660002379,0,Oudry Jean-Baptiste,,d'après,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660002379
+JOC-00660003990,0,AVISSE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660003990
+JOC-00660015549,0,Gallé Émile,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660015549
+JOC-00660019622,0,SINTZ Augustin Edmé François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019622
+JOC-00660019708,0,MORRISON Jasper,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019708
+JOC-00660019708,1,MAGIS,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019708
+JOC-00660019709,0,MORRISON Jasper,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019709
+JOC-00660019709,1,Magis,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019709
+JOC-00660019710,0,MORRISON Jasper,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019710
+JOC-00660019710,1,MAGIS,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/00660019710
+JOC-04000013461,0,Sené Jean Baptiste Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013461
+JOC-04000013533,0,Avisse Jean,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013533
+JOC-04000013799,0,Pluvinet Louis Magdeleine,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013799
+JOC-04000013800,0,Pluvinet Louis Magdeleine,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013800
+JOC-04000013825,0,Sené Jean Baptiste Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013825
+JOC-04000013826,0,Sené Jean-Baptiste Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013826
+JOC-04000013922,0,Blanchard Jean-Nicolas,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013922
+JOC-04000013924,0,Sené Jean Baptiste Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013924
+JOC-04000013996,0,Sené Jean Baptiste Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000013996
+JOC-04000014019,0,Jacob-Desmalter Georges-Alphonse,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/04000014019
+JOC-05130000030,0,Majorelle Louis,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/05130000030
+JOC-05130000031,0,Majorelle Louis,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/05130000031
+JOC-05130000036,0,Majorelle Louis,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/05130000036
+JOC-05130000037,0,Majorelle Louis,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/05130000037
+JOC-07450072497,0,JEANSELME Joseph Pierre François,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/07450072497
+JOC-09170001752,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001752
+JOC-09170001753,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001753
+JOC-09170001761,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001761
+JOC-09170001762,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001762
+JOC-09170001763,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001763
+JOC-09170001764,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001764
+JOC-09170001765,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001765
+JOC-09170001766,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001766
+JOC-09170001767,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001767
+JOC-09170001768,0,Manufacture D'aubusson,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/09170001768
+JOC-50130007443,0,"JACOB François Honoré Georges, dit JACOB-DESMALTER",ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50130007443
+JOC-50130007443,1,"JACOB François Honoré Georges, dit JACOB-DESMALTER",menuisier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50130007443
+JOC-50130008984,0,"JACOB François Honoré Georges, dit JACOB-DESMALTER",menuisier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50130008984
+JOC-50130008984,1,"JACOB François Honoré Georges, dit JACOB-DESMALTER",ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50130008984
+JOC-50520005919,0,MARCION Pierre Benoît,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005919
+JOC-50520005975,0,Bellangé Pierre-Antoine,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005975
+JOC-50520005976,0,Bellangé Pierre-Antoine,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005976
+JOC-50520005979,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005979
+JOC-50520005980,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005980
+JOC-50520005981,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005981
+JOC-50520005982,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005982
+JOC-50520005983,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005983
+JOC-50520005984,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005984
+JOC-50520005985,0,LOUIS Jean-Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520005985
+JOC-50520009322,0,JACOB François Honoré Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009322
+JOC-50520009322,1,TERNISIEN Félix Alfred,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009322
+JOC-50520009393,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009393
+JOC-50520009395,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009395
+JOC-50520009396,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009396
+JOC-50520009397,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009397
+JOC-50520009398,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009398
+JOC-50520009399,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009399
+JOC-50520009400,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009400
+JOC-50520009401,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009401
+JOC-50520009402,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009402
+JOC-50520009403,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009403
+JOC-50520009404,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009404
+JOC-50520009405,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009405
+JOC-50520009406,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009406
+JOC-50520009407,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009407
+JOC-50520009408,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009408
+JOC-50520009409,0,LOUIS Edmond,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009409
+JOC-50520009531,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009531
+JOC-50520009532,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009532
+JOC-50520009533,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009533
+JOC-50520009534,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009534
+JOC-50520009535,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009535
+JOC-50520009536,0,DUFOUR Paul,tapissier,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520009536
+JOC-50520010486,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010486
+JOC-50520010487,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010487
+JOC-50520010488,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010488
+JOC-50520010489,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010489
+JOC-50520010601,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010601
+JOC-50520010602,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010602
+JOC-50520010604,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010604
+JOC-50520010605,0,GROHE Guillaume,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520010605
+JOC-50520011609,0,manufacture de Beauvais,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520011609
+JOC-50520011610,0,manufacture de Beauvais,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520011610
+JOC-50520011611,0,manufacture de Beauvais,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520011611
+JOC-50520011612,0,manufacture de Beauvais,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520011612
+JOC-50520012073,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012073
+JOC-50520012074,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012074
+JOC-50520012075,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012075
+JOC-50520012076,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012076
+JOC-50520012077,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012077
+JOC-50520012078,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012078
+JOC-50520012079,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012079
+JOC-50520012080,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012080
+JOC-50520012081,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012081
+JOC-50520012082,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012082
+JOC-50520012083,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012083
+JOC-50520012084,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012084
+JOC-50520012085,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012085
+JOC-50520012086,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012086
+JOC-50520012087,0,Brion Pierre-Gaston,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012087
+JOC-50520012177,0,Bellangé Pierre-Antoine,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012177
+JOC-50520012201,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012201
+JOC-50520012202,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012202
+JOC-50520012203,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012203
+JOC-50520012204,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012204
+JOC-50520012205,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012205
+JOC-50520012206,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012206
+JOC-50520012207,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012207
+JOC-50520012208,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012208
+JOC-50520012209,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012209
+JOC-50520012210,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012210
+JOC-50520012211,0,Marcion Pierre Benoît,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012211
+JOC-50520012754,0,JACOB Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520012754
+JOC-50520013058,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520013058
+JOC-50520013059,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520013059
+JOC-50520013060,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520013060
+JOC-50520015142,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015142
+JOC-50520015142,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015142
+JOC-50520015144,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015144
+JOC-50520015144,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015144
+JOC-50520015145,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015145
+JOC-50520015145,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015145
+JOC-50520015147,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015147
+JOC-50520015147,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015147
+JOC-50520015148,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015148
+JOC-50520015148,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015148
+JOC-50520015149,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015149
+JOC-50520015149,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015149
+JOC-50520015150,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015150
+JOC-50520015150,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015150
+JOC-50520015151,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015151
+JOC-50520015151,1,Jeanselme,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015151
+JOC-50520015152,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015152
+JOC-50520015152,1,Jeanselme,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015152
+JOC-50520015153,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015153
+JOC-50520015153,1,Jeanselme,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015153
+JOC-50520015154,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015154
+JOC-50520015154,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015154
+JOC-50520015155,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015155
+JOC-50520015155,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015155
+JOC-50520015156,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015156
+JOC-50520015156,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015156
+JOC-50520015157,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015157
+JOC-50520015157,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015157
+JOC-50520015158,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015158
+JOC-50520015158,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015158
+JOC-50520015160,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015160
+JOC-50520015160,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015160
+JOC-50520015161,0,Ternisien Felix-Alfred,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015161
+JOC-50520015161,1,Jeanselme,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/50520015161
+JOC-M0271013631,0,Gourdin Jean,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0271013631
+JOC-M0271015957,0,Pugin Augustus Welby Northmore,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0271015957
+JOC-M0271015958,0,Pugin Augustus Welby Northmore,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0271015958
+JOC-M0271015961,0,Duban Félix,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0271015961
+JOC-M0271015962,0,Duban Félix,,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0271015962
+JOC-M0416000608,0,JACOB-DESMALTER François-Honoré-Georges,ébéniste,attribué à,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0416000608
+JOC-M0416005332,0,JACOB-DESMALTER François-Honoré-Georges,ébéniste,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0416005332
+JOC-M0650014230,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014230
+JOC-M0650014231,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014231
+JOC-M0650014232,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014232
+JOC-M0650014233,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014233
+JOC-M0650014362,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014362
+JOC-M0650014363,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014363
+JOC-M0650014367,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014367
+JOC-M0650014368,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014368
+JOC-M0650014369,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014369
+JOC-M0650014689,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014689
+JOC-M0650014690,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014690
+JOC-M0650014693,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014693
+JOC-M0650014694,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014694
+JOC-M0650014695,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014695
+JOC-M0650014696,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014696
+JOC-M0650014697,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014697
+JOC-M0650014698,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014698
+JOC-M0650014699,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014699
+JOC-M0650014700,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014700
+JOC-M0650014701,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014701
+JOC-M0650014702,0,Lehaene J.,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014702
+JOC-M0650014772,0,Boucher François,inventeur,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0650014772
+JOC-M0805002213,0,Cruyen,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0805002213
+JOC-M0805002374,0,Cruyen,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0805002374
+JOC-M0805002375,0,Cruyen,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0805002375
+JOC-M0805002376,0,Cruyen,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0805002376
+JOC-M0805002377,0,Cruyen,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M0805002377
+JOC-M1104320005883,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320005883
+JOC-M1104320009572,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320009572
+JOC-M1104320010171,0,Sené Jean-Baptiste-Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320010171
+JOC-M1104320010826,0,Gourdin Michel,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320010826
+JOC-M1104320010910,0,Nauroy Etienne,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320010910
+JOC-M1104320010913,0,Boucault Jean,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320010913
+JOC-M1104320010937,0,Foliot Nicolas-Quinibert,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320010937
+JOC-M1104320011034,0,Malbet Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011034
+JOC-M1104320011035,0,Malbet Pierre,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011035
+JOC-M1104320011365,0,Reuze François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011365
+JOC-M1104320011366,0,Reuze François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011366
+JOC-M1104320011367,0,Reuze François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011367
+JOC-M1104320011368,0,Reuze François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011368
+JOC-M1104320011369,0,Foliot Nicolas-Quinibert,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011369
+JOC-M1104320011370,0,Foliot Nicolas-Quinibert,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011370
+JOC-M1104320011602,0,Michard Claude-Etienne,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011602
+JOC-M1104320011604,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011604
+JOC-M1104320011703,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011703
+JOC-M1104320011868,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011868
+JOC-M1104320011875,0,Jacob Georges,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320011875
+JOC-M1104320012862,0,Demay Jean-Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320012862
+JOC-M1104320012864,0,Demay Jean-Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320012864
+JOC-M1104320014162,0,Normand Charles-François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320014162
+JOC-M1104320015387,0,Porrot Noël-Toussaint,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320015387
+JOC-M1104320020149,0,Subes Raymond,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320020149
+JOC-M1104320033857,0,Subes Raymond,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320033857
+JOC-M1104320033858,0,Subes Raymond,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320033858
+JOC-M1104320033860,0,Subes Raymond,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320033860
+JOC-M1104320045948,0,Sené Jean-Baptiste-Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320045948
+JOC-M1104320045950,0,Sené Jean-Baptiste-Claude,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320045950
+JOC-M1104320045951,0,Nadal Jean-René,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1104320045951
+JOC-M1111160004216,0,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004216
+JOC-M1111160004216,1,Boucher François,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004216
+JOC-M1111160004216,2,Falconet Etienne-Maurice,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004216
+JOC-M1111160004224,0,Poirié Philippe,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004224
+JOC-M1111160004224,1,Leprince Jean Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004224
+JOC-M1111160004224,2,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004224
+JOC-M1111160004225,0,Poirié Philippe,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004225
+JOC-M1111160004225,1,Leprince Jean Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004225
+JOC-M1111160004225,2,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004225
+JOC-M1111160004226,0,Poirié Philippe,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004226
+JOC-M1111160004226,1,Leprince Jean Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004226
+JOC-M1111160004226,2,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004226
+JOC-M1111160004227,0,Poirié Philippe,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004227
+JOC-M1111160004227,1,Leprince Jean Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004227
+JOC-M1111160004227,2,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004227
+JOC-M1111160004229,0,Poirié Philippe,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004229
+JOC-M1111160004229,1,Leprince Jean Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004229
+JOC-M1111160004229,2,Manufacture de Beauvais (Oise),,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160004229
+JOC-M1111160018749,0,Demay Jean-Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160018749
+JOC-M1111160018752,0,Demay Jean-Baptiste,,,,JOC,https://pop.culture.gouv.fr/notice/joconde/M1111160018752
 JPGM-103SD2,0,Étienne Meunier,Maker,attributed to,https://data.getty.edu/museum/collection/person/774ed28b-f75f-46bb-940f-32e313aa4ab9,JPGM,https://www.getty.edu/art/collection/object/103SD2
 JPGM-103SE5,0,Georges Jacob,Maker,,https://data.getty.edu/museum/collection/person/0c596c03-9e89-475d-9d50-1e594a21740e,JPGM,https://www.getty.edu/art/collection/object/103SE5
 JPGM-103SE5,1,Jean-Baptiste-Simon Rode,Maker,,https://data.getty.edu/museum/collection/person/4a9a841d-02f2-4059-b53e-a36e404107ec,JPGM,https://www.getty.edu/art/collection/object/103SE5
@@ -3132,6 +3368,92 @@ MOMA-98087,0,Jackie Piper,,,https://www.moma.org/artists/27776,MOMA,https://www.
 MOMA-98087,1,Marcus Willcocks,,,https://www.moma.org/artists/27777,MOMA,https://www.moma.org/collection/works/98087
 MOMA-98087,2,Lorraine Gamman,,,https://www.moma.org/artists/29073,MOMA,https://www.moma.org/collection/works/98087
 MOMA-98087,3,"Design Against Crime Research Initiative, Central Saint Martins College of Art and Design",,,https://www.moma.org/artists/27778,MOMA,https://www.moma.org/collection/works/98087
+MPLUS-13140,0,Michele De Lucchi,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01552.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/first-20181109/
+MPLUS-13140,1,Memphis S.r.l.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01169.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/first-20181109/
+MPLUS-13276,0,Lina Bo Bardi,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04217.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/stool-sesc-pompeia-2019196/
+MPLUS-13621,0,Alvar Aalto,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04232.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/armchair-model-31-2019260/
+MPLUS-13622,0,Alvar Aalto,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04232.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/stool-60-2019261/
+MPLUS-13623,0,Alvar Aalto,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04232.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/stool-x602-2019262/
+MPLUS-14996,0,Watanabe Riki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02819.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rope-chair-2019178/
+MPLUS-14996,1,Yokoyama Industry,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04390.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rope-chair-2019178/
+MPLUS-18179,0,Milk Design,Design Firm,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04630.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/repairhigh-stool-2019559/
+MPLUS-18180,0,Milk Design,Design Firm,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04630.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/repairlow-stool-2019560/
+MPLUS-18726,0,Minnie Boga,Designer/Producer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04184.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-2020284/
+MPLUS-18726,1,Taaru,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04697.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-2020284/
+MPLUS-19360,0,Kiyonori Kikutake,Architect,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/4000/04815.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-for-miyakonojo-civic-center-japan-202037/
+MPLUS-1942,0,Kuramata Shiro,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00252.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/luminous-chair-2015402/
+MPLUS-1942,1,Ishimaru Co. Ltd.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01152.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/luminous-chair-2015402/
+MPLUS-2029,0,Frank Lloyd Wright,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00479.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/peacock-chair-for-imperial-hotel-tokyo-japan-2013237/
+MPLUS-35648,0,Sinya Okayama,Architect,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/7000/07796.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/castle-chair-202568/
+MPLUS-3999,0,Yoshioka Tokujin,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00829.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/pane-chair-2018285/
+MPLUS-423,0,Xiao Tianyu,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00493.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/harmonylight-chair-201371/
+MPLUS-424,0,Xiao Tianyu,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00493.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/harmonymaster-chair-201372/
+MPLUS-425,0,Xiao Tianyu,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00493.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/harmonycircle-chair-201373/
+MPLUS-426,0,Xiao Tianyu,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00493.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/harmonylittle-circle-chair-201374/
+MPLUS-448,0,Michael Young,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00552.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-4a-201313/
+MPLUS-448,1,EOQ,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00034.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-4a-201313/
+MPLUS-4823,0,Charlotte Perriand,Artist,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00821.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/low-chair-201664/
+MPLUS-5005,0,Sakakura Junzo,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00390.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/side-chair-no-3221-2016322/
+MPLUS-5005,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/side-chair-no-3221-2016322/
+MPLUS-5006,0,Choh Daisaku,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01751.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/prototype-low-chair-model-5016-2016323/
+MPLUS-5006,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/prototype-low-chair-model-5016-2016323/
+MPLUS-5118,0,Kidokoro Ubunji,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01101.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-chair-2015303/
+MPLUS-5118,1,Tokyo Chikkosha,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01102.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-chair-2015303/
+MPLUS-5158,0,Pierre Jeanneret,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01112.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rectangular-feet-chair-2015413/
+MPLUS-5159,0,Pierre Jeanneret,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01112.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/library-chair-2015414/
+MPLUS-5183,0,Shao Fan,Artist,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00397.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/yi-2016869/
+MPLUS-5567,0,Umeda Masanori,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01162.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/prototype-animal-chair-2016313/
+MPLUS-5567,1,Arte Japan Ltd.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01165.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/prototype-animal-chair-2016313/
+MPLUS-5714,0,Tadaomi Mizunoe,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01207.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/book-chair-2016375/
+MPLUS-5714,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/book-chair-2016375/
+MPLUS-5800,0,Satyendra Pakhalé,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01279.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rccc-roll-carbon-ceramic-chair-201678/
+MPLUS-5872,0,Zhang Zhoujie,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01333.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/sqn3-a-chair-2016696/
+MPLUS-627,0,Ron Arad,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00100.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rover-chair-35-litre-one-seater-20121630/
+MPLUS-6502,0,Kuramata Shiro,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00252.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/prototype-chair-for-supper-club-cazador-2016781/
+MPLUS-6528,0,Kidokoro Ubunji,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01101.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-chair-2016448/
+MPLUS-6528,1,Chikukousha,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01425.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-chair-2016448/
+MPLUS-6531,0,Tange Kenzo,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01427.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/lounge-chair-for-sumi-memorial-hall-2016449/
+MPLUS-6531,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/lounge-chair-for-sumi-memorial-hall-2016449/
+MPLUS-6533,0,Yanagi Sori,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01428.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/butterfly-stool-model-s-0521-2016443/
+MPLUS-6533,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/butterfly-stool-model-s-0521-2016443/
+MPLUS-6534,0,Yanagi Sori,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01428.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/butterfly-stool-2016463/
+MPLUS-6534,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/butterfly-stool-2016463/
+MPLUS-6535,0,Yanagi Sori,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01428.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/elephant-stool-2016460/
+MPLUS-6535,1,"Kotobuki Seating Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01429.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/elephant-stool-2016460/
+MPLUS-6541,0,Tanabe Reiko,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01434.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/murai-stool-2016452/
+MPLUS-6541,1,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/murai-stool-2016452/
+MPLUS-6542,0,Tarumi Kenzo,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01435.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/legless-chair-2016462/
+MPLUS-6542,1,Q Designers,Design Firm,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01441.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/legless-chair-2016462/
+MPLUS-6542,2,"Tendo Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01033.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/legless-chair-2016462/
+MPLUS-6670,0,Lanzavecchia + Wai,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01478.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/no-country-for-old-menassunta-chair-2016715/
+MPLUS-6675,0,Uchida Shigeru,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01485.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/ny-chair-i-2016791/
+MPLUS-6676,0,Uchida Shigeru,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01485.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/ny-chair-ii-2016779/
+MPLUS-6679,0,Uchida Shigeru,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01485.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/august-chair-2016792/
+MPLUS-6689,0,Isamu Noguchi,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00815.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-basket-chair-2017157/
+MPLUS-6689,1,Isamu Kenmochi,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01430.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-basket-chair-2017157/
+MPLUS-6689,2,Kenmochi Design Associates,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01489.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-basket-chair-2017157/
+MPLUS-6689,3,Kondo Shosaku,Maker,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01490.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-basket-chair-2017157/
+MPLUS-6689,4,Yamakawa Rattan (now YMK Nagaoka),Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01491.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/bamboo-basket-chair-2017157/
+MPLUS-6733,0,Kowloon Rattan Ware Co.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01519.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/rattan-chair-2016373/
+MPLUS-6734,0,Kowloon Rattan Ware Co.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01519.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/flying-saucer-chair-2016374/
+MPLUS-818,0,Sakakura Junzo,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/0/00390.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/side-chair-no-5015-201465/
+MPLUS-8381,0,Alessandro Mendini,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01542.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/poltrona-di-proust-2017201/
+MPLUS-8383,0,Isamu Kenmochi,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01430.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/armchair-model-207-20181094/
+MPLUS-8383,1,"Akita Mokko Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01432.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/armchair-model-207-20181094/
+MPLUS-8819,0,Yanagi Sori,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01428.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/side-chair-model-frp-3276f-20181095/
+MPLUS-8819,1,"Kotobuki Seating Co., Ltd.",Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01429.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/side-chair-model-frp-3276f-20181095/
+MPLUS-8820,0,Takeshi Nii,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02818.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/nychair-x-20181096/
+MPLUS-9103,0,Ohashi Teruaki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01662.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/hannan-chair-20181076/
+MPLUS-9103,1,Inoue Industries Inc.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02857.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/hannan-chair-20181076/
+MPLUS-9103,2,Viale,Maker,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02858.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/hannan-chair-20181076/
+MPLUS-9105,0,Ohashi Teruaki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01662.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-4-20181079/
+MPLUS-9105,1,Inoue Industries Inc.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02857.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-4-20181079/
+MPLUS-9112,0,Ohashi Teruaki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01662.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-or-a-stand-like-chair-chair-miri-20181084/
+MPLUS-9112,1,Aoshima Shoten,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01397.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/chair-or-a-stand-like-chair-chair-miri-20181084/
+MPLUS-9116,0,Ohashi Teruaki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01662.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-4-20181081/
+MPLUS-9116,1,Inoue Industries Inc.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02857.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-4-20181081/
+MPLUS-9117,0,Ohashi Teruaki,Designer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/1000/01662.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-1-20181080/
+MPLUS-9117,1,Inoue Industries Inc.,Manufacturer,,https://github.com/mplusmuseum/collection-data/blob/e6c7792335589b5507c3dee202a65a8348b6f8c0/constituents_JSON/2000/02857.json,MPLUS,https://www.mplus.org.hk/en/collection/objects/board-stool-bird-bud-1-20181080/
 MV-1211606,0,Ramler Furniture Pty Ltd,Manufacturer,,,MV,https://collections.museumsvictoria.com.au/items/1211606
 MV-1302145,0,Fred Lowen,Designer,,,MV,https://collections.museumsvictoria.com.au/items/1302145
 MV-255781,0,Mrs Yoka Van Den Brink,Maker,,,MV,https://collections.museumsvictoria.com.au/items/255781
@@ -5448,6 +5770,15 @@ RM-200905375,0,Gewerbeinstitut Berlin,maker,,https://id.rijksmuseum.nl/210169086
 RM-200907460,0,Gispen,manufacturer,,https://id.rijksmuseum.nl/21073107,RM,https://www.rijksmuseum.nl/nl/collectie/object/BK-C-2025-2--0e879d7030e08de3aa35a7c97f2c0dec
 RM-20090850,0,Gerrit Thomas Rietveld,designer,,https://id.rijksmuseum.nl/21061561,RM,https://www.rijksmuseum.nl/nl/collectie/object/BK-C-2012-8--7c0427300e866ead5f525fe67e529612
 RM-20090850,1,Gerard van de Groenekan,furniture maker (person),,https://id.rijksmuseum.nl/21067396,RM,https://www.rijksmuseum.nl/nl/collectie/object/BK-C-2012-8--7c0427300e866ead5f525fe67e529612
+SMG-co146405,0,Ernest Race,designer,,https://collection.sciencemuseumgroup.org.uk/people/cp118450,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co146405
+SMG-co217523,0,London & North Western Railway,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp1589,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217523
+SMG-co217524,0,London & North Western Railway,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp1589,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217524
+SMG-co217525,0,London & North Western Railway,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp1589,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217525
+SMG-co217526,0,London & North Western Railway,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp1589,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217526
+SMG-co217613,0,Cheshire Lines Committee,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp24167,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217613
+SMG-co217635,0,"London, Chatham & Dover Railway",maker,,https://collection.sciencemuseumgroup.org.uk/people/cp7870,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co217635
+SMG-co499159,0,W H Butler & Sons (Founders) Limited,maker,,https://collection.sciencemuseumgroup.org.uk/people/cp161677,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co499159
+SMG-co8063728,0,"Herman Miller, Inc",maker,,https://collection.sciencemuseumgroup.org.uk/people/cp113343,SMG,https://collection.sciencemuseumgroup.org.uk/objects/co8063728
 WM-1033296,0,Friedrich Otto Schmidt (1854—1894),Producer,,p9649,WM,https://sammlung.wienmuseum.at/en/object/1033296-scherensessel/
 WM-1370615,0,Theophil von Hansen (1813—1891),draft,,p7941,WM,https://sammlung.wienmuseum.at/en/object/1370615-fauteuil-aus-dem-rauchsalon-von-schloss-hernstein/
 WM-451,0,Thonet-Konkurrent,realisation,,p13,WM,https://sammlung.wienmuseum.at/en/object/451-sessel/

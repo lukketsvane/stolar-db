@@ -2,68 +2,76 @@
   "base": "stolar-v2.0.0",
   "files": {
     "DATASET.md": {
-      "bytes": 12342,
-      "sha256": "aa6719a776db14a78e92c2ca210ce67b16d80eb15ddf4339437897988d4478f3"
+      "bytes": 13829,
+      "sha256": "78361389874a56df90c625e97505ee702e203152302f0d7c0184aa5e19a69c00"
     },
     "FIELDS.md": {
       "bytes": 36880,
-      "sha256": "e9e4f7126072e1d95985594106501f91809121af2a0a7efb908f172157873d4b"
+      "sha256": "f12bbd974c1047580a4010df1127b9b07ddb049c998bddc859d7902cea270f36"
+    },
+    "REGISTRY.md": {
+      "bytes": 8317,
+      "sha256": "2f49647da25723884add6737e6184af308312dba97c2c195fa39ae1f22ae9e6b"
     },
     "SHA256SUMS": {
-      "bytes": 811211,
-      "sha256": "745588428f05a547117a2f4f0a675f8d1a438c0822ed2f2f5a1dae669416723c"
+      "bytes": 812104,
+      "sha256": "90c759144f6e9b0b45871f857058c5ae449ea20b34f4fab05766f530f7268564"
     },
     "TERMS.md": {
-      "bytes": 15266,
-      "sha256": "97b655e7e626250a7ac616eca6b24d8a651c66cf7406967aaa4fca74c3439032"
+      "bytes": 17166,
+      "sha256": "9531082e8efdb5c791f4021d7e05af89c01fa6106a298a31f72db674b8a6c8cc"
     },
     "axis_checks.csv": {
-      "bytes": 919208,
-      "sha256": "9bb8d354bd2c0c0af345e9f22d4ea7d073320a294ddf3913dafd4660f3fd2526"
+      "bytes": 928320,
+      "sha256": "f93f4dfa5042c0059e56bb2ac283ec7b77bc50775729afc083d6f505a18b4e23"
     },
     "axis_checks.parquet": {
-      "bytes": 158606,
-      "sha256": "e50876291ed1fa7c295d2782abe3cee310594cfee3dff3bfb8ddc6303ad51bca"
+      "bytes": 160016,
+      "sha256": "88feb3f1ac2fe58aeb16a49e3f686dbe4471592f4f854b865664e5713db36adb"
     },
     "creators.csv": {
-      "bytes": 702089,
-      "sha256": "4e71c2cf20c738d6eaa162db7766eaf815c3f75717a5a2bfbce4c5b51e88cad9"
+      "bytes": 749431,
+      "sha256": "862bed82063a201f80f9365ca012d9e647889a882975ee82db26b5f7262fab71"
     },
     "creators.parquet": {
-      "bytes": 121282,
-      "sha256": "9d11807b8ff071b7ac16c8c573ec0619bc5c5b6919e38074c7a1eae7d1877fe6"
+      "bytes": 130931,
+      "sha256": "e9581fac52fbe37052480b1860811035fb03eb364934932ce53173b975d104a4"
     },
     "measurements.csv": {
-      "bytes": 266872,
-      "sha256": "89fed6bb0ae7f900164baf81da1e38c8ce29c86c2254e207dc0924d8795490bd"
+      "bytes": 267206,
+      "sha256": "c747884c6001a4189614142c056aacff31307e9da6eef44e2f1be43eec0ede8f"
     },
     "measurements.parquet": {
-      "bytes": 45105,
-      "sha256": "3fd2e4a453d63270c19df65c5e47c4ffe44eabdba9b9533acc82726f1ce960a2"
+      "bytes": 45319,
+      "sha256": "e467ee7e28b8f7a24e85d8f05fb41f607410276c7399ce2e2606b4171e5933cd"
     },
     "new-views.parquet": {
-      "bytes": 128388,
-      "sha256": "0f8e1f04d4ce03ffdc36f09de2a3b03414e45cdee2421dc17990cba1a7125877"
+      "bytes": 165001,
+      "sha256": "3a8bce8419cc064426576535b17f6ec0404158b5431d0e1062eeab9c232a5206"
     },
     "objects.csv": {
-      "bytes": 4025260,
-      "sha256": "7b5403771b9f4b74fbdf115bfc69c27206d9f9a3688580a6316bfcda56501e58"
+      "bytes": 4368223,
+      "sha256": "7c3b26cbf1b591262b144b032887430f2edbd63e784639f25f581a616b14e61f"
     },
     "objects.jsonl": {
-      "bytes": 7062727,
-      "sha256": "9a6b75050bcf1772cbbb45ddbdf57a400df91f706f33603f269d5dee29c8d6d7"
+      "bytes": 7671743,
+      "sha256": "659259d7ac2643088cb7ab20c70c798e3309af9f3c3f1184bbdd5affec939624"
     },
     "objects.parquet": {
-      "bytes": 688905,
-      "sha256": "271ef5e39967be5d4d5af03c78d23e96d97303195b6287db34ddd056416be3d6"
+      "bytes": 726429,
+      "sha256": "29869e59b48702f7c8b1eb3bd694b365dddb9bec7d937cd92466de328081ae2e"
     },
     "reconstructions.zip": {
-      "bytes": 5200296,
-      "sha256": "a13c1ad7d486d1fa7bef34f52902d3fad44ffacc3e2fc4b2c2494caffd7cff10"
+      "bytes": 6938180,
+      "sha256": "f5c6f3227288bc88c80ae394153efb74de99f4b6b12333eef12fedf4990a1ba1"
+    },
+    "register.schema.json": {
+      "bytes": 20924,
+      "sha256": "6fe186bbe41f9a71e757b860657adbf524eb1b32cdb85a5998b5ff0eec002555"
     },
     "release.json": {
-      "bytes": 7357,
-      "sha256": "9be73f7bedc3f43cdb2d8879c17c301257ef84def6dba251140b4aed44e61fcb"
+      "bytes": 8972,
+      "sha256": "75e7a10c64746888cc10ce8cf3099245f42289f65c549bc71591ec452eac49ef"
     },
     "schema.json": {
       "bytes": 76480,
@@ -71,23 +79,23 @@
     },
     "stats.json": {
       "bytes": 26996,
-      "sha256": "abae4e352d94de36a58559dae431b9d1239db91622812f5e82f1e37c226be0d5"
+      "sha256": "de771072e024918a35ccf49fc2a94ae4f8a20437827d087186f8772735a57c37"
     },
     "stolar-data.zip": {
-      "bytes": 37745757,
-      "sha256": "f40ac41ccde99cb6bd1fd887547433beb7ada3fc8769cc24e0df2734bddfe927"
+      "bytes": 38097067,
+      "sha256": "0a29af440dc0bf44fa375db3d14caa94cf8c828c6cd90b90e1ed260d4c99c9c2"
     },
     "stolar-tools.zip": {
-      "bytes": 935437,
-      "sha256": "fe0382e3fc9a9c49b590327d4f79bb17984bb516a6bd8dc55dccb84e86fdb737"
+      "bytes": 1001197,
+      "sha256": "c717669ad4f8d55262b845a002c3c9d062c38ff0277fef735266913f1c47dc28"
     },
     "validator.jsonl": {
-      "bytes": 785960,
-      "sha256": "0c709d8acf9a6fe83aa44c94b26e08b57ff44ac889309bd977ea36e593e81bb1"
+      "bytes": 786594,
+      "sha256": "21b3aa13ce0f89ada82f30fa80d7c503c74171165a3ca5d17d65901a3c76ab4d"
     }
   },
-  "manifest_sha256": "745588428f05a547117a2f4f0a675f8d1a438c0822ed2f2f5a1dae669416723c",
-  "models": 4248,
-  "objects": 6483,
-  "version": "2.1.0"
+  "manifest_sha256": "90c759144f6e9b0b45871f857058c5ae449ea20b34f4fab05766f530f7268564",
+  "models": 4251,
+  "objects": 7046,
+  "version": "2.2.0"
 }

@@ -4,7 +4,7 @@ from ..common import DATA, MUSEUMS
 from ..schema import REPOSITORY
 from . import catalogue, cleveland, cooper, finna, joconde, met, minneapolis, moma, mplus, science, smithsonian, tables
 
-SOURCE_REVISION = "c0f45dde055b08f88b9ac77ad0dd22ac4a620578"
+SOURCE_REVISION = "555adeaf33d4b5edda07db7bf4fca8083ca5ecf6"
 SOURCE = REPOSITORY + "/tree/" + SOURCE_REVISION
 TERMS_LINK = REPOSITORY + "/blob/" + SOURCE_REVISION + "/STOLAR/hub/TERMS.md"
 PREVIOUS = REPOSITORY + "/tree/bc2bf36e442d9be25a70ec5b325500e46b1725d7/STOLAR/hub"

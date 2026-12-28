@@ -1,0 +1,698 @@
+{
+  "$defs": {
+    "axis_checks": {
+      "additionalProperties": false,
+      "properties": {
+        "accession": {
+          "description": "Inventory number as text. Preserve leading zeros, suffixes and punctuation.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "axis": {
+          "description": "Overall dimension being compared, independently of its position in the printed text.",
+          "enum": [
+            "height",
+            "width",
+            "depth"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "catalogue_cm": {
+          "description": "Centimetre value retained in the object register for this axis.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "converted_cm": {
+          "description": "Centimetres calculated from inches_text.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "id": {
+          "description": "Stable STOLAR key for the museum record. Join all tables on this exact string.",
+          "minLength": 1,
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+          "type": "string"
+        },
+        "inches_text": {
+          "description": "Source inch number, including fractions, preserved as text.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum": {
+          "description": "Source code, shared by multiple institutions for aggregators such as Finna and Joconde.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum_url": {
+          "description": "Public collection page for the object or record.",
+          "minLength": 1,
+          "pattern": "^https://[^\\s/]+(?:/[^\\s]*)?$",
+          "type": "string"
+        },
+        "position": {
+          "description": "Zero-based order within this table and object. The pair (id, position) is unique.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "printed_cm": {
+          "description": "Source metric value in centimetres, including conversion from millimetres.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "status": {
+          "description": "Result for this axis. Keep flagged readings with their original values for review.",
+          "enum": [
+            "consistent",
+            "unit_conflict",
+            "overall_differs",
+            "axis_order",
+            "axis_inferred"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "axis",
+        "inches_text",
+        "converted_cm",
+        "printed_cm",
+        "catalogue_cm",
+        "status",
+        "museum",
+        "accession",
+        "museum_url"
+      ],
+      "title": "STOLAR 2.2.0 · axis_checks",
+      "type": "object"
+    },
+    "creators": {
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "description": "Source-specific authority identifier or URL. Match within the relevant catalogue.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "description": "Stable STOLAR key for the museum record. Join all tables on this exact string.",
+          "minLength": 1,
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+          "type": "string"
+        },
+        "museum": {
+          "description": "Source code, shared by multiple institutions for aggregators such as Finna and Joconde.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum_url": {
+          "description": "Public collection page for the object or record.",
+          "minLength": 1,
+          "pattern": "^https://[^\\s/]+(?:/[^\\s]*)?$",
+          "type": "string"
+        },
+        "name": {
+          "description": "Credited person or organization as identified by the catalogue.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "position": {
+          "description": "Zero-based order within this table and object. The pair (id, position) is unique.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "qualifier": {
+          "description": "Attribution qualification such as attributed to or after, in source wording.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "description": "Role such as designer or maker when supported by the source.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "name",
+        "role",
+        "qualifier",
+        "authority",
+        "museum",
+        "museum_url"
+      ],
+      "title": "STOLAR 2.2.0 · creators",
+      "type": "object"
+    },
+    "measurements": {
+      "additionalProperties": false,
+      "properties": {
+        "accession": {
+          "description": "Inventory number as text. Preserve leading zeros, suffixes and punctuation.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "Stable STOLAR key for the museum record. Join all tables on this exact string.",
+          "minLength": 1,
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Part and dimension. Numbered extents preserve a source order without guessing unnamed axes.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "label": {
+          "description": "Measurement label or short excerpt supporting the reading.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum": {
+          "description": "Source code, shared by multiple institutions for aggregators such as Finna and Joconde.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum_url": {
+          "description": "Public collection page for the object or record.",
+          "minLength": 1,
+          "pattern": "^https://[^\\s/]+(?:/[^\\s]*)?$",
+          "type": "string"
+        },
+        "position": {
+          "description": "Zero-based order within this table and object. The pair (id, position) is unique.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_field": {
+          "description": "Catalogue field containing the evidence for this part.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "value_cm": {
+          "description": "Recorded part length in centimetres. Use kind to distinguish seat height from other measures.",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "kind",
+        "value_cm",
+        "source_field",
+        "label",
+        "museum",
+        "accession",
+        "museum_url"
+      ],
+      "title": "STOLAR 2.2.0 · measurements",
+      "type": "object"
+    },
+    "objects": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "model_method": {
+                "type": "null"
+              },
+              "model_path": {
+                "type": "null"
+              },
+              "preview_path": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "has_3d": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model_method": {
+                "type": "string"
+              },
+              "model_path": {
+                "type": "string"
+              },
+              "preview_path": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "else": {
+            "properties": {
+              "seat_height_label": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "seat_height_cm": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "seat_height_label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "year_from": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "properties": {
+                "year_to": {
+                  "type": "integer"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "accession": {
+          "description": "Inventory number as text. Preserve leading zeros, suffixes and punctuation.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "credit_line": {
+          "description": "Collection, acquisition or source credit when supplied. See TERMS.md for attribution obligations.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date_source": {
+          "description": "Source field or rule supporting the year bounds.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "dating": {
+          "description": "Date label from the catalogue, retaining uncertainty and design or production wording.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "depth_cm": {
+          "description": "Overall depth in centimetres. Consult measurement_source for length conventions.",
+          "maximum": 210,
+          "minimum": 20,
+          "type": "number"
+        },
+        "dimension_status": {
+          "description": "Summary of available paired-unit comparisons. Reported means no comparable pair.",
+          "enum": [
+            "reported",
+            "units_agree",
+            "axes_and_units_agree",
+            "unit_conflict",
+            "overall_differs",
+            "axis_order",
+            "axis_inferred"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "has_3d": {
+          "description": "True when a reviewed GLB and WebP preview are included for this record.",
+          "type": "boolean"
+        },
+        "height_cm": {
+          "description": "Overall height in centimetres for the documented object or state.",
+          "maximum": 210,
+          "minimum": 20,
+          "type": "number"
+        },
+        "id": {
+          "description": "Stable STOLAR key for the museum record. Join all tables on this exact string.",
+          "minLength": 1,
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+          "type": "string"
+        },
+        "institution": {
+          "description": "Holding collection or reporting institution. A data service can cover many institutions.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "makers": {
+          "description": "Distinct credited display names in order. Empty when there is no usable attribution.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "material_groups": {
+          "description": "Broad search tags, including finishes and upholstery. Tags may overlap.",
+          "items": {
+            "enum": [
+              "bone and ivory",
+              "ceramic",
+              "composite",
+              "glass",
+              "horn and antler",
+              "leather",
+              "metal",
+              "padding",
+              "paper",
+              "plant fibre",
+              "polymer",
+              "shell",
+              "stone",
+              "surface finish",
+              "synthetic leather",
+              "textile",
+              "wood"
+            ],
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "measurement_scope": {
+          "description": "Whether the caption assigns measurements to each item or the first numbered member.",
+          "enum": [
+            "each",
+            "first_member",
+            "unmarked"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "measurement_source": {
+          "description": "Source and interpretation of the measurements, including relevant axis or state choices.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "measurement_text": {
+          "description": "Displayed or assembled measurement evidence, including original units where available.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "medium": {
+          "description": "Material and technique wording from the catalogue, in the source language.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "model_method": {
+          "description": "Reconstruction method for this GLB, when present.",
+          "enum": [
+            "TripoSR",
+            "Hunyuan3D-2",
+            null
+          ],
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_path": {
+          "description": "Relative GLB path inside the full dataset. Vertices are in metres with +Y up.",
+          "minLength": 1,
+          "pattern": "^models/[A-Za-z0-9_-]+/(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\\.glb$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "museum": {
+          "description": "Source code, shared by multiple institutions for aggregators such as Finna and Joconde.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "museum_url": {
+          "description": "Public collection page for the object or record.",
+          "minLength": 1,
+          "pattern": "^https://[^\\s/]+(?:/[^\\s]*)?$",
+          "type": "string"
+        },
+        "origin": {
+          "description": "Import batch. A museum can contribute records through several batches.",
+          "enum": [
+            "chicago",
+            "cleveland",
+            "cooper_2015",
+            "finna",
+            "joconde",
+            "met_open_access",
+            "minneapolis",
+            "moma",
+            "mplus",
+            "museum_register",
+            "science_museum_group",
+            "smithsonian_open_access",
+            "stolar_2_0"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "preview_path": {
+          "description": "Relative path of the WebP rendering of the reconstructed model.",
+          "minLength": 1,
+          "pattern": "^preview/[A-Za-z0-9_-]+/(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\\.webp$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_url": {
+          "description": "Underlying catalogue entry, API, archive or published dataset used for verification.",
+          "minLength": 1,
+          "pattern": "^https://[^\\s/]+(?:/[^\\s]*)?$",
+          "type": "string"
+        },
+        "seat_height_cm": {
+          "description": "Documented seat height in centimetres, separate from overall and rail heights.",
+          "exclusiveMaximum": 210,
+          "minimum": 15,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "seat_height_label": {
+          "description": "Evidence for seat_height_cm. Missing if the register has no documented seat height.",
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_id": {
+          "description": "Museum or data-service identifier. Interpret it within the source code.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "description": "Catalogue title or short object label. M+ can include a Traditional Chinese title.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "title_scope": {
+          "description": "Explicit group or member wording in the title. Unmarked titles imply no count.",
+          "enum": [
+            "group",
+            "member",
+            "unmarked"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "description": "Nynorsk label corresponding to type_en.",
+          "enum": [
+            "Armstol",
+            "Barnestol",
+            "Bibliotekstol",
+            "Bispestol",
+            "Brurestol",
+            "Frisvingar",
+            "Gripsholmstol",
+            "Gyngestol",
+            "Hallstol",
+            "Hjørnestol",
+            "Høgrygga stol",
+            "Kapteinsstol",
+            "Kinostol",
+            "Klappkrakk",
+            "Klappstol",
+            "Knelestol",
+            "Kontorstol",
+            "Krakk",
+            "Kvilestol",
+            "Kyrkjestol",
+            "Lenestol",
+            "Lesestol",
+            "Låg, polstra stol",
+            "Møtestol",
+            "Pinnestol",
+            "Ryggkrakk",
+            "Seremonistol",
+            "Sgabello",
+            "Sidestol",
+            "Skulestol",
+            "Spisestol",
+            "Stablestol",
+            "Stol",
+            "Stol med spiler i ryggen",
+            "Svingstol",
+            "Systol",
+            "Toalettstol",
+            "Trone",
+            "Wienarstol",
+            "Windsorstol",
+            "Øyrelappstol"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "type_en": {
+          "description": "One normalized seating type in English. Some objects fit more than one category.",
+          "enum": [
+            "Gripsholm chair",
+            "Viennese chair",
+            "Windsor chair",
+            "armchair",
+            "backstool",
+            "bishop's chair",
+            "bridal chair",
+            "cantilever chair",
+            "captain's chair",
+            "ceremonial chair",
+            "chair",
+            "child's chair",
+            "church chair",
+            "cinema chair",
+            "commode chair",
+            "conference chair",
+            "corner chair",
+            "desk chair",
+            "dining chair",
+            "folding chair",
+            "folding stool",
+            "hall chair",
+            "high-back chair",
+            "kneeling chair",
+            "library chair",
+            "lounge chair",
+            "reading chair",
+            "reclining chair",
+            "rocking chair",
+            "school chair",
+            "sewing chair",
+            "sgabello",
+            "side chair",
+            "slat-back chair",
+            "slipper chair",
+            "spindle-back chair",
+            "stacking chair",
+            "stool",
+            "swivel chair",
+            "throne",
+            "wing chair"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "width_cm": {
+          "description": "Overall width in centimetres for the documented object or state.",
+          "maximum": 210,
+          "minimum": 20,
+          "type": "number"
+        },
+        "year_from": {
+          "description": "Earliest stated or parsed year, inclusive. Negative values indicate dates before the common era.",
+          "maximum": 2026,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "year_to": {
+          "description": "Latest stated or parsed year, inclusive. A range may describe design and production.",
+          "maximum": 2026,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type_en",
+        "institution",
+        "dating",
+        "makers",
+        "medium",
+        "material_groups",
+        "height_cm",
+        "width_cm",
+        "depth_cm",
+        "seat_height_cm",
+        "has_3d",
+        "dimension_status",
+        "museum",
+        "accession",
+        "type",
+        "year_from",
+        "year_to",
+        "date_source",
+        "seat_height_label",
+        "measurement_source",
+        "measurement_text",
+        "credit_line",
+        "source_id",
+        "museum_url",
+        "record_url",
+        "title_scope",
+        "measurement_scope",
+        "model_method",
+        "model_path",
+        "preview_path",
+        "origin"
+      ],
+      "title": "STOLAR 2.2.0 · objects",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/objects",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

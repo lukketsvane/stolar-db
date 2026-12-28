@@ -1,55 +1,87 @@
-﻿institution,records_2_0,records_2_1,added,excluded,models,catalogue_only,with_credit,with_seat_height,with_axis_checks,dimension_review
-Art Institute of Chicago,2,286,284,0,2,284,220,0,286,1
-Cleveland Museum of Art,54,86,32,0,56,30,49,0,86,0
-"Cooper Hewitt, Smithsonian Design Museum",88,232,144,0,88,144,158,0,232,1
-ETELÄ-KARJALAN MUSEO,33,35,2,0,33,2,8,10,0,0
-Espoon kaupunginmuseo,0,13,13,0,0,13,4,8,0,0
-HKM / Kulttuurihistoriallinen,1,1,0,0,1,0,0,0,0,0
-HUS,0,19,19,0,0,19,11,0,0,0
-Heinolan museot,21,27,6,0,21,6,5,8,0,0
-Hotelli- ja ravintolamuseo,0,2,2,0,0,2,1,0,0,0
-Hyvinkään kaupunginmuseo,0,2,2,0,0,2,1,1,0,0
-Ilomantsin Museosäätiö,0,26,26,0,0,26,6,0,0,0
-J. Paul Getty Museum,9,10,1,0,9,1,5,0,10,0
-KAINUUN MUSEO,0,2,2,0,0,2,0,0,0,0
-Keravan museopalvelut Sinkka,99,150,51,0,99,51,148,0,0,0
-Keski-Suomen museo,9,9,0,0,9,0,4,0,0,0
-Koskipirtti ja Museotalo,8,10,2,0,8,2,2,0,0,0
-Kustavin museo,1,1,0,0,1,0,0,0,0,0
-Kymenlaakson museo,13,13,0,0,13,0,2,0,0,0
-Lahden museot,68,79,11,0,68,11,76,11,0,0
-Lastentarhamuseo,2,7,5,0,2,5,4,0,0,0
-Lottamuseo,0,1,1,0,0,1,0,1,0,0
-Lusto – Suomen Metsämuseo,1,1,0,0,1,0,1,0,0,0
-Mikkelin kaupungin museot,0,1,1,0,0,1,0,1,0,0
-Minneapolis Institute of Art,69,252,183,0,71,181,144,0,241,0
-Mobilier national,62,75,13,0,62,13,75,0,0,0
-Museum für Kunst und Gewerbe Hamburg,4,5,1,0,4,1,5,0,0,0
-Museums Victoria,3,3,0,0,3,0,3,0,0,0
-Naantalin museo,4,9,5,0,4,5,0,0,0,0
-Nasjonalmuseet,608,668,60,0,608,60,391,5,0,0
-"National Museum of African American History and Culture, Smithsonian Institution",27,62,35,0,27,35,16,0,62,1
-"National Museum of American History, Smithsonian Institution",11,198,187,0,11,187,21,0,198,0
-Nurmijärven museo,0,6,6,0,0,6,3,0,0,0
-Pielisen museo,9,12,3,0,9,3,11,0,0,0
-Pohjanmaan museo,1,2,1,0,1,1,0,0,0,0
-Porvoon museo,14,25,11,0,14,11,23,4,0,0
-Rauman museo,1,1,0,0,1,0,0,0,0,0
-Rijksmuseum,517,607,90,0,517,90,193,308,0,0
-Salon historiallinen museo,1,1,0,0,1,0,0,0,0,0
-Satakunnan Museo,22,26,4,0,22,4,10,24,0,0
-Suomen Rautatiemuseo,0,14,14,0,0,14,0,0,0,0
-Suomen kansallismuseo,88,101,13,0,88,13,51,16,0,0
-Suomen käsityön museo,3,4,1,0,3,1,0,0,0,0
-Tekniikan museo,1,1,0,0,1,0,1,0,0,0
-The Metropolitan Museum of Art,750,1209,459,0,755,454,620,29,1164,6
-"The Museum of Modern Art, New York",0,350,350,0,0,350,350,58,350,0
-Tiedemuseo Liekki,0,8,8,0,0,8,2,0,0,0
-Tornionlaakson museo,0,1,1,0,0,1,0,1,0,0
-Turun kaupunginmuseo,442,479,37,0,442,37,120,0,0,0
-Työväenmuseo Werstas,0,35,35,0,0,35,11,0,0,0
-Vantaan kaupunginmuseo,18,24,8,2,16,8,0,4,0,0
-Victoria and Albert Museum,1157,1259,102,0,1157,102,621,261,5,4
-Visavuoren museosäätiö,0,9,9,0,0,9,3,0,0,0
-Walters Art Museum,2,3,1,0,2,1,0,0,3,0
-Wien Museum,18,21,3,0,18,3,9,4,0,0
+﻿institution,records_2_0,records_2_1,records_2_2,added,excluded,models,catalogue_only,with_credit,with_seat_height,with_axis_checks,dimension_review
+Art Institute of Chicago,2,286,286,284,0,2,284,220,0,286,1
+"Château musées, Blois",0,0,24,24,0,0,24,5,0,0,0
+Cleveland Museum of Art,54,86,86,32,0,56,30,49,0,86,0
+"Cooper Hewitt, Smithsonian Design Museum",88,232,232,144,0,88,144,158,0,232,1
+ETELÄ-KARJALAN MUSEO,33,35,35,2,0,33,2,8,10,0,0
+Espoon kaupunginmuseo,0,13,13,13,0,0,13,4,8,0,0
+HKM / Kulttuurihistoriallinen,1,1,1,0,0,1,0,0,0,0,0
+HUS,0,19,19,19,0,0,19,11,0,0,0
+Heinolan museot,21,27,27,6,0,21,6,5,8,0,0
+Hotelli- ja ravintolamuseo,0,2,2,2,0,0,2,1,0,0,0
+Hyvinkään kaupunginmuseo,0,2,2,2,0,0,2,1,1,0,0
+Ilomantsin Museosäätiö,0,26,26,26,0,0,26,6,0,0,0
+J. Paul Getty Museum,9,10,10,1,0,9,1,5,0,10,0
+KAINUUN MUSEO,0,2,2,2,0,0,2,0,0,0,0
+Keravan museopalvelut Sinkka,99,150,150,51,0,99,51,148,0,0,0
+Keski-Suomen museo,9,9,9,0,0,9,0,4,0,0,0
+Koskipirtti ja Museotalo,8,10,10,2,0,8,2,2,0,0,0
+Kustavin museo,1,1,1,0,0,1,0,0,0,0,0
+Kymenlaakson museo,13,13,13,0,0,13,0,2,0,0,0
+Lahden museot,68,79,79,11,0,68,11,76,11,0,0
+Lastentarhamuseo,2,7,7,5,0,2,5,4,0,0,0
+Lottamuseo,0,1,1,1,0,0,1,0,1,0,0
+Lusto – Suomen Metsämuseo,1,1,1,0,0,1,0,1,0,0,0
+"M+, Hong Kong",0,0,59,59,0,0,59,56,0,0,0
+"Maison de Victor Hugo, Paris",0,0,13,13,0,0,13,0,0,0,0
+Mikkelin kaupungin museot,0,1,1,1,0,0,1,0,1,0,0
+Minneapolis Institute of Art,69,252,252,183,0,71,181,144,0,241,0
+Mobilier national,62,75,75,13,0,62,13,75,0,0,0
+Museum für Kunst und Gewerbe Hamburg,4,5,5,1,0,4,1,5,0,0,0
+Museums Victoria,3,3,3,0,0,3,0,3,0,0,0
+Musée Carnavalet - histoire de Paris,0,0,52,52,0,0,52,31,0,0,0
+"Musée Cognacq-Jay, musée du XVIIIe siècle de la ville de Paris",0,0,1,1,0,0,1,0,0,0,0
+"Musée Condé, Chantilly",0,0,178,178,0,0,178,93,0,0,0
+"Musée Dobrée, Nantes",0,0,2,2,0,0,2,1,0,0,0
+"Musée Gallé-Juillet, Creil",0,0,18,18,0,0,18,5,0,0,0
+"Musée Grobet-Labadié, Marseille",0,0,12,12,0,0,12,10,0,0,0
+"Musée Gustave Courbet, Ornans",0,0,3,3,0,0,3,0,0,0,0
+"Musée Jean Calvin, Noyon",0,0,1,1,0,0,1,0,0,0,0
+"Musée Jean de la Fontaine, Château-Thierry",0,0,6,6,0,0,6,0,0,0,0
+"Musée Lambinet, Versailles",0,0,21,21,0,0,21,10,0,0,0
+"Musée Lansyer, Loches",0,0,16,16,0,0,16,0,0,0,0
+"Musée Verger-Tarin, Autun",0,0,2,2,0,0,2,0,0,0,0
+"Musée d'Aquitaine, Bordeaux",0,0,1,1,0,0,1,0,0,0,0
+"Musée d'art sacré, Dijon",0,0,1,1,0,0,1,0,0,0,0
+Musée de l'Ecole de Nancy,0,0,4,4,0,0,4,4,0,0,0
+"Musée de l'hospice Comtesse, Lille",0,0,2,2,0,0,2,0,0,0,0
+"Musée de l'hôtel Sandelin, Saint-Omer",0,0,47,47,0,0,47,22,0,0,0
+"Musée de la bataille du 6 août 1870, Woerth",0,0,2,2,0,0,2,0,0,0,0
+"Musée de la vie bourguignonne, Dijon",0,0,2,2,0,0,2,0,0,0,0
+"Musée de la vie romantique, Paris",0,0,11,11,0,0,11,0,0,0,0
+Musée des Avelines - musée d’art et d’histoire de Saint-Cloud,0,0,2,2,0,0,2,2,0,0,0
+"Musée des arts décoratifs et du design, Bordeaux",0,0,24,24,0,0,24,8,0,0,0
+"Musée des arts décoratifs, de la faïence et de la mode, Marseille",0,0,1,1,0,0,1,0,0,0,0
+"Musée du Berry, Bourges",0,0,1,1,0,0,1,0,0,0,0
+"Musée départemental d'art ancien et contemporain, Epinal",0,0,1,1,0,0,1,0,0,0,0
+"Musée municipal, Cambrai",0,0,3,3,0,0,3,0,0,0,0
+Musée national du château de Fontainebleau,0,0,5,5,0,0,5,2,0,0,0
+Naantalin museo,4,9,9,5,0,4,5,0,0,0,0
+Nasjonalmuseet,608,668,668,60,0,608,60,391,5,0,0
+"National Museum of African American History and Culture, Smithsonian Institution",27,62,62,35,0,27,35,16,0,62,1
+"National Museum of American History, Smithsonian Institution",11,198,198,187,0,11,187,21,0,198,0
+Nurmijärven museo,0,6,6,6,0,0,6,3,0,0,0
+"Petit Palais, musée des beaux-arts de la ville de Paris",0,0,25,25,0,0,25,8,0,0,0
+Pielisen museo,9,12,12,3,0,9,3,11,0,0,0
+Pohjanmaan museo,1,2,2,1,0,1,1,0,0,0,0
+Porvoon museo,14,25,25,11,0,14,11,23,4,0,0
+Rauman museo,1,1,1,0,0,1,0,0,0,0,0
+Rijksmuseum,517,607,607,90,0,517,90,193,308,0,0
+Salon historiallinen museo,1,1,1,0,0,1,0,0,0,0,0
+Satakunnan Museo,22,26,26,4,0,22,4,10,24,0,0
+Science Museum Group,0,0,23,23,0,0,23,9,0,23,0
+Suomen Rautatiemuseo,0,14,14,14,0,0,14,0,0,0,0
+Suomen kansallismuseo,88,101,101,13,0,90,11,51,16,0,0
+Suomen käsityön museo,3,4,4,1,0,3,1,0,0,0,0
+Tekniikan museo,1,1,1,0,0,1,0,1,0,0,0
+The Metropolitan Museum of Art,750,1209,1209,459,0,755,454,620,30,1164,6
+"The Museum of Modern Art, New York",0,350,350,350,0,0,350,350,59,350,0
+Tiedemuseo Liekki,0,8,8,8,0,0,8,2,0,0,0
+Tornionlaakson museo,0,1,1,1,0,0,1,0,1,0,0
+Turun kaupunginmuseo,442,479,479,37,0,443,36,120,0,0,0
+Työväenmuseo Werstas,0,35,35,35,0,0,35,11,0,0,0
+Vantaan kaupunginmuseo,18,24,24,8,2,16,8,0,4,0,0
+Victoria and Albert Museum,1157,1259,1259,102,0,1157,102,621,261,5,4
+Visavuoren museosäätiö,0,9,9,9,0,0,9,3,0,0,0
+Walters Art Museum,2,3,3,1,0,2,1,0,0,3,0
+Wien Museum,18,21,21,3,0,18,3,9,4,0,0

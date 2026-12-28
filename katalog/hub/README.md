@@ -68,12 +68,15 @@ python -m katalog.hub.package "$W/hub" "$W/transport"
 python3.12 -m venv "$W/client"
 "$W/client/bin/python" -m pip install datasets==5.2.0 huggingface-hub==2.8.0 Pillow==13.0.0
 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 "$W/client/bin/python" tests/hub_load.py "$W/hub"
+PYTHONPATH=. HF_HUB_OFFLINE=1 "$W/client/bin/python" tests/hub_stage.py "$W/hub" --seal "$W/hub/SHA256SUMS"
 ```
 
-[hub_load.py](../../tests/hub_load.py) opens all six configurations through `datasets`, checks their joins and decodes sample images. The transport keeps the original models in the versioned 2.0.0 archives. [restore.py](restore.py) accepts only whitelisted members and checks the reassembled files against `SHA256SUMS`. Use PyArrow 27.0.0 for identical elevation bytes. A fresh export on another system can differ at the byte level, particularly in SQLite. Restore from the transport to get the exact published files.
+[hub_load.py](../../tests/hub_load.py) opens all six configurations through `datasets`, checks their joins and decodes sample images. [hub_stage.py](../../tests/hub_stage.py) exercises the upload code offline with the installed SDK, simulates interruption after 300 files and verifies a resume and repeat invocation. It writes only to a temporary local directory. The transport keeps the original models in the versioned 2.0.0 archives. [restore.py](restore.py) accepts only whitelisted members and checks the reassembled files against `SHA256SUMS`. Use PyArrow 27.0.0 for identical elevation bytes. A fresh export on another system can differ at the byte level, particularly in SQLite. Restore from the transport to get the exact published files.
 
 Generate the reader and maintainer notebooks with `python -m katalog.hub.notebooks STOLAR/hub <commit>` after the verified transport is available at that GitHub commit. A new build must be reviewed before replacing the pinned files. Upload requires an explicit mode and the matching manifest. The publisher refuses to overwrite a different release or a dataset it does not recognize.
 
 ## Compare editions
 
 Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the published CSVs. Use a new directory without `--check` to generate another copy. The `change` column compares 2.2.0 with 2.0.0. The `change_since_2_1` column compares it with the [2.1.0 register](https://github.com/lukketsvane/stolar-db/tree/5647642a07c89b1487f803f7d44efdd661589338/STOLAR/hub). To check that transition offline, the script reverses the documented additions in memory, checks the exact prior JSONL digest and verifies all 8,496 prior GLB and preview hashes in path order. The comparison also reads the original catalogue and checks the digest of every retained model and preview against the new manifest. It also checks the current object and axis tables before grouping by institution. The [three CSVs](../../STOLAR/hub/review/) are review aids outside the sealed Hub tree.
+
+The [review gallery](../../STOLAR/hub/review/models/) pairs each preview from `reconstructions.zip` with its views from `new-views.parquet`. Run `python -m katalog.hub.gallery STOLAR/hub/review/models --check` to verify its renderings, photo credits, links and reconstruction notes against the transport.
