@@ -55,8 +55,11 @@ def reference(source, position, primary, alternate):
                    image_rights=image["image_rights"], image_credit=image["image_credit"])
         photo = dict(id=key, image_sha256=image["sha256"], pixel_sha256=image["pixel_sha256"],
                      phash=image["phash"], image_width_px=image["width_px"], image_height_px=image["height_px"])
-    if (row["image_sha256"] != photo["image_sha256"] or photo["id"] != key
-            or row["archived_image_url"] or row["museum"] not in {"CH", "CMA", "MET", "MIA", "MKG", "NMAAHC", "NMAH"}):
+    historic = (row["museum"] == "FI" and row.get("year_to") and row["year_to"] <= 1925
+                and not row["object_rights"] and row["image_credit"] and row["image_credit"].strip()
+                and row["image_rights"] == "https://creativecommons.org/licenses/by/4.0/")
+    if (row["image_sha256"] != photo["image_sha256"] or photo["id"] != key or row["archived_image_url"]
+            or not historic and row["museum"] not in {"CH", "CMA", "MET", "MIA", "MKG", "NMAAHC", "NMAH"}):
         raise ValueError("Unexpected photo provenance on " + key)
     return row, photo
 
@@ -107,6 +110,9 @@ def additions(folder, project, decisions, archive):
             if old.get(key) not in catalogue.FIT_ONLY or key in catalogue.WITHHELD:
                 raise ValueError("Object not eligible for a model review: " + key)
             row, photo = reference(selected[key], data["position"], primary, alternate)
+            # Use the same reviewed evidence as the catalogue-only record. In
+            # particular, Finna's full seat label includes its measurement type.
+            row = catalogue.refreshed(row)
             if not data["position"] and data["review"]["threshold"] == provenance.DEFAULT_THRESHOLD:
                 raise ValueError("Reused an unsuccessful reconstruction on " + key)
             stem = safe_id(row["museum"]) + "/" + safe_id(key)

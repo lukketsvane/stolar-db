@@ -26,28 +26,42 @@ class ReviewTests(unittest.TestCase):
                 self.assertEqual(content, (review.DIRECTORY / "review" / name).read_bytes())
 
     def test_each_edition_reconciles_with_the_change_log(self):
-        self.assertEqual(len({r["id"] for r in self.changes}), 6485)
+        self.assertEqual(len({r["id"] for r in self.changes}), 7048)
         self.assertEqual(Counter(r["change"] for r in self.changes),
-                         dict(retained=4235, added_catalogue_only=2235, added_with_model=9,
+                         dict(retained=4235, added_catalogue_only=2795, added_with_model=12,
                               seat_height_added=4, excluded_part_dimensions=2))
-        self.assertEqual({r["id"] for r in self.changes if r["in_2_1"] == "false"}, catalogue.PART_ONLY)
+        self.assertEqual({r["id"] for r in self.changes if r["in_2_2"] == "false"}, catalogue.PART_ONLY)
         self.assertEqual(sum(r["in_2_0"] == "true" for r in self.changes), 4241)
         self.assertEqual(sum(r["in_2_1"] == "true" for r in self.changes), 6483)
-        self.assertEqual({r["id"]: float(r["seat_height_2_1_cm"]) for r in self.changes
+        self.assertEqual(sum(r["in_2_2"] == "true" for r in self.changes), 7046)
+        self.assertEqual({r["id"]: float(r["seat_height_2_2_cm"]) for r in self.changes
                           if r["change"] == "seat_height_added" and not r["seat_height_2_0_cm"]},
                          {f"FI-vantaa.esine-705-{k}": value for k, value in enumerate((43, 43.5, 42.5, 41.5), 49)})
 
+    def test_changes_since_the_previous_release(self):
+        self.assertEqual(Counter(r["change_since_2_1"] for r in self.changes),
+                         dict(retained=6478, added_catalogue_only=563, model_added=3,
+                              seat_height_added=2, previously_excluded=2))
+        self.assertEqual({r["id"]: float(r["seat_height_2_2_cm"]) for r in self.changes
+                          if r["change_since_2_1"] == "seat_height_added" and not r["seat_height_2_1_cm"]},
+                         {"MOMA-1981": 96.2, "MET-484197": 36.8})
+        self.assertEqual(sum(r["has_3d_2_1"] == "true" for r in self.changes), 4248)
+        self.assertEqual(sum(r["has_3d_2_2"] == "true" for r in self.changes), 4251)
+        with self.assertRaisesRegex(ValueError, "Unaccounted"):
+            review.prior_edition({}, {})
+
     def test_coverage_sums_count_records_once(self):
-        self.assertEqual(len({r["institution"] for r in self.institutions}), 54)
+        self.assertEqual(len({r["institution"] for r in self.institutions}), 86)
         totals = Counter()
         for row in self.institutions:
             n = {k: int(v) for k, v in row.items() if k != "institution"}
-            self.assertEqual(n["records_2_1"], n["records_2_0"] + n["added"] - n["excluded"])
-            self.assertEqual(n["records_2_1"], n["models"] + n["catalogue_only"])
+            self.assertEqual(n["records_2_2"], n["records_2_0"] + n["added"] - n["excluded"])
+            self.assertGreaterEqual(n["records_2_2"], n["records_2_1"])
+            self.assertEqual(n["records_2_2"], n["models"] + n["catalogue_only"])
             totals.update(n)
-        self.assertEqual(totals, dict(records_2_0=4241, records_2_1=6483, added=2244, excluded=2,
-                                      models=4248, catalogue_only=2235, with_credit=3388, with_seat_height=754,
-                                      with_axis_checks=2637, dimension_review=13))
+        self.assertEqual(totals, dict(records_2_0=4241, records_2_1=6483, records_2_2=7046, added=2807, excluded=2,
+                                      models=4251, catalogue_only=2795, with_credit=3654, with_seat_height=756,
+                                      with_axis_checks=2660, dimension_review=13))
 
     def test_discrepancies_preserve_values_and_order(self):
         self.assertEqual(len(self.flags), 18)
@@ -61,11 +75,11 @@ class ReviewTests(unittest.TestCase):
     def test_missing_and_changed_assets_fail_closed(self):
         old = {k: {} for k in catalogue.PART_ONLY}
         with self.assertRaisesRegex(ValueError, "exclusions"):
-            list(review.changes({}, {}, {}))
+            list(review.changes({}, {}, {}, {}))
         old["A"] = dict(model_sha256="a", preview_sha256="b")
         new = {"A": dict(model_path="p", preview_path="q")}
         with self.assertRaisesRegex(ValueError, "model or preview"):
-            list(review.changes(old, new, {"p": "a", "q": "different"}))
+            list(review.changes(old, new, {"p": "a", "q": "different"}, {}))
 
     def test_missing_axes_and_unsafe_export_fail(self):
         with self.assertRaisesRegex(ValueError, "Missing dimension"):

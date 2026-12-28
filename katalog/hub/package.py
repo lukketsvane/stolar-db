@@ -15,7 +15,7 @@ from .publish import verify
 CLIENT = "stolar-tools.zip"
 TRANSPORT = "transport.json"
 README = "DATASET.md"
-DIRECT = ("TERMS.md", "FIELDS.md", "schema.json", "stats.json", "release.json",
+DIRECT = ("TERMS.md", "FIELDS.md", "schema.json", tables.SCHEMA, tables.GUIDE, "stats.json", "release.json",
           "validator.jsonl", "objects.jsonl", publish.MANIFEST, *(name + ".csv" for name in tables.TABLES))
 
 

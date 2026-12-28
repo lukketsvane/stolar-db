@@ -10,7 +10,7 @@ from pathlib import Path
 from .. import publish
 from ..common import DATA, by_id, read_rows
 from ..inputs import read_json
-from . import card, catalogue, tables
+from . import card, catalogue, dictionary, tables
 
 SEAL = DATA.parent / "hub" / "SHA256SUMS"
 
@@ -34,6 +34,7 @@ def verify(folder, *, seal=None):
     objects = list(read_rows(folder / "objects.jsonl"))
     values = (objects, *(list(detail(folder, name)) for name in tables.TABLES if name != "objects"))
     tables.validate(*values)
+    dictionary.check(folder, values)
     info = tables.statistics(*values)
     if info != read_json(folder / "release.json") or count != info["models"]:
         raise ValueError("Incorrect object or model totals")

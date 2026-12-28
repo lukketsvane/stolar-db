@@ -16,7 +16,7 @@ from ..inputs import read_json, select_snapshot
 from ..measurements import finna_dimensions, va_dimensions
 from . import aic, cooper, moma
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 BASE = "stolar-v2.0.0"
 BASE_MANIFEST = "d57b2cf8e52eadaa8972df5768fa76b91e2de112cbc9f5714fa8cf8edab17ca7"
 ORIGINAL = "stolar_2_0"
@@ -29,7 +29,11 @@ MET = "met_open_access"
 SMITHSONIAN = "smithsonian_open_access"
 MINNEAPOLIS = "minneapolis"
 CLEVELAND = "cleveland"
-ORIGINS = {MOMA, AIC, COOPER, NEW, MET, SMITHSONIAN, MINNEAPOLIS, CLEVELAND, ORIGINAL, EXTENDED}
+MPLUS = "mplus"
+JOCONDE = "joconde"
+SCIENCE = "science_museum_group"
+ORIGINS = {MOMA, AIC, COOPER, NEW, MET, SMITHSONIAN, MINNEAPOLIS, CLEVELAND,
+           MPLUS, JOCONDE, SCIENCE, ORIGINAL, EXTENDED}
 AXES = ("height_cm", "width_cm", "depth_cm")
 KEYS = ("id", "title", "type_en", "type", "institution", "museum", "accession", "dating", "year_from",
         "year_to", "date_source", "medium", *AXES, "seat_height_cm", "seat_height_label", "measurement_source",
@@ -110,6 +114,14 @@ def materials(row):
         return list(row["material_groups"])
     medium = row["medium"]
     groups = {label for label, pattern in TAGS if pattern.search(medium)}
+    if row.get("museum") == "MPLUS":
+        if re.search(r"\bleather imitation\b", medium, re.I):
+            groups.discard("leather")
+            groups.add("synthetic leather")
+        if re.search(r"\bcarbon fibre\b", medium, re.I):
+            groups.add("composite")
+        if re.search(r"\bjute\b", medium, re.I):
+            groups.add("plant fibre")
     if re.search(r"\b(?:plexiglas[s]?|lucite|ultradur)\b", medium, re.I):
         groups.add("polymer")
     if re.search(r"\bmolybdenum\b", medium, re.I):
@@ -213,7 +225,7 @@ def check_status(row):
     problems = {d["status"] for d in row.get("dimension_checks", [])} - {"consistent"}
     if problems:
         return "|".join(sorted(problems))
-    if (row["museum"] == "MOMA" or row["museum"] == "AIC" and int(row["source_id"]) not in aic.PRIOR
+    if (row["museum"] in {"MOMA", "SMG"} or row["museum"] == "AIC" and int(row["source_id"]) not in aic.PRIOR
             or row["measurement_source"].startswith(("Met Open Access · ", "CMA Open Access · "))):
         verified = unit_pairs.compare(row)
         if len(verified) != 3 or any(c["status"] != "consistent" for c in verified):
@@ -280,6 +292,15 @@ def flatten(row, origin):
     return {k: data[k] for k in COLUMNS}
 
 
+def check_model_metadata(source, model):
+    """A model may add its links and method, never replace existing catalogue facts."""
+    before = flatten(source, EXTENDED)
+    after = flatten(model, EXTENDED)
+    fields = [k for k in COLUMNS if k not in (*MODEL, "has_3d") and before[k] != after[k]]
+    if fields:
+        raise ValueError(f"Model overrides the register on {source['id']} in {fields}")
+
+
 def validate(rows):
     seen = {}
     for r in rows:
@@ -310,8 +331,11 @@ def validate(rows):
             raise ValueError("Inconsistent model origin on " + key)
         seat = r["seat_height_cm"]
         if ((seat is not None) != bool(r["seat_height_label"])
-                or seat is not None and not (15 <= seat <= 90 and seat < r["height_cm"])):
+                or seat is not None and not 15 <= seat < r["height_cm"]):
             raise ValueError("Unexpected seat height on " + key)
+        if seat is not None and seat > 90 and (r["origin"] != MOMA or
+                moma.seat(r["measurement_text"], r["height_cm"]) != (seat, r["seat_height_label"])):
+            raise ValueError("An unusually high seat needs explicit paired units on " + key)
         if (not (r["year_from"] or r["year_to"]) or (r["year_from"] or -5000) > (r["year_to"] or 2026)
                 or max(r["year_from"] or -5000, r["year_to"] or -5000) > 2026):
             raise ValueError("Unexpected date range on " + key)
@@ -321,7 +345,7 @@ def validate(rows):
 
 def registry(models, original, *, new=None):
     """Build the register, credits, measurements and unit checks for one accession set."""
-    from . import cleveland, finna, met, minneapolis, smithsonian
+    from . import cleveland, finna, joconde, met, minneapolis, mplus, science, smithsonian
 
     if new is None:
         new = read_rows(finna.SNAPSHOT)
@@ -331,7 +355,9 @@ def registry(models, original, *, new=None):
                            (read_rows(cooper.SNAPSHOT), COOPER), (read_rows(met.SNAPSHOT), MET),
                            (read_rows(smithsonian.SNAPSHOT), SMITHSONIAN),
                            (read_rows(minneapolis.SNAPSHOT), MINNEAPOLIS),
-                           (read_rows(cleveland.SNAPSHOT), CLEVELAND), (new, NEW)):
+                           (read_rows(cleveland.SNAPSHOT), CLEVELAND), (new, NEW),
+                           (read_rows(mplus.SNAPSHOT), MPLUS), (read_rows(joconde.SNAPSHOT), JOCONDE),
+                           (read_rows(science.SNAPSHOT), SCIENCE)):
         for row in source:
             key = row["id"]
             if key in index or key in original:
@@ -352,6 +378,8 @@ def registry(models, original, *, new=None):
             raise ValueError("Model without approved metadata: " + key)
         elif identity(index[key]) != identity(row):
             raise ValueError("Model and source metadata disagree on " + key)
+        else:
+            check_model_metadata(index[key], row)
         index[key] = row
     inventory = sorted(index.values(), key=lambda r: r["id"])
     objects = [flatten(r, types[r["id"]]) for r in inventory]

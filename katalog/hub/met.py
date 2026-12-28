@@ -25,6 +25,7 @@ EXCLUDE = re.compile(r"pair of|set of|\bchairs\b|\barmchairs\b|stool frame|foot.
 REVIEW = {"1698": "uncertain_footprint", "14434": "misaligned_artist_fields",
           "20558": "multipart_stool", "928715": "inconsistent_title"}
 SEAT = re.compile(r"\bSeat H\. (\d+(?:[- ]\d+/\d+)?) (?:in\.|inches)(?: \((\d+(?:\.\d+)?) cm\.?\))?$", re.I)
+OTHER_SEAT = re.compile(r"\bOther \(seat\): (\d+(?: \d+/\d+)?) in\. \((\d+(?:\.\d+)?) cm\)$")
 FIELDS = {"objectID": "Object ID", "accessionNumber": "Object Number", "objectName": "Object Name",
           "title": "Title", "medium": "Medium", "dimensions": "Dimensions", "objectDate": "Object Date",
           "objectBeginDate": "Object Begin Date", "objectEndDate": "Object End Date", "creditLine": "Credit Line"}
@@ -40,6 +41,24 @@ def seat(text, height):
             if not unit_pairs.differs(value, converted) and 15 <= value <= 90 and value < height:
                 return value, match[0]
     return None, None
+
+
+def named_seat(text, height, measurements):
+    """Require the Met's separate, explicit Height key for a caption naming only a seat."""
+    match = OTHER_SEAT.search(clean(text))
+    if not match or text.count("Other (seat)") != 1 or re.search(r"\bSeat H\.", text, re.I):
+        return None, None
+    observed = [m["elementMeasurements"] for m in measurements
+                if m["elementName"] == "Other" and m.get("elementDescription") == "seat"]
+    if len(observed) != 1 or set(observed[0]) != {"Height"}:
+        return None, None
+    numeric = observed[0]["Height"]
+    printed = float(match[2])
+    converted = va_value(match[1], "in")[0]
+    if (not isinstance(numeric, (int, float)) or not converted or not 15 <= printed <= 90 or printed >= height
+            or abs(numeric - converted) > .01 or abs(numeric - printed) > .06):
+        return None, None
+    return printed, f"{match[0]} · Met measurements / Other (seat) / Height {numeric} cm"
 
 
 def consistent(row):
@@ -85,6 +104,8 @@ def consider(source, bulk):
                        for axis in ("Height", "Width", "Depth"))):
         return "unverified_overall"
     height, label = seat(row["measurement_text"], row["height_cm"])
+    if height is None:
+        height, label = named_seat(row["measurement_text"], row["height_cm"], source["measurements"])
     if height is not None:
         row.update(seat_height_cm=height, seat_height_label=label)
     row["measurement_source"] = "Met Open Access · dimensions / Overall · H × W × D and inches checked"

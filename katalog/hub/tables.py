@@ -30,7 +30,9 @@ DECIMAL = {"value_cm", "seat_height_cm", "converted_cm", "printed_cm", "catalogu
 LISTS = {"makers", "material_groups"}
 SQL_NAMES = {"objects": "objects", "creators": "object_credits", "measurements": "object_measurements",
              "axis_checks": "object_axis_checks"}
-EXTRA = {"release.json", "objects.jsonl", *PARQUET.values(), *(name + ".csv" for name in TABLES)}
+SCHEMA = "register.schema.json"
+GUIDE = "REGISTRY.md"
+EXTRA = {"release.json", "objects.jsonl", SCHEMA, GUIDE, *PARQUET.values(), *(name + ".csv" for name in TABLES)}
 PLAIN = ("reported", "units_agree", "axes_and_units_agree")
 
 
@@ -140,7 +142,8 @@ def search_values(objects):
 def extend(db, tables):
     """Insert the linked tables into the database holding the 3D catalogue."""
     db.execute("PRAGMA foreign_keys=ON")
-    db.execute("PRAGMA user_version=20100")
+    major, minor, patch = map(int, catalogue.VERSION.split("."))
+    db.execute(f"PRAGMA user_version={major * 10000 + minor * 100 + patch}")
     for table, rows in zip(TABLES, tables, strict=True):
         name = SQL_NAMES[table]
         fields_sql = []
@@ -158,7 +161,8 @@ def extend(db, tables):
                                ("CHECK(has_3d=(model_path IS NOT NULL) AND has_3d=(preview_path IS NOT NULL) "
                                 "AND has_3d=(model_method IS NOT NULL))"),
                                "CHECK((seat_height_cm IS NULL)=(seat_height_label IS NULL))",
-                               "CHECK(seat_height_cm BETWEEN 15 AND 90 AND seat_height_cm < height_cm)",
+                               "CHECK(seat_height_cm >= 15 AND seat_height_cm < height_cm)",
+                               "CHECK(seat_height_cm <= 90 OR origin = 'moma')",
                                *(f"CHECK({k} BETWEEN 20 AND 210)" for k in catalogue.AXES)])
         else:
             fields_sql.extend(["PRIMARY KEY(id, position)", "CHECK(position >= 0)",
@@ -188,7 +192,11 @@ def extend(db, tables):
 def write(folder, tables):
     import pyarrow as pa
     import pyarrow.parquet as pq
+
+    from . import dictionary
+
     validate(*tables)
+    dictionary.write(folder, tables)
     write_json(folder / "release.json", statistics(*tables))
     write_rows(folder / "objects.jsonl", tables[0])
     for table, data in zip(TABLES, tables, strict=True):
@@ -226,7 +234,11 @@ def check_db(db, tables):
 
 def check(folder, tables):
     import pyarrow.parquet as pq
+
+    from . import dictionary
+
     validate(*tables)
+    dictionary.check(folder, tables, validate_rows=True)
     if read_json(folder / "release.json") != statistics(*tables) or list(read_rows(folder / "objects.jsonl")) != tables[0]:
         raise ValueError("Wrong release counts or object JSONL")
     for table, data in zip(TABLES, tables, strict=True):

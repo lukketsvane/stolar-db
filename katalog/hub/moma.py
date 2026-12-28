@@ -63,7 +63,9 @@ def seat(text, height):
 
         m = matches[0]
         cm, converted = float(m[2]), va_value(m[1], "in")[0]
-        if converted and not differs(cm, converted) and 15 <= cm <= 90 and cm < height:
+        # The explicitly labelled W.W. Stool is unusually tall. Its two
+        # units agree. Retain the value with its label and overall height.
+        if converted and not differs(cm, converted) and 15 <= cm < height:
             return cm, m[0]
     # The parenthesised value on 3328 has no unit. Convert the explicitly
     # labelled inch measurement itself, keeping its original source wording.

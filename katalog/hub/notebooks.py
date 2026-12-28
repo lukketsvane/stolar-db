@@ -143,7 +143,7 @@ def publish_cells(directory, revision):
 
 
 def explore_cells(directory, revision):
-    """Make the compact tables and nine sets of views available without an account."""
+    """Make the compact tables and additional model views available without an account."""
     stats = read_json(directory / "release.json")
     files = read_json(directory / package.TRANSPORT)["files"]
     names = ("objects", "creators", "measurements", "axis_checks", "new-views")

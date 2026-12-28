@@ -6,17 +6,48 @@ import io
 from collections import defaultdict
 from pathlib import Path
 
-from ..common import DATA, by_id, hashfile, read_rows
+from ..common import DATA, by_id, digest, dumps, hashfile, read_rows
 from ..inputs import read_json
 from ..release import csv_encode
 from . import catalogue, tables
 from .publish import detail
 
 DIRECTORY = DATA.parent / "hub"
+# 2.1.0 transport 5647642a07c89b1487f803f7d44efdd661589338. The two hashes cover
+# objects.jsonl and the SHA256SUMS lines for models and previews in path order.
+OBJECTS_21 = "9a6b75050bcf1772cbbb45ddbdf57a400df91f706f33603f269d5dee29c8d6d7"
+ASSETS_21 = "8832aa83fe2c25360e5affc2ba15bd4efe8b2cf43cb5b90bb4f211ce3634b137"
+EXTRA_MODELS_21 = {"CMA-131812", "CMA-371038", "MET-194544", "MET-197161", "MET-205082", "MET-219",
+                   "MET-234", "MIA-19545", "MIA-24411"}
+NEW_SOURCES = {catalogue.JOCONDE, catalogue.MPLUS, catalogue.SCIENCE}
+NEW_HEIGHTS = {"MET-484197": 36.8, "MOMA-1981": 96.2}
 
 
-def changes(previous, current, hashes):
-    """Classify every ID in the two editions. Require evidence for retained assets."""
+def prior_edition(current, hashes):
+    """Reverse only the documented additions and require the exact earlier file digest."""
+    prior, paths = {}, []
+    for key, row in current.items():
+        if row["origin"] in NEW_SOURCES:
+            continue
+        if key in NEW_HEIGHTS:
+            if row["seat_height_cm"] != NEW_HEIGHTS[key] or not row["seat_height_label"]:
+                raise ValueError("Missing seat-height evidence on " + key)
+            row = dict(row, seat_height_cm=None, seat_height_label=None)
+        if row["has_3d"] and row["origin"] == catalogue.EXTENDED and key not in EXTRA_MODELS_21:
+            row = dict(row, has_3d=False, model_method=None, model_path=None, preview_path=None)
+        if row["has_3d"]:
+            paths.extend((row["model_path"], row["preview_path"]))
+        prior[key] = row
+    if digest("".join(dumps(r) + "\n" for r in prior.values()).encode()) != OBJECTS_21:
+        raise ValueError("Unaccounted change to the 2.1.0 object register")
+    assets = "".join(hashes.get(p, "") + "  " + p + "\n" for p in sorted(paths))
+    if digest(assets.encode()) != ASSETS_21:
+        raise ValueError("Changed or missing 2.1.0 model or preview")
+    return prior
+
+
+def changes(previous, current, hashes, prior):
+    """Classify every ID in all three editions. Require evidence for retained assets."""
     if set(previous) - set(current) != catalogue.PART_ONLY:
         raise ValueError("The set of exclusions changed")
     for key in sorted(previous.keys() | current.keys()):
@@ -41,10 +72,22 @@ def changes(previous, current, hashes):
             else:
                 raise ValueError(f"Unreviewed change on {key} in {sorted(diff)}")
         obj = new or old
+        middle = prior.get(key)
+        recent = "retained"
+        if new is None:
+            recent = "previously_excluded"
+        elif not middle:
+            recent = "added_catalogue_only"
+        elif new["has_3d"] and not middle["has_3d"]:
+            recent = "model_added"
+        elif new["seat_height_cm"] != middle["seat_height_cm"]:
+            recent = "seat_height_added"
         yield dict(id=key, change=status, museum=obj["museum"], accession=obj["accession"],
-                   in_2_0=bool(old), in_2_1=bool(new), has_3d_2_1=None if new is None else new["has_3d"],
-                   origin_2_1=new and new["origin"], seat_height_2_0_cm=old and old["seat_height_cm"],
-                   seat_height_2_1_cm=new and new["seat_height_cm"], museum_url=obj["museum_url"])
+                   in_2_0=bool(old), in_2_1=bool(middle), has_3d_2_1=middle and middle["has_3d"],
+                   origin_2_1=middle and middle["origin"], seat_height_2_0_cm=old and old["seat_height_cm"],
+                   seat_height_2_1_cm=middle and middle["seat_height_cm"], museum_url=obj["museum_url"],
+                   change_since_2_1=recent, in_2_2=bool(new), has_3d_2_2=new and new["has_3d"],
+                   origin_2_2=new and new["origin"], seat_height_2_2_cm=new and new["seat_height_cm"])
 
 
 def flagged(current, axes):
@@ -62,7 +105,7 @@ def flagged(current, axes):
         raise ValueError("Missing dimension review evidence")
 
 
-def coverage(previous, current, axes):
+def coverage(previous, current, axes, prior):
     """Use holding institutions as units, including institutions sharing a data service."""
     checks = {r["id"] for r in axes}
     original = defaultdict(set)
@@ -75,7 +118,8 @@ def coverage(previous, current, axes):
         records = groups[institution]
         old = original[institution]
         keys = {obj["id"] for obj in records}
-        yield dict(institution=institution, records_2_0=len(old), records_2_1=len(keys),
+        yield dict(institution=institution, records_2_0=len(old), records_2_1=len(keys & prior.keys()),
+                   records_2_2=len(keys),
                    added=len(keys - old), excluded=len(old - keys),
                    models=sum(r["has_3d"] for r in records),
                    catalogue_only=sum(not r["has_3d"] for r in records),
@@ -109,7 +153,7 @@ def reports(folder=DIRECTORY, base=DATA):
     release = read_json(folder / "transport.json")
     if (hashfile(source) != index["catalogue_sha256"] or index["manifest_sha256"] != catalogue.BASE_MANIFEST
             or hashfile(manifest) != release["manifest_sha256"] or release["version"] != catalogue.VERSION):
-        raise ValueError("Check the two reference editions")
+        raise ValueError("Check the reference editions")
     hashes = {path: value for value, path in
               (line.split("  ", 1) for line in manifest.read_text(encoding="ascii").splitlines())}
     for name in ("objects.jsonl", "axis_checks.csv", "release.json"):
@@ -121,9 +165,10 @@ def reports(folder=DIRECTORY, base=DATA):
     stats = read_json(folder / "release.json")
     if (len(previous) != index["entries"] or len(current) != stats["objects"] or len(axes) != stats["axis_checks"]):
         raise ValueError("Unexpected table sizes")
-    return {"changes.csv": encode(changes(previous, current, hashes)),
+    prior = prior_edition(current, hashes)
+    return {"changes.csv": encode(changes(previous, current, hashes, prior)),
             "dimension-review.csv": encode(flagged(current, axes)),
-            "coverage.csv": encode(coverage(previous, current, axes))}
+            "coverage.csv": encode(coverage(previous, current, axes, prior))}
 
 
 def main():

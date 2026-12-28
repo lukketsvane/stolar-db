@@ -2,11 +2,12 @@
 from .. import card, publish
 from ..common import DATA, MUSEUMS
 from ..schema import REPOSITORY
-from . import catalogue, cleveland, cooper, finna, met, minneapolis, moma, smithsonian, tables
+from . import catalogue, cleveland, cooper, finna, joconde, met, minneapolis, moma, mplus, science, smithsonian, tables
 
 SOURCE_REVISION = "c0f45dde055b08f88b9ac77ad0dd22ac4a620578"
 SOURCE = REPOSITORY + "/tree/" + SOURCE_REVISION
 TERMS_LINK = REPOSITORY + "/blob/" + SOURCE_REVISION + "/STOLAR/hub/TERMS.md"
+PREVIOUS = REPOSITORY + "/tree/bc2bf36e442d9be25a70ec5b325500e46b1725d7/STOLAR/hub"
 CONFIGS = tables.PARQUET | {"models": card.PARQUET, "elevations": publish.ELEVATIONS}
 
 
@@ -29,10 +30,13 @@ Some objects appear only in the object register. These rows contain catalogue fa
 * **CH** · Cooper Hewitt, Smithsonian Design Museum. The [historical catalogue of 13 November 2015]({cooper.UPSTREAM}) is CC0. The archived JSON files support the entries labelled `cooper_2015`. STOLAR extracted measurements, removed repeated title words, selected creator roles and linked to museum pages by TMS number. Current records may differ.
 * **NMAH and NMAAHC** · National Museum of American History and National Museum of African American History and Culture. The [Smithsonian Open Access export]({smithsonian.UPSTREAM}) of 21 December 2026 marks the selected metadata CC0. STOLAR chose overall dimensions and, where explicitly marked, the expanded position for folding chairs.
 * **AIC** · Art Institute of Chicago. The [API export](https://github.com/art-institute-of-chicago/api-data) of 27 December 2026 carries CC0 for the selected fields under the [museum terms](https://www.artic.edu/terms). STOLAR checked the named axes, paired units and artist identifiers. The import excludes the separately licensed `description` field. Membership in this table implies no public-domain status for the artwork or image.
-* **FI** · Finna.fi and the individual providing institutions in `institution`. [Finna API terms]({finna.TERMS}) dedicate API metadata to the public domain under CC0. STOLAR selected object measurements, normalized names and preserved short material terms. Linked resources have their own conditions. No new Finnish images were used.
+* **FI** · Finna.fi and the individual providing institutions in `institution`. [Finna API terms]({finna.TERMS}) dedicate API metadata to the public domain under CC0. STOLAR selected object measurements, normalized names and preserved short material terms. Linked resources have their own conditions. No images were used for the `finna` metadata import. The additional Finnish models from `museum_register` use historic objects and reference photographs credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The `models` table identifies the photographer or supplying institution, image link and licence for each. STOLAR segmented the subject, generated a 3D mesh, fitted the published dimensions and made renderings. Model-specific changes are recorded alongside the geometry.
+* **JOC** · Ministère de la Culture, France, and the museums named in `institution` and `credit_line`. [Collections des musées de France, base Joconde]({joconde.UPSTREAM}), export dated 23 December 2026, [Licence Ouverte / Open Licence 2.0]({joconde.LICENCE}). STOLAR selected seating, checked the public POP notices, parsed the French date and dimension labels, separated creator roles and added type and material tags. Preserve the source, institution and update date when reusing these facts.
+* **MPLUS** · M+, Hong Kong. [M+ Collection Data]({mplus.UPSTREAM}), CC0. STOLAR checked the English and Traditional Chinese titles where available, the overall dimensions and named roles against the public object pages and archived records. Catalogue credits remain attached. Media and essays are excluded.
+* **SMG** · [Science Museum Group]({science.WEBSITE}). © The Board of Trustees of the Science Museum. The [collection export and reuse guidance]({science.UPSTREAM}) of 9 April 2025 identify title, made, maker and details data as CC0. Other text is covered by [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). STOLAR used the factual fields, linked creator authorities and converted named millimetres to centimetres. No photographs or descriptions are included.
 * **Earlier museum register** · Catalogue facts from the original STOLAR sources follow the individual notices below. Objects added from that register were checked separately from any previous decision about a photograph or a 3D reconstruction.
 
-If citing this edition, give the STOLAR version, object ID, institution, accession, museum link and the dataset revision. The [processing code and review records]({SOURCE}/katalog/hub) show how the selection was made.
+If citing this edition, give the STOLAR version, object ID, institution, accession, museum link and the dataset revision. The dataset card links to the processing code and review records for this edition.
 
 """
     return source.replace("## Source material\n", update + "## Source material\n")
@@ -48,7 +52,7 @@ def header():
     return "\n".join([
         "---", f'pretty_name: "STOLAR {catalogue.VERSION} · Museum chairs and stools"',
         "license: other", "license_name: stolar-mixed-source-terms", "license_link: " + TERMS_LINK,
-        "language:", "- nn", '- "no"', "- en", "- fi", "- nl", "- sv", "- de", "- fr",
+        "language:", "- nn", '- "no"', "- en", "- fi", "- nl", "- sv", "- de", "- fr", "- zh",
         "multilinguality:", "- multilingual", "size_categories:", "- 1K<n<10K", "tags:",
         "- furniture", "- design", "- 3d", "- gltf", "- museums", "- metadata",
         "- art-history", "- material-culture", "- synthetic", "configs:", *names, "---"])
@@ -58,7 +62,9 @@ def render(stats, models):
     n, meshes, measured = stats["objects"], stats["models"], stats["seat_heights"]
     institutions = len(stats["institutions"])
     origins = stats["origins"]
-    labels = MUSEUMS | {"MOMA": moma.INSTITUTION, "FI": "Finna.fi participating institutions"}
+    labels = MUSEUMS | {"MOMA": moma.INSTITUTION, "FI": "Finna.fi participating institutions",
+                        "MPLUS": mplus.INSTITUTION, "JOC": joconde.SERVICE, "SMG": science.INSTITUTION}
+    new_count = sum(origins[k] for k in (catalogue.JOCONDE, catalogue.MPLUS, catalogue.SCIENCE))
     coverage = "\n".join(
         f"| {code} | {card.cell(labels[code])} | {count:,} | {stats['models_by_source'].get(code, 0):,} | "
         f"{stats['seat_heights_by_source'].get(code, 0):,} |"
@@ -73,10 +79,15 @@ Choose **objects** for the complete register or **elevations** for the image bro
 {card.gallery(models)}
 ## What changed in {catalogue.VERSION}
 
-The [previous edition]({REPOSITORY}/tree/{catalogue.BASE}/STOLAR/v2) paired every entry with a model. This edition includes documented objects whose photographs or models could not be used. Each row counts one museum record. A record can cover a pair or a set, and several records can share a design.
+Since [2.1.0]({PREVIOUS}), the register has gained **{new_count:,} records** from French museums, M+ in Hong Kong and the Science Museum Group in the UK. We added **{meshes - 4248} reconstructions** to existing catalogue records and verified two more seat heights. MoMA’s W.W. Stool (`MOMA-1981`) has a 96.2 cm seat supported by both units. The Met’s `MET-484197` has a 36.8 cm seat confirmed by its named height field.
 
-| Added records | Objects | `origin` |
+The [2.0.0 release]({REPOSITORY}/tree/{catalogue.BASE}/STOLAR/v2) paired every entry with a model. The expanded register includes documented objects whose photographs or models could not be used. Each row counts one museum record. A record can cover a pair or a set, and several records can share a design.
+
+| Added records since 2.0.0 | Objects | `origin` |
 |---|---:|---|
+| France, Joconde | {origins['joconde']:,} | `joconde` |
+| M+, Hong Kong | {origins['mplus']:,} | `mplus` |
+| Science Museum Group | {origins['science_museum_group']:,} | `science_museum_group` |
 | Previously reviewed museum register | {origins['museum_register']:,} | `museum_register` |
 | The Museum of Modern Art, New York | {origins['moma']:,} | `moma` |
 | The Metropolitan Museum of Art | {origins['met_open_access']:,} | `met_open_access` |
@@ -87,9 +98,11 @@ The [previous edition]({REPOSITORY}/tree/{catalogue.BASE}/STOLAR/v2) paired ever
 | Cooper Hewitt, historical catalogue of 2015 | {origins['cooper_2015']:,} | `cooper_2015` |
 | Cleveland Museum of Art | {origins['cleveland']:,} | `cleveland` |
 
-We retained {origins['stolar_2_0']:,} original models and added {meshes - origins['stolar_2_0']:,} reviewed reconstructions. We recovered four explicit seat heights for Vantaa 705:49 through 705:52. Two other Vantaa records (979:1 and 979:2) describe parts instead of the whole chair. They remain available in the earlier edition and are excluded here. The earlier edition and its surface measurements are unchanged.
+We retained {origins['stolar_2_0']:,} original models and added {meshes - origins['stolar_2_0']:,} reviewed reconstructions. We recovered four explicit seat heights for Vantaa 705:49 through 705:52. Two other Vantaa records (979:1 and 979:2) describe parts instead of the whole chair. They remain available in 2.0.0. Its original data and surface measurements are unchanged.
 
 ## Choose a table
+
+[Register fields and coverage]({tables.GUIDE}) · [JSON Schema for the four register tables]({tables.SCHEMA})
 
 Join on `id`. Each configuration has one `train` split for distribution. It has no assigned training, validation or test groups.
 
@@ -141,9 +154,9 @@ ORDER BY id, position;
 * **Identity.** `id` is the STOLAR key. Keep `accession` and `source_id` as text. `museum` identifies a source system, `institution` identifies the collection, `museum_url` links to the object and `record_url` to its data source. `origin` identifies the import batch. `credit_line` retains the museum's collection credit where available.
 * **Names.** `title`, `medium`, `dating` and `measurement_text` draw on the catalogue wording. STOLAR normalizes whitespace and removes formatting tags. `type` is in Nynorsk and `type_en` in English. `material_groups` lists broad search tags, including finishes. `makers` lists distinct display names in credit order. Both lists are JSON arrays in CSV and SQLite. The creator table keeps separate roles and uncertainties. Its `position` starts at zero. Authority values can be local identifiers or URLs. Match them within their source.
 * **Sets and pairs.** `title_scope` marks explicit title wording. `group` covers {stats["title_scopes"]["group"]:,} plural or group titles and `member` covers {stats["title_scopes"]["member"]:,} titles identifying a member. `unmarked` means no recognized phrase. The title alone cannot establish the number of physical seats. In `measurement_scope`, `each` marks {stats["measurement_scopes"]["each"]} Met entries with explicit per-item measurements. In {stats["measurement_scopes"]["first_member"]} Met entries, `first_member` indicates the first numbered chair in a multi-item caption. The other measurements remain in `measurement_text`. The value `unmarked` provides no information about which member was measured.
-* **Dates.** `year_from` and `year_to` are inclusive bounds as reported or parsed from the date label. One end may be missing. `date_source` records the basis. A design date can differ from a production date. Do not infer an exact year from a decade or century.
+* **Dates.** `year_from` and `year_to` are inclusive bounds as reported or parsed from the date label. One end may be missing. `date_source` records the basis. Joconde dates can span a century, half-century or quarter-century. M+ ranges can cover both design and production. A design date can differ from a production date. Do not infer an exact year from a decade or century.
 * **Measurements.** Lengths ending in `_cm` are centimetres. `measurement_source` identifies the interpretation, including any use of length as depth. `seat_height_cm` requires explicit evidence in `seat_height_label`. A blank value means no usable observation. Seat rails, frames, cushions and historical readings stay separate. In `measurements`, `kind` identifies the part, `value_cm` its length, `label` the evidence and `source_field` the field used. A numbered `extent` means the museum gave lengths without naming their axes.
-* **Checks.** `reported` means no paired-unit check is available. `units_agree` means the comparable printed measures agree within 0.37 cm, allowing for rounding. `axes_and_units_agree` also checks the three named metric fields. The `axis_checks` table includes {stats["flagged_axes"]} flagged measurements on {stats["flagged_dimensions"]} objects. Compare the original `inches_text`, its conversion to centimetres, the printed metric value and the value selected for the catalogue. `unit_conflict` marks inconsistent printed units, `overall_differs` a difference between a caption and the recorded overall dimensions, `axis_order` a different printed order, and `axis_inferred` an incomplete or unusual axis label. A successful check does not establish physical accuracy.
+* **Checks.** `reported` means no paired-unit check is available. `units_agree` means the comparable printed measures agree within 0.37 cm, allowing for rounding. `axes_and_units_agree` also checks the three named metric fields. For SMG the display starts in millimetres. The appended labelled pairs give the centimetre conversion and the export’s inch fractions. The `axis_checks` table includes {stats["flagged_axes"]} flagged measurements on {stats["flagged_dimensions"]} objects. Compare the original `inches_text`, its conversion to centimetres, the printed metric value and the value selected for the catalogue. `unit_conflict` marks inconsistent printed units, `overall_differs` a difference between a caption and the recorded overall dimensions, `axis_order` a different printed order, and `axis_inferred` an incomplete or unusual axis label. A successful check does not establish physical accuracy.
 * **3D.** `model_path` and `preview_path` are relative paths. Empty paths indicate catalogue-only records. `model_method` gives the reconstruction system. GLB coordinates are in metres, with +Y up. Models were fitted to the published height, width and depth. Do not treat those fitted dimensions as independent evidence, or use inferred surfaces to fill absent museum measurements.
 * **Splitting for research.** Keep related objects and visually similar photos together where possible. Use `photo_group_id` and `catalogue_groups` in the model table. Repeated designs, source imbalances and missing measurements can bias results. The sample reflects the holdings and cataloguing practices of the participating museums.
 
@@ -157,7 +170,7 @@ ORDER BY id, position;
 
 Read [terms and credits](TERMS.md) before reuse. STOLAR includes catalogue facts and AI-generated geometry under mixed source conditions. The collection does not include museum photographs or model weights. Keep the source, per-image credit and rights information with reused material. Separate rights can apply to designs.
 
-The Museum of Modern Art, New York, [MoMA collection]({moma.UPSTREAM}), [DOI 10.5281/zenodo.25529495](https://doi.org/10.5281/zenodo.25529495) · [Chicago Open Data](https://github.com/art-institute-of-chicago/api-data) · [Finna.fi]({finna.TERMS}) and the named institutions. The selections and transformations are by STOLAR. No museum endorsement is implied.
+The Museum of Modern Art, New York, [MoMA collection]({moma.UPSTREAM}), [DOI 10.5281/zenodo.25529495](https://doi.org/10.5281/zenodo.25529495) · [Chicago Open Data](https://github.com/art-institute-of-chicago/api-data) · [Finna.fi]({finna.TERMS}) and the named institutions. [Joconde, Ministère de la Culture]({joconde.UPSTREAM}), updated 23 December 2026 · [M+ Collection Data]({mplus.UPSTREAM}) · [Science Museum Group]({science.WEBSITE}), © The Board of Trustees of the Science Museum. STOLAR made the selections and transformations. No museum endorsement is implied.
 
 [Source code and reviews]({SOURCE}/katalog/hub) · [Report a correction]({REPOSITORY}/issues) · [glTF validation results](validator.jsonl)
 

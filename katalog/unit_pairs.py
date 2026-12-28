@@ -8,7 +8,7 @@ import re
 
 from .measurements import AXES, NUM, converted, va_value
 
-PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA", "WAM", "AIC", "MOMA"}
+PAIRED = {"MET", "CMA", "JPGM", "CH", "NMAH", "NMAAHC", "MIA", "WAM", "AIC", "MOMA", "SMG"}
 # Allow rounding to the nearest quarter inch plus the last displayed metric decimal.
 TOLERANCE_CM = .37
 INCH = r"\d+(?:\.\d+|[ -]\d+\s*/\s*\d+|[¼½¾⅛⅜⅝⅞])?"
@@ -119,13 +119,13 @@ def compare(row):
         metric = [float(x.replace(",", ".")) for x in labels]
         # Several museums describe more than one state or object. Accept a
         # discrepancy only for a single caption with separate overall fields.
-        mismatch = any(differs(a, b) for a, b in zip(metric, official))
+        mismatch = any(differs(a, b) for a, b in zip(metric, official, strict=True))
         if mismatch and (" | " in text or row.get("measurement_source") != "Met · measurements / Overall"):
             continue
         if axes != AXES and mismatch:
             raise ValueError("Met stool measurements have changed")
         result = []
-        for i, (axis, original, cm) in enumerate(zip(axes, inches, metric)):
+        for i, (axis, original, cm) in enumerate(zip(axes, inches, metric, strict=True)):
             status = "consistent"
             if axis != AXES[i]:
                 status = "axis_order"

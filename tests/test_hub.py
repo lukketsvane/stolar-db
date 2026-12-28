@@ -19,12 +19,16 @@ from katalog.hub import (
     catalogue,
     cleveland,
     cooper,
+    dictionary,
     finna,
+    joconde,
     met,
     minneapolis,
     moma,
+    mplus,
     publish,
     restore,
+    science,
     smithsonian,
     tables,
 )
@@ -216,6 +220,37 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual((stats["seat_heights"], stats["axis_checks"], stats["flagged_axes"]), (1, 6, 0))
         self.assertEqual(self.objects[0]["makers"], list(dict.fromkeys(m["name"] for m in self.rows[0]["makers"])))
 
+    def test_a_model_cannot_replace_the_documented_measurement_label(self):
+        source = next(r for r in self.rows if r["seat_height_cm"] is not None)
+        model = dict(source, model_path="models/A.glb", preview_path="preview/A.webp", model_method="TripoSR")
+        catalogue.check_model_metadata(source, model)
+        with self.assertRaisesRegex(ValueError, "seat_height_label"):
+            catalogue.check_model_metadata(source, dict(model, seat_height_label="short label"))
+
+    @unittest.skipUnless(find_spec("jsonschema"), "Checking JSON Schema requires jsonschema")
+    def test_schema_matches_all_fields_and_rejects_partial_records(self):
+        from jsonschema import Draft202012Validator
+
+        contract = dictionary.schema()
+        Draft202012Validator.check_schema(contract)
+        guide = dictionary.guide(self.values)
+        for name, rows in zip(tables.TABLES, self.values, strict=True):
+            definition = contract["$defs"][name]
+            self.assertEqual(tuple(definition["properties"]), tables.TABLES[name])
+            self.assertEqual(definition["required"], list(tables.TABLES[name]))
+            self.assertIn("## " + name, guide)
+            validator = Draft202012Validator(definition)
+            for row in rows:
+                validator.validate(row)
+                self.assertFalse(validator.is_valid(dict(row, unrecognized=True)))
+        base = self.objects[0]
+        default = Draft202012Validator(contract)
+        self.assertTrue(default.is_valid(base))
+        for bad in (dict(has_3d=True), dict(model_path="models/XX/demo.glb"),
+                    dict(year_from=None, year_to=None), dict(seat_height_cm=46, seat_height_label=None),
+                    dict(height_cm="80"), dict(material_groups=[]), dict(makers=["a", "a"])):
+            self.assertFalse(default.is_valid(base | bad), bad)
+
     def test_key_collisions_and_heterogeneous_text(self):
         for key in ("id", "museum_url", "source_id", "accession"):
             first, second = self.objects
@@ -286,6 +321,10 @@ class RegisterTests(unittest.TestCase):
             tables.check(folder, self.values)
             for table, rows in zip(list(tables.TABLES)[1:], self.values[1:], strict=True):
                 self.assertEqual(list(publish.detail(folder, table)), rows)
+            (folder / tables.GUIDE).write_text("old coverage")
+            with self.assertRaisesRegex(ValueError, "field guide"):
+                dictionary.check(folder, self.values)
+            dictionary.write(folder, self.values)
             (folder / "creators.csv").write_text("wrong\n", encoding="utf8")
             with self.assertRaisesRegex(ValueError, "CSV header"):
                 tables.check(folder, self.values)
@@ -370,10 +409,12 @@ class NotebookTests(unittest.TestCase):
 class SnapshotTests(unittest.TestCase):
     def test_no_derived_photos_or_cross_source_duplicates_in_new_groups(self):
         seen = {r["id"] for r in read_rows(FACTS / "observations.jsonl.gz")}
-        groups = ((moma, catalogue.MOMA, 350, 58), (aic, catalogue.AIC, 284, 0),
-                  (met, catalogue.MET, 317, 11), (finna, catalogue.NEW, 199, 13),
+        groups = ((moma, catalogue.MOMA, 350, 59), (aic, catalogue.AIC, 284, 0),
+                  (met, catalogue.MET, 317, 12), (finna, catalogue.NEW, 199, 13),
                   (cooper, catalogue.COOPER, 134, 0), (smithsonian, catalogue.SMITHSONIAN, 216, 0),
-                  (minneapolis, catalogue.MINNEAPOLIS, 172, 0), (cleveland, catalogue.CLEVELAND, 24, 0))
+                  (minneapolis, catalogue.MINNEAPOLIS, 172, 0), (cleveland, catalogue.CLEVELAND, 24, 0),
+                  (joconde, catalogue.JOCONDE, 481, 0), (mplus, catalogue.MPLUS, 59, 0),
+                  (science, catalogue.SCIENCE, 23, 0))
         for module, origin, count, heights in groups:
             with self.subTest(origin=origin):
                 rows = list(read_rows(module.SNAPSHOT))
@@ -397,10 +438,10 @@ class SnapshotTests(unittest.TestCase):
         tables.validate(*values)
         totals = tables.statistics(*values)
         records = by_id(values[0])
-        self.assertEqual(totals["objects"], 6483)
-        self.assertEqual(len(totals["institutions"]), 54)
+        self.assertEqual(totals["objects"], 7046)
+        self.assertEqual(len(totals["institutions"]), 86)
         self.assertEqual(totals["origins"]["museum_register"], 548)
-        self.assertEqual(totals["measurement_scopes"], {"each": 40, "first_member": 2, "unmarked": 6441})
+        self.assertEqual(totals["measurement_scopes"], {"each": 40, "first_member": 2, "unmarked": 7004})
         for key in ("MET-191524", "MET-198984", "MET-203708", "MET-205508"):
             self.assertEqual(records[key]["title_scope"], "group")
             self.assertEqual(records[key]["measurement_scope"], "each")
@@ -408,8 +449,14 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(records["MET-200544"]["measurement_scope"], "first_member")
         with self.assertRaisesRegex(ValueError, "separately measured"):
             catalogue.measurement_scope(dict(records["MET-200544"], height_cm=90.5))
-        self.assertEqual((totals["credits"], totals["seat_heights"], totals["part_measurements"]), (5460, 754, 1765))
-        self.assertEqual((totals["axis_checks"], totals["flagged_axes"], totals["flagged_dimensions"]), (7909, 18, 13))
+        self.assertEqual((totals["credits"], totals["seat_heights"], totals["part_measurements"]), (5791, 756, 1767))
+        self.assertEqual((totals["axis_checks"], totals["flagged_axes"], totals["flagged_dimensions"]), (7978, 18, 13))
+        self.assertEqual(records["MOMA-1981"]["seat_height_cm"], 96.2)
+        self.assertEqual(records["MET-484197"]["seat_height_cm"], 36.8)
+        self.assertEqual(records["SMG-co8063728"]["dimension_status"], "axes_and_units_agree")
+        self.assertNotIn("SMG-co8356520", records)
+        self.assertNotIn("JOC-M1111160006757", records)
+        self.assertEqual(records["JOC-02300026285"]["type_en"], "child's chair")
         self.assertNotIn("MIA-3636", records)
         self.assertNotIn("MIA-40291", records)
         self.assertNotIn("Tiffany Studios (glass shades, fireplace tiles)", records["MIA-23273"]["makers"])

@@ -1,4 +1,4 @@
-# Rebuild STOLAR 2.1.0
+# Rebuild STOLAR 2.2.0
 
 [Downloads](../../STOLAR/hub/) · [Selection and sources](../data/hub/) · [Terms](../../STOLAR/hub/TERMS.md)
 
@@ -21,14 +21,14 @@ python -m katalog.hub.build "$W/v2" "$W/hub" \
 python -m katalog.hub.publish "$W/hub"
 ```
 
-The build requires a new output directory. With no model cache it computes all shape features from the GLBs. The cache key includes the model digest. The final command runs a read-only integrity check. See the [source list](../data/hub/README.md) to repeat the eight imports. Only the checked snapshots are needed here.
+The build requires a new output directory. With no model cache it computes all shape features from the GLBs. The cache key includes the model digest. The final command runs a read-only integrity check. See the [source list](../data/hub/README.md) to repeat the eleven imports. Only the checked snapshots are needed here.
 
-1. [models.py](models.py) checks the original release manifest, retains 4,239 models and reads the nine new GLB and WebP pairs. It matches each photo to the archived museum facts, checks geometry and colours, tests for repeated images, then recomputes groups and nearest shapes over the new population.
+1. [models.py](models.py) checks the original release manifest, retains 4,239 models and reads the twelve new GLB and WebP pairs. It matches each photo to the archived museum facts, checks geometry and colours, tests for repeated images, then recomputes groups and nearest shapes over the new population.
 2. [catalogue.py](catalogue.py) reviews any earlier exclusions, applies the documented Vantaa corrections and builds the register. It checks all four identity keys, every required field, date and measurement ranges, the labelling of component dimensions and the completeness of model links.
-3. [tables.py](tables.py) writes and reads back CSV, JSONL, Parquet and SQLite. It checks roles and measurement positions, foreign keys, full-text search, SQLite integrity and every axis comparison. The 154-field model schema retains its original version. `release.json` describes the broader register.
+3. [tables.py](tables.py) writes and reads back CSV, JSONL, Parquet and SQLite. It checks roles and measurement positions, foreign keys, full-text search, SQLite integrity and every axis comparison. [dictionary.py](dictionary.py) validates each typed register row against JSON Schema 2020-12 and counts the populated values in each column. The 154-field model schema retains its original version. `release.json` describes the broader register.
 4. [elevations.py](elevations.py) reuses the original orthographic views and masks for every retained model and renders the additions. The builder checks the image bytes and projections, runs the Khronos glTF validator on every model and verifies the complete file manifest and dataset card.
 
-## Reproduce the nine new models
+## Reproduce the twelve new models
 
 This optional path starts from museum photographs. It requires the pinned CPU reconstruction environment, additional disk space for the model weights and network access to the sources. The release itself contains no photographs or weights. Review the [source conditions](../../STOLAR/hub/TERMS.md) first.
 
@@ -45,6 +45,9 @@ The reconstruction code reads TripoSR commit `107cefdc244c39106fa830359024f6a2f1
 |---|---|---:|---|
 | CMA-131812 | Alternate 1 | 25 | Reconnect the side stretcher beside the right foot |
 | CMA-371038 | Primary | 4 | Join the rear stretcher to the centre of the lower frame |
+| FI-museovirasto.452EC4BB678294A2009D5431ABDA9593 | Primary | 9 | None |
+| FI-museovirasto.DC742C9A49BFA251B1A03161C9EBFABD | Primary | 9 | None |
+| FI-tmk.160988564560600 | Primary | 4 | Align the curved feet below 90 mm |
 | MET-194544 | Alternate 1 | 25 | Align the feet below 95 mm |
 | MET-197161 | Primary | 9 | None |
 | MET-205082 | Alternate 2 | 25 | None |
@@ -52,6 +55,8 @@ The reconstruction code reads TripoSR commit `107cefdc244c39106fa830359024f6a2f1
 | MET-234 | Primary | 9 | None |
 | MIA-19545 | Primary | 9 | Align the feet below 75 mm |
 | MIA-24411 | Primary | 9 | None |
+
+The two Finnish National Museum chairs have separate accessions and source photographs. Some thin bars in their backs lean or merge in the models. The third Finnish reconstruction, from Turku, has approximate scrolls and finials. All three use credited CC BY 4.0 photographs. The release contains their reconstructions and source citations.
 
 The two spans are estimated connections between surviving pieces. Each must join two surfaces, preserve the bounding box and add less than 2% to the model volume. The control points and radii are stored in millimetres. See [the review log](../data/hub/reconstructions.jsonl.gz) for the limits of each reconstruction. The models approximate hidden surfaces, carved decoration, thin supports and perforations. Use the museum's measurements for analysis.
 
@@ -71,4 +76,4 @@ Generate the reader and maintainer notebooks with `python -m katalog.hub.noteboo
 
 ## Compare editions
 
-Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the published CSVs. Use a new directory without `--check` to generate another copy. The comparison reads the original catalogue and checks the digest of every retained model and preview against the new manifest. It also checks the current object and axis tables before grouping by institution. The [three CSVs](../../STOLAR/hub/review/) are review aids outside the sealed Hub tree.
+Run `python -m katalog.hub.review STOLAR/hub/review --check` to verify the published CSVs. Use a new directory without `--check` to generate another copy. The `change` column compares 2.2.0 with 2.0.0. The `change_since_2_1` column compares it with the [2.1.0 register](https://github.com/lukketsvane/stolar-db/tree/5647642a07c89b1487f803f7d44efdd661589338/STOLAR/hub). To check that transition offline, the script reverses the documented additions in memory, checks the exact prior JSONL digest and verifies all 8,496 prior GLB and preview hashes in path order. The comparison also reads the original catalogue and checks the digest of every retained model and preview against the new manifest. It also checks the current object and axis tables before grouping by institution. The [three CSVs](../../STOLAR/hub/review/) are review aids outside the sealed Hub tree.
